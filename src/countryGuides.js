@@ -53,14 +53,17 @@ function factHtml(fact) {
     official ? `<a href="${esc(official)}" rel="noopener noreferrer">Official page</a>` : '',
     cited && cited !== official ? `<a href="${esc(cited)}" rel="noopener noreferrer">Source</a>` : '',
   ].filter(Boolean).join(' · ');
-  return `<li>${esc(fact.text)} <span class="meta">${links}${links ? ', ' : ''}checked ${esc(fact.asOf)}</span></li>`;
+  const dated = fact.sourceDate ? `source dated ${esc(fact.sourceDate)}, ` : '';
+  return `<li>${esc(fact.text)} <span class="meta">${links}${links ? ', ' : ''}${dated}checked ${esc(fact.asOf)}</span></li>`;
 }
 
 // The entry line comes from the same passport records the leave-by plan and the rule watcher use, so a rule that changes there changes here.
 function entryRuleHtml(guide) {
   const rule = guide.iso ? passportRuleFor(guide.iso) : null;
   if (!rule || rule.status === 'held' || rule.kind === 'check') return '';
-  return `<p class="rule">${esc(passportRequirementText(rule))} <span class="meta">From the State Department page, checked ${esc(rule.asOf)}.</span></p>`;
+  const rec = rule.recommendMonths ? ` The page recommends ${esc(rule.recommendMonths)} months of validity.` : '';
+  const pageDate = rule.pageDate ? ` (page updated ${esc(rule.pageDate)})` : '';
+  return `<p class="rule">${esc(passportRequirementText(rule))}${rec} <span class="meta">From the State Department page${pageDate}, checked ${esc(rule.asOf)}.</span></p>`;
 }
 
 function partnerHtml(guide, sectionId, section, livePartners) {
@@ -71,6 +74,14 @@ function partnerHtml(guide, sectionId, section, livePartners) {
   const label = esc(p.name || slug);
   const href = `/out/${encodeURIComponent(slug)}?src=${encodeURIComponent('country-guide')}`;
   return `<p class="partner">${esc(section.partnerLine || '')} <a href="${href}" rel="sponsored nofollow noopener">${label}</a></p>`;
+}
+
+// "This guide does not cover X, Y and Z yet." Names the sections the guide leaves out (Hub condition B3). Empty when nothing is omitted.
+export function omittedLine(guide) {
+  const titles = SECTIONS.filter((x) => guide.omitted?.[x.id]).map((x) => x.title.toLowerCase());
+  if (!titles.length) return '';
+  const list = titles.length === 1 ? titles[0] : titles.slice(0, -1).join(', ') + ' and ' + titles[titles.length - 1];
+  return `This guide does not cover ${list} yet.`;
 }
 
 export function renderGuideHtml(guide, { livePartners = [], cityGuides = {}, siteNav = SITE_NAV_HTML } = {}) {
@@ -121,6 +132,7 @@ ${siteNav}
 <h1>${esc(title)}</h1>
 <p>${esc(guide.intro)}</p>
 <p class="meta">Facts checked ${esc(guide.checkedAt)}. Rules change, so each fact links to its official page.</p>
+${omittedLine(guide) ? `<p class="meta">${esc(omittedLine(guide))}</p>` : ''}
 ${hasPartner ? `<p class="meta">${esc(COMMISSION_LINE)}</p>` : ''}
 ${body}
 ${cities ? `<h2>City guides</h2><ul>${cities}</ul>` : ''}

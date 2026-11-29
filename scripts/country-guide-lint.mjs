@@ -18,7 +18,34 @@ const ITINERARY = /\b(day \d+|itinerary|itineraries|bundle|bundles|package deal)
 const NOT_ENGLISH = /[^\u0000-ɏ‐-‧ ←-⇿]/;
 const ADVICE = /\b(you (?:must|should|need to) (?:apply|get|obtain)|apply for (?:a|an|your) (?:visa|residency|permit)|tax (?:advice|return)|immigration lawyer|legal advice|medical advice)\b/i;
 
-const sentences = (t) => String(t || '').split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+// Hub condition A2 (2026-11-29): a prose line may not carry a claim its facts do not. A sentence passes if it is an instruction, or if at least
+// 60% of its content words appear in the section's facts (the intro is checked against every fact in the guide). Humanizer edits that add a
+// claim therefore fail lint. Heuristic, so a miss is fixed by rewording the line to what the fact says.
+const STOP = new Set('the a an and or but of to in on at for from with by is are was were be been it its it\'s this that these those you your yours we our they their there here then than so if as not no yes do does did have has had can could will would should may might must also just only more most very too into onto about over under out up down off any all some such each both either neither before after when while which who whom what how why where'.split(' '));
+const INSTRUCT = /^(check|read|look|see|start|bring|pack|carry|choose|pick|learn|plan|make sure|be sure|ask|talk|consider|keep|use|stamp|arrange|expect)\b/i;
+const stem = (w) => w.replace(/[^a-z0-9]/g, '').slice(0, 5);
+const contentWords = (t) => String(t).toLowerCase().split(/\s+/).map((w) => w.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '')).filter((w) => w.length >= 3 && !STOP.has(w)).map(stem).filter(Boolean);
+export function sentenceSupport(sentence, factText) {
+  if (INSTRUCT.test(sentence.trim())) return { ok: true, instruction: true, ratio: 1 };
+  const have = new Set(contentWords(factText));
+  const need = contentWords(sentence);
+  if (!need.length) return { ok: true, ratio: 1 };
+  const hit = need.filter((w) => have.has(w)).length;
+  return { ok: hit / need.length >= 0.6, ratio: Number((hit / need.length).toFixed(2)), missing: need.filter((w) => !have.has(w)) };
+}
+export function unsupportedClaims(g) {
+  const out = [];
+  const factsOf = (ids) => ids.flatMap((id) => (g.sections?.[id]?.facts || []).map((f) => f.text)).join(' ');
+  const all = factsOf(SECTION_IDS);
+  const check = (where, text, pool) => { for (const sn of sentences(text)) { const r = sentenceSupport(sn, pool); if (!r.ok) out.push({ where, sentence: sn, ratio: r.ratio, missing: r.missing }); } };
+  check('intro', g.intro, all);
+  for (const id of SECTION_IDS) if (g.sections?.[id]?.prose) check(`${id}.prose`, g.sections[id].prose, factsOf([id]));
+  return out;
+}
+
+const VACCINE = /\b(hepatitis|measles|yellow fever|encephalitis|chikungunya|polio|typhoid|rabies|malaria|dengue|covid|mmr|tdap)\b/i;
+// "U.S." is not a sentence end.
+const sentences = (t) => String(t || '').replace(/U\.S\./g, 'US').split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
 const hostOf = (u) => { try { return new URL(u).hostname.toLowerCase(); } catch { return null; } };
 const hostOk = (host, domains) => !!host && domains.some((d) => host === d || host.endsWith('.' + d));
 
@@ -92,7 +119,10 @@ export function lintGuide(g, { allowlist = loadAllowlist(), livePartnerSlugs = n
     if (/\binsur(?:ance|er|ers|e)\b/i.test(text) && !sentences(text).every((s) => !/\binsur/i.test(s) || /\bask your\b/i.test(s))) err(where, 'insurance may only appear as "ask your insurer..."');
     const hits = scanText(text, 'guide.html', allowlist, '.html');
     for (const h of hits) err(where, `referral-copy rule ${h.id}: ${h.text}`);
+    if (VACCINE.test(text)) err(where, 'names a vaccine or disease; use the CDC pointer line only (Hub A3)');
   }
+  for (const u of unsupportedClaims(g)) err(u.where, `claim not carried by its fact: "${u.sentence}" (support ${u.ratio})`);
+  for (const id of SECTION_IDS) for (const [i, f] of (g.sections?.[id]?.facts || []).entries()) if (f.sourceDate && !/^\d{4}-\d{2}-\d{2}$/.test(f.sourceDate)) err(`${id}.facts[${i}]`, 'sourceDate must be YYYY-MM-DD');
   return errors;
 }
 

@@ -1,8 +1,22 @@
-# Country guides pilot: Guard read packet (G179, D-170)
+# Country guides pilot: Guard read packet, final read (G179, D-170)
 
-Prepared 2026-11-29 by Claude Code. **This is the material for the Hub's Guard read, not a verdict.** Generated from the rendered pages, so the text below is exactly what a visitor would read once `ENABLE_COUNTRY_GUIDES` is switched on (it is `"false"`). Branch `ccr-827e788f-m7xbxi`, no PR.
+Revised 2026-11-29 by Claude Code after the Hub's conditional read of the same day. **This is the material for the Hub's final read, not a verdict.** Generated from the rendered pages, so the text below is exactly what a visitor would read once `ENABLE_COUNTRY_GUIDES` is switched on (it is `"false"` and stays off until this read passes). Branch `ccr-827e788f-m7xbxi`, no PR.
 
-Guides: japan, united-kingdom, france, italy, colombia. Routes: `/blog/<slug>-travel-guide`. No partner is wired, so no guide shows a commission line or a partner link.
+Guides: japan, united-kingdom, france, italy, colombia. Routes: `/blog/<slug>-travel-guide`. No guide has a partner, so none shows a commission line or a partner link (C3).
+
+## How each Hub condition was met
+
+| Condition | What changed | How it is checked |
+|---|---|---|
+| A1 all five conditional | the fixes below | final read |
+| A2 framing lines say only what their fact says; humanizer may add no claim; fact-diff flags sentences with no fact | every intro and prose line is now an instruction or restates its fact; "tipping there is loose and optional" is gone; new `scripts/country-guide-factdiff.mjs` | lint rejects any sentence whose content words are under 60% carried by its section's facts (intro: by the whole guide) unless it is an instruction; the old claims were re-run and rejected; 4 tests |
+| A3 name no vaccine | every health section is the single line "Check the CDC's [Country] page for vaccines and health notices before you go." plus the CDC link; no prose | lint rejects any disease or vaccine word; test asserts the exact line on all five |
+| A4 passport line shows its checked date and says "recommended" where the source does | line shows "page updated August 11, 2025" and "checked 2026-10-16"; Italy and Colombia add "The page recommends 6 months of validity." | test on Italy; Japan has none |
+| B1 State lines pointer-only | entry and safety facts read "See the State Department's page for [Country] for entry and passport requirements." and "See the State Department's travel advisory for [Country]."; France: "See the State Department's international travel page for France." | test rejects words that describe the page ("lists", "shows", "links to") |
+| B2 tourism boards OK; show the source's own date; no UK-reader pages for facts that differ for Americans | France.fr facts and the CDC line show "source dated"; see item 3 below for the one UK-reader page still used | test on rendered France and Japan pages |
+| B3 name the topics not covered | France: "This guide does not cover language yet."; Italy: "…power plugs, language and when to go yet."; Colombia: "…phone and data, power plugs and tipping yet." | test on all four wordings |
+| C1 remove "still" from the Japan intro | Japan intro: "Japan is a cash-based society with punctual public transportation." | test |
+| C2, C3, C4 | no change needed; no partners | n/a |
 
 ---
 
@@ -13,21 +27,21 @@ Omitted sections: none
 ```text
 # Japan travel guide for U.S. travelers
 
-Japan still leans on cash, and its trains run to the minute.
+Japan is a cash-based society with punctual public transportation.
 
 Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
 ## Entry and passport
 
-  Valid for your whole stay. From the State Department page, checked 2026-10-16.
+  Valid for your whole stay. From the State Department page (page updated August 11, 2025), checked 2026-10-16.
 
   Look up Japan's entry rules on the State Department page before you fly.
 
-- The State Department's country page lists entry and passport requirements for U.S. citizens. Official page, checked 2026-10-16
+- See the State Department's page for Japan for entry and passport requirements. Official page, checked 2026-10-16
 
 ## Money and cards
 
-  Carry some yen: Japan is still largely cash-based, though major cards are widely accepted.
+  Carry some yen, since JNTO recommends carrying cash.
 
 - JNTO calls Japan very much a cash-based society and recommends carrying cash, even though airport exchange points are in every major arrivals hall. Official page, checked 2026-11-29
 
@@ -47,25 +61,25 @@ Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
 ## Language
 
-  Everyday life runs in Japanese, and a few phrases will help.
+  Learn a few basic Japanese phrases before you go.
 
 - JNTO lists basic Japanese greetings and questions and points to the VoiceTra translation app for travel conversations. Official page, checked 2026-11-29
 
 ## Tipping
 
-  Hotels don't expect a tip.
+  Tipping is not needed at hotels.
 
 - JNTO says most Western-style hotels in Japan follow familiar practices, with the exception of tipping, which is not needed. Official page, checked 2026-11-29
 
 ## Airport to city
 
-  Narita is outside the city, and the express train runs straight to Tokyo Station.
+  Narita is about 60 kilometers east of central Tokyo, and the Narita Express reaches Tokyo Station.
 
 - Narita Airport is about 60 kilometers east of central Tokyo, and the Narita Express reaches Tokyo Station in just under an hour. Official page, checked 2026-11-29
 
 ## Getting around and driving
 
-  Trains handle most trips, but driving needs paperwork arranged before you leave.
+  Plan to use public transportation, and arrange an International Driving Permit before you leave if you want to drive.
 
 - JNTO describes Japan's public transportation as punctual, from shinkansen to local trains, subways, buses and taxis, and notes that some taxis do not take cards. Official page, checked 2026-11-29
 
@@ -75,15 +89,13 @@ Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
 ## Safety
 
-  See the State Department's advisory for Japan's current level.
+  See the State Department's advisory for Japan.
 
-- The State Department travel advisory page for Japan shows the current advisory level. Official page, checked 2026-10-16
+- See the State Department's travel advisory for Japan. Official page, checked 2026-10-16
 
 ## Health
 
-  Ask your doctor which vaccines make sense for Japan.
-
-- CDC's Japan page recommends hepatitis B vaccination for unvaccinated travelers under 60 and lists Japanese encephalitis for some travelers. Official page, checked 2026-11-29
+- Check the CDC's Japan page for vaccines and health notices before you go. Official page, source dated 2026-08-25, checked 2026-11-29
 
 ## When to go
 
@@ -116,7 +128,7 @@ Omitted sections: none
 ```text
 # United Kingdom travel guide for U.S. travelers
 
-Britain speaks your language, but its plugs and banknotes take some adjusting.
+Britain uses pound sterling, type G plugs and its own tipping habits.
 
 Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
@@ -124,11 +136,11 @@ Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
   Read the State Department's entry rules for the United Kingdom before you go.
 
-- The State Department's country page lists entry and passport requirements for U.S. citizens. Official page, checked 2026-11-29
+- See the State Department's page for United Kingdom for entry and passport requirements. Official page, checked 2026-11-29
 
 ## Money and cards
 
-  Pound sterling is the currency, and cards and contactless work nearly everywhere.
+  Cards and contactless are widely used, though some small shops, markets and cafes may not take them.
 
 - VisitBritain says credit, debit and contactless cards are widely used, though some small shops, markets and cafes may not accept cards. Official page, checked 2026-11-29
 
@@ -148,7 +160,7 @@ Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
 ## Language
 
-  English is what you'll mostly hear.
+  Consider a translation app if you are not fluent in English.
 
 - VisitBritain suggests a translation app for visitors who are not fluent in English. Official page, checked 2026-11-29
 
@@ -166,7 +178,7 @@ Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
 ## Getting around and driving
 
-  Trains reach most of the country, and driving as a visitor comes with its own rules.
+  Trains serve England, Scotland and Wales, and visitors who plan to drive should check GOV.UK's licence tool.
 
 - VisitBritain says the rail network has more than 2,500 stations in England, Scotland and Wales, and a train from London reaches Scotland within four hours. Official page, checked 2026-11-29
 
@@ -176,15 +188,13 @@ Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
 ## Safety
 
-  The State Department's advisory page shows the current level for the United Kingdom.
+  See the State Department's advisory for the United Kingdom.
 
-- The State Department travel advisory page for the United Kingdom shows the current advisory level. Official page, checked 2026-11-29
+- See the State Department's travel advisory for United Kingdom. Official page, checked 2026-11-29
 
 ## Health
 
-  Talk to your doctor about vaccines before a trip to the United Kingdom.
-
-- CDC's United Kingdom page includes a measles section and notes that cases are rising worldwide. Official page, checked 2026-11-29
+- Check the CDC's United Kingdom page for vaccines and health notices before you go. Official page, source dated 2026-09-23, checked 2026-11-29
 
 ## When to go
 
@@ -211,71 +221,71 @@ Omitted sections: language (no approved source found)
 ```text
 # France travel guide for U.S. travelers
 
-France adds the service charge for you and uses its own plugs, and a few words of French help.
+France includes a service charge in most restaurant bills and uses Type E plugs.
 
 Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
+This guide does not cover language yet.
+
 ## Entry and passport
 
-  Start at the State Department's international travel page for France's entry rules.
+  Look up France's entry rules on the State Department page before you go.
 
-- The State Department's international travel page is the general starting point for entry requirements and travel advisories for countries abroad. Official page, checked 2026-11-29
+- See the State Department's international travel page for France. Official page, checked 2026-11-29
 
 ## Money and cards
 
-  The euro is the currency, and most places won't take U.S. dollars.
+  Plan to pay in euros, since U.S. dollars are not accepted in most establishments.
 
-- France.fr says U.S. dollars are not accepted in most establishments, and the euro is the currency. Official page, checked 2026-11-29
+- France.fr says U.S. dollars are not accepted in most establishments, and the euro is the currency. Official page, source dated 2019-03-06, checked 2026-11-29
 
 ## Phone and data
 
-  Prepaid SIM cards are easy to find after you land.
+  Prepaid tourist SIM cards are sold at shops in airports and railway stations and at tobacco shops.
 
-- Prepaid tourist SIM cards are sold at Relay shops in airports and railway stations and at tobacco shops, known as bureaux de tabac. Official page, checked 2026-11-29
+- Prepaid tourist SIM cards are sold at Relay shops in airports and railway stations and at tobacco shops, known as bureaux de tabac. Official page, source dated 2023-01-01, checked 2026-11-29
 
 ## Power plugs
 
   Bring a plug adapter for U.S. devices.
 
-- France runs on 220 volts and 50 hertz with a Type E plug, so U.S. appliances need a plug adapter and sometimes a transformer. Official page, checked 2026-11-29
+- France runs on 220 volts and 50 hertz with a Type E plug, so U.S. appliances need a plug adapter and sometimes a transformer. Official page, source dated 2012-03-22, checked 2026-11-29
 
 ## Tipping
 
-  The service charge is already on the bill.
+  Restaurant bills already include a service charge.
 
-- Almost all French restaurants include tax and a service charge, marked service compris, in the bill, and leaving a small extra amount for good service is customary. Official page, checked 2026-11-29
+- Almost all French restaurants include tax and a service charge, marked service compris, in the bill, and leaving a small extra amount for good service is customary. Official page, source dated 2019-03-06, checked 2026-11-29
 
 ## Airport to city
 
-  From Charles de Gaulle, a train and a bus both run into Paris.
+  The RER B and the Roissybus both reach Paris from Charles de Gaulle.
 
-- From Charles de Gaulle, the RER B reaches central Paris in about 30 to 40 minutes and the Roissybus reaches the Opéra in about 60 minutes. Official page, checked 2026-11-29
+- From Charles de Gaulle, the RER B reaches central Paris in about 30 to 40 minutes and the Roissybus reaches the Opéra in about 60 minutes. Official page, source dated 2022-06-25, checked 2026-11-29
 
 ## Getting around and driving
 
-  Trains are the easy way across the country, and driving needs paperwork sorted beforehand.
+  France has a rail network that reaches all four corners of the country, and AAA can tell you about an International Driving Permit.
 
-- France.fr describes a reliable rail network that reaches all four corners of the country. Official page, checked 2026-11-29
+- France.fr describes a reliable rail network that reaches all four corners of the country. Official page, source dated 2024-03-19, checked 2026-11-29
 
 - AAA is one of two organizations the State Department authorizes to issue International Driving Permits, and says many countries require one to drive legally. Official page, checked 2026-11-29
 
 ## Safety
 
-  Look for France's current advisory level in the State Department's travel pages.
+  Start from the State Department's international travel page for France.
 
-- The State Department's international travel page links to its country advisories; no France-specific page address has been confirmed. Official page, checked 2026-11-29
+- See the State Department's international travel page for France. Official page, checked 2026-11-29
 
 ## Health
 
-  Ask your doctor which vaccines suit a trip to France.
-
-- CDC's France page suggests considering hepatitis A vaccination for most travelers, especially those visiting small towns or eating street food. Official page, checked 2026-11-29
+- Check the CDC's France page for vaccines and health notices before you go. Official page, source dated 2026-10-08, checked 2026-11-29
 
 ## When to go
 
-  The weather depends on which part of France you visit.
+  Check which of France's four climate zones you will visit.
 
-- France.fr describes four climate zones: oceanic in the west, continental in the center and east, Mediterranean in the south-east, and mountain climate above 600 to 800 meters. Official page, checked 2026-11-29
+- France.fr describes four climate zones: oceanic in the west, continental in the center and east, Mediterranean in the south-east, and mountain climate above 600 to 800 meters. Official page, source dated 2023-02-28, checked 2026-11-29
 ```
 
 Links on the page:
@@ -298,33 +308,35 @@ Omitted sections: power (no approved source found); language (no approved source
 ```text
 # Italy travel guide for U.S. travelers
 
-Italy leans on regional trains, and tipping there is loose and optional.
+Italy uses the euro and has a national free Wi-Fi network.
 
 Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
+This guide does not cover power plugs, language and when to go yet.
+
 ## Entry and passport
 
-  Valid for 3 months after the day you leave the country. From the State Department page, checked 2026-10-16.
+  Valid for 3 months after the day you leave the country. The page recommends 6 months of validity. From the State Department page (page updated August 11, 2025), checked 2026-10-16.
 
   Check the State Department page for Italy's entry rules before you go.
 
-- The State Department's country page lists entry and passport requirements for U.S. citizens. Official page, checked 2026-10-16
+- See the State Department's page for Italy for entry and passport requirements. Official page, checked 2026-10-16
 
 ## Money and cards
 
-  The euro is the currency, and the main card networks are widely accepted.
+  The euro is the currency, and Visa, MasterCard, American Express and Bancomat are accepted.
 
 - Italy's tourism site says the currency is the euro and electronic payment systems include Visa, MasterCard, American Express and the national Bancomat network. Official page, checked 2026-11-29
 
 ## Phone and data
 
-  Free Wi-Fi is common, and an Italian SIM is there if you need more data.
+  Free Wi-Fi is available in hotels, on trains and at many bars, and you can use an Italian SIM.
 
 - Italia.it says free Wi-Fi is available in hotels, on trains and in many bars and attractions, the national Piazza Wi-Fi Italia network offers free access, and you can also use an Italian SIM card. Official page, checked 2026-11-29
 
 ## Tipping
 
-  Tipping is optional and informal.
+  Tipping is not compulsory, and about 10% of the bill is customary when you are satisfied.
 
 - Tipping in Italy is not compulsory and there are no established rules, but leaving close to 10% of the bill is customary when you are satisfied with the service. Official page, checked 2026-11-29
 
@@ -336,7 +348,7 @@ Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
 ## Getting around and driving
 
-  Trains link the big cities quickly, and driving needs paperwork sorted out ahead.
+  Check whether your train ticket needs stamping at a station machine.
 
 - Italia.it describes more than three hundred daily train connections run by Trenitalia and Italo Treno, and advises checking whether you need to stamp your ticket at a station machine. Official page, checked 2026-11-29
 
@@ -344,15 +356,13 @@ Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
 ## Safety
 
-  The State Department's advisory page shows Italy's current level.
+  See the State Department's advisory for Italy.
 
-- The State Department travel advisory page for Italy shows the current advisory level. Official page, checked 2026-10-16
+- See the State Department's travel advisory for Italy. Official page, checked 2026-10-16
 
 ## Health
 
-  Talk with your doctor about vaccines before you go to Italy.
-
-- CDC's Italy page recommends hepatitis B vaccination for unvaccinated travelers under 60 and includes a measles section. Official page, checked 2026-11-29
+- Check the CDC's Italy page for vaccines and health notices before you go. Official page, source dated 2026-08-25, checked 2026-11-29
 ```
 
 Links on the page:
@@ -373,39 +383,41 @@ Omitted sections: phone_data (no approved source found); power (no approved sour
 ```text
 # Colombia travel guide for U.S. travelers
 
-Colombia's weather depends on how high you are.
+Colombia's temperature changes with altitude.
 
 Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
+This guide does not cover phone and data, power plugs and tipping yet.
+
 ## Entry and passport
 
-  Valid for your whole stay. From the State Department page, checked 2026-10-16.
+  Valid for your whole stay. The page recommends 6 months of validity. From the State Department page (page updated August 11, 2025), checked 2026-10-16.
 
   Colombia's entry rules are on the State Department's country page.
 
-- The State Department's country page lists entry and passport requirements for U.S. citizens. Official page, checked 2026-10-16
+- See the State Department's page for Colombia for entry and passport requirements. Official page, checked 2026-10-16
 
 ## Money and cards
 
-  Cards work in the big cities, and cash matters elsewhere.
+  Cards are accepted in larger cities, and Visa and MasterCard are the most widely taken.
 
 - Colombia's tourism board says the currency is the Colombian peso (COP), and cards are accepted in most hotels, restaurants and shops in larger cities, with Visa and MasterCard most widely taken. Official page, checked 2026-11-29
 
 ## Language
 
-  Daily life runs in Spanish.
+  Spanish is the official language.
 
 - Colombia's tourism board says Spanish is the official language and that the country preserves around 65 Indigenous languages. Official page, checked 2026-11-29
 
 ## Airport to city
 
-  Bogotá's main airport is the busiest in the country, and the city has several ways in.
+  Bogotá's main airport, El Dorado, is the largest and busiest in Colombia.
 
 - El Dorado in Bogotá is the largest and busiest airport in Colombia, and Bogotá has the TransMilenio bus network, taxis and ride apps such as InDriver. Official page, checked 2026-11-29
 
 ## Getting around and driving
 
-  Taxis and buses cover the cities, and driving needs paperwork sorted out ahead.
+  Taxis and urban buses are available in most cities, and cash is the most common way to pay.
 
 - Colombia's tourism board says taxis and urban buses are available in most cities and cash is the most common way to pay. Official page, checked 2026-11-29
 
@@ -413,15 +425,13 @@ Facts checked 2026-11-29. Rules change, so each fact links to its official page.
 
 ## Safety
 
-  Check the State Department's advisory page for Colombia's current level.
+  Check the State Department's advisory page for Colombia.
 
-- The State Department travel advisory page for Colombia shows the current advisory level. Official page, checked 2026-10-16
+- See the State Department's travel advisory for Colombia. Official page, checked 2026-10-16
 
 ## Health
 
-  Ask your doctor about vaccines for Colombia, including hepatitis A.
-
-- CDC's Colombia page recommends hepatitis A vaccination for unvaccinated travelers and has a yellow fever section. Official page, checked 2026-11-29
+- Check the CDC's Colombia page for vaccines and health notices before you go. Official page, checked 2026-11-29
 
 ## When to go
 
@@ -443,35 +453,32 @@ Links on the page:
 
 ## Rule results
 
-| Rule from the handoff | How it is checked | Result |
-|---|---|---|
-| Referral-copy check (no "book", "secured", urgency, hype, live claims) | `scripts/check-referral-copy.js` on every sentence | pass |
-| Hook rule: first sentence has no digit, currency, comparison, price or timing word | lint on each intro | pass |
-| No price claims or predictions | lint on every sentence | pass |
-| No visa, residency, tax, health or legal advice beyond one line plus the official link | entry, safety and health limited to one sentence and one fact; advice phrases banned | pass |
-| No insurance referrals; insurance only as "ask your insurer" | lint; insurance partners cannot render | pass (no guide mentions insurance) |
-| No itineraries, hotel, car or package bundles | lint | pass |
-| At most one disclosed partner per section; commission line when a partner shows | renderer and lint | not exercised: no guide has a partner |
-| External links on official domains or a cited source | lint, per-guide `officialDomains` | pass |
-| No shared filler between guides | near-duplicate check (entry, safety, health and the shared AAA sentence exempt by design) | pass, 0 flagged |
-| English only | lint | pass |
-| "Facts checked {date}" on every page | renderer | pass |
+| Rule | Result |
+|---|---|
+| Referral-copy check (no "book", "secured", urgency, hype, live claims) | pass |
+| Hook rule on every intro | pass |
+| No price claims or predictions | pass |
+| Entry, safety and health limited to one line plus the official link | pass |
+| No vaccine or disease named; no insurance | pass |
+| No itineraries or bundles | pass |
+| Every prose line is an instruction or carried by its fact (new, A2) | pass |
+| Near-duplicate substantive sections across guides | pass, 0 flagged |
+| External links on official domains or a cited source | pass |
+| English only; "Facts checked" on every page | pass |
 
 Lint total across all guides: 0 problems.
 
-## Weak spots I am flagging myself
+## Still open, flagged for the Hub
 
-1. **No State Department page was read.** travel.state.gov refuses automated clients. The State lines are pointers ("the page lists entry requirements"), not claims about content. Japan, Italy and Colombia use addresses verified 2026-10-16 in `leaveByRules.js`; the owner confirmed the UK and France addresses load on 2026-11-29. France points to the general international-travel page, not a France page.
-2. **Passport line comes from the plan's records.** Japan, Italy and Colombia show a line generated from `PASSPORT_RULES` (checked 2026-10-16). The UK and France have no passport record, so they show only the pointer.
-3. **Tourism-board sources.** Most non-CDC facts come from national tourism sites. France's money and electricity pages are dated 2012 to 2019 by France.fr; the "checked" date is when Sparkfare read them, not when they were written. Several France.fr pages are written for UK readers.
-4. **Unsourced colour in the prose lines.** The one-sentence prose lines add light framing that the facts do not carry, for example "its trains run to the minute" (Japan intro, from JNTO calling transit punctual), "English is what you'll mostly hear" (UK language), "Italy leans on regional trains" (Italy intro), "Prepaid SIM cards are easy to find after you land" (France). The Hub may want these trimmed to what the cited fact says.
-5. **Gaps.** Omitted sections are not mentioned on the page. Italy has 8 of 11 sections and Colombia 8 of 11.
-6. **Health lines** state which vaccines a CDC page lists (for example hepatitis B for travelers under 60 on Japan and Italy). They are one line each and link the CDC page; they are not medical advice, but they are specific.
-7. **Not built:** sitemap entries, the monthly stale-fact email, partner wiring, the plan-screen fallback. The humanizer pass changed wording only; facts, links and dates were diffed unchanged.
+1. **No State Department page was read** (travel.state.gov refuses automated clients). The State lines are pointers only. Japan, Italy and Colombia use addresses verified 2026-10-16; the owner confirmed the UK address and France's general international-travel page load on 2026-11-29.
+2. **The passport line** (Japan, Italy, Colombia) is generated from the plan's passport records, checked 2026-10-16 from a State Department page dated August 11, 2025. The UK and France have no passport record, so they show only the pointer.
+3. **One UK-reader page remains.** The France.fr "Travelling in France" article is written for British readers and supports the line "France has a rail network that reaches all four corners of the country." That fact does not differ for Americans (it is not about plugs, roaming, cards or currency), so I kept it under B2. Please confirm, or I will cut the line and keep only the AAA sentence in that section. The VisitBritain "Useful information" page is aimed at overseas visitors and names the United States, so its UK money, plug and phone facts were kept.
+4. **France.fr dates.** Its money and electricity pages date from 2012 and 2019 and now say so on the page. The tipping and money lines share one source, dated 2019.
+5. **Colombia's CDC date is not shown**: the page lists section updates (for example November 10, 2026) but no page-level reviewed date.
+6. **Not built:** sitemap entries, the monthly stale-fact email, partner wiring, the plan-screen fallback.
 
-## What the Hub is asked to decide
+## Asked of the Hub in this final read
 
-- Pass, conditional or fail for each of the five pages as written.
-- Whether the prose lines in item 4 stay or are trimmed.
-- Whether publishing with omitted sections is acceptable on the page as it reads today, or the page should say a section is not covered.
-- Whether the flag can be switched on for these five only, or the rest of Stage 3 waits for the read.
+- Pass, conditional or fail for each of the five pages as now written.
+- Confirm or cut the France rail line (item 3).
+- Whether the flag may be turned on for these five pages alone (D1 is the owner's call).

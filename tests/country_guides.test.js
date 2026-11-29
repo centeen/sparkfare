@@ -2,8 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { lintGuide, lintAll, nearDuplicates } from '../scripts/country-guide-lint.mjs';
-import { renderGuideHtml, handleCountryGuide, guideSlugFromPath, staleFacts, SECTION_IDS, guidePath } from '../src/countryGuides.js';
+import { lintGuide, lintAll, nearDuplicates, sentenceSupport, unsupportedClaims } from '../scripts/country-guide-lint.mjs';
+import { renderGuideHtml, omittedLine, handleCountryGuide, guideSlugFromPath, staleFacts, SECTION_IDS, guidePath } from '../src/countryGuides.js';
 import { COUNTRY_GUIDES } from '../src/data/countryGuides.js';
 import worker from '../src/index.js';
 
@@ -149,4 +149,95 @@ test('stale facts: older than 180 days or a bad date are listed, newer are not',
   const out = staleFacts({ examplia: g }, '2026-11-29');
   assert.deepEqual(out.map((x) => x.section).sort(), ['money', 'power']);
   assert.equal(out.find((x) => x.section === 'money').ageDays, 242);
+});
+
+// Hub conditions of 2026-11-29 (A2, A3, A4, B2, B3, C1).
+const pool = (g) => Object.values(g.sections).flatMap((x) => x.facts.map((f) => f.text)).join(' ');
+test('A2: lines that add a claim their fact does not carry are rejected, instructions and supported lines pass', () => {
+  const g = clone();
+  const set = (id, t) => { g.sections[id].prose = t; return msgs(g).filter((m) => m.startsWith(id + '.prose')); };
+  assert.ok(set('tipping', 'Tipping there is loose and optional.').length, 'the Hub\'s own example');
+  assert.ok(set('language', 'English is what you will mostly hear.').length);
+  assert.ok(set('phone_data', 'SIM cards are easy to find after you land.').length);
+  assert.deepEqual(set('tipping', 'Service is usually included in restaurant bills.'), []);
+  assert.deepEqual(set('power', 'Check each device before plugging it in.'), []);
+});
+test('A2: a humanizer rewrite that adds a claim to the intro is caught', () => {
+  const g = clone(); g.intro = 'Examplia is famous for its warm hospitality.';
+  assert.ok(unsupportedClaims(g).some((u) => u.where === 'intro'));
+  assert.ok(!sentenceSupport('Examplia uses the example unit.', pool(base)).instruction === false || sentenceSupport('Examplia uses the example unit.', pool(base)).ok);
+});
+test('A2: "U.S." does not split a sentence', () => {
+  const g = clone(); g.sections.getting_around.prose = 'Check whether a U.S. license needs an International Driving Permit.';
+  assert.deepEqual(msgs(g).filter((m) => m.startsWith('getting_around.prose')), []);
+});
+bad('A3: a vaccine named in a fact', (g) => { g.sections.health.facts[0].text = 'CDC recommends hepatitis A vaccination.'; }, /names a vaccine/);
+bad('A3: a disease named in prose', (g) => { g.sections.entry.prose = 'Check measles rules.'; }, /names a vaccine/);
+test('A3: every registry guide uses the CDC pointer line and names no vaccine', () => {
+  for (const [slug, g] of Object.entries(COUNTRY_GUIDES)) {
+    assert.equal(g.sections.health.facts.length, 1, slug);
+    assert.match(g.sections.health.facts[0].text, /^Check the CDC's .+ page for vaccines and health notices before you go\.$/, slug);
+    assert.match(g.sections.health.facts[0].officialUrl, /^https:\/\/wwwnc\.cdc\.gov\/travel\/destinations\//, slug);
+    assert.ok(!/hepatitis|measles|yellow fever|encephalitis|chikungunya|dengue|polio/i.test(JSON.stringify(g)), slug);
+  }
+});
+test('A4: the passport line shows its checked date, the page date and "recommended" where the source says so', () => {
+  const it = renderGuideHtml({ ...COUNTRY_GUIDES.italy, slug: 'italy' });
+  assert.match(it, /The page recommends 6 months of validity\./);
+  assert.match(it, /checked 2026-10-16/);
+  assert.match(it, /page updated August 11, 2025/);
+  const jp = renderGuideHtml({ ...COUNTRY_GUIDES.japan, slug: 'japan' });
+  assert.ok(!/recommends/.test(jp.split('id="money"')[0]), 'Japan has no recommended validity');
+});
+test('B1: State Department lines are pointers and describe no page contents', () => {
+  for (const [slug, g] of Object.entries(COUNTRY_GUIDES)) for (const id of ['entry', 'safety']) {
+    assert.match(g.sections[id].facts[0].text, /^(See|Check|Start from) the State Department/i, `${slug} ${id}`);
+    assert.ok(!/\b(lists|shows|links to|has a)\b/i.test(g.sections[id].facts[0].text), `${slug} ${id}`);
+  }
+});
+test('B2: a fact shows the source\'s own date when it has one', () => {
+  const fr = renderGuideHtml({ ...COUNTRY_GUIDES.france, slug: 'france' });
+  assert.match(fr, /source dated 2012-03-22/);
+  assert.match(fr, /source dated 2019-03-06/);
+  assert.match(renderGuideHtml({ ...COUNTRY_GUIDES.japan, slug: 'japan' }), /source dated 2026-08-25/);
+});
+bad('B2: a malformed source date', (g) => { g.sections.money.facts[0].sourceDate = 'March 2019'; }, /sourceDate must be/);
+test('B3: the page names the topics it does not cover yet', () => {
+  assert.equal(omittedLine(COUNTRY_GUIDES.france), 'This guide does not cover language yet.');
+  assert.equal(omittedLine(COUNTRY_GUIDES.italy), 'This guide does not cover power plugs, language and when to go yet.');
+  assert.equal(omittedLine(COUNTRY_GUIDES.colombia), 'This guide does not cover phone and data, power plugs and tipping yet.');
+  assert.equal(omittedLine(COUNTRY_GUIDES.japan), '');
+  assert.match(renderGuideHtml({ ...COUNTRY_GUIDES.italy, slug: 'italy' }), /This guide does not cover power plugs, language and when to go yet\./);
+  assert.ok(!/does not cover/.test(renderGuideHtml({ ...COUNTRY_GUIDES.japan, slug: 'japan' })));
+});
+test('C1: no "still" in the Japan intro, and no tipping "loose and optional" claim anywhere', () => {
+  assert.ok(!/\bstill\b/i.test(COUNTRY_GUIDES.japan.intro));
+  assert.ok(!/loose and optional/i.test(JSON.stringify(COUNTRY_GUIDES)));
+});
+
+import { factDiff } from '../scripts/country-guide-factdiff.mjs';
+test('fact-diff: a prose-only rewrite that stays inside its facts passes', () => {
+  const after = clone(); after.sections.tipping.prose = 'Service is included in restaurant bills.'; after.intro = 'Examplia has the example unit and standard voltage.';
+  assert.deepEqual(factDiff(base, after), []);
+});
+test('fact-diff: a changed fact, link, date or omission is flagged', () => {
+  for (const mutate of [(g) => { g.sections.money.facts[0].text += ' x'; }, (g) => { g.sections.money.facts[0].officialUrl = 'https://www.aaa.com/other'; }, (g) => { g.sections.money.facts[0].asOf = '2026-01-01'; }, (g) => { g.omitted = { power: 'x' }; }, (g) => { g.checkedAt = '2026-12-31'; }]) {
+    const after = clone(); mutate(after);
+    assert.ok(factDiff(base, after).some((p) => p.kind === 'changed'));
+  }
+});
+test('fact-diff: a sentence with no matching fact is flagged', () => {
+  const after = clone(); after.sections.tipping.prose = 'Tipping there is loose and optional.';
+  assert.ok(factDiff(base, after).some((p) => p.kind === 'unsupported' && p.where === 'tipping.prose'));
+});
+test('fact-diff CLI exits 0 on identical files and 1 on a rewrite that adds a claim', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const os = await import('node:os'); const path = await import('node:path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fd-'));
+  const a = path.join(dir, 'a.json'); const b = path.join(dir, 'b.json');
+  fs.writeFileSync(a, JSON.stringify(base)); fs.writeFileSync(b, JSON.stringify(base));
+  const script = new URL('../scripts/country-guide-factdiff.mjs', import.meta.url).pathname;
+  assert.equal(spawnSync('node', [script, a, b]).status, 0);
+  const bad = clone(); bad.intro = 'Examplia is famous for its hospitality.'; fs.writeFileSync(b, JSON.stringify(bad));
+  assert.equal(spawnSync('node', [script, a, b]).status, 1);
 });
