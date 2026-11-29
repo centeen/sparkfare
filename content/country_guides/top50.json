@@ -1,0 +1,444 @@
+{
+  "status": "DRAFT - basis incomplete, owner decision needed (G179 Stage 0)",
+  "source": {
+    "table": "NTTO Survey of International Air Travelers (SIAT), Outbound, Jan-Dec 2025, Table 26 (Q3b/Q17, international destinations visited, all U.S. travelers, multiple response)",
+    "file": "https://www.trade.gov/sites/default/files/2026-05/SIAT-2025-Annual-B1-All-Overseas-OUTBOUND.xlsx",
+    "page": "https://www.trade.gov/survey-international-air-travelers-siat",
+    "respondents": 57176,
+    "downloaded": "2026-11-29",
+    "asOf": "CY2025"
+  },
+  "limits": [
+    "Shares of surveyed U.S. residents flying overseas (sample, multiple response, rounded to 0.1%); not APIS departure counts, so 'visits' is null.",
+    "Canada is excluded from SIAT and Mexico is a separate air-only survey, so neither can be ranked on this basis; both are certain to be in any real top 50 and need an owner call.",
+    "Official country-level APIS/I-92 U.S. citizen departure counts exist only in NTTO's interactive Power BI monitor (powerbi.trade.gov, not reachable from this session); the downloadable I-92 file is by world region only.",
+    "Ranks from about 30 down are within rounding of each other; ranks 48 to 53 tie at 0.006, so the cutoff is not decided by the data.",
+    "Hong Kong, Taiwan, Turks & Caicos and PRC are listed as NTTO prints them; whether territories count as countries is an owner call."
+  ],
+  "countries": [
+    {
+      "rank": 1,
+      "country": "United Kingdom",
+      "iso": "GB",
+      "shareOfOverseasAirTravelers": 0.103,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 2,
+      "country": "Italy",
+      "iso": "IT",
+      "shareOfOverseasAirTravelers": 0.083,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 3,
+      "country": "France",
+      "iso": "FR",
+      "shareOfOverseasAirTravelers": 0.077,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 4,
+      "country": "Dominican Rep.",
+      "iso": "DO",
+      "shareOfOverseasAirTravelers": 0.058,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 5,
+      "country": "Spain",
+      "iso": "ES",
+      "shareOfOverseasAirTravelers": 0.056,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 6,
+      "country": "Japan",
+      "iso": "JP",
+      "shareOfOverseasAirTravelers": 0.055,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 7,
+      "country": "Germany",
+      "iso": "DE",
+      "shareOfOverseasAirTravelers": 0.044,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 8,
+      "country": "India",
+      "iso": "IN",
+      "shareOfOverseasAirTravelers": 0.035,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 9,
+      "country": "Colombia",
+      "iso": "CO",
+      "shareOfOverseasAirTravelers": 0.032,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 10,
+      "country": "Greece",
+      "iso": "GR",
+      "shareOfOverseasAirTravelers": 0.03,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 11,
+      "country": "Jamaica",
+      "iso": "JM",
+      "shareOfOverseasAirTravelers": 0.027,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 12,
+      "country": "Costa Rica",
+      "iso": "CR",
+      "shareOfOverseasAirTravelers": 0.027,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 13,
+      "country": "Ireland",
+      "iso": "IE",
+      "shareOfOverseasAirTravelers": 0.025,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 14,
+      "country": "Netherlands",
+      "iso": "NL",
+      "shareOfOverseasAirTravelers": 0.025,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 15,
+      "country": "Portugal",
+      "iso": "PT",
+      "shareOfOverseasAirTravelers": 0.025,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 16,
+      "country": "Switzerland",
+      "iso": "CH",
+      "shareOfOverseasAirTravelers": 0.022,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 17,
+      "country": "Philippines",
+      "iso": "PH",
+      "shareOfOverseasAirTravelers": 0.022,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 18,
+      "country": "Korea, South",
+      "iso": "KR",
+      "shareOfOverseasAirTravelers": 0.021,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 19,
+      "country": "El Salvador",
+      "iso": "SV",
+      "shareOfOverseasAirTravelers": 0.019,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 20,
+      "country": "Bahamas",
+      "iso": "BS",
+      "shareOfOverseasAirTravelers": 0.017,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 21,
+      "country": "Turkey",
+      "iso": "TR",
+      "shareOfOverseasAirTravelers": 0.017,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 22,
+      "country": "Aruba",
+      "iso": "AW",
+      "shareOfOverseasAirTravelers": 0.016,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 23,
+      "country": "People's Rep. of China (PRC)",
+      "iso": "CN",
+      "shareOfOverseasAirTravelers": 0.015,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 24,
+      "country": "Taiwan",
+      "iso": "TW",
+      "shareOfOverseasAirTravelers": 0.015,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 25,
+      "country": "Austria",
+      "iso": "AT",
+      "shareOfOverseasAirTravelers": 0.013,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 26,
+      "country": "Peru",
+      "iso": "PE",
+      "shareOfOverseasAirTravelers": 0.013,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 27,
+      "country": "Thailand",
+      "iso": "TH",
+      "shareOfOverseasAirTravelers": 0.013,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 28,
+      "country": "Guatemala",
+      "iso": "GT",
+      "shareOfOverseasAirTravelers": 0.012,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 29,
+      "country": "Australia",
+      "iso": "AU",
+      "shareOfOverseasAirTravelers": 0.012,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 30,
+      "country": "Brazil",
+      "iso": "BR",
+      "shareOfOverseasAirTravelers": 0.011,
+      "visits": null,
+      "tiedAtThisShare": false
+    },
+    {
+      "rank": 31,
+      "country": "Czech Republic",
+      "iso": "CZ",
+      "shareOfOverseasAirTravelers": 0.01,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 32,
+      "country": "Iceland",
+      "iso": "IS",
+      "shareOfOverseasAirTravelers": 0.01,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 33,
+      "country": "United Arab Emirates",
+      "iso": "AE",
+      "shareOfOverseasAirTravelers": 0.01,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 34,
+      "country": "Hong Kong",
+      "iso": "HK",
+      "shareOfOverseasAirTravelers": 0.01,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 35,
+      "country": "Vietnam",
+      "iso": "VN",
+      "shareOfOverseasAirTravelers": 0.01,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 36,
+      "country": "Belgium",
+      "iso": "BE",
+      "shareOfOverseasAirTravelers": 0.009,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 37,
+      "country": "Croatia",
+      "iso": "HR",
+      "shareOfOverseasAirTravelers": 0.009,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 38,
+      "country": "Panama",
+      "iso": "PA",
+      "shareOfOverseasAirTravelers": 0.009,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 39,
+      "country": "Israel",
+      "iso": "IL",
+      "shareOfOverseasAirTravelers": 0.009,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 40,
+      "country": "Denmark",
+      "iso": "DK",
+      "shareOfOverseasAirTravelers": 0.008,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 41,
+      "country": "Hungary",
+      "iso": "HU",
+      "shareOfOverseasAirTravelers": 0.008,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 42,
+      "country": "Norway",
+      "iso": "NO",
+      "shareOfOverseasAirTravelers": 0.008,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 43,
+      "country": "Poland",
+      "iso": "PL",
+      "shareOfOverseasAirTravelers": 0.007,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 44,
+      "country": "Argentina",
+      "iso": "AR",
+      "shareOfOverseasAirTravelers": 0.007,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 45,
+      "country": "Ecuador",
+      "iso": "EC",
+      "shareOfOverseasAirTravelers": 0.007,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 46,
+      "country": "South Africa, Rep. of",
+      "iso": "ZA",
+      "shareOfOverseasAirTravelers": 0.007,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 47,
+      "country": "New Zealand",
+      "iso": "NZ",
+      "shareOfOverseasAirTravelers": 0.007,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 48,
+      "country": "Sweden",
+      "iso": "SE",
+      "shareOfOverseasAirTravelers": 0.006,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 49,
+      "country": "Turks & Caicos",
+      "iso": "TC",
+      "shareOfOverseasAirTravelers": 0.006,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 50,
+      "country": "Honduras",
+      "iso": "HN",
+      "shareOfOverseasAirTravelers": 0.006,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 51,
+      "country": "Morocco",
+      "iso": "MA",
+      "shareOfOverseasAirTravelers": 0.006,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 52,
+      "country": "Egypt",
+      "iso": "EG",
+      "shareOfOverseasAirTravelers": 0.006,
+      "visits": null,
+      "tiedAtThisShare": true
+    },
+    {
+      "rank": 53,
+      "country": "Singapore",
+      "iso": "SG",
+      "shareOfOverseasAirTravelers": 0.006,
+      "visits": null,
+      "tiedAtThisShare": true
+    }
+  ]
+}
