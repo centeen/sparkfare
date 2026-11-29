@@ -25,7 +25,7 @@ test('every guide in the registry passes lint, with no near-duplicates', () => {
 // Publish with gaps: omissions must be named with a reason, core sections stay, and at least six sections remain.
 test('the five pilot guides are all in the registry with their omissions named', () => {
   const approved = Object.entries(COUNTRY_GUIDES).filter(([, g]) => g.status === 'approved').map(([k]) => k).sort();
-  assert.deepEqual(approved, ['colombia', 'france', 'italy', 'japan', 'united-kingdom']);
+  assert.deepEqual(approved, ['aruba', 'bahamas', 'colombia', 'costa-rica', 'dominican-republic', 'france', 'greece', 'italy', 'japan', 'united-kingdom']);
   assert.deepEqual(Object.keys(COUNTRY_GUIDES.italy.omitted).sort(), ['language', 'power', 'when_to_go']);
   assert.deepEqual(Object.keys(COUNTRY_GUIDES.colombia.omitted).sort(), ['phone_data', 'power', 'tipping']);
   assert.deepEqual(Object.keys(COUNTRY_GUIDES.france.omitted), ['language']);
@@ -268,16 +268,13 @@ test('fact-diff CLI exits 0 on identical files and 1 on a rewrite that adds a cl
   assert.equal(spawnSync('node', [script, a, b]).status, 1);
 });
 
-test('D-172: only approved guides are served and listed; pending_review guides are dark', async () => {
-  const pending = Object.entries(COUNTRY_GUIDES).filter(([, g]) => g.status === 'pending_review').map(([k]) => k);
-  assert.ok(pending.length >= 1);
+test('D-172: only approved guides are served and listed; a pending_review guide is dark', async () => {
   const env = { ENABLE_COUNTRY_GUIDES: 'true' };
   const { guideSitemapUrls } = await import('../src/countryGuides.js');
-  const urls = guideSitemapUrls(env, COUNTRY_GUIDES);
-  for (const slug of pending) {
-    assert.equal(handleCountryGuide(`/blog/${slug}-travel-guide`, env, { guides: COUNTRY_GUIDES }), null, slug);
-    assert.ok(!urls.some((u) => u.includes(`/${slug}-travel-guide`)), slug);
-  }
-  assert.equal(urls.length, 5);
+  const guides = { ...COUNTRY_GUIDES, examplia: { ...base, status: 'pending_review' } };
+  assert.equal(handleCountryGuide('/blog/examplia-travel-guide', env, { guides }), null);
+  assert.ok(!guideSitemapUrls(env, guides).some((u) => u.includes('examplia')));
+  const approved = Object.values(COUNTRY_GUIDES).filter((g) => g.status === 'approved').length;
+  assert.equal(guideSitemapUrls(env, guides).length, approved);
 });
 bad('a guide without a valid status', (g) => { g.status = 'draft'; }, /status/);
