@@ -72,3 +72,6 @@ config/
 schemas/
 content/emails/
 content/prefs.json
+
+# G179 country guide data and planning files are bundled by the Worker or used offline; they are not fetched by any page.
+content/country_guides/

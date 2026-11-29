@@ -6530,6 +6530,14 @@ export default {
       return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     }
 
+    // G179 country guides: /blog/<country>-travel-guide, Worker-rendered from data. Flag off or unknown country falls through (404).
+    if (url.pathname.startsWith('/blog/') && url.pathname.endsWith('-travel-guide')) {
+      const { handleCountryGuide } = await import('./countryGuides.js');
+      const { COUNTRY_GUIDES } = await import('./data/countryGuides.js');
+      const res = handleCountryGuide(url.pathname, env, { guides: COUNTRY_GUIDES });
+      if (res) return res;
+    }
+
     if (url.pathname === '/hub' || url.pathname === '/reward-terms') {
       if (env.ENABLE_T3_REFERRALS !== 'true') {
         return new Response('Not found', { status: 404 });
