@@ -21,7 +21,7 @@ test('every guide in the registry passes lint, with no near-duplicates', () => {
 // and filling one makes this test ask for the list to be updated.
 const DRAFT_GAPS = {
   'united-kingdom': ['entry.facts[0]', 'safety.facts[0]'],
-  france: ['sections.language', 'entry.facts[0]', 'safety.facts[0]'],
+  france: ['sections.language'],
   italy: ['sections.power', 'sections.language', 'sections.when_to_go'],
   colombia: ['sections.phone_data', 'sections.power', 'sections.tipping'],
 };
