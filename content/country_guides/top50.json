@@ -1,5 +1,5 @@
 {
-  "status": "APPROVED basis (owner, 2026-11-29). Mexico and Canada not yet decided.",
+  "status": "APPROVED basis (owner, 2026-11-29). Mexico and Canada added by owner, not ranked.",
   "source": {
     "table": "NTTO Survey of International Air Travelers (SIAT), Outbound, Jan-Dec 2025, Table 26 (Q3b/Q17, international destinations visited, all U.S. travelers, multiple response)",
     "file": "https://www.trade.gov/sites/default/files/2026-05/SIAT-2025-Annual-B1-All-Overseas-OUTBOUND.xlsx",
@@ -443,6 +443,28 @@
   "decisions": [
     "Basis: NTTO SIAT 2025 Table 26 accepted (owner, 2026-11-29).",
     "Ties at the cutoff resolved by including all 53 rows.",
-    "Territories (Hong Kong, Taiwan, Turks & Caicos) count as countries."
+    "Territories (Hong Kong, Taiwan, Turks & Caicos) count as countries.",
+    "Mexico and Canada added as guides 54 and 55; not ranked (SIAT excludes Canada; Mexico is a separate air-only survey)."
+  ],
+  "ownerAdded": [
+    {
+      "country": "Mexico",
+      "iso": "MX",
+      "ranked": false,
+      "reason": "SIAT Mexico air-only survey is not comparable"
+    },
+    {
+      "country": "Canada",
+      "iso": "CA",
+      "ranked": false,
+      "reason": "SIAT excludes Canada"
+    }
+  ],
+  "pilot": [
+    "GB",
+    "IT",
+    "FR",
+    "JP",
+    "CO"
   ]
 }

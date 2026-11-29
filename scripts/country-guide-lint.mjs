@@ -50,6 +50,7 @@ export function lintGuide(g, { allowlist = loadAllowlist(), livePartnerSlugs = n
     facts.forEach((f, i) => {
       const w = `${id}.facts[${i}]`;
       if (!f.text) err(w, 'text missing');
+      if (f.unverified) err(w, 'unverified: the official page was not opened; open it and remove the flag');
       if (!/^\d{4}-\d{2}-\d{2}$/.test(f.asOf || '')) err(w, 'asOf must be YYYY-MM-DD'); else if (f.asOf > maxAsOf) maxAsOf = f.asOf;
       if (!f.sourceUrl || !/^https:\/\//.test(f.sourceUrl)) err(w, 'sourceUrl (cited source, https) required');
       if (f.officialUrl && !hostOk(hostOf(f.officialUrl), domains)) err(w, `officialUrl host ${hostOf(f.officialUrl)} not on the official-domain allowlist or the guide's officialDomains`);
@@ -83,6 +84,8 @@ export function lintGuide(g, { allowlist = loadAllowlist(), livePartnerSlugs = n
   return errors;
 }
 
+// The shared AAA sentence is the same on every guide on purpose; it is not filler.
+const isAaaFact = (f) => hostOk(hostOf(f?.officialUrl), ['aaa.com']);
 const words = (t) => String(t).toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
 function shingles(t, n = 5) {
   const w = words(t); const set = new Set();
@@ -95,8 +98,9 @@ export function nearDuplicates(guides, { threshold = 0.4, minWords = 8 } = {}) {
   const slugs = Object.keys(guides); const out = [];
   for (let a = 0; a < slugs.length; a++) for (let b = a + 1; b < slugs.length; b++) {
     for (const id of SECTION_IDS) {
-      const ta = [guides[slugs[a]].sections?.[id]?.prose, ...(guides[slugs[a]].sections?.[id]?.facts || []).map((f) => f.text)].filter(Boolean).join(' ');
-      const tb = [guides[slugs[b]].sections?.[id]?.prose, ...(guides[slugs[b]].sections?.[id]?.facts || []).map((f) => f.text)].filter(Boolean).join(' ');
+      if (ONE_LINE.includes(id)) continue; // templated by design: one plain line plus the official link
+      const ta = [guides[slugs[a]].sections?.[id]?.prose, ...(guides[slugs[a]].sections?.[id]?.facts || []).filter((f) => !isAaaFact(f)).map((f) => f.text)].filter(Boolean).join(' ');
+      const tb = [guides[slugs[b]].sections?.[id]?.prose, ...(guides[slugs[b]].sections?.[id]?.facts || []).filter((f) => !isAaaFact(f)).map((f) => f.text)].filter(Boolean).join(' ');
       if (!ta || !tb) continue;
       const A = shingles(ta); const B = shingles(tb);
       const inter = [...A].filter((x) => B.has(x)).length; const uni = new Set([...A, ...B]).size;

@@ -12,9 +12,41 @@ const clone = () => structuredClone(base);
 const msgs = (g) => lintGuide(g).map((e) => `${e.where}: ${e.msg}`);
 
 test('the fixture passes every rule', () => assert.deepEqual(msgs(base), []));
-test('the registry ships empty in Stage 1 and passes lint', () => {
-  assert.equal(Object.keys(COUNTRY_GUIDES).length, 0);
+test('every guide in the registry passes lint, with no near-duplicates', () => {
+  assert.ok(Object.keys(COUNTRY_GUIDES).length >= 1);
   assert.deepEqual(lintAll(COUNTRY_GUIDES), []);
+});
+
+// Stage 2 pilot drafts. Each lists exactly the gaps still open, so a guide cannot be promoted into the registry until its gaps are filled,
+// and filling one makes this test ask for the list to be updated.
+const DRAFT_GAPS = {
+  'united-kingdom': ['entry.facts[0]', 'safety.facts[0]'],
+  france: ['sections.language', 'entry.facts[0]', 'safety.facts[0]'],
+  italy: ['sections.power', 'sections.language', 'sections.when_to_go'],
+  colombia: ['sections.phone_data', 'sections.power', 'sections.tipping'],
+};
+for (const [slug, gaps] of Object.entries(DRAFT_GAPS)) {
+  test(`pilot draft ${slug}: open gaps are exactly the listed ones and nothing else fails`, () => {
+    const g = JSON.parse(fs.readFileSync(new URL(`../content/country_guides/drafts/${slug}.json`, import.meta.url)));
+    assert.deepEqual(lintGuide(g).map((e) => e.where).sort(), [...gaps].sort());
+    assert.ok(!(slug in COUNTRY_GUIDES), 'a draft with gaps must not be in the registry');
+  });
+}
+test('all five pilot guides together have no near-duplicate sections', () => {
+  const all = { ...COUNTRY_GUIDES };
+  for (const slug of Object.keys(DRAFT_GAPS)) all[slug] = JSON.parse(fs.readFileSync(new URL(`../content/country_guides/drafts/${slug}.json`, import.meta.url)));
+  assert.equal(Object.keys(all).length, 5);
+  assert.deepEqual(nearDuplicates(all), []);
+});
+test('Japan renders from the registry with its facts, its State Department link and the passport rule', async () => {
+  const res = handleCountryGuide('/blog/japan-travel-guide', { ENABLE_COUNTRY_GUIDES: 'true' }, { guides: COUNTRY_GUIDES });
+  const html = await res.text();
+  assert.match(html, /Japan travel guide for U\.S\. travelers/);
+  assert.match(html, /Valid for your whole stay\./);
+  assert.match(html, /travel\.state\.gov\/en\/international-travel\/travel-advisories\/japan\.html/);
+  assert.match(html, /wwwnc\.cdc\.gov\/travel\/destinations\/traveler\/none\/japan/);
+  assert.match(html, /aaa\.com\/vacation\/idpf\.html/);
+  assert.ok(!/may earn a commission/.test(html), 'no partner on this page, so no commission line');
 });
 
 const bad = (name, mutate, expect) => test(`lint rejects: ${name}`, () => {
@@ -104,9 +136,9 @@ test('the route is dark with the flag off and renders with it on', async () => {
   assert.equal(res.status, 200);
   assert.match(await res.text(), /Examplia travel guide/);
 });
-test('the Worker answers 404 for a guide path with the flag off (empty registry)', async () => {
+test('the Worker answers 404 for an unknown guide path even with the flag on', async () => {
   const env = { ENABLE_COUNTRY_GUIDES: 'true', ASSETS: { fetch: async () => new Response('nf', { status: 404 }) } };
-  const res = await worker.fetch(new Request('https://sparkfare.com/blog/japan-travel-guide'), env, { waitUntil() {} });
+  const res = await worker.fetch(new Request('https://sparkfare.com/blog/nowhere-travel-guide'), env, { waitUntil() {} });
   assert.notEqual(res.status, 200);
 });
 test('wrangler.jsonc declares the flag as "false"', () => {
