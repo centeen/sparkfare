@@ -163,6 +163,12 @@ export function handleCountryGuide(pathname, env, { guides, livePartners = [], c
   });
 }
 
+// Sitemap entries for the guides (D-172): only while the flag is on, so a dark guide is never advertised to crawlers.
+export function guideSitemapUrls(env, guides, base = 'https://sparkfare.com') {
+  if (!countryGuidesEnabled(env)) return [];
+  return Object.keys(guides || {}).sort().map((slug) => base + guidePath(slug));
+}
+
 // Facts older than STALE_DAYS, for the monthly report. Reports only; never edits copy.
 export function staleFacts(guides, today, maxDays = STALE_DAYS) {
   const t = Date.parse(today + 'T00:00:00Z');

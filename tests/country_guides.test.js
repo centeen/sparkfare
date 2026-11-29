@@ -140,8 +140,32 @@ test('the Worker answers 404 for an unknown guide path even with the flag on', a
   const res = await worker.fetch(new Request('https://sparkfare.com/blog/nowhere-travel-guide'), env, { waitUntil() {} });
   assert.notEqual(res.status, 200);
 });
-test('wrangler.jsonc declares the flag as "false"', () => {
-  assert.match(fs.readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'), /"ENABLE_COUNTRY_GUIDES": "false"/);
+test('wrangler.jsonc turns the flag on for the approved pilot (D-172)', () => {
+  assert.match(fs.readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8'), /"ENABLE_COUNTRY_GUIDES": "true"/);
+});
+test('D-172: the guides are in the route sitemap only while the flag is on, as indexable pages', async () => {
+  const { guideSitemapUrls } = await import('../src/countryGuides.js');
+  assert.deepEqual(guideSitemapUrls({ ENABLE_COUNTRY_GUIDES: 'false' }, COUNTRY_GUIDES), []);
+  assert.deepEqual(guideSitemapUrls({}, COUNTRY_GUIDES), []);
+  const urls = guideSitemapUrls({ ENABLE_COUNTRY_GUIDES: 'true' }, COUNTRY_GUIDES);
+  assert.equal(urls.length, Object.keys(COUNTRY_GUIDES).length);
+  assert.ok(urls.includes('https://sparkfare.com/blog/japan-travel-guide'));
+  const env = { ENABLE_COUNTRY_GUIDES: 'true', ASSETS: { fetch: async () => new Response('{}') } };
+  const res = await worker.fetch(new Request('https://sparkfare.com/sitemap-routes.xml'), env, { waitUntil() {} });
+  const xml = await res.text();
+  for (const slug of Object.keys(COUNTRY_GUIDES)) assert.ok(xml.includes(`/blog/${slug}-travel-guide</loc>`), slug);
+  const off = await (await worker.fetch(new Request('https://sparkfare.com/sitemap-routes.xml'), { ...env, ENABLE_COUNTRY_GUIDES: 'false' }, { waitUntil() {} })).text();
+  assert.ok(!off.includes('-travel-guide'));
+});
+test('a served guide page is indexable (no noindex, canonical to itself)', async () => {
+  const res = handleCountryGuide('/blog/japan-travel-guide', { ENABLE_COUNTRY_GUIDES: 'true' }, { guides: COUNTRY_GUIDES });
+  const html = await res.text();
+  assert.ok(!/noindex/i.test(html) && !/noindex/i.test(res.headers.get('x-robots-tag') || ''));
+  assert.match(html, /rel="canonical" href="https:\/\/sparkfare\.com\/blog\/japan-travel-guide"/);
+});
+test('B2a: no France.fr article written for British readers backs any guide fact', () => {
+  assert.ok(!JSON.stringify(COUNTRY_GUIDES.france).includes('transport-getting-around-france'));
+  assert.equal(COUNTRY_GUIDES.france.sections.getting_around.facts.length, 1);
 });
 
 test('stale facts: older than 180 days or a bad date are listed, newer are not', () => {

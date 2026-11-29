@@ -6650,6 +6650,12 @@ export default {
       }
       
       if (ptoEnabled(env)) urls.push(...ptoSitemapUrls(env.APP_URL || 'https://sparkfare.com'));
+      // G179 country guides: indexable, listed only while ENABLE_COUNTRY_GUIDES is on (D-172).
+      {
+        const { guideSitemapUrls } = await import('./countryGuides.js');
+        const { COUNTRY_GUIDES } = await import('./data/countryGuides.js');
+        urls.push(...guideSitemapUrls(env, COUNTRY_GUIDES, env.APP_URL || 'https://sparkfare.com'));
+      }
 
       // Remove duplicates
       urls = [...new Set(urls)];

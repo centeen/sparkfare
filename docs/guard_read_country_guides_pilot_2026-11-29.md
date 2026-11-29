@@ -265,9 +265,7 @@ This guide does not cover language yet.
 
 ## Getting around and driving
 
-  France has a rail network that reaches all four corners of the country, and AAA can tell you about an International Driving Permit.
-
-- France.fr describes a reliable rail network that reaches all four corners of the country. Official page, source dated 2024-03-19, checked 2026-11-29
+  Check with AAA about an International Driving Permit before you plan to drive.
 
 - AAA is one of two organizations the State Department authorizes to issue International Driving Permits, and says many countries require one to drive legally. Official page, checked 2026-11-29
 
@@ -294,7 +292,6 @@ Links on the page:
 - Official page -> https://www.france.fr/en/article/my-european-sim
 - Official page -> https://www.france.fr/en/article/what-are-electricity-requirements-france
 - Official page -> https://www.france.fr/en/article/your-one-stop-guide-to-the-paris-charles-de-gaulle-airport
-- Official page -> https://www.france.fr/en/article/transport-getting-around-france
 - Official page -> https://www.aaa.com/vacation/idpf.html
 - Official page -> https://wwwnc.cdc.gov/travel/destinations/traveler/none/france
 - Official page -> https://www.france.fr/en/article/geography-and-climate
