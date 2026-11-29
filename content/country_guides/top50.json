@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT - basis incomplete, owner decision needed (G179 Stage 0)",
+  "status": "APPROVED basis (owner, 2026-11-29). Mexico and Canada not yet decided.",
   "source": {
     "table": "NTTO Survey of International Air Travelers (SIAT), Outbound, Jan-Dec 2025, Table 26 (Q3b/Q17, international destinations visited, all U.S. travelers, multiple response)",
     "file": "https://www.trade.gov/sites/default/files/2026-05/SIAT-2025-Annual-B1-All-Overseas-OUTBOUND.xlsx",
@@ -12,8 +12,7 @@
     "Shares of surveyed U.S. residents flying overseas (sample, multiple response, rounded to 0.1%); not APIS departure counts, so 'visits' is null.",
     "Canada is excluded from SIAT and Mexico is a separate air-only survey, so neither can be ranked on this basis; both are certain to be in any real top 50 and need an owner call.",
     "Official country-level APIS/I-92 U.S. citizen departure counts exist only in NTTO's interactive Power BI monitor (powerbi.trade.gov, not reachable from this session); the downloadable I-92 file is by world region only.",
-    "Ranks from about 30 down are within rounding of each other; ranks 48 to 53 tie at 0.006, so the cutoff is not decided by the data.",
-    "Hong Kong, Taiwan, Turks & Caicos and PRC are listed as NTTO prints them; whether territories count as countries is an owner call."
+    "Ranks from about 30 down are within rounding of each other (shares rounded to 0.1%); order within a tie is not meaningful."
   ],
   "countries": [
     {
@@ -440,5 +439,10 @@
       "visits": null,
       "tiedAtThisShare": true
     }
+  ],
+  "decisions": [
+    "Basis: NTTO SIAT 2025 Table 26 accepted (owner, 2026-11-29).",
+    "Ties at the cutoff resolved by including all 53 rows.",
+    "Territories (Hong Kong, Taiwan, Turks & Caicos) count as countries."
   ]
 }
