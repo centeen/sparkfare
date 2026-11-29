@@ -20,7 +20,6 @@ test('every guide in the registry passes lint, with no near-duplicates', () => {
 // Stage 2 pilot drafts. Each lists exactly the gaps still open, so a guide cannot be promoted into the registry until its gaps are filled,
 // and filling one makes this test ask for the list to be updated.
 const DRAFT_GAPS = {
-  'united-kingdom': ['entry.facts[0]', 'safety.facts[0]'],
   france: ['sections.language'],
   italy: ['sections.power', 'sections.language', 'sections.when_to_go'],
   colombia: ['sections.phone_data', 'sections.power', 'sections.tipping'],
