@@ -26,6 +26,12 @@ export const ENABLE_FLAG = 'ENABLE_COUNTRY_GUIDES';
 export const STALE_DAYS = 180;
 export const COMMISSION_LINE = 'Sparkfare may earn a commission if you buy through this link, at no extra cost to you.';
 
+// A guide is served and listed in the sitemap only when its status is "approved" (the Hub's read plus the owner's go). New guides start as
+// "pending_review": they are in the registry so they are linted and tested, but no visitor or crawler sees them.
+export const APPROVED = 'approved';
+export const PENDING = 'pending_review';
+export const isPublished = (g) => g?.status === APPROVED;
+
 export function countryGuidesEnabled(env) {
   return env?.[ENABLE_FLAG] === 'true';
 }
@@ -157,7 +163,7 @@ export function handleCountryGuide(pathname, env, { guides, livePartners = [], c
   const slug = guideSlugFromPath(pathname);
   if (!slug || !countryGuidesEnabled(env)) return null;
   const guide = guides?.[slug];
-  if (!guide) return null;
+  if (!guide || !isPublished(guide)) return null;
   return new Response(renderGuideHtml({ ...guide, slug }, { livePartners, cityGuides }), {
     headers: { 'Content-Type': 'text/html; charset=utf-8' },
   });
@@ -166,7 +172,7 @@ export function handleCountryGuide(pathname, env, { guides, livePartners = [], c
 // Sitemap entries for the guides (D-172): only while the flag is on, so a dark guide is never advertised to crawlers.
 export function guideSitemapUrls(env, guides, base = 'https://sparkfare.com') {
   if (!countryGuidesEnabled(env)) return [];
-  return Object.keys(guides || {}).sort().map((slug) => base + guidePath(slug));
+  return Object.keys(guides || {}).filter((k) => isPublished(guides[k])).sort().map((slug) => base + guidePath(slug));
 }
 
 // Facts older than STALE_DAYS, for the monthly report. Reports only; never edits copy.

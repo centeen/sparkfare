@@ -1,5 +1,5 @@
 {
-  "_note": "G179 Stage 3 batch 1 groundwork, 2026-11-29. Only what the approved hosts can supply: CDC pointer, AAA driving sentence, State Department pointer, and the passport record where leaveByRules has one. No tourism-board facts exist for these countries on the approved hosts, so money, phone, power, language, tipping, airport, transport and when-to-go cannot be sourced.",
+  "_note": "G179 Stage 3 batch 1 groundwork, 2026-11-29. Only what the approved hosts can supply: CDC pointer, AAA driving sentence, State Department pointer, and the passport record where leaveByRules has one. No tourism-board facts exist for these countries on the approved hosts, so money, phone, power, language, tipping, airport, transport and when-to-go cannot be sourced. Updated after the tourism boards were opened: five guides written, fifteen not (reasons per country).",
   "countries": [
     {
       "iso": "DO",
@@ -9,7 +9,8 @@
       "cdcPageLastReviewed": "2026-09-03",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "written (pending_review)"
     },
     {
       "iso": "ES",
@@ -23,7 +24,8 @@
         "kind": "departure",
         "status": "active",
         "recommendMonths": null
-      }
+      },
+      "batch1Status": "not written: spain.info answers automated clients with 403 (bot check); not bypassed"
     },
     {
       "iso": "DE",
@@ -33,7 +35,8 @@
       "cdcPageLastReviewed": "2026-09-23",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "not written: germany.travel pages I probed carry no practical text in the HTML (script-rendered)"
     },
     {
       "iso": "IN",
@@ -43,7 +46,8 @@
       "cdcPageLastReviewed": "2026-08-25",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "not written: incredibleindia.gov.in redirects to plain http, which the proxy does not carry; needs a decision"
     },
     {
       "iso": "GR",
@@ -57,7 +61,8 @@
         "kind": "departure",
         "status": "active",
         "recommendMonths": null
-      }
+      },
+      "batch1Status": "written (pending_review)"
     },
     {
       "iso": "JM",
@@ -67,7 +72,8 @@
       "cdcPageLastReviewed": "2026-08-25",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "not written: visitjamaica.com answers with 403 (bot check); not bypassed"
     },
     {
       "iso": "CR",
@@ -81,7 +87,8 @@
         "kind": "stay",
         "status": "active",
         "recommendMonths": null
-      }
+      },
+      "batch1Status": "written (pending_review)"
     },
     {
       "iso": "PT",
@@ -95,7 +102,8 @@
         "kind": "departure",
         "status": "active",
         "recommendMonths": null
-      }
+      },
+      "batch1Status": "not written: visitportugal.com is a script-rendered shell with no practical text"
     },
     {
       "iso": "NL",
@@ -105,7 +113,8 @@
       "cdcPageLastReviewed": "2026-08-25",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "not written: holland.com pages found are inspirational, no practical-information page found in the probes"
     },
     {
       "iso": "IE",
@@ -115,7 +124,8 @@
       "cdcPageLastReviewed": "2026-08-25",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "not written: ireland.com practical-information page is empty; only transport pages found (stronger on cars and trains than money, phone or power)"
     },
     {
       "iso": "CH",
@@ -125,7 +135,8 @@
       "cdcPageLastReviewed": "2026-08-25",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "not written: myswitzerland.com answers with 406 (bot check); not bypassed"
     },
     {
       "iso": "PH",
@@ -139,7 +150,8 @@
         "kind": "entry",
         "status": "active",
         "recommendMonths": null
-      }
+      },
+      "batch1Status": "not written: philippines.travel FAQ is script-rendered (0 characters)"
     },
     {
       "iso": "KR",
@@ -149,7 +161,8 @@
       "cdcPageLastReviewed": "2026-08-25",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "not written: english.visitkorea.or.kr probes found no practical pages"
     },
     {
       "iso": "SV",
@@ -159,7 +172,8 @@
       "cdcPageLastReviewed": "2026-09-03",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "not written: elsalvador.travel serves Spanish-first pages; no English practical page found"
     },
     {
       "iso": "TR",
@@ -173,7 +187,8 @@
         "kind": "entry",
         "status": "active",
         "recommendMonths": null
-      }
+      },
+      "batch1Status": "not written: the board redirects to goturkiye.com (bare host not allowed); needs a host change"
     },
     {
       "iso": "BS",
@@ -183,7 +198,8 @@
       "cdcPageLastReviewed": "2026-08-25 (checked via list; page loads, date not read)",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "written (pending_review)"
     },
     {
       "iso": "AW",
@@ -193,7 +209,8 @@
       "cdcPageLastReviewed": "2026-08-25",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "written (pending_review)"
     },
     {
       "iso": "TW",
@@ -207,7 +224,8 @@
         "kind": "stay",
         "status": "active",
         "recommendMonths": null
-      }
+      },
+      "batch1Status": "not written: eng.taiwan.net.tw probes found only a weather stub"
     },
     {
       "iso": "MX",
@@ -221,7 +239,8 @@
         "kind": "at_entry",
         "status": "active",
         "recommendMonths": null
-      }
+      },
+      "batch1Status": "not written: www.visitmexico.com did not connect; the real hostname needs a host change (CDC, State passport record and AAA are available)"
     },
     {
       "iso": "CA",
@@ -231,7 +250,8 @@
       "cdcPageLastReviewed": "2026-10-08",
       "stateUrl": "https://travel.state.gov/en/international-travel.html",
       "stateUrlKind": "general international-travel page (country address not verified)",
-      "passportRecord": null
+      "passportRecord": null,
+      "batch1Status": "not written: destinationcanada.com is the corporate site, not a visitor guide"
     }
   ]
 }

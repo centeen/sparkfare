@@ -24,12 +24,13 @@ test('every guide in the registry passes lint, with no near-duplicates', () => {
 
 // Publish with gaps: omissions must be named with a reason, core sections stay, and at least six sections remain.
 test('the five pilot guides are all in the registry with their omissions named', () => {
-  assert.deepEqual(Object.keys(COUNTRY_GUIDES).sort(), ['colombia', 'france', 'italy', 'japan', 'united-kingdom']);
+  const approved = Object.entries(COUNTRY_GUIDES).filter(([, g]) => g.status === 'approved').map(([k]) => k).sort();
+  assert.deepEqual(approved, ['colombia', 'france', 'italy', 'japan', 'united-kingdom']);
   assert.deepEqual(Object.keys(COUNTRY_GUIDES.italy.omitted).sort(), ['language', 'power', 'when_to_go']);
   assert.deepEqual(Object.keys(COUNTRY_GUIDES.colombia.omitted).sort(), ['phone_data', 'power', 'tipping']);
   assert.deepEqual(Object.keys(COUNTRY_GUIDES.france.omitted), ['language']);
 });
-test('all five pilot guides together have no near-duplicate sections', () => assert.deepEqual(nearDuplicates(COUNTRY_GUIDES), []));
+test('all guides together have no near-duplicate sections', () => assert.deepEqual(nearDuplicates(COUNTRY_GUIDES), []));
 bad('a section left out without being listed as omitted', (g) => { delete g.sections.power; }, /power: missing and not listed/);
 bad('an omission with no reason', (g) => { delete g.sections.power; g.omitted = { power: '  ' }; }, /reason is required/);
 bad('a section listed as omitted that exists', (g) => { g.omitted = { power: 'x' }; }, /listed as omitted but the section exists/);
@@ -148,12 +149,13 @@ test('D-172: the guides are in the route sitemap only while the flag is on, as i
   assert.deepEqual(guideSitemapUrls({ ENABLE_COUNTRY_GUIDES: 'false' }, COUNTRY_GUIDES), []);
   assert.deepEqual(guideSitemapUrls({}, COUNTRY_GUIDES), []);
   const urls = guideSitemapUrls({ ENABLE_COUNTRY_GUIDES: 'true' }, COUNTRY_GUIDES);
-  assert.equal(urls.length, Object.keys(COUNTRY_GUIDES).length);
+  const approvedSlugs = Object.entries(COUNTRY_GUIDES).filter(([, g]) => g.status === 'approved').map(([k]) => k);
+  assert.equal(urls.length, approvedSlugs.length);
   assert.ok(urls.includes('https://sparkfare.com/blog/japan-travel-guide'));
   const env = { ENABLE_COUNTRY_GUIDES: 'true', ASSETS: { fetch: async () => new Response('{}') } };
   const res = await worker.fetch(new Request('https://sparkfare.com/sitemap-routes.xml'), env, { waitUntil() {} });
   const xml = await res.text();
-  for (const slug of Object.keys(COUNTRY_GUIDES)) assert.ok(xml.includes(`/blog/${slug}-travel-guide</loc>`), slug);
+  for (const slug of approvedSlugs) assert.ok(xml.includes(`/blog/${slug}-travel-guide</loc>`), slug);
   const off = await (await worker.fetch(new Request('https://sparkfare.com/sitemap-routes.xml'), { ...env, ENABLE_COUNTRY_GUIDES: 'false' }, { waitUntil() {} })).text();
   assert.ok(!off.includes('-travel-guide'));
 });
@@ -265,3 +267,17 @@ test('fact-diff CLI exits 0 on identical files and 1 on a rewrite that adds a cl
   const bad = clone(); bad.intro = 'Examplia is famous for its hospitality.'; fs.writeFileSync(b, JSON.stringify(bad));
   assert.equal(spawnSync('node', [script, a, b]).status, 1);
 });
+
+test('D-172: only approved guides are served and listed; pending_review guides are dark', async () => {
+  const pending = Object.entries(COUNTRY_GUIDES).filter(([, g]) => g.status === 'pending_review').map(([k]) => k);
+  assert.ok(pending.length >= 1);
+  const env = { ENABLE_COUNTRY_GUIDES: 'true' };
+  const { guideSitemapUrls } = await import('../src/countryGuides.js');
+  const urls = guideSitemapUrls(env, COUNTRY_GUIDES);
+  for (const slug of pending) {
+    assert.equal(handleCountryGuide(`/blog/${slug}-travel-guide`, env, { guides: COUNTRY_GUIDES }), null, slug);
+    assert.ok(!urls.some((u) => u.includes(`/${slug}-travel-guide`)), slug);
+  }
+  assert.equal(urls.length, 5);
+});
+bad('a guide without a valid status', (g) => { g.status = 'draft'; }, /status/);

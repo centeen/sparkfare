@@ -66,6 +66,7 @@ export function lintGuide(g, { allowlist = loadAllowlist(), livePartnerSlugs = n
   const err = (where, msg) => errors.push({ where, msg });
   if (!g || typeof g !== 'object') return [{ where: 'guide', msg: 'not an object' }];
   for (const k of ['iso', 'country', 'slug', 'intro', 'checkedAt']) if (!g[k]) err(k, 'missing');
+  if (!['approved', 'pending_review'].includes(g.status)) err('status', 'must be "approved" or "pending_review"');
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(g.slug || '')) err('slug', 'must be lowercase letters, digits, hyphens');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(g.checkedAt || '')) err('checkedAt', 'must be YYYY-MM-DD ("Facts checked" line)');
   const domains = [...US_OFFICIAL_DOMAINS, ...(g.officialDomains || [])];
