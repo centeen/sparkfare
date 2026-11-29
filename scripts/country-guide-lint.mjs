@@ -6,7 +6,10 @@ import { SECTION_IDS } from '../src/countryGuides.js';
 import { isInsurancePartner } from '../src/meters.js';
 
 export const US_OFFICIAL_DOMAINS = ['travel.state.gov', 'state.gov', 'cdc.gov', 'aaa.com', 'aata.com', 'usps.com'];
-const REQUIRED = ['entry', 'money', 'phone_data', 'power', 'language', 'tipping', 'airport_to_city', 'getting_around', 'safety', 'health', 'when_to_go'];
+// Publish with gaps (owner decision, 2026-11-29): a guide may leave sections out, but only the ones it names in `omitted` with a reason,
+// and it always keeps the three core sections (each ties to an official page) and at least MIN_SECTIONS in all.
+const CORE = ['entry', 'safety', 'health'];
+const MIN_SECTIONS = 6;
 const ONE_LINE = ['entry', 'safety', 'health']; // plain line plus an official link, nothing more
 
 const HOOK_BAN = /\d|[$€£%]|\b(cheap|cheaper|cheapest|price|prices|priced|cost|costs|fare|fares|deal|deals|best|better|worse|more than|less than|than|versus|vs|now|today|tonight|soon|season|summer|winter|spring|autumn|fall|month|week|year|when|always|never|ever|finally|latest|new)\b/i;
@@ -40,7 +43,16 @@ export function lintGuide(g, { allowlist = loadAllowlist(), livePartnerSlugs = n
   if (!/^\d{4}-\d{2}-\d{2}$/.test(g.checkedAt || '')) err('checkedAt', 'must be YYYY-MM-DD ("Facts checked" line)');
   const domains = [...US_OFFICIAL_DOMAINS, ...(g.officialDomains || [])];
   let maxAsOf = '';
-  for (const id of REQUIRED) if (!g.sections?.[id]) err(`sections.${id}`, 'missing section');
+  for (const id of CORE) if (!g.sections?.[id]) err(`sections.${id}`, 'core section missing');
+  for (const id of SECTION_IDS) {
+    if (!g.sections?.[id] && !CORE.includes(id) && !g.omitted?.[id]) err(`sections.${id}`, 'missing and not listed in omitted with a reason');
+    if (g.sections?.[id] && g.omitted?.[id]) err(`omitted.${id}`, 'listed as omitted but the section exists');
+  }
+  for (const [id, why] of Object.entries(g.omitted || {})) {
+    if (!SECTION_IDS.includes(id) || CORE.includes(id)) err(`omitted.${id}`, 'not an omittable section');
+    else if (!String(why || '').trim()) err(`omitted.${id}`, 'a reason is required');
+  }
+  if (Object.keys(g.sections || {}).length < MIN_SECTIONS) err('sections', `a guide needs at least ${MIN_SECTIONS} sections`);
   for (const id of Object.keys(g.sections || {})) if (!SECTION_IDS.includes(id)) err(`sections.${id}`, 'unknown section');
   for (const id of SECTION_IDS) {
     const s = g.sections?.[id];

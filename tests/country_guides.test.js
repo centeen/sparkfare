@@ -11,31 +11,35 @@ const base = JSON.parse(fs.readFileSync(new URL('./fixtures/country_guide_sample
 const clone = () => structuredClone(base);
 const msgs = (g) => lintGuide(g).map((e) => `${e.where}: ${e.msg}`);
 
+const bad = (name, mutate, expect) => test(`lint rejects: ${name}`, () => {
+  const g = clone(); mutate(g);
+  assert.ok(msgs(g).some((m) => expect.test(m)), JSON.stringify(msgs(g)));
+});
+
 test('the fixture passes every rule', () => assert.deepEqual(msgs(base), []));
 test('every guide in the registry passes lint, with no near-duplicates', () => {
   assert.ok(Object.keys(COUNTRY_GUIDES).length >= 1);
   assert.deepEqual(lintAll(COUNTRY_GUIDES), []);
 });
 
-// Stage 2 pilot drafts. Each lists exactly the gaps still open, so a guide cannot be promoted into the registry until its gaps are filled,
-// and filling one makes this test ask for the list to be updated.
-const DRAFT_GAPS = {
-  france: ['sections.language'],
-  italy: ['sections.power', 'sections.language', 'sections.when_to_go'],
-  colombia: ['sections.phone_data', 'sections.power', 'sections.tipping'],
-};
-for (const [slug, gaps] of Object.entries(DRAFT_GAPS)) {
-  test(`pilot draft ${slug}: open gaps are exactly the listed ones and nothing else fails`, () => {
-    const g = JSON.parse(fs.readFileSync(new URL(`../content/country_guides/drafts/${slug}.json`, import.meta.url)));
-    assert.deepEqual(lintGuide(g).map((e) => e.where).sort(), [...gaps].sort());
-    assert.ok(!(slug in COUNTRY_GUIDES), 'a draft with gaps must not be in the registry');
-  });
-}
-test('all five pilot guides together have no near-duplicate sections', () => {
-  const all = { ...COUNTRY_GUIDES };
-  for (const slug of Object.keys(DRAFT_GAPS)) all[slug] = JSON.parse(fs.readFileSync(new URL(`../content/country_guides/drafts/${slug}.json`, import.meta.url)));
-  assert.equal(Object.keys(all).length, 5);
-  assert.deepEqual(nearDuplicates(all), []);
+// Publish with gaps: omissions must be named with a reason, core sections stay, and at least six sections remain.
+test('the five pilot guides are all in the registry with their omissions named', () => {
+  assert.deepEqual(Object.keys(COUNTRY_GUIDES).sort(), ['colombia', 'france', 'italy', 'japan', 'united-kingdom']);
+  assert.deepEqual(Object.keys(COUNTRY_GUIDES.italy.omitted).sort(), ['language', 'power', 'when_to_go']);
+  assert.deepEqual(Object.keys(COUNTRY_GUIDES.colombia.omitted).sort(), ['phone_data', 'power', 'tipping']);
+  assert.deepEqual(Object.keys(COUNTRY_GUIDES.france.omitted), ['language']);
+});
+test('all five pilot guides together have no near-duplicate sections', () => assert.deepEqual(nearDuplicates(COUNTRY_GUIDES), []));
+bad('a section left out without being listed as omitted', (g) => { delete g.sections.power; }, /power: missing and not listed/);
+bad('an omission with no reason', (g) => { delete g.sections.power; g.omitted = { power: '  ' }; }, /reason is required/);
+bad('a section listed as omitted that exists', (g) => { g.omitted = { power: 'x' }; }, /listed as omitted but the section exists/);
+bad('omitting a core section', (g) => { delete g.sections.health; g.omitted = { health: 'x' }; }, /core section missing|not an omittable/);
+bad('fewer than six sections', (g) => { g.omitted = {}; for (const id of ['money', 'phone_data', 'power', 'language', 'tipping', 'airport_to_city']) { delete g.sections[id]; g.omitted[id] = 'no source'; } }, /at least 6 sections/);
+test('a guide with named omissions passes lint and renders only the sections it has', () => {
+  const g = clone(); delete g.sections.power; delete g.sections.tipping; g.omitted = { power: 'no approved source found', tipping: 'no approved source found' };
+  assert.deepEqual(msgs(g), []);
+  const html = renderGuideHtml({ ...g, slug: 'examplia' });
+  assert.ok(!html.includes('id="power"') && !html.includes('id="tipping"') && html.includes('id="entry"'));
 });
 test('Japan renders from the registry with its facts, its State Department link and the passport rule', async () => {
   const res = handleCountryGuide('/blog/japan-travel-guide', { ENABLE_COUNTRY_GUIDES: 'true' }, { guides: COUNTRY_GUIDES });
@@ -48,11 +52,7 @@ test('Japan renders from the registry with its facts, its State Department link 
   assert.ok(!/may earn a commission/.test(html), 'no partner on this page, so no commission line');
 });
 
-const bad = (name, mutate, expect) => test(`lint rejects: ${name}`, () => {
-  const g = clone(); mutate(g);
-  assert.ok(msgs(g).some((m) => expect.test(m)), JSON.stringify(msgs(g)));
-});
-bad('a missing section', (g) => { delete g.sections.tipping; }, /tipping: missing/);
+bad('a core section missing', (g) => { delete g.sections.entry; }, /entry: core section missing/);
 bad('a fact with no cited source', (g) => { g.sections.money.facts[0].sourceUrl = ''; }, /sourceUrl/);
 bad('an official link off the allowlist', (g) => { g.sections.money.facts[0].officialUrl = 'https://blog.example.com/x'; }, /allowlist/);
 bad('entry not linking the State Department', (g) => { g.sections.entry.facts[0].officialUrl = 'https://www.aaa.com/x'; }, /entry/);
