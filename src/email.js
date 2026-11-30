@@ -1785,6 +1785,17 @@ export async function sendWeeklyStandupEmail(env, { subject, html, text }) {
   return { ok: true, mocked: false, response };
 }
 
+// G179: monthly country-guide freshness report to the owner (stale facts, failing official links). Direct via Resend like the weekly standup.
+export async function sendGuideFreshnessEmail(env, { subject, html, text }) {
+  const resend = getResendClient(env);
+  if (!resend) return { ok: true, mocked: true, message: 'RESEND_API_KEY not set; guide freshness email mocked' };
+  const to = env.OPS_ALERT_EMAIL || process.env.OPS_ALERT_EMAIL || 'hello@sparkfare.com';
+  const response = await resend.emails.send({ from: env.EMAIL_FROM || process.env.EMAIL_FROM || 'Sparkfare <hello@sparkfare.com>', to, subject, html, text });
+  if (response.deferred) return deferredResult(response);
+  if (response.error) { console.error('Guide freshness email failed:', response.error); return { ok: false, mocked: false, response }; }
+  return { ok: true, mocked: false, response };
+}
+
 // Step 117: internal ops alert when the weekly affiliate link health check finds a dead partner
 // link. Same shape/rationale as sendRevenueHealthAlertEmail above (plain internal mail, not routed
 // through sendEmailWithGuard, never throws on a failed send).
