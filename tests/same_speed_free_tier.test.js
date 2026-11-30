@@ -9,6 +9,16 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { computePriceCheck, isDelayedRecord, DELAY_NOTICE_HOURS } from '../src/priceCheck.js';
 
+// Departure 60 days from now and return a week later, so the fare is never "gone" or "within 48 hours" however old this file gets
+// (the ranking script drops such fares). DDMM fragments match the booking-link format.
+const iso = (d) => d.toISOString().slice(0, 10);
+const DEP = new Date(Date.now() + 60 * 86400000);
+const RET = new Date(DEP.getTime() + 7 * 86400000);
+const ddmm = (d) => String(d.getUTCDate()).padStart(2, '0') + String(d.getUTCMonth() + 1).padStart(2, '0');
+const DEP_AT = `${iso(DEP)}T10:00:00`;
+const RET_AT = `${iso(RET)}T10:00:00`;
+
+
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PY = ['python', 'py', 'python3'].find((c) => spawnSync(c, ['--version']).status === 0);
 const py = { skip: PY ? false : 'no python interpreter available' };
@@ -29,7 +39,7 @@ function snapshotDir(agesHours, now = new Date()) {
       entries[key] = {
         display_name: 'Lisbon, Portugal', origin, group: 'shoulder_season', iata: 'LIS',
         fetched_at: at.toISOString(),
-        results: [{ price: 1000 + age, airline: 'TP', departure_at: '2027-05-11T10:00:00', return_at: '2027-05-18T10:00:00', expires_at: at.toISOString(), booking_link: `https://www.aviasales.com/search/${origin}1105LIS18051?marker=314524` }],
+        results: [{ price: 1000 + age, airline: 'TP', departure_at: DEP_AT, return_at: RET_AT, expires_at: at.toISOString(), booking_link: `https://www.aviasales.com/search/${origin}${ddmm(DEP)}LIS${ddmm(RET)}1?marker=314524` }],
       };
     }
     fs.writeFileSync(path.join(dir, `flight_prices_${stamp(at)}.json`), JSON.stringify(entries));
@@ -114,7 +124,7 @@ function rank({ feed, history, ranked }) {
   return { history: JSON.parse(fs.readFileSync(history, 'utf8')), ranked: JSON.parse(fs.readFileSync(ranked, 'utf8')) };
 }
 function feedWith(price, at = new Date()) {
-  return { 'LAX:Lisbon, Portugal': { display_name: 'Lisbon, Portugal', origin: 'LAX', group: 'shoulder_season', iata: 'LIS', fetched_at: at.toISOString(), results: [{ price, airline: 'TP', departure_at: '2027-05-11T10:00:00', return_at: '2027-05-18T10:00:00', expires_at: null, booking_link: 'https://www.aviasales.com/search/LAX1105LIS18051?marker=314524' }] } };
+  return { 'LAX:Lisbon, Portugal': { display_name: 'Lisbon, Portugal', origin: 'LAX', group: 'shoulder_season', iata: 'LIS', fetched_at: at.toISOString(), results: [{ price, airline: 'TP', departure_at: DEP_AT, return_at: RET_AT, expires_at: null, booking_link: `https://www.aviasales.com/search/LAX${ddmm(DEP)}LIS${ddmm(RET)}1?marker=314524` }] } };
 }
 function rankingFiles() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sf-rank-'));

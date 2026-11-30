@@ -46,9 +46,9 @@ test('a failing link is reported with the guides that use it; a bot-blocked link
   assert.ok(r.cannotCheck.some((c) => c.url === blocked));
 });
 
-test('the real registry has no stale facts today and the report says what to do', async () => {
+test('the real registry has no stale facts the week it was written, and the report says what to do', async () => {
   const r = await checkGuideFreshness({}, { guides: COUNTRY_GUIDES, now: new Date('2026-11-30T09:00:00Z'), fetchImpl: respond({}) });
-  assert.equal(r.staleCount, 0);
+  assert.equal(r.staleCount, 0); // fixed clock on purpose: facts are dated 2026-10-16 and 2026-11-29
   assert.ok(r.guides >= 10);
   assert.match(renderGuideFreshness(r).text, /Nothing was changed/);
 });
@@ -97,7 +97,7 @@ test('POST /api/check-country-guides is admin only and dry runs report without e
     const yes = await worker.fetch(new Request('https://sparkfare.com/api/check-country-guides?dry=1', { method: 'POST', headers: { Authorization: 'Bearer s3cret' } }), env, { waitUntil() {} });
     assert.equal(yes.status, 200);
     const body = await yes.json();
-    assert.equal(body.dryRun, true); assert.ok(body.guides >= 10); assert.equal(body.staleCount, 0);
+    assert.equal(body.dryRun, true); assert.ok(body.guides >= 10); assert.equal(typeof body.staleCount, 'number');
   } finally { globalThis.fetch = orig; }
 });
 
