@@ -46,6 +46,10 @@ test('Pinterest: verifyState rejects missing/mismatched state, accepts an exact 
   assert.equal(verifyState('', ''), false);
 });
 
+// A departure 30 days from now (UTC date). The Pin code refuses fares that have already left or leave within 48 hours, so a fixed calendar
+// date in these tests eventually turns every one of them into a refusal.
+const DEP_DATE = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+
 test('Pinterest: buildAuthorizeUrl includes all required OAuth params', () => {
   const url = buildAuthorizeUrl({ appId: 'app123', redirectUri: 'https://sparkfare.com/pinterest/callback', state: 'xyz' });
   const parsed = new URL(url);
@@ -75,7 +79,7 @@ test('Pinterest: buildPinPayload accepts a real eligible deal and never leaks th
     display_name: 'Larnaca, Cyprus',
     price: 547,
     booking_link: 'https://www.aviasales.com/search/JFK2711LCA11121?marker=314524',
-    departure_at: '2026-11-27T22:35:00-05:00',
+    departure_at: `${DEP_DATE}T22:35:00-05:00`,
     found_at: new Date().toISOString(),
     observations: eligibleObservations(20, 800).map((o, i) => (i === 19 ? { ...o, price: 547 } : o)),
   };
@@ -89,10 +93,23 @@ test('Pinterest: buildPinPayload accepts a real eligible deal and never leaks th
   assert.equal(result.ok, true);
   assert.equal(result.payload.board_id, 'board1');
   assert.equal(result.payload.media_source.source_type, 'image_url');
-  assert.equal(result.payload.media_source.url, 'https://sparkfare.com/og/JFK/Larnaca%2C%20Cyprus/2026-11-27');
-  assert.equal(result.payload.link, 'https://sparkfare.com/deal/JFK/Larnaca%2C%20Cyprus/2026-11-27');
+  assert.equal(result.payload.media_source.url, `https://sparkfare.com/og/JFK/Larnaca%2C%20Cyprus/${DEP_DATE}`);
+  assert.equal(result.payload.link, `https://sparkfare.com/deal/JFK/Larnaca%2C%20Cyprus/${DEP_DATE}`);
   assert.ok(!JSON.stringify(result.payload).includes('aviasales.com'), 'the raw affiliate link must never appear in the Pin');
   assert.ok(result.payload.title.includes('547'));
+});
+
+test('Pinterest: buildPinPayload refuses a fare that has already left or leaves within 48 hours', () => {
+  const mk = (departure_at) => ({
+    origin: 'JFK', display_name: 'Larnaca, Cyprus', price: 547, departure_at, found_at: new Date().toISOString(),
+    observations: eligibleObservations(20, 800).map((o, i) => (i === 19 ? { ...o, price: 547 } : o)),
+  });
+  const opts = { origin: 'JFK', destination: 'Larnaca, Cyprus', appUrl: 'https://sparkfare.com', boardId: 'b', dealQualityFn: dealQuality };
+  const gone = buildPinPayload(mk(new Date(Date.now() - 3 * 86400000).toISOString()), opts);
+  assert.equal(gone.ok, false); assert.match(gone.error, /no longer showable/);
+  const soon = buildPinPayload(mk(new Date(Date.now() + 24 * 3600000).toISOString()), opts);
+  assert.equal(soon.ok, false); assert.match(soon.error, /no longer showable/);
+  assert.equal(buildPinPayload(mk(`${DEP_DATE}T12:00:00Z`), opts).ok, true);
 });
 
 test('Pinterest: buildPinPayload rejects a route with no record at all', () => {
@@ -104,7 +121,7 @@ test('Pinterest: buildPinPayload rejects a route with no record at all', () => {
 test('Pinterest: buildPinPayload rejects a deal with insufficient history (not dealQuality-eligible)', () => {
   const deal = {
     origin: 'JFK', display_name: 'Thin Route', price: 500,
-    departure_at: '2026-12-01T00:00:00Z', found_at: new Date().toISOString(),
+    departure_at: `${DEP_DATE}T12:00:00Z`, found_at: new Date().toISOString(),
     observations: eligibleObservations(3, 500), // well under MIN_HISTORY_POINTS (10)
   };
   const result = buildPinPayload(deal, { origin: 'JFK', destination: 'Thin Route', appUrl: 'https://sparkfare.com', boardId: 'b', dealQualityFn: dealQuality });
@@ -125,7 +142,7 @@ test('Pinterest: buildPinPayload rejects a priced-but-not-a-deal route (eligible
   }));
   const deal = {
     origin: 'JFK', display_name: 'Flat Route', price: 800,
-    departure_at: '2026-12-01T00:00:00Z', found_at: new Date().toISOString(),
+    departure_at: `${DEP_DATE}T12:00:00Z`, found_at: new Date().toISOString(),
     observations,
   };
   const result = buildPinPayload(deal, { origin: 'JFK', destination: 'Flat Route', appUrl: 'https://sparkfare.com', boardId: 'b', dealQualityFn: dealQuality });
@@ -133,7 +150,7 @@ test('Pinterest: buildPinPayload rejects a priced-but-not-a-deal route (eligible
 });
 
 test('Pinterest: buildPinPayload rejects when board_id or appUrl is missing', () => {
-  const deal = { origin: 'JFK', display_name: 'X', price: 500, departure_at: '2026-12-01T00:00:00Z', found_at: new Date().toISOString(), observations: eligibleObservations(20, 500) };
+  const deal = { origin: 'JFK', display_name: 'X', price: 500, departure_at: `${DEP_DATE}T12:00:00Z`, found_at: new Date().toISOString(), observations: eligibleObservations(20, 500) };
   assert.equal(buildPinPayload(deal, { origin: 'JFK', destination: 'X', appUrl: 'https://sparkfare.com', dealQualityFn: dealQuality }).ok, false);
   assert.equal(buildPinPayload(deal, { origin: 'JFK', destination: 'X', boardId: 'b', dealQualityFn: dealQuality }).ok, false);
 });
@@ -301,7 +318,7 @@ test('Pinterest: full connect -> callback -> boards -> pin flow end to end, with
           deals: [{
             origin: 'JFK', display_name: 'Larnaca, Cyprus', price: 547,
             booking_link: 'https://www.aviasales.com/search/x?marker=1',
-            departure_at: '2026-11-27T22:35:00-05:00', found_at: new Date().toISOString(),
+            departure_at: `${DEP_DATE}T22:35:00-05:00`, found_at: new Date().toISOString(),
             observations: eligibleObservations(20, 800).map((o, i) => (i === 19 ? { ...o, price: 547 } : o)),
           }],
         }),

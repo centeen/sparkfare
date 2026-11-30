@@ -138,12 +138,15 @@ test('T4: /api/stats/deals returns public counter', async () => {
 // cut off the 1200x630 canvas.
 
 const INTER = () => fs.readFileSync(path.join(__dirname, '..', 'src', 'assets', 'Inter-Medium.ttf'));
+// A departure 30 days from now: ogCardHtml falls back to the generic card for a fare that has left or leaves within 48 hours, so a fixed
+// calendar date here eventually breaks every deal-card test.
+const DEP_DATE = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
 const dealRecord = (over = {}) => ({
   status: 'deal', price: 547, basis_text: '27% below 30-day median, 23 observations',
-  departure_at: '2026-11-27T10:00:00-05:00', ...over,
+  departure_at: `${DEP_DATE}T10:00:00-05:00`, ...over,
 });
 const card = (over = {}) => ogCardHtml({
-  record: dealRecord(), origin: 'JFK', dest: 'Larnaca, Cyprus', date: '2026-11-27',
+  record: dealRecord(), origin: 'JFK', dest: 'Larnaca, Cyprus', date: DEP_DATE,
   generatedAtIso: '2026-09-26T10:48:00+00:00', ...over,
 });
 async function renderRuns(vdom) {
@@ -166,11 +169,18 @@ test('og card: a deal card shows the record\'s own basis and an as-of time, with
   assert.doesNotMatch(text, /[✈️\u{1F300}-\u{1FAFF}]/u, 'Inter has no emoji glyphs; they render as NO GLYPH boxes');
 });
 
+test('og card: a fare that has already left falls back to the generic card instead of a stale claim', async () => {
+  const past = new Date(Date.now() - 3 * 86400000).toISOString().slice(0, 10);
+  const { text } = await renderRuns(card({ record: dealRecord({ departure_at: `${past}T10:00:00-05:00` }), date: past }));
+  assert.ok(text.includes('Never overpay for flights.'), text);
+  assert.doesNotMatch(text, /Rare Find/);
+});
+
 test('og card: never states a claim without a basis (generic card instead)', async () => {
   for (const over of [
     { record: dealRecord({ basis_text: undefined }) },                       // a deal with no stated basis
     { record: dealRecord({ status: 'priced_no_deal' }) },                    // not a deal
-    { record: dealRecord({ departure_at: '2027-01-01T10:00:00-05:00' }) },   // date mismatch
+    { record: dealRecord({ departure_at: `${new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10)}T10:00:00-05:00` }) },   // date mismatch
     { record: null },                                                        // unknown route
   ]) {
     const { text } = await renderRuns(card(over));
