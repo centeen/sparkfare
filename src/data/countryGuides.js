@@ -10,6 +10,12 @@ import costaRica from '../../content/country_guides/guides/costa-rica.json' with
 import dominicanRepublic from '../../content/country_guides/guides/dominican-republic.json' with { type: 'json' };
 import aruba from '../../content/country_guides/guides/aruba.json' with { type: 'json' };
 import bahamas from '../../content/country_guides/guides/bahamas.json' with { type: 'json' };
+import austria from '../../content/country_guides/guides/austria.json' with { type: 'json' };
+import vietnam from '../../content/country_guides/guides/vietnam.json' with { type: 'json' };
+import iceland from '../../content/country_guides/guides/iceland.json' with { type: 'json' };
+import denmark from '../../content/country_guides/guides/denmark.json' with { type: 'json' };
+import australia from '../../content/country_guides/guides/australia.json' with { type: 'json' };
+import poland from '../../content/country_guides/guides/poland.json' with { type: 'json' };
 
 // Pilot guides are "approved" (D-172). Batch 1 guides are "pending_review": linted and tested, but not served or listed until approved.
-export const COUNTRY_GUIDES = { japan, 'united-kingdom': unitedKingdom, france, italy, colombia, greece, 'costa-rica': costaRica, 'dominican-republic': dominicanRepublic, aruba, bahamas };
+export const COUNTRY_GUIDES = { japan, 'united-kingdom': unitedKingdom, france, italy, colombia, greece, 'costa-rica': costaRica, 'dominican-republic': dominicanRepublic, aruba, bahamas, austria, vietnam, iceland, denmark, australia, poland };
