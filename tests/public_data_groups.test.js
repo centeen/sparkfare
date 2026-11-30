@@ -8,6 +8,16 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
+// Departure 60 days from now and return a week later, so the fare is never "gone" or "within 48 hours" however old this file gets
+// (the ranking script drops such fares). DDMM fragments match the booking-link format.
+const iso = (d) => d.toISOString().slice(0, 10);
+const DEP = new Date(Date.now() + 60 * 86400000);
+const RET = new Date(DEP.getTime() + 7 * 86400000);
+const ddmm = (d) => String(d.getUTCDate()).padStart(2, '0') + String(d.getUTCMonth() + 1).padStart(2, '0');
+const DEP_AT = `${iso(DEP)}T10:00:00`;
+const RET_AT = `${iso(RET)}T10:00:00`;
+
+
 const ROOT = path.resolve(process.cwd());
 const PY = ['python', 'py', 'python3'].find((c) => spawnSync(c, ['--version']).status === 0);
 const py = { skip: PY ? false : 'no python interpreter available' };
@@ -47,7 +57,7 @@ function rank(entry) {
   const feed = path.join(dir, 'feed.json'); const hist = path.join(dir, 'hist.json'); const out = path.join(dir, 'out.json');
   const at = new Date().toISOString();
   fs.writeFileSync(feed, JSON.stringify({ 'Lisbon, Portugal': { display_name: 'Lisbon, Portugal', iata: 'LIS', fetched_at: at, ...entry,
-    results: [{ price: 900, airline: 'TP', departure_at: '2027-05-11T10:00:00', return_at: '2027-05-18T10:00:00', expires_at: at, booking_link: 'https://www.aviasales.com/x' }] } }));
+    results: [{ price: 900, airline: 'TP', departure_at: DEP_AT, return_at: RET_AT, expires_at: at, booking_link: 'https://www.aviasales.com/x' }] } }));
   fs.writeFileSync(hist, '{}');
   const r = spawnSync(PY, [RANK], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, SPARKFARE_FLIGHT_PRICES_PATH: feed, SPARKFARE_PRICE_HISTORY_PATH: hist, SPARKFARE_RANKED_DEALS_PATH: out } });
   assert.equal(r.status, 0, r.stderr);
