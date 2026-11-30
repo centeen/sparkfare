@@ -21,6 +21,7 @@ const ROUTES = [
   'send-route-retrospectives',
   'send-daily-x-post',
   'send-weekly-standup',
+  'check-country-guides',
   'dispatch-daily-fetch',
   'resume-email-stream',
   'run-retention',

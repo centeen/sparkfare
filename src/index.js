@@ -2733,6 +2733,13 @@ async function standupPipeline(env) {
   return out;
 }
 
+async function runCountryGuideFreshness(env, options = {}) {
+  const { runGuideFreshness } = await import('./guideFreshness.js');
+  const { COUNTRY_GUIDES } = await import('./data/countryGuides.js');
+  const { sendGuideFreshnessEmail } = await import('./email.js');
+  return runGuideFreshness(env, { guides: COUNTRY_GUIDES, send: sendGuideFreshnessEmail, ...options });
+}
+
 async function runWeeklyStandup(env, options = {}) {
   const { sendWeeklyStandupEmail } = await import('./email.js');
   return sendWeeklyStandup(env, { ...options, pipeline: await standupPipeline(env), send: sendWeeklyStandupEmail });
@@ -3998,6 +4005,18 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
   // does, rather than requiring two separate calls.
   // Manual weekly standup (admin only). ?dry=1 returns the metrics and the text without sending anything;
   // otherwise it sends now, even if this week's brief already went out.
+  // Manual country-guide freshness check (admin only). ?dry=1 returns the findings without emailing or recording anything.
+  if (url.pathname === '/api/check-country-guides' && request.method === 'POST') {
+    const denied = requireAdmin(request, env);
+    if (denied) return denied;
+    try {
+      return jsonResponse(200, await runCountryGuideFreshness(env, { dryRun: url.searchParams.get('dry') === '1', force: true }));
+    } catch (error) {
+      console.error('Country guide freshness failed:', error);
+      return jsonResponse(502, { ok: false, error: error.message || 'Country guide freshness failed' });
+    }
+  }
+
   if (url.pathname === '/api/send-weekly-standup' && request.method === 'POST') {
     const denied = requireAdmin(request, env);
     if (denied) return denied;
@@ -6830,6 +6849,13 @@ export default {
         await runWeeklyStandup(env);
       } catch (error) {
         console.error('Scheduled weekly standup failed:', error);
+      }
+      // Country guide freshness (G179): first Tuesday of the month only, on this same trigger, failure-isolated. Reports; never edits copy.
+      try {
+        const { isFirstTuesday } = await import('./guideFreshness.js');
+        if (isFirstTuesday(new Date())) await runCountryGuideFreshness(env);
+      } catch (error) {
+        console.error('Scheduled country guide freshness check failed:', error);
       }
       // Rule watcher (Addendum G, G2): same Monday trigger, flag-gated, failure-isolated.
       if (ruleWatcherEnabled(env)) {

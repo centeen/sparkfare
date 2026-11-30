@@ -278,3 +278,28 @@ test('D-172: only approved guides are served and listed; a pending_review guide 
   assert.equal(guideSitemapUrls(env, guides).length, approved);
 });
 bad('a guide without a valid status', (g) => { g.status = 'draft'; }, /status/);
+
+import { classifyQuote, toRuleEntry, parseCsv } from '../scripts/passport-record-from-quote.mjs';
+import { PASSPORT_RULES } from '../src/data/leaveByRules.js';
+test('passport classifier agrees with every record already in PASSPORT_RULES', () => {
+  assert.ok(PASSPORT_RULES.length >= 34);
+  for (const r of PASSPORT_RULES) {
+    const c = classifyQuote(r.quote);
+    assert.deepEqual({ kind: c.kind, months: c.months ?? null, days: c.days ?? null, rec: c.recommendMonths ?? null },
+      { kind: r.kind, months: r.months ?? null, days: r.days ?? null, rec: r.recommendMonths ?? null }, r.country);
+  }
+});
+test('passport classifier: unknown wording becomes "check" and a held record, never a guess', () => {
+  assert.equal(classifyQuote('Your passport should be in good condition.').kind, 'check');
+  assert.match(toRuleEntry({ iso: 'XX', page_date: 'June 1, 2026', quote: 'Bring a passport.' }, '2026-11-30'), /status: 'held'/);
+  assert.match(toRuleEntry({ iso: 'XX', page_date: 'June 1, 2026', quote: 'Must have 3 months validity beyond your date of departure.' }, '2026-11-30'), /kind: 'departure', months: 3.*status: 'active'/);
+});
+test('passport input sheet: lists exactly the guide countries that have no record, blank and ready to fill', () => {
+  const rows = parseCsv(fs.readFileSync(new URL('../content/country_guides/passport_records_input.csv', import.meta.url), 'utf8'));
+  const have = new Set(PASSPORT_RULES.map((r) => r.country));
+  const top = JSON.parse(fs.readFileSync(new URL('../content/country_guides/top50.json', import.meta.url)));
+  const want = new Set([...top.countries.map((c) => c.iso), 'MX', 'CA'].filter((i) => !have.has(i)));
+  assert.deepEqual(new Set(rows.map((r) => r.iso)), want);
+  assert.equal(rows.length, 30);
+  assert.ok(rows.every((r) => !r.quote && !r.page_date), 'the sheet ships blank: nothing is invented');
+});
