@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T02:08:15.408244+00:00",
+  "generated_at": "2026-12-04T04:12:28.576304+00:00",
   "deals": [
     {
       "display_name": "Athens, Greece",
@@ -12,10 +12,8 @@
       "airline": "SK",
       "departure_at": "2027-04-28T17:20:00-04:00",
       "return_at": "2027-05-13T11:40:00+03:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        707,
-        707,
         707,
         707,
         709,
@@ -44,21 +42,10 @@
         679,
         487,
         486,
-        468
+        468,
+        394
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 707,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:09Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 707,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:05Z"
-        },
         {
           "date": "2026-11-03",
           "price": 707,
@@ -232,32 +219,36 @@
           "price": 468,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:56:55Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 394,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:01Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:01Z",
-      "trailing_avg": 656.61,
-      "median_baseline": 679,
-      "pct_below_avg": 0.4,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:15Z",
+      "trailing_avg": 644.5,
+      "median_baseline": 679.0,
+      "pct_below_avg": 0.3887,
       "status": "deal",
-      "basis_text": "42% below 30-day median, 31 observations",
+      "basis_text": "42% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Taipei, Taiwan",
       "route_key": "JFK:Taipei, Taiwan",
       "origin": "JFK",
       "group": "long_haul",
-      "price": 527,
-      "booking_link": "https://www.aviasales.com/search/JFK0702TPE16021?marker=314524",
+      "price": 480,
+      "booking_link": "https://www.aviasales.com/search/JFK1309TPE23091?marker=314524",
       "airline": "AA",
-      "departure_at": "2027-02-07T08:00:00-05:00",
-      "return_at": "2027-02-16T10:10:00+08:00",
-      "history_points": 26,
+      "departure_at": "2027-09-13T14:35:00-04:00",
+      "return_at": "2027-09-23T09:40:00+08:00",
+      "history_points": 25,
       "price_history": [
-        701,
-        701,
         557,
         593,
         593,
@@ -281,21 +272,10 @@
         1612,
         1612,
         527,
+        527,
         527
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 701,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:02Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 701,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:57:59Z"
-        },
         {
           "date": "2026-11-03",
           "price": 557,
@@ -439,17 +419,23 @@
           "price": 527,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:56:48Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 527,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:06:55Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:06:55Z",
-      "trailing_avg": 856.69,
-      "median_baseline": 817.0,
-      "pct_below_avg": 0.3848,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:09Z",
+      "trailing_avg": 855.96,
+      "median_baseline": 817,
+      "pct_below_avg": 0.4392,
       "status": "deal",
-      "basis_text": "35% below 30-day median, 26 observations",
+      "basis_text": "41% below 30-day median, 25 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Phuket, Thailand",
@@ -461,10 +447,8 @@
       "airline": "KE",
       "departure_at": "2027-02-03T10:30:00-05:00",
       "return_at": "2027-02-13T22:55:00+07:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        867,
-        856,
         856,
         856,
         856,
@@ -493,21 +477,10 @@
         817,
         817,
         523,
+        563,
         563
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 867,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:23:58Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 856,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:57:55Z"
-        },
         {
           "date": "2026-11-03",
           "price": 856,
@@ -681,17 +654,23 @@
           "price": 563,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:56:44Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 563,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:06:50Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:06:50Z",
-      "trailing_avg": 814.32,
-      "median_baseline": 856,
-      "pct_below_avg": 0.3086,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:05Z",
+      "trailing_avg": 802.8,
+      "median_baseline": 856.0,
+      "pct_below_avg": 0.2987,
       "status": "deal",
-      "basis_text": "34% below 30-day median, 31 observations",
+      "basis_text": "34% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Krakow, Poland",
@@ -703,10 +682,8 @@
       "airline": "SK",
       "departure_at": "2027-01-18T17:35:00-05:00",
       "return_at": "2027-03-10T10:15:00+01:00",
-      "history_points": 30,
+      "history_points": 29,
       "price_history": [
-        644,
-        644,
         644,
         649,
         649,
@@ -734,21 +711,10 @@
         807,
         807,
         655,
+        427,
         427
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 644,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:41Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 644,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:37Z"
-        },
         {
           "date": "2026-11-03",
           "price": 644,
@@ -916,494 +882,258 @@
           "price": 427,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:27Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 427,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:33Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:33Z",
-      "trailing_avg": 647.77,
-      "median_baseline": 644.0,
-      "pct_below_avg": 0.3408,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:47Z",
+      "trailing_avg": 640.41,
+      "median_baseline": 644,
+      "pct_below_avg": 0.3332,
       "status": "deal",
-      "basis_text": "34% below 30-day median, 30 observations",
+      "basis_text": "34% below 30-day median, 29 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
-      "display_name": "Prague, Czechia",
-      "route_key": "JFK:Prague, Czechia",
+      "display_name": "San Jose, Costa Rica",
+      "route_key": "JFK:San Jose, Costa Rica",
       "origin": "JFK",
       "group": "low_cost_carrier",
-      "price": 385,
-      "booking_link": "https://www.aviasales.com/search/JFK0802PRG12021?marker=314524",
-      "airline": "DE",
-      "departure_at": "2027-02-08T16:25:00-05:00",
-      "return_at": "2027-02-12T08:00:00+01:00",
+      "price": 249,
+      "booking_link": "https://www.aviasales.com/search/JFK1204SJO19041?marker=314524",
+      "airline": "CM",
+      "departure_at": "2027-04-12T23:56:00-04:00",
+      "return_at": "2027-04-19T19:15:00-06:00",
       "history_points": 30,
       "price_history": [
-        580,
-        580,
-        580,
-        580,
-        580,
-        565,
-        565,
-        565,
-        565,
-        565,
-        565,
-        565,
-        574,
-        574,
-        574,
-        574,
-        574,
-        576,
-        576,
-        642,
-        642,
-        554,
-        475,
-        475,
-        475,
-        385,
-        385,
-        385,
-        385,
-        385
+        234,
+        234,
+        335,
+        335,
+        335,
+        335,
+        335,
+        427,
+        423,
+        423,
+        423,
+        423,
+        423,
+        403,
+        403,
+        403,
+        403,
+        403,
+        403,
+        403,
+        441,
+        441,
+        343,
+        335,
+        330,
+        330,
+        330,
+        330,
+        330,
+        249
       ],
       "observations": [
         {
-          "date": "2026-11-01",
-          "price": 580,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:32Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 580,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:29Z"
-        },
-        {
           "date": "2026-11-03",
-          "price": 580,
+          "price": 234,
           "found_at": "2026-11-03T10:46:51.424260+00:00",
-          "expires_at": "2026-11-03T11:47:41Z"
+          "expires_at": "2026-11-03T11:47:35Z"
         },
         {
           "date": "2026-11-04",
-          "price": 580,
+          "price": 234,
           "found_at": "2026-11-04T10:50:29.979727+00:00",
-          "expires_at": "2026-11-04T11:51:20Z"
+          "expires_at": "2026-11-04T11:51:14Z"
         },
         {
           "date": "2026-11-05",
-          "price": 580,
+          "price": 335,
           "found_at": "2026-11-05T10:48:33.134061+00:00",
-          "expires_at": "2026-11-05T11:49:24Z"
+          "expires_at": "2026-11-05T11:49:17Z"
         },
         {
           "date": "2026-11-06",
-          "price": 565,
+          "price": 335,
           "found_at": "2026-11-06T10:48:33.090268+00:00",
-          "expires_at": "2026-11-06T11:49:22Z"
+          "expires_at": "2026-11-06T11:49:16Z"
         },
         {
           "date": "2026-11-07",
-          "price": 565,
+          "price": 335,
           "found_at": "2026-11-07T10:01:27.354101+00:00",
-          "expires_at": "2026-11-07T11:02:16Z"
+          "expires_at": "2026-11-07T11:02:10Z"
         },
         {
           "date": "2026-11-08",
-          "price": 565,
+          "price": 335,
           "found_at": "2026-11-08T10:14:52.754630+00:00",
-          "expires_at": "2026-11-08T11:15:42Z"
+          "expires_at": "2026-11-08T11:15:36Z"
         },
         {
           "date": "2026-11-09",
-          "price": 565,
+          "price": 335,
           "found_at": "2026-11-09T11:25:37.958372+00:00",
-          "expires_at": "2026-11-09T12:26:28Z"
+          "expires_at": "2026-11-09T12:26:22Z"
         },
         {
           "date": "2026-11-10",
-          "price": 565,
+          "price": 427,
           "found_at": "2026-11-10T11:06:01.042534+00:00",
-          "expires_at": "2026-11-10T12:06:49Z"
+          "expires_at": "2026-11-10T12:06:43Z"
         },
         {
           "date": "2026-11-11",
-          "price": 565,
+          "price": 423,
           "found_at": "2026-11-11T10:51:24.494086+00:00",
-          "expires_at": "2026-11-11T11:52:13Z"
+          "expires_at": "2026-11-11T11:52:07Z"
         },
         {
           "date": "2026-11-12",
-          "price": 565,
+          "price": 423,
           "found_at": "2026-11-12T10:59:40.187227+00:00",
-          "expires_at": "2026-11-12T12:00:56Z"
+          "expires_at": "2026-11-12T12:00:48Z"
         },
         {
           "date": "2026-11-13",
-          "price": 574,
+          "price": 423,
           "found_at": "2026-11-13T10:54:10.298567+00:00",
-          "expires_at": "2026-11-13T11:55:00Z"
+          "expires_at": "2026-11-13T11:54:54Z"
         },
         {
           "date": "2026-11-14",
-          "price": 574,
+          "price": 423,
           "found_at": "2026-11-14T10:18:58.612815+00:00",
-          "expires_at": "2026-11-14T11:19:49Z"
+          "expires_at": "2026-11-14T11:19:43Z"
         },
         {
           "date": "2026-11-15",
-          "price": 574,
+          "price": 423,
           "found_at": "2026-11-15T10:47:33.044880+00:00",
-          "expires_at": "2026-11-15T11:48:21Z"
+          "expires_at": "2026-11-15T11:48:15Z"
         },
         {
           "date": "2026-11-16",
-          "price": 574,
+          "price": 403,
           "found_at": "2026-11-16T11:08:39.788978+00:00",
-          "expires_at": "2026-11-16T12:09:29Z"
+          "expires_at": "2026-11-16T12:09:22Z"
         },
         {
           "date": "2026-11-17",
-          "price": 574,
+          "price": 403,
           "found_at": "2026-11-17T11:46:41.004966+00:00",
-          "expires_at": "2026-11-17T12:47:31Z"
+          "expires_at": "2026-11-17T12:47:25Z"
         },
         {
           "date": "2026-11-18",
-          "price": 576,
+          "price": 403,
           "found_at": "2026-11-18T11:35:02.034486+00:00",
-          "expires_at": "2026-11-18T12:35:51Z"
+          "expires_at": "2026-11-18T12:35:45Z"
         },
         {
           "date": "2026-11-19",
-          "price": 576,
+          "price": 403,
           "found_at": "2026-11-19T11:33:14.730444+00:00",
-          "expires_at": "2026-11-19T12:34:03Z"
+          "expires_at": "2026-11-19T12:33:57Z"
         },
         {
           "date": "2026-11-20",
-          "price": 642,
+          "price": 403,
           "found_at": "2026-11-20T11:29:57.745016+00:00",
-          "expires_at": "2026-11-20T12:30:51Z"
+          "expires_at": "2026-11-20T12:30:45Z"
         },
         {
           "date": "2026-11-21",
-          "price": 642,
+          "price": 403,
           "found_at": "2026-11-21T10:56:36.314002+00:00",
-          "expires_at": "2026-11-21T11:57:24Z"
-        },
-        {
-          "date": "2026-11-23",
-          "price": 554,
-          "found_at": "2026-11-23T12:27:00.495044+00:00",
-          "expires_at": "2026-11-23T13:27:49Z"
-        },
-        {
-          "date": "2026-11-24",
-          "price": 475,
-          "found_at": "2026-11-24T13:37:20.927831+00:00",
-          "expires_at": "2026-11-24T14:38:10Z"
-        },
-        {
-          "date": "2026-11-25",
-          "price": 475,
-          "found_at": "2026-11-25T12:46:26.245809+00:00",
-          "expires_at": "2026-11-25T13:47:17Z"
-        },
-        {
-          "date": "2026-11-26",
-          "price": 475,
-          "found_at": "2026-11-26T12:24:04.518141+00:00",
-          "expires_at": "2026-11-26T13:24:54Z"
-        },
-        {
-          "date": "2026-11-27",
-          "price": 385,
-          "found_at": "2026-11-27T12:10:15.667817+00:00",
-          "expires_at": "2026-11-27T13:11:07Z"
-        },
-        {
-          "date": "2026-11-28",
-          "price": 385,
-          "found_at": "2026-11-28T11:39:56.339972+00:00",
-          "expires_at": "2026-11-28T12:40:46Z"
-        },
-        {
-          "date": "2026-11-29",
-          "price": 385,
-          "found_at": "2026-11-29T11:51:19.743580+00:00",
-          "expires_at": "2026-11-29T12:52:09Z"
-        },
-        {
-          "date": "2026-11-30",
-          "price": 385,
-          "found_at": "2026-11-30T13:29:34.445558+00:00",
-          "expires_at": "2026-11-30T14:30:32Z"
-        },
-        {
-          "date": "2026-12-01",
-          "price": 385,
-          "found_at": "2026-12-01T20:56:29.211823+00:00",
-          "expires_at": "2026-12-01T21:57:18Z"
-        }
-      ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:25Z",
-      "trailing_avg": 535.5,
-      "median_baseline": 565.0,
-      "pct_below_avg": 0.281,
-      "status": "deal",
-      "basis_text": "32% below 30-day median, 30 observations",
-      "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
-    },
-    {
-      "display_name": "Bali, Indonesia",
-      "route_key": "JFK:Bali, Indonesia",
-      "origin": "JFK",
-      "group": "long_haul",
-      "price": 530,
-      "booking_link": "https://www.aviasales.com/search/JFK1002DPS16021?marker=314524",
-      "airline": "KE",
-      "departure_at": "2027-02-10T23:00:00-05:00",
-      "return_at": "2027-02-16T23:50:00+08:00",
-      "history_points": 31,
-      "price_history": [
-        873,
-        873,
-        520,
-        520,
-        834,
-        834,
-        834,
-        834,
-        830,
-        830,
-        716,
-        716,
-        716,
-        716,
-        716,
-        716,
-        716,
-        770,
-        804,
-        804,
-        804,
-        804,
-        804,
-        836,
-        836,
-        716,
-        716,
-        716,
-        716,
-        530,
-        530
-      ],
-      "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 873,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:23:43Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 873,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:57:40Z"
-        },
-        {
-          "date": "2026-11-03",
-          "price": 520,
-          "found_at": "2026-11-03T10:46:51.424260+00:00",
-          "expires_at": "2026-11-03T11:46:51Z"
-        },
-        {
-          "date": "2026-11-04",
-          "price": 520,
-          "found_at": "2026-11-04T10:50:29.979727+00:00",
-          "expires_at": "2026-11-04T11:50:30Z"
-        },
-        {
-          "date": "2026-11-05",
-          "price": 834,
-          "found_at": "2026-11-05T10:48:33.134061+00:00",
-          "expires_at": "2026-11-05T11:48:33Z"
-        },
-        {
-          "date": "2026-11-06",
-          "price": 834,
-          "found_at": "2026-11-06T10:48:33.090268+00:00",
-          "expires_at": "2026-11-06T11:48:33Z"
-        },
-        {
-          "date": "2026-11-07",
-          "price": 834,
-          "found_at": "2026-11-07T10:01:27.354101+00:00",
-          "expires_at": "2026-11-07T11:01:27Z"
-        },
-        {
-          "date": "2026-11-08",
-          "price": 834,
-          "found_at": "2026-11-08T10:14:52.754630+00:00",
-          "expires_at": "2026-11-08T11:14:52Z"
-        },
-        {
-          "date": "2026-11-09",
-          "price": 830,
-          "found_at": "2026-11-09T11:25:37.958372+00:00",
-          "expires_at": "2026-11-09T12:25:38Z"
-        },
-        {
-          "date": "2026-11-10",
-          "price": 830,
-          "found_at": "2026-11-10T11:06:01.042534+00:00",
-          "expires_at": "2026-11-10T12:06:01Z"
-        },
-        {
-          "date": "2026-11-11",
-          "price": 716,
-          "found_at": "2026-11-11T10:51:24.494086+00:00",
-          "expires_at": "2026-11-11T11:51:24Z"
-        },
-        {
-          "date": "2026-11-12",
-          "price": 716,
-          "found_at": "2026-11-12T10:59:40.187227+00:00",
-          "expires_at": "2026-11-12T11:59:40Z"
-        },
-        {
-          "date": "2026-11-13",
-          "price": 716,
-          "found_at": "2026-11-13T10:54:10.298567+00:00",
-          "expires_at": "2026-11-13T11:54:10Z"
-        },
-        {
-          "date": "2026-11-14",
-          "price": 716,
-          "found_at": "2026-11-14T10:18:58.612815+00:00",
-          "expires_at": "2026-11-14T11:18:58Z"
-        },
-        {
-          "date": "2026-11-15",
-          "price": 716,
-          "found_at": "2026-11-15T10:47:33.044880+00:00",
-          "expires_at": "2026-11-15T11:47:33Z"
-        },
-        {
-          "date": "2026-11-16",
-          "price": 716,
-          "found_at": "2026-11-16T11:08:39.788978+00:00",
-          "expires_at": "2026-11-16T12:08:39Z"
-        },
-        {
-          "date": "2026-11-17",
-          "price": 716,
-          "found_at": "2026-11-17T11:46:41.004966+00:00",
-          "expires_at": "2026-11-17T12:46:41Z"
-        },
-        {
-          "date": "2026-11-18",
-          "price": 770,
-          "found_at": "2026-11-18T11:35:02.034486+00:00",
-          "expires_at": "2026-11-18T12:35:02Z"
-        },
-        {
-          "date": "2026-11-19",
-          "price": 804,
-          "found_at": "2026-11-19T11:33:14.730444+00:00",
-          "expires_at": "2026-11-19T12:33:14Z"
-        },
-        {
-          "date": "2026-11-20",
-          "price": 804,
-          "found_at": "2026-11-20T11:29:57.745016+00:00",
-          "expires_at": "2026-11-20T12:29:57Z"
-        },
-        {
-          "date": "2026-11-21",
-          "price": 804,
-          "found_at": "2026-11-21T10:56:36.314002+00:00",
-          "expires_at": "2026-11-21T11:56:36Z"
+          "expires_at": "2026-11-21T11:57:17Z"
         },
         {
           "date": "2026-11-22",
-          "price": 804,
+          "price": 403,
           "found_at": "2026-11-22T11:15:21.899648+00:00",
-          "expires_at": "2026-11-22T12:15:22Z"
+          "expires_at": "2026-11-22T12:16:05Z"
         },
         {
           "date": "2026-11-23",
-          "price": 804,
+          "price": 441,
           "found_at": "2026-11-23T12:27:00.495044+00:00",
-          "expires_at": "2026-11-23T13:27:00Z"
+          "expires_at": "2026-11-23T13:27:43Z"
         },
         {
           "date": "2026-11-24",
-          "price": 836,
+          "price": 441,
           "found_at": "2026-11-24T13:37:20.927831+00:00",
-          "expires_at": "2026-11-24T14:37:21Z"
+          "expires_at": "2026-11-24T14:38:04Z"
         },
         {
           "date": "2026-11-25",
-          "price": 836,
+          "price": 343,
           "found_at": "2026-11-25T12:46:26.245809+00:00",
-          "expires_at": "2026-11-25T13:46:26Z"
+          "expires_at": "2026-11-25T13:47:10Z"
         },
         {
           "date": "2026-11-26",
-          "price": 716,
+          "price": 335,
           "found_at": "2026-11-26T12:24:04.518141+00:00",
-          "expires_at": "2026-11-26T13:24:04Z"
+          "expires_at": "2026-11-26T13:24:47Z"
         },
         {
           "date": "2026-11-27",
-          "price": 716,
+          "price": 330,
           "found_at": "2026-11-27T12:10:15.667817+00:00",
-          "expires_at": "2026-11-27T13:10:15Z"
+          "expires_at": "2026-11-27T13:11:01Z"
         },
         {
           "date": "2026-11-28",
-          "price": 716,
+          "price": 330,
           "found_at": "2026-11-28T11:39:56.339972+00:00",
-          "expires_at": "2026-11-28T12:39:56Z"
+          "expires_at": "2026-11-28T12:40:40Z"
         },
         {
           "date": "2026-11-29",
-          "price": 716,
+          "price": 330,
           "found_at": "2026-11-29T11:51:19.743580+00:00",
-          "expires_at": "2026-11-29T12:51:19Z"
+          "expires_at": "2026-11-29T12:52:03Z"
         },
         {
           "date": "2026-11-30",
-          "price": 530,
+          "price": 330,
           "found_at": "2026-11-30T13:29:34.445558+00:00",
-          "expires_at": "2026-11-30T14:29:34Z"
+          "expires_at": "2026-11-30T14:30:25Z"
         },
         {
           "date": "2026-12-01",
-          "price": 530,
+          "price": 330,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
-          "expires_at": "2026-12-01T21:56:29Z"
+          "expires_at": "2026-12-01T21:57:12Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 249,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:18Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:06:35Z",
-      "trailing_avg": 747.74,
-      "median_baseline": 770,
-      "pct_below_avg": 0.2912,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:32Z",
+      "trailing_avg": 365.5,
+      "median_baseline": 373.0,
+      "pct_below_avg": 0.3187,
       "status": "deal",
-      "basis_text": "31% below 30-day median, 31 observations",
+      "basis_text": "33% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Cape Town, South Africa",
@@ -1415,10 +1145,8 @@
       "airline": "TK",
       "departure_at": "2027-01-07T20:15:00-05:00",
       "return_at": "2027-02-02T00:55:00+02:00",
-      "history_points": 30,
+      "history_points": 29,
       "price_history": [
-        1094,
-        1094,
         1094,
         1094,
         1094,
@@ -1446,21 +1174,10 @@
         1209,
         1209,
         1209,
+        795,
         795
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 1094,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:23:47Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 1094,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:57:44Z"
-        },
         {
           "date": "2026-11-03",
           "price": 1094,
@@ -1628,33 +1345,37 @@
           "price": 795,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:56:33Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 795,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:06:39Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:06:39Z",
-      "trailing_avg": 1151.6,
-      "median_baseline": 1144.0,
-      "pct_below_avg": 0.3097,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:10:54Z",
+      "trailing_avg": 1143.28,
+      "median_baseline": 1144,
+      "pct_below_avg": 0.3046,
       "status": "deal",
-      "basis_text": "31% below 30-day median, 30 observations",
+      "basis_text": "31% below 30-day median, 29 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Budapest, Hungary",
       "route_key": "JFK:Budapest, Hungary",
       "origin": "JFK",
       "group": "low_cost_carrier",
-      "price": 473,
+      "price": 482,
       "booking_link": "https://www.aviasales.com/search/JFK0303BUD10031?marker=314524",
-      "airline": "SK",
-      "departure_at": "2027-03-03T17:35:00-05:00",
-      "return_at": "2027-03-10T19:50:00+01:00",
-      "history_points": 31,
+      "airline": "IB",
+      "departure_at": "2027-03-03T17:05:00-05:00",
+      "return_at": "2027-03-10T11:35:00+01:00",
+      "history_points": 30,
       "price_history": [
         497,
-        497,
-        497,
         584,
         584,
         584,
@@ -1682,21 +1403,10 @@
         508,
         508,
         508,
+        473,
         473
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 497,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:34Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 497,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:31Z"
-        },
         {
           "date": "2026-11-03",
           "price": 497,
@@ -1870,17 +1580,486 @@
           "price": 473,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:21Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 473,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:27Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:27Z",
-      "trailing_avg": 616.61,
-      "median_baseline": 674,
-      "pct_below_avg": 0.2329,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:41Z",
+      "trailing_avg": 619.8,
+      "median_baseline": 674.0,
+      "pct_below_avg": 0.2223,
       "status": "deal",
-      "basis_text": "30% below 30-day median, 31 observations",
+      "basis_text": "28% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
+    },
+    {
+      "display_name": "Prague, Czechia",
+      "route_key": "JFK:Prague, Czechia",
+      "origin": "JFK",
+      "group": "low_cost_carrier",
+      "price": 408,
+      "booking_link": "https://www.aviasales.com/search/JFK0102PRG11021?marker=314524",
+      "airline": "DE",
+      "departure_at": "2027-02-01T16:25:00-05:00",
+      "return_at": "2027-02-11T08:00:00+01:00",
+      "history_points": 29,
+      "price_history": [
+        580,
+        580,
+        580,
+        565,
+        565,
+        565,
+        565,
+        565,
+        565,
+        565,
+        574,
+        574,
+        574,
+        574,
+        574,
+        576,
+        576,
+        642,
+        642,
+        554,
+        475,
+        475,
+        475,
+        385,
+        385,
+        385,
+        385,
+        385,
+        385
+      ],
+      "observations": [
+        {
+          "date": "2026-11-03",
+          "price": 580,
+          "found_at": "2026-11-03T10:46:51.424260+00:00",
+          "expires_at": "2026-11-03T11:47:41Z"
+        },
+        {
+          "date": "2026-11-04",
+          "price": 580,
+          "found_at": "2026-11-04T10:50:29.979727+00:00",
+          "expires_at": "2026-11-04T11:51:20Z"
+        },
+        {
+          "date": "2026-11-05",
+          "price": 580,
+          "found_at": "2026-11-05T10:48:33.134061+00:00",
+          "expires_at": "2026-11-05T11:49:24Z"
+        },
+        {
+          "date": "2026-11-06",
+          "price": 565,
+          "found_at": "2026-11-06T10:48:33.090268+00:00",
+          "expires_at": "2026-11-06T11:49:22Z"
+        },
+        {
+          "date": "2026-11-07",
+          "price": 565,
+          "found_at": "2026-11-07T10:01:27.354101+00:00",
+          "expires_at": "2026-11-07T11:02:16Z"
+        },
+        {
+          "date": "2026-11-08",
+          "price": 565,
+          "found_at": "2026-11-08T10:14:52.754630+00:00",
+          "expires_at": "2026-11-08T11:15:42Z"
+        },
+        {
+          "date": "2026-11-09",
+          "price": 565,
+          "found_at": "2026-11-09T11:25:37.958372+00:00",
+          "expires_at": "2026-11-09T12:26:28Z"
+        },
+        {
+          "date": "2026-11-10",
+          "price": 565,
+          "found_at": "2026-11-10T11:06:01.042534+00:00",
+          "expires_at": "2026-11-10T12:06:49Z"
+        },
+        {
+          "date": "2026-11-11",
+          "price": 565,
+          "found_at": "2026-11-11T10:51:24.494086+00:00",
+          "expires_at": "2026-11-11T11:52:13Z"
+        },
+        {
+          "date": "2026-11-12",
+          "price": 565,
+          "found_at": "2026-11-12T10:59:40.187227+00:00",
+          "expires_at": "2026-11-12T12:00:56Z"
+        },
+        {
+          "date": "2026-11-13",
+          "price": 574,
+          "found_at": "2026-11-13T10:54:10.298567+00:00",
+          "expires_at": "2026-11-13T11:55:00Z"
+        },
+        {
+          "date": "2026-11-14",
+          "price": 574,
+          "found_at": "2026-11-14T10:18:58.612815+00:00",
+          "expires_at": "2026-11-14T11:19:49Z"
+        },
+        {
+          "date": "2026-11-15",
+          "price": 574,
+          "found_at": "2026-11-15T10:47:33.044880+00:00",
+          "expires_at": "2026-11-15T11:48:21Z"
+        },
+        {
+          "date": "2026-11-16",
+          "price": 574,
+          "found_at": "2026-11-16T11:08:39.788978+00:00",
+          "expires_at": "2026-11-16T12:09:29Z"
+        },
+        {
+          "date": "2026-11-17",
+          "price": 574,
+          "found_at": "2026-11-17T11:46:41.004966+00:00",
+          "expires_at": "2026-11-17T12:47:31Z"
+        },
+        {
+          "date": "2026-11-18",
+          "price": 576,
+          "found_at": "2026-11-18T11:35:02.034486+00:00",
+          "expires_at": "2026-11-18T12:35:51Z"
+        },
+        {
+          "date": "2026-11-19",
+          "price": 576,
+          "found_at": "2026-11-19T11:33:14.730444+00:00",
+          "expires_at": "2026-11-19T12:34:03Z"
+        },
+        {
+          "date": "2026-11-20",
+          "price": 642,
+          "found_at": "2026-11-20T11:29:57.745016+00:00",
+          "expires_at": "2026-11-20T12:30:51Z"
+        },
+        {
+          "date": "2026-11-21",
+          "price": 642,
+          "found_at": "2026-11-21T10:56:36.314002+00:00",
+          "expires_at": "2026-11-21T11:57:24Z"
+        },
+        {
+          "date": "2026-11-23",
+          "price": 554,
+          "found_at": "2026-11-23T12:27:00.495044+00:00",
+          "expires_at": "2026-11-23T13:27:49Z"
+        },
+        {
+          "date": "2026-11-24",
+          "price": 475,
+          "found_at": "2026-11-24T13:37:20.927831+00:00",
+          "expires_at": "2026-11-24T14:38:10Z"
+        },
+        {
+          "date": "2026-11-25",
+          "price": 475,
+          "found_at": "2026-11-25T12:46:26.245809+00:00",
+          "expires_at": "2026-11-25T13:47:17Z"
+        },
+        {
+          "date": "2026-11-26",
+          "price": 475,
+          "found_at": "2026-11-26T12:24:04.518141+00:00",
+          "expires_at": "2026-11-26T13:24:54Z"
+        },
+        {
+          "date": "2026-11-27",
+          "price": 385,
+          "found_at": "2026-11-27T12:10:15.667817+00:00",
+          "expires_at": "2026-11-27T13:11:07Z"
+        },
+        {
+          "date": "2026-11-28",
+          "price": 385,
+          "found_at": "2026-11-28T11:39:56.339972+00:00",
+          "expires_at": "2026-11-28T12:40:46Z"
+        },
+        {
+          "date": "2026-11-29",
+          "price": 385,
+          "found_at": "2026-11-29T11:51:19.743580+00:00",
+          "expires_at": "2026-11-29T12:52:09Z"
+        },
+        {
+          "date": "2026-11-30",
+          "price": 385,
+          "found_at": "2026-11-30T13:29:34.445558+00:00",
+          "expires_at": "2026-11-30T14:30:32Z"
+        },
+        {
+          "date": "2026-12-01",
+          "price": 385,
+          "found_at": "2026-12-01T20:56:29.211823+00:00",
+          "expires_at": "2026-12-01T21:57:18Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 385,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:25Z"
+        }
+      ],
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:39Z",
+      "trailing_avg": 527.24,
+      "median_baseline": 565,
+      "pct_below_avg": 0.2262,
+      "status": "deal",
+      "basis_text": "28% below 30-day median, 29 observations",
+      "is_stale_fallback": false,
+      "last_fresh_date": "2026-12-04"
+    },
+    {
+      "display_name": "Bali, Indonesia",
+      "route_key": "JFK:Bali, Indonesia",
+      "origin": "JFK",
+      "group": "long_haul",
+      "price": 530,
+      "booking_link": "https://www.aviasales.com/search/JFK1002DPS16021?marker=314524",
+      "airline": "KE",
+      "departure_at": "2027-02-10T23:00:00-05:00",
+      "return_at": "2027-02-16T23:50:00+08:00",
+      "history_points": 30,
+      "price_history": [
+        520,
+        520,
+        834,
+        834,
+        834,
+        834,
+        830,
+        830,
+        716,
+        716,
+        716,
+        716,
+        716,
+        716,
+        716,
+        770,
+        804,
+        804,
+        804,
+        804,
+        804,
+        836,
+        836,
+        716,
+        716,
+        716,
+        716,
+        530,
+        530,
+        530
+      ],
+      "observations": [
+        {
+          "date": "2026-11-03",
+          "price": 520,
+          "found_at": "2026-11-03T10:46:51.424260+00:00",
+          "expires_at": "2026-11-03T11:46:51Z"
+        },
+        {
+          "date": "2026-11-04",
+          "price": 520,
+          "found_at": "2026-11-04T10:50:29.979727+00:00",
+          "expires_at": "2026-11-04T11:50:30Z"
+        },
+        {
+          "date": "2026-11-05",
+          "price": 834,
+          "found_at": "2026-11-05T10:48:33.134061+00:00",
+          "expires_at": "2026-11-05T11:48:33Z"
+        },
+        {
+          "date": "2026-11-06",
+          "price": 834,
+          "found_at": "2026-11-06T10:48:33.090268+00:00",
+          "expires_at": "2026-11-06T11:48:33Z"
+        },
+        {
+          "date": "2026-11-07",
+          "price": 834,
+          "found_at": "2026-11-07T10:01:27.354101+00:00",
+          "expires_at": "2026-11-07T11:01:27Z"
+        },
+        {
+          "date": "2026-11-08",
+          "price": 834,
+          "found_at": "2026-11-08T10:14:52.754630+00:00",
+          "expires_at": "2026-11-08T11:14:52Z"
+        },
+        {
+          "date": "2026-11-09",
+          "price": 830,
+          "found_at": "2026-11-09T11:25:37.958372+00:00",
+          "expires_at": "2026-11-09T12:25:38Z"
+        },
+        {
+          "date": "2026-11-10",
+          "price": 830,
+          "found_at": "2026-11-10T11:06:01.042534+00:00",
+          "expires_at": "2026-11-10T12:06:01Z"
+        },
+        {
+          "date": "2026-11-11",
+          "price": 716,
+          "found_at": "2026-11-11T10:51:24.494086+00:00",
+          "expires_at": "2026-11-11T11:51:24Z"
+        },
+        {
+          "date": "2026-11-12",
+          "price": 716,
+          "found_at": "2026-11-12T10:59:40.187227+00:00",
+          "expires_at": "2026-11-12T11:59:40Z"
+        },
+        {
+          "date": "2026-11-13",
+          "price": 716,
+          "found_at": "2026-11-13T10:54:10.298567+00:00",
+          "expires_at": "2026-11-13T11:54:10Z"
+        },
+        {
+          "date": "2026-11-14",
+          "price": 716,
+          "found_at": "2026-11-14T10:18:58.612815+00:00",
+          "expires_at": "2026-11-14T11:18:58Z"
+        },
+        {
+          "date": "2026-11-15",
+          "price": 716,
+          "found_at": "2026-11-15T10:47:33.044880+00:00",
+          "expires_at": "2026-11-15T11:47:33Z"
+        },
+        {
+          "date": "2026-11-16",
+          "price": 716,
+          "found_at": "2026-11-16T11:08:39.788978+00:00",
+          "expires_at": "2026-11-16T12:08:39Z"
+        },
+        {
+          "date": "2026-11-17",
+          "price": 716,
+          "found_at": "2026-11-17T11:46:41.004966+00:00",
+          "expires_at": "2026-11-17T12:46:41Z"
+        },
+        {
+          "date": "2026-11-18",
+          "price": 770,
+          "found_at": "2026-11-18T11:35:02.034486+00:00",
+          "expires_at": "2026-11-18T12:35:02Z"
+        },
+        {
+          "date": "2026-11-19",
+          "price": 804,
+          "found_at": "2026-11-19T11:33:14.730444+00:00",
+          "expires_at": "2026-11-19T12:33:14Z"
+        },
+        {
+          "date": "2026-11-20",
+          "price": 804,
+          "found_at": "2026-11-20T11:29:57.745016+00:00",
+          "expires_at": "2026-11-20T12:29:57Z"
+        },
+        {
+          "date": "2026-11-21",
+          "price": 804,
+          "found_at": "2026-11-21T10:56:36.314002+00:00",
+          "expires_at": "2026-11-21T11:56:36Z"
+        },
+        {
+          "date": "2026-11-22",
+          "price": 804,
+          "found_at": "2026-11-22T11:15:21.899648+00:00",
+          "expires_at": "2026-11-22T12:15:22Z"
+        },
+        {
+          "date": "2026-11-23",
+          "price": 804,
+          "found_at": "2026-11-23T12:27:00.495044+00:00",
+          "expires_at": "2026-11-23T13:27:00Z"
+        },
+        {
+          "date": "2026-11-24",
+          "price": 836,
+          "found_at": "2026-11-24T13:37:20.927831+00:00",
+          "expires_at": "2026-11-24T14:37:21Z"
+        },
+        {
+          "date": "2026-11-25",
+          "price": 836,
+          "found_at": "2026-11-25T12:46:26.245809+00:00",
+          "expires_at": "2026-11-25T13:46:26Z"
+        },
+        {
+          "date": "2026-11-26",
+          "price": 716,
+          "found_at": "2026-11-26T12:24:04.518141+00:00",
+          "expires_at": "2026-11-26T13:24:04Z"
+        },
+        {
+          "date": "2026-11-27",
+          "price": 716,
+          "found_at": "2026-11-27T12:10:15.667817+00:00",
+          "expires_at": "2026-11-27T13:10:15Z"
+        },
+        {
+          "date": "2026-11-28",
+          "price": 716,
+          "found_at": "2026-11-28T11:39:56.339972+00:00",
+          "expires_at": "2026-11-28T12:39:56Z"
+        },
+        {
+          "date": "2026-11-29",
+          "price": 716,
+          "found_at": "2026-11-29T11:51:19.743580+00:00",
+          "expires_at": "2026-11-29T12:51:19Z"
+        },
+        {
+          "date": "2026-11-30",
+          "price": 530,
+          "found_at": "2026-11-30T13:29:34.445558+00:00",
+          "expires_at": "2026-11-30T14:29:34Z"
+        },
+        {
+          "date": "2026-12-01",
+          "price": 530,
+          "found_at": "2026-12-01T20:56:29.211823+00:00",
+          "expires_at": "2026-12-01T21:56:29Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 530,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:06:35Z"
+        }
+      ],
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:10:50Z",
+      "trailing_avg": 732.13,
+      "median_baseline": 716.0,
+      "pct_below_avg": 0.2761,
+      "status": "deal",
+      "basis_text": "26% below 30-day median, 30 observations",
+      "is_stale_fallback": false,
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Sydney, Australia",
@@ -1892,10 +2071,8 @@
       "airline": "CX",
       "departure_at": "2026-12-07T13:40:00-05:00",
       "return_at": "2026-12-16T08:45:00+11:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        1263,
-        1264,
         1113,
         1113,
         1113,
@@ -1924,21 +2101,10 @@
         1187,
         1388,
         1195,
-        1195
+        1195,
+        1003
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 1263,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:23:49Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 1264,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:57:46Z"
-        },
         {
           "date": "2026-11-03",
           "price": 1113,
@@ -2112,17 +2278,23 @@
           "price": 1195,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:56:36Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1003,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:06:41Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:06:41Z",
-      "trailing_avg": 1178.06,
-      "median_baseline": 1183,
-      "pct_below_avg": 0.1486,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:10:56Z",
+      "trailing_avg": 1166.53,
+      "median_baseline": 1183.0,
+      "pct_below_avg": 0.1402,
       "status": "deal",
-      "basis_text": "15% below 30-day median, 31 observations",
+      "basis_text": "15% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     }
   ],
   "featured": [
@@ -2136,10 +2308,8 @@
       "airline": "IB",
       "departure_at": "2027-01-19T17:05:00-05:00",
       "return_at": "2027-01-28T08:50:00+01:00",
-      "history_points": 30,
+      "history_points": 29,
       "price_history": [
-        654,
-        654,
         569,
         569,
         569,
@@ -2167,21 +2337,10 @@
         626,
         626,
         611,
-        611
+        611,
+        594
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 654,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:47Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 654,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:43Z"
-        },
         {
           "date": "2026-11-03",
           "price": 569,
@@ -2349,15 +2508,21 @@
           "price": 611,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:34Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 594,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:40Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:40Z",
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:54Z",
       "status": "featured",
       "pct_below_avg": null,
       "basis_text": "",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Petra, Jordan",
@@ -2369,7 +2534,7 @@
       "airline": "SV",
       "departure_at": "2027-03-24T12:00:00-04:00",
       "return_at": "2027-04-07T13:30:00+03:00",
-      "history_points": 26,
+      "history_points": 27,
       "price_history": [
         930,
         930,
@@ -2396,6 +2561,7 @@
         1251,
         1421,
         1335,
+        897,
         897
       ],
       "observations": [
@@ -2554,15 +2720,21 @@
           "price": 897,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:38Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 897,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:44Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:44Z",
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:58Z",
       "status": "featured",
       "pct_below_avg": null,
       "basis_text": "",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Oaxaca, Mexico",
@@ -2574,10 +2746,8 @@
       "airline": "AM",
       "departure_at": "2027-06-24T08:04:00-04:00",
       "return_at": "2027-08-06T06:02:00-05:00",
-      "history_points": 30,
+      "history_points": 29,
       "price_history": [
-        584,
-        584,
         584,
         913,
         985,
@@ -2605,21 +2775,10 @@
         381,
         381,
         350,
+        350,
         350
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 584,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:53Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 584,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:50Z"
-        },
         {
           "date": "2026-11-03",
           "price": 584,
@@ -2787,15 +2946,21 @@
           "price": 350,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:40Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 350,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:46Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:46Z",
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:12:00Z",
       "status": "featured",
       "pct_below_avg": null,
       "basis_text": "",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Cusco, Peru",
@@ -3047,7 +3212,7 @@
       "airline": "MS",
       "departure_at": "2026-12-29T12:45:00-05:00",
       "return_at": "2027-01-06T23:25:00+02:00",
-      "history_points": 11,
+      "history_points": 12,
       "price_history": [
         1723,
         1723,
@@ -3056,6 +3221,7 @@
         1723,
         1723,
         1723,
+        1094,
         1094,
         1094,
         1094,
@@ -3127,15 +3293,21 @@
           "price": 1094,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:44Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1094,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:50Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:50Z",
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:12:04Z",
       "status": "featured",
       "pct_below_avg": null,
       "basis_text": "",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Tbilisi, Georgia",
@@ -3147,10 +3319,8 @@
       "airline": "LO",
       "departure_at": "2027-01-02T22:35:00-05:00",
       "return_at": "2027-01-31T05:20:00+04:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        493,
-        493,
         493,
         493,
         493,
@@ -3179,21 +3349,10 @@
         646,
         615,
         615,
+        615,
         615
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 493,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:25:00Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 493,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:56Z"
-        },
         {
           "date": "2026-11-03",
           "price": 493,
@@ -3367,15 +3526,21 @@
           "price": 615,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:46Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 615,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:53Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:53Z",
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:12:06Z",
       "status": "featured",
       "pct_below_avg": null,
       "basis_text": "",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Antigua, Guatemala",
@@ -3387,10 +3552,8 @@
       "airline": "CM",
       "departure_at": "2027-04-10T15:44:00-04:00",
       "return_at": "2027-05-01T16:21:00-06:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        291,
-        294,
         294,
         281,
         281,
@@ -3419,21 +3582,10 @@
         278,
         559,
         403,
+        317,
         317
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 291,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:25:04Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 294,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:59:00Z"
-        },
         {
           "date": "2026-11-03",
           "price": 294,
@@ -3607,15 +3759,21 @@
           "price": 317,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:51Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 317,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:57Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:57Z",
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:12:11Z",
       "status": "featured",
       "pct_below_avg": null,
       "basis_text": "",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Muscat, Oman",
@@ -3627,10 +3785,8 @@
       "airline": "EY",
       "departure_at": "2027-01-21T15:00:00-05:00",
       "return_at": "2027-01-31T11:50:00+04:00",
-      "history_points": 24,
+      "history_points": 23,
       "price_history": [
-        810,
-        810,
         810,
         810,
         810,
@@ -3652,21 +3808,10 @@
         1471,
         791,
         791,
+        791,
         791
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 810,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:25:06Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 810,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:59:02Z"
-        },
         {
           "date": "2026-11-03",
           "price": 810,
@@ -3798,15 +3943,21 @@
           "price": 791,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:53Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 791,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:59Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:59Z",
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:12:13Z",
       "status": "featured",
       "pct_below_avg": null,
       "basis_text": "",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     }
   ],
   "priced_no_deal": [
@@ -3820,10 +3971,8 @@
       "airline": "GF",
       "departure_at": "2027-04-28T15:00:00-04:00",
       "return_at": "2027-05-06T19:25:00+05:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        1083,
-        1122,
         1122,
         1122,
         1126,
@@ -3852,21 +4001,10 @@
         944,
         937,
         937,
-        937
+        937,
+        909
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 1083,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:23:51Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 1122,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:57:48Z"
-        },
         {
           "date": "2026-11-03",
           "price": 1122,
@@ -4040,17 +4178,23 @@
           "price": 937,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:56:38Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 909,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:06:44Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:06:44Z",
-      "trailing_avg": 978.19,
-      "median_baseline": 950,
-      "pct_below_avg": 0.0707,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:10:58Z",
+      "trailing_avg": 967.6,
+      "median_baseline": 949.5,
+      "pct_below_avg": 0.0606,
       "status": "priced_no_deal",
-      "basis_text": "4% below 30-day median, 31 observations",
+      "basis_text": "4% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Ho Chi Minh City, Vietnam",
@@ -4062,10 +4206,8 @@
       "airline": "KE",
       "departure_at": "2027-05-04T13:20:00-04:00",
       "return_at": "2027-05-11T12:05:00+07:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        882,
-        813,
         813,
         813,
         813,
@@ -4094,21 +4236,10 @@
         547,
         867,
         867,
+        867,
         867
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 882,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:00Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 813,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:57:57Z"
-        },
         {
           "date": "2026-11-03",
           "price": 813,
@@ -4282,32 +4413,36 @@
           "price": 867,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:56:46Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 867,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:06:52Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:06:52Z",
-      "trailing_avg": 738,
-      "median_baseline": 813,
-      "pct_below_avg": -0.1748,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:07Z",
+      "trailing_avg": 735,
+      "median_baseline": 806.0,
+      "pct_below_avg": -0.1796,
       "status": "priced_no_deal",
-      "basis_text": "-7% below 30-day median, 31 observations",
+      "basis_text": "-8% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Amalfi Coast, Italy",
       "route_key": "JFK:Amalfi Coast, Italy",
       "origin": "JFK",
       "group": "shoulder_season",
-      "price": 800,
-      "booking_link": "https://www.aviasales.com/search/JFK0501NAP12011?marker=314524",
-      "airline": "AZ",
-      "departure_at": "2027-01-05T21:05:00-05:00",
-      "return_at": "2027-01-12T11:20:00+01:00",
-      "history_points": 30,
+      "price": 802,
+      "booking_link": "https://www.aviasales.com/search/JFK3108NAP11091?marker=314524",
+      "airline": "TP",
+      "departure_at": "2027-08-31T22:05:00-04:00",
+      "return_at": "2027-09-11T07:55:00+02:00",
+      "history_points": 29,
       "price_history": [
-        434,
-        457,
         457,
         729,
         694,
@@ -4335,21 +4470,10 @@
         704,
         704,
         704,
-        704
+        704,
+        800
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 434,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:04Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 457,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:01Z"
-        },
         {
           "date": "2026-11-03",
           "price": 457,
@@ -4517,32 +4641,36 @@
           "price": 704,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:56:51Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 800,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:06:57Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:06:57Z",
-      "trailing_avg": 704.97,
-      "median_baseline": 694.0,
-      "pct_below_avg": -0.1348,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:11Z",
+      "trailing_avg": 726.14,
+      "median_baseline": 694,
+      "pct_below_avg": -0.1045,
       "status": "priced_no_deal",
-      "basis_text": "-15% below 30-day median, 30 observations",
+      "basis_text": "-16% below 30-day median, 29 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Thessaloniki, Greece",
       "route_key": "JFK:Thessaloniki, Greece",
       "origin": "JFK",
       "group": "shoulder_season",
-      "price": 839,
+      "price": 838,
       "booking_link": "https://www.aviasales.com/search/JFK1805SKG23061?marker=314524",
       "airline": "JU",
       "departure_at": "2027-05-18T14:00:00-04:00",
       "return_at": "2027-06-23T16:10:00+03:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        820,
-        820,
         820,
         820,
         820,
@@ -4571,21 +4699,10 @@
         853,
         853,
         853,
+        839,
         839
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 820,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:11Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 820,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:07Z"
-        },
         {
           "date": "2026-11-03",
           "price": 820,
@@ -4759,17 +4876,23 @@
           "price": 839,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:56:57Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 839,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:03Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:03Z",
-      "trailing_avg": 802.58,
-      "median_baseline": 798,
-      "pct_below_avg": -0.0454,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:17Z",
+      "trailing_avg": 802.63,
+      "median_baseline": 798.0,
+      "pct_below_avg": -0.0441,
       "status": "priced_no_deal",
-      "basis_text": "-5% below 30-day median, 31 observations",
+      "basis_text": "-5% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Larnaca, Cyprus",
@@ -4781,10 +4904,8 @@
       "airline": "VS",
       "departure_at": "2027-01-30T08:00:00-05:00",
       "return_at": "2027-02-01T22:55:00+02:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        774,
-        839,
         839,
         624,
         624,
@@ -4813,21 +4934,10 @@
         535,
         905,
         905,
-        905
+        905,
+        695
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 774,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:13Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 839,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:10Z"
-        },
         {
           "date": "2026-11-03",
           "price": 839,
@@ -5001,17 +5111,23 @@
           "price": 905,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:56:59Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 695,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:05Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:05Z",
-      "trailing_avg": 747.97,
-      "median_baseline": 785,
-      "pct_below_avg": 0.0708,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:20Z",
+      "trailing_avg": 742.3,
+      "median_baseline": 785.0,
+      "pct_below_avg": 0.0637,
       "status": "priced_no_deal",
-      "basis_text": "11% below 30-day median, 31 observations",
+      "basis_text": "11% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Lisbon, Portugal",
@@ -5023,10 +5139,8 @@
       "airline": "AT",
       "departure_at": "2027-03-11T20:00:00-05:00",
       "return_at": "2027-03-14T17:55:00Z",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        491,
-        475,
         475,
         475,
         473,
@@ -5055,21 +5169,10 @@
         498,
         498,
         499,
+        424,
         424
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 491,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:15Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 475,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:12Z"
-        },
         {
           "date": "2026-11-03",
           "price": 475,
@@ -5243,17 +5346,23 @@
           "price": 424,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:01Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 424,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:08Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:08Z",
-      "trailing_avg": 489.48,
-      "median_baseline": 498,
-      "pct_below_avg": 0.1338,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:22Z",
+      "trailing_avg": 487.73,
+      "median_baseline": 498.5,
+      "pct_below_avg": 0.1307,
       "status": "priced_no_deal",
-      "basis_text": "15% below 30-day median, 31 observations",
+      "basis_text": "15% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Madrid, Spain",
@@ -5265,10 +5374,8 @@
       "airline": "BA",
       "departure_at": "2027-02-10T18:10:00-05:00",
       "return_at": "2027-02-17T10:00:00+01:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        311,
-        311,
         311,
         311,
         311,
@@ -5297,21 +5404,10 @@
         452,
         452,
         437,
-        459
+        459,
+        454
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 311,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:17Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 311,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:14Z"
-        },
         {
           "date": "2026-11-03",
           "price": 311,
@@ -5485,217 +5581,23 @@
           "price": 459,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:03Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 454,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:10Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:10Z",
-      "trailing_avg": 381.1,
-      "median_baseline": 386,
-      "pct_below_avg": -0.1913,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:24Z",
+      "trailing_avg": 388.2,
+      "median_baseline": 386.0,
+      "pct_below_avg": -0.1695,
       "status": "priced_no_deal",
-      "basis_text": "-18% below 30-day median, 31 observations",
+      "basis_text": "-18% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
-    },
-    {
-      "display_name": "Dubrovnik, Croatia",
-      "route_key": "JFK:Dubrovnik, Croatia",
-      "origin": "JFK",
-      "group": "shoulder_season",
-      "price": 1141,
-      "booking_link": "https://www.aviasales.com/search/JFK0401DBV11011?marker=314524",
-      "airline": "LH",
-      "departure_at": "2027-01-04T17:30:00-05:00",
-      "return_at": "2027-01-11T15:05:00+01:00",
-      "history_points": 25,
-      "price_history": [
-        466,
-        466,
-        466,
-        466,
-        466,
-        466,
-        466,
-        794,
-        794,
-        794,
-        794,
-        794,
-        794,
-        794,
-        837,
-        837,
-        837,
-        837,
-        837,
-        1141,
-        1141,
-        1141,
-        1141,
-        1141,
-        1141
-      ],
-      "observations": [
-        {
-          "date": "2026-10-28",
-          "price": 466,
-          "found_at": "2026-10-28T09:35:50.454621+00:00",
-          "expires_at": "2026-10-28T10:36:26Z"
-        },
-        {
-          "date": "2026-10-29",
-          "price": 466,
-          "found_at": "2026-10-29T09:53:53.954866+00:00",
-          "expires_at": "2026-10-29T10:54:34Z"
-        },
-        {
-          "date": "2026-10-30",
-          "price": 466,
-          "found_at": "2026-10-30T09:56:48.132409+00:00",
-          "expires_at": "2026-10-30T10:57:24Z"
-        },
-        {
-          "date": "2026-10-31",
-          "price": 466,
-          "found_at": "2026-10-31T09:34:27.445493+00:00",
-          "expires_at": "2026-10-31T10:35:04Z"
-        },
-        {
-          "date": "2026-11-01",
-          "price": 466,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:19Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 466,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:16Z"
-        },
-        {
-          "date": "2026-11-03",
-          "price": 466,
-          "found_at": "2026-11-03T10:46:51.424260+00:00",
-          "expires_at": "2026-11-03T11:47:28Z"
-        },
-        {
-          "date": "2026-11-06",
-          "price": 794,
-          "found_at": "2026-11-06T10:48:33.090268+00:00",
-          "expires_at": "2026-11-06T11:49:09Z"
-        },
-        {
-          "date": "2026-11-07",
-          "price": 794,
-          "found_at": "2026-11-07T10:01:27.354101+00:00",
-          "expires_at": "2026-11-07T11:02:03Z"
-        },
-        {
-          "date": "2026-11-08",
-          "price": 794,
-          "found_at": "2026-11-08T10:14:52.754630+00:00",
-          "expires_at": "2026-11-08T11:15:29Z"
-        },
-        {
-          "date": "2026-11-09",
-          "price": 794,
-          "found_at": "2026-11-09T11:25:37.958372+00:00",
-          "expires_at": "2026-11-09T12:26:15Z"
-        },
-        {
-          "date": "2026-11-10",
-          "price": 794,
-          "found_at": "2026-11-10T11:06:01.042534+00:00",
-          "expires_at": "2026-11-10T12:06:37Z"
-        },
-        {
-          "date": "2026-11-11",
-          "price": 794,
-          "found_at": "2026-11-11T10:51:24.494086+00:00",
-          "expires_at": "2026-11-11T11:52:00Z"
-        },
-        {
-          "date": "2026-11-12",
-          "price": 794,
-          "found_at": "2026-11-12T10:59:40.187227+00:00",
-          "expires_at": "2026-11-12T12:00:39Z"
-        },
-        {
-          "date": "2026-11-13",
-          "price": 837,
-          "found_at": "2026-11-13T10:54:10.298567+00:00",
-          "expires_at": "2026-11-13T11:54:47Z"
-        },
-        {
-          "date": "2026-11-14",
-          "price": 837,
-          "found_at": "2026-11-14T10:18:58.612815+00:00",
-          "expires_at": "2026-11-14T11:19:36Z"
-        },
-        {
-          "date": "2026-11-15",
-          "price": 837,
-          "found_at": "2026-11-15T10:47:33.044880+00:00",
-          "expires_at": "2026-11-15T11:48:09Z"
-        },
-        {
-          "date": "2026-11-16",
-          "price": 837,
-          "found_at": "2026-11-16T11:08:39.788978+00:00",
-          "expires_at": "2026-11-16T12:09:16Z"
-        },
-        {
-          "date": "2026-11-17",
-          "price": 837,
-          "found_at": "2026-11-17T11:46:41.004966+00:00",
-          "expires_at": "2026-11-17T12:47:18Z"
-        },
-        {
-          "date": "2026-11-20",
-          "price": 1141,
-          "found_at": "2026-11-20T11:29:57.745016+00:00",
-          "expires_at": "2026-11-20T12:30:38Z"
-        },
-        {
-          "date": "2026-11-21",
-          "price": 1141,
-          "found_at": "2026-11-21T10:56:36.314002+00:00",
-          "expires_at": "2026-11-21T11:57:11Z"
-        },
-        {
-          "date": "2026-11-22",
-          "price": 1141,
-          "found_at": "2026-11-22T11:15:21.899648+00:00",
-          "expires_at": "2026-11-22T12:15:59Z"
-        },
-        {
-          "date": "2026-11-23",
-          "price": 1141,
-          "found_at": "2026-11-23T12:27:00.495044+00:00",
-          "expires_at": "2026-11-23T13:27:36Z"
-        },
-        {
-          "date": "2026-11-24",
-          "price": 1141,
-          "found_at": "2026-11-24T13:37:20.927831+00:00",
-          "expires_at": "2026-11-24T14:37:57Z"
-        },
-        {
-          "date": "2026-11-25",
-          "price": 1141,
-          "found_at": "2026-11-25T12:46:26.245809+00:00",
-          "expires_at": "2026-11-25T13:47:03Z"
-        }
-      ],
-      "found_at": "2026-11-26T12:24:04.518141+00:00",
-      "expires_at": "2026-11-26T13:24:41Z",
-      "trailing_avg": 794.04,
-      "median_baseline": 794,
-      "pct_below_avg": -0.437,
-      "status": "priced_no_deal",
-      "basis_text": "-44% below 30-day median, 25 observations",
-      "is_stale_fallback": true,
-      "last_fresh_date": "2026-11-26"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Tulum, Mexico",
@@ -5707,10 +5609,8 @@
       "airline": "AM",
       "departure_at": "2027-02-06T14:45:00-05:00",
       "return_at": "2027-02-13T11:15:00-05:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        370,
-        370,
         370,
         206,
         267,
@@ -5739,21 +5639,10 @@
         306,
         306,
         292,
-        307
+        307,
+        295
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 370,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:21Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 370,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:18Z"
-        },
         {
           "date": "2026-11-03",
           "price": 370,
@@ -5927,259 +5816,23 @@
           "price": 307,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:08Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 295,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:14Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:14Z",
-      "trailing_avg": 307,
-      "median_baseline": 306,
-      "pct_below_avg": 0.0391,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:28Z",
+      "trailing_avg": 302.4,
+      "median_baseline": 303.0,
+      "pct_below_avg": 0.0245,
       "status": "priced_no_deal",
-      "basis_text": "4% below 30-day median, 31 observations",
+      "basis_text": "3% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
-    },
-    {
-      "display_name": "San Jose, Costa Rica",
-      "route_key": "JFK:San Jose, Costa Rica",
-      "origin": "JFK",
-      "group": "low_cost_carrier",
-      "price": 249,
-      "booking_link": "https://www.aviasales.com/search/JFK1204SJO19041?marker=314524",
-      "airline": "CM",
-      "departure_at": "2027-04-12T23:56:00-04:00",
-      "return_at": "2027-04-19T19:15:00-06:00",
-      "history_points": 31,
-      "price_history": [
-        234,
-        234,
-        234,
-        234,
-        335,
-        335,
-        335,
-        335,
-        335,
-        427,
-        423,
-        423,
-        423,
-        423,
-        423,
-        403,
-        403,
-        403,
-        403,
-        403,
-        403,
-        403,
-        441,
-        441,
-        343,
-        335,
-        330,
-        330,
-        330,
-        330,
-        330
-      ],
-      "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 234,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:26Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 234,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:22Z"
-        },
-        {
-          "date": "2026-11-03",
-          "price": 234,
-          "found_at": "2026-11-03T10:46:51.424260+00:00",
-          "expires_at": "2026-11-03T11:47:35Z"
-        },
-        {
-          "date": "2026-11-04",
-          "price": 234,
-          "found_at": "2026-11-04T10:50:29.979727+00:00",
-          "expires_at": "2026-11-04T11:51:14Z"
-        },
-        {
-          "date": "2026-11-05",
-          "price": 335,
-          "found_at": "2026-11-05T10:48:33.134061+00:00",
-          "expires_at": "2026-11-05T11:49:17Z"
-        },
-        {
-          "date": "2026-11-06",
-          "price": 335,
-          "found_at": "2026-11-06T10:48:33.090268+00:00",
-          "expires_at": "2026-11-06T11:49:16Z"
-        },
-        {
-          "date": "2026-11-07",
-          "price": 335,
-          "found_at": "2026-11-07T10:01:27.354101+00:00",
-          "expires_at": "2026-11-07T11:02:10Z"
-        },
-        {
-          "date": "2026-11-08",
-          "price": 335,
-          "found_at": "2026-11-08T10:14:52.754630+00:00",
-          "expires_at": "2026-11-08T11:15:36Z"
-        },
-        {
-          "date": "2026-11-09",
-          "price": 335,
-          "found_at": "2026-11-09T11:25:37.958372+00:00",
-          "expires_at": "2026-11-09T12:26:22Z"
-        },
-        {
-          "date": "2026-11-10",
-          "price": 427,
-          "found_at": "2026-11-10T11:06:01.042534+00:00",
-          "expires_at": "2026-11-10T12:06:43Z"
-        },
-        {
-          "date": "2026-11-11",
-          "price": 423,
-          "found_at": "2026-11-11T10:51:24.494086+00:00",
-          "expires_at": "2026-11-11T11:52:07Z"
-        },
-        {
-          "date": "2026-11-12",
-          "price": 423,
-          "found_at": "2026-11-12T10:59:40.187227+00:00",
-          "expires_at": "2026-11-12T12:00:48Z"
-        },
-        {
-          "date": "2026-11-13",
-          "price": 423,
-          "found_at": "2026-11-13T10:54:10.298567+00:00",
-          "expires_at": "2026-11-13T11:54:54Z"
-        },
-        {
-          "date": "2026-11-14",
-          "price": 423,
-          "found_at": "2026-11-14T10:18:58.612815+00:00",
-          "expires_at": "2026-11-14T11:19:43Z"
-        },
-        {
-          "date": "2026-11-15",
-          "price": 423,
-          "found_at": "2026-11-15T10:47:33.044880+00:00",
-          "expires_at": "2026-11-15T11:48:15Z"
-        },
-        {
-          "date": "2026-11-16",
-          "price": 403,
-          "found_at": "2026-11-16T11:08:39.788978+00:00",
-          "expires_at": "2026-11-16T12:09:22Z"
-        },
-        {
-          "date": "2026-11-17",
-          "price": 403,
-          "found_at": "2026-11-17T11:46:41.004966+00:00",
-          "expires_at": "2026-11-17T12:47:25Z"
-        },
-        {
-          "date": "2026-11-18",
-          "price": 403,
-          "found_at": "2026-11-18T11:35:02.034486+00:00",
-          "expires_at": "2026-11-18T12:35:45Z"
-        },
-        {
-          "date": "2026-11-19",
-          "price": 403,
-          "found_at": "2026-11-19T11:33:14.730444+00:00",
-          "expires_at": "2026-11-19T12:33:57Z"
-        },
-        {
-          "date": "2026-11-20",
-          "price": 403,
-          "found_at": "2026-11-20T11:29:57.745016+00:00",
-          "expires_at": "2026-11-20T12:30:45Z"
-        },
-        {
-          "date": "2026-11-21",
-          "price": 403,
-          "found_at": "2026-11-21T10:56:36.314002+00:00",
-          "expires_at": "2026-11-21T11:57:17Z"
-        },
-        {
-          "date": "2026-11-22",
-          "price": 403,
-          "found_at": "2026-11-22T11:15:21.899648+00:00",
-          "expires_at": "2026-11-22T12:16:05Z"
-        },
-        {
-          "date": "2026-11-23",
-          "price": 441,
-          "found_at": "2026-11-23T12:27:00.495044+00:00",
-          "expires_at": "2026-11-23T13:27:43Z"
-        },
-        {
-          "date": "2026-11-24",
-          "price": 441,
-          "found_at": "2026-11-24T13:37:20.927831+00:00",
-          "expires_at": "2026-11-24T14:38:04Z"
-        },
-        {
-          "date": "2026-11-25",
-          "price": 343,
-          "found_at": "2026-11-25T12:46:26.245809+00:00",
-          "expires_at": "2026-11-25T13:47:10Z"
-        },
-        {
-          "date": "2026-11-26",
-          "price": 335,
-          "found_at": "2026-11-26T12:24:04.518141+00:00",
-          "expires_at": "2026-11-26T13:24:47Z"
-        },
-        {
-          "date": "2026-11-27",
-          "price": 330,
-          "found_at": "2026-11-27T12:10:15.667817+00:00",
-          "expires_at": "2026-11-27T13:11:01Z"
-        },
-        {
-          "date": "2026-11-28",
-          "price": 330,
-          "found_at": "2026-11-28T11:39:56.339972+00:00",
-          "expires_at": "2026-11-28T12:40:40Z"
-        },
-        {
-          "date": "2026-11-29",
-          "price": 330,
-          "found_at": "2026-11-29T11:51:19.743580+00:00",
-          "expires_at": "2026-11-29T12:52:03Z"
-        },
-        {
-          "date": "2026-11-30",
-          "price": 330,
-          "found_at": "2026-11-30T13:29:34.445558+00:00",
-          "expires_at": "2026-11-30T14:30:25Z"
-        },
-        {
-          "date": "2026-12-01",
-          "price": 330,
-          "found_at": "2026-12-01T20:56:29.211823+00:00",
-          "expires_at": "2026-12-01T21:57:12Z"
-        }
-      ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:18Z",
-      "trailing_avg": 360.77,
-      "median_baseline": 343,
-      "pct_below_avg": 0.3098,
-      "status": "priced_no_deal",
-      "basis_text": "27% below 30-day median, 31 observations",
-      "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Da Nang, Vietnam",
@@ -6191,10 +5844,8 @@
       "airline": "AA",
       "departure_at": "2027-05-17T17:30:00-04:00",
       "return_at": "2027-06-30T14:25:00+07:00",
-      "history_points": 25,
+      "history_points": 24,
       "price_history": [
-        876,
-        876,
         1031,
         1031,
         1031,
@@ -6217,21 +5868,10 @@
         752,
         752,
         752,
+        752,
         752
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 876,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:28Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 876,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:24Z"
-        },
         {
           "date": "2026-11-03",
           "price": 1031,
@@ -6369,17 +6009,237 @@
           "price": 752,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:14Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 752,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:21Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:21Z",
-      "trailing_avg": 884.68,
-      "median_baseline": 876,
-      "pct_below_avg": 0.15,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:34Z",
+      "trailing_avg": 879.88,
+      "median_baseline": 845.0,
+      "pct_below_avg": 0.1453,
       "status": "priced_no_deal",
-      "basis_text": "14% below 30-day median, 25 observations",
+      "basis_text": "11% below 30-day median, 24 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
+    },
+    {
+      "display_name": "Cebu, Philippines",
+      "route_key": "JFK:Cebu, Philippines",
+      "origin": "JFK",
+      "group": "low_cost_carrier",
+      "price": 1744,
+      "booking_link": "https://www.aviasales.com/search/JFK2312CEB17011?marker=314524",
+      "airline": "AA",
+      "departure_at": "2026-12-23T09:59:00-05:00",
+      "return_at": "2027-01-17T20:05:00+08:00",
+      "history_points": 27,
+      "price_history": [
+        1049,
+        1050,
+        1009,
+        1009,
+        1009,
+        1009,
+        1009,
+        1001,
+        993,
+        1038,
+        1038,
+        1038,
+        1038,
+        1038,
+        1039,
+        1039,
+        1039,
+        1039,
+        969,
+        969,
+        652,
+        652,
+        652,
+        652,
+        652,
+        652,
+        652
+      ],
+      "observations": [
+        {
+          "date": "2026-10-26",
+          "price": 1049,
+          "found_at": "2026-10-26T08:50:09.751449+00:00",
+          "expires_at": "2026-10-26T09:50:56Z"
+        },
+        {
+          "date": "2026-10-27",
+          "price": 1050,
+          "found_at": "2026-10-27T08:56:00.404934+00:00",
+          "expires_at": "2026-10-27T09:56:49Z"
+        },
+        {
+          "date": "2026-10-28",
+          "price": 1009,
+          "found_at": "2026-10-28T09:35:50.454621+00:00",
+          "expires_at": "2026-10-28T10:36:36Z"
+        },
+        {
+          "date": "2026-10-29",
+          "price": 1009,
+          "found_at": "2026-10-29T09:53:53.954866+00:00",
+          "expires_at": "2026-10-29T10:54:45Z"
+        },
+        {
+          "date": "2026-10-30",
+          "price": 1009,
+          "found_at": "2026-10-30T09:56:48.132409+00:00",
+          "expires_at": "2026-10-30T10:57:35Z"
+        },
+        {
+          "date": "2026-10-31",
+          "price": 1009,
+          "found_at": "2026-10-31T09:34:27.445493+00:00",
+          "expires_at": "2026-10-31T10:35:15Z"
+        },
+        {
+          "date": "2026-11-01",
+          "price": 1009,
+          "found_at": "2026-11-01T10:23:42.811288+00:00",
+          "expires_at": "2026-11-01T11:24:30Z"
+        },
+        {
+          "date": "2026-11-02",
+          "price": 1001,
+          "found_at": "2026-11-02T10:57:40.268738+00:00",
+          "expires_at": "2026-11-02T11:58:26Z"
+        },
+        {
+          "date": "2026-11-03",
+          "price": 993,
+          "found_at": "2026-11-03T10:46:51.424260+00:00",
+          "expires_at": "2026-11-03T11:47:39Z"
+        },
+        {
+          "date": "2026-11-04",
+          "price": 1038,
+          "found_at": "2026-11-04T10:50:29.979727+00:00",
+          "expires_at": "2026-11-04T11:51:18Z"
+        },
+        {
+          "date": "2026-11-05",
+          "price": 1038,
+          "found_at": "2026-11-05T10:48:33.134061+00:00",
+          "expires_at": "2026-11-05T11:49:22Z"
+        },
+        {
+          "date": "2026-11-06",
+          "price": 1038,
+          "found_at": "2026-11-06T10:48:33.090268+00:00",
+          "expires_at": "2026-11-06T11:49:20Z"
+        },
+        {
+          "date": "2026-11-07",
+          "price": 1038,
+          "found_at": "2026-11-07T10:01:27.354101+00:00",
+          "expires_at": "2026-11-07T11:02:14Z"
+        },
+        {
+          "date": "2026-11-08",
+          "price": 1038,
+          "found_at": "2026-11-08T10:14:52.754630+00:00",
+          "expires_at": "2026-11-08T11:15:40Z"
+        },
+        {
+          "date": "2026-11-09",
+          "price": 1039,
+          "found_at": "2026-11-09T11:25:37.958372+00:00",
+          "expires_at": "2026-11-09T12:26:26Z"
+        },
+        {
+          "date": "2026-11-10",
+          "price": 1039,
+          "found_at": "2026-11-10T11:06:01.042534+00:00",
+          "expires_at": "2026-11-10T12:06:47Z"
+        },
+        {
+          "date": "2026-11-11",
+          "price": 1039,
+          "found_at": "2026-11-11T10:51:24.494086+00:00",
+          "expires_at": "2026-11-11T11:52:11Z"
+        },
+        {
+          "date": "2026-11-12",
+          "price": 1039,
+          "found_at": "2026-11-12T10:59:40.187227+00:00",
+          "expires_at": "2026-11-12T12:00:53Z"
+        },
+        {
+          "date": "2026-11-13",
+          "price": 969,
+          "found_at": "2026-11-13T10:54:10.298567+00:00",
+          "expires_at": "2026-11-13T11:54:58Z"
+        },
+        {
+          "date": "2026-11-14",
+          "price": 969,
+          "found_at": "2026-11-14T10:18:58.612815+00:00",
+          "expires_at": "2026-11-14T11:19:47Z"
+        },
+        {
+          "date": "2026-11-19",
+          "price": 652,
+          "found_at": "2026-11-19T11:33:14.730444+00:00",
+          "expires_at": "2026-11-19T12:34:01Z"
+        },
+        {
+          "date": "2026-11-20",
+          "price": 652,
+          "found_at": "2026-11-20T11:29:57.745016+00:00",
+          "expires_at": "2026-11-20T12:30:49Z"
+        },
+        {
+          "date": "2026-11-21",
+          "price": 652,
+          "found_at": "2026-11-21T10:56:36.314002+00:00",
+          "expires_at": "2026-11-21T11:57:22Z"
+        },
+        {
+          "date": "2026-11-22",
+          "price": 652,
+          "found_at": "2026-11-22T11:15:21.899648+00:00",
+          "expires_at": "2026-11-22T12:16:09Z"
+        },
+        {
+          "date": "2026-11-23",
+          "price": 652,
+          "found_at": "2026-11-23T12:27:00.495044+00:00",
+          "expires_at": "2026-11-23T13:27:47Z"
+        },
+        {
+          "date": "2026-11-24",
+          "price": 652,
+          "found_at": "2026-11-24T13:37:20.927831+00:00",
+          "expires_at": "2026-11-24T14:38:08Z"
+        },
+        {
+          "date": "2026-11-25",
+          "price": 652,
+          "found_at": "2026-11-25T12:46:26.245809+00:00",
+          "expires_at": "2026-11-25T13:47:15Z"
+        }
+      ],
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:36Z",
+      "trailing_avg": 925.41,
+      "median_baseline": 1009,
+      "pct_below_avg": -0.8846,
+      "status": "priced_no_deal",
+      "basis_text": "-73% below 30-day median, 27 observations",
+      "is_stale_fallback": false,
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Sofia / Borovets, Bulgaria",
@@ -6391,10 +6251,8 @@
       "airline": "LH",
       "departure_at": "2026-12-30T17:30:00-05:00",
       "return_at": "2027-01-10T06:00:00+02:00",
-      "history_points": 27,
+      "history_points": 26,
       "price_history": [
-        811,
-        811,
         811,
         753,
         753,
@@ -6419,21 +6277,10 @@
         725,
         725,
         725,
-        725
+        725,
+        714
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 811,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:36Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 811,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:33Z"
-        },
         {
           "date": "2026-11-03",
           "price": 811,
@@ -6583,32 +6430,36 @@
           "price": 725,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:23Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 714,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:29Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:29Z",
-      "trailing_avg": 838.37,
-      "median_baseline": 750,
-      "pct_below_avg": 0.1483,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:43Z",
+      "trailing_avg": 835.69,
+      "median_baseline": 750.0,
+      "pct_below_avg": 0.1456,
       "status": "priced_no_deal",
-      "basis_text": "5% below 30-day median, 27 observations",
+      "basis_text": "5% below 30-day median, 26 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Bogota, Colombia",
       "route_key": "JFK:Bogota, Colombia",
       "origin": "JFK",
       "group": "low_cost_carrier",
-      "price": 549,
-      "booking_link": "https://www.aviasales.com/search/JFK0302BOG17021?marker=314524",
-      "airline": "AV",
-      "departure_at": "2027-02-03T03:25:00-05:00",
-      "return_at": "2027-02-17T18:35:00-05:00",
-      "history_points": 30,
+      "price": 648,
+      "booking_link": "https://www.aviasales.com/search/JFK1502BOG22021?marker=314524",
+      "airline": "LA",
+      "departure_at": "2027-02-15T08:30:00-05:00",
+      "return_at": "2027-02-22T09:00:00-05:00",
+      "history_points": 29,
       "price_history": [
-        494,
-        494,
         509,
         509,
         394,
@@ -6636,21 +6487,10 @@
         525,
         525,
         525,
+        549,
         549
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 494,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:39Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 494,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:35Z"
-        },
         {
           "date": "2026-11-03",
           "price": 509,
@@ -6818,17 +6658,23 @@
           "price": 549,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:25Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 549,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:31Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:31Z",
-      "trailing_avg": 501.57,
-      "median_baseline": 525.0,
-      "pct_below_avg": -0.0946,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:45Z",
+      "trailing_avg": 503.72,
+      "median_baseline": 525,
+      "pct_below_avg": -0.2864,
       "status": "priced_no_deal",
-      "basis_text": "-5% below 30-day median, 30 observations",
+      "basis_text": "-23% below 30-day median, 29 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     },
     {
       "display_name": "Guatemala City, Guatemala",
@@ -6840,10 +6686,8 @@
       "airline": "CM",
       "departure_at": "2027-04-10T15:44:00-04:00",
       "return_at": "2027-05-01T16:21:00-06:00",
-      "history_points": 31,
+      "history_points": 30,
       "price_history": [
-        291,
-        294,
         294,
         281,
         281,
@@ -6872,21 +6716,10 @@
         278,
         559,
         403,
+        317,
         317
       ],
       "observations": [
-        {
-          "date": "2026-11-01",
-          "price": 291,
-          "found_at": "2026-11-01T10:23:42.811288+00:00",
-          "expires_at": "2026-11-01T11:24:45Z"
-        },
-        {
-          "date": "2026-11-02",
-          "price": 294,
-          "found_at": "2026-11-02T10:57:40.268738+00:00",
-          "expires_at": "2026-11-02T11:58:41Z"
-        },
         {
           "date": "2026-11-03",
           "price": 294,
@@ -7060,17 +6893,23 @@
           "price": 317,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:57:31Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 317,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:07:38Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:07:38Z",
-      "trailing_avg": 380.13,
-      "median_baseline": 410,
-      "pct_below_avg": 0.1661,
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:51Z",
+      "trailing_avg": 383.87,
+      "median_baseline": 410.0,
+      "pct_below_avg": 0.1742,
       "status": "priced_no_deal",
-      "basis_text": "23% below 30-day median, 31 observations",
+      "basis_text": "23% below 30-day median, 30 observations",
       "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-03"
+      "last_fresh_date": "2026-12-04"
     }
   ],
   "insufficient_history": [
@@ -7084,7 +6923,7 @@
       "airline": "SK",
       "departure_at": "2027-03-03T17:35:00-05:00",
       "return_at": "2027-03-09T12:00:00Z",
-      "history_points": 8,
+      "history_points": 9,
       "price_history": [
         878,
         878,
@@ -7093,6 +6932,7 @@
         878,
         878,
         878,
+        508,
         508
       ],
       "observations": [
@@ -7143,10 +6983,16 @@
           "price": 508,
           "found_at": "2026-12-01T20:56:29.211823+00:00",
           "expires_at": "2026-12-01T21:56:53Z"
+        },
+        {
+          "date": "2026-12-03",
+          "price": 508,
+          "found_at": "2026-12-03T02:06:35.166174+00:00",
+          "expires_at": "2026-12-03T03:06:59Z"
         }
       ],
-      "found_at": "2026-12-03T02:06:35.166174+00:00",
-      "expires_at": "2026-12-03T03:06:59Z",
+      "found_at": "2026-12-04T04:10:50.004320+00:00",
+      "expires_at": "2026-12-04T05:11:13Z",
       "status": "insufficient_history",
       "pct_below_avg": null,
       "basis_text": "",
@@ -7182,21 +7028,21 @@
       "is_stale_fallback": false
     },
     {
+      "display_name": "Dubrovnik, Croatia",
+      "route_key": "JFK:Dubrovnik, Croatia",
+      "origin": "JFK",
+      "group": "shoulder_season",
+      "status": "no_data",
+      "history_points": 26,
+      "is_stale_fallback": false
+    },
+    {
       "display_name": "Mallorca, Spain",
       "route_key": "JFK:Mallorca, Spain",
       "origin": "JFK",
       "group": "shoulder_season",
       "status": "no_data",
       "history_points": 31,
-      "is_stale_fallback": false
-    },
-    {
-      "display_name": "Cebu, Philippines",
-      "route_key": "JFK:Cebu, Philippines",
-      "origin": "JFK",
-      "group": "low_cost_carrier",
-      "status": "no_data",
-      "history_points": 27,
       "is_stale_fallback": false
     },
     {
