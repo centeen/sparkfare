@@ -1,7 +1,7 @@
 # Addendum T: Planner v11 (rev 24d) build plan
 
 **Status:** PROPOSED. Nothing in this file is approved until the owner answers the decisions in section 3 and records them in `state_DECISION_LOG.md`. The letter "T" is proposed; the Hub may renumber.
-**For:** Claude Code, or Antigravity IDE (Orchestrator: Gemini 4 Carbon plans, Gemini 4 Hydrogen implements). Neither ever merges, deploys or applies a migration to production. The owner does.
+**For:** Claude Code, or Antigravity IDE (Orchestrator: Gemini 4 Carbon plans, Gemini 4 Hydrogen implements). Autonomous mode (owner decision, 2026-12-06): the agent merges its own PRs once every required check is green (section 4a). It never deploys by hand; merges to `main` deploy through Cloudflare's build.
 **From:** a Claude planning session, Sun Dec 6, 2026, at the owner's request.
 **Inputs:** prototype "Sparkfare prototype v11 rev 24" (banner: rev 24d), https://claude.ai/artifact/3X745kceqw2DT3nFivFp2k, saved in the repo as `docs/prototypes/sparkfare_prototype_v11_rev24d.html` (see `docs/prototypes/README.md`); gap analysis "Sparkfare v11 rev 24d: gap analysis and build plan", https://claude.ai/artifact/PtP7JveWac3o9mvoC8xHbk; "Sparkfare · AI opportunity deep dive (rev 23i)", https://claude.ai/artifact/2wccukKsh5v25dqZPaTX5x. Repo read at `main` commit `d5eb347` (2026-12-06 01:37 UTC).
 **Lane:** merge train (D-035). Not green-lane: every package touches copy, data, email, privacy or the homepage.
@@ -16,7 +16,7 @@
 2. Everything is built **dark** behind one new flag, `ENABLE_PLANNER_V11` (default `"false"`; only the exact string `"true"` turns it on). The live deal board must be unchanged until Gate E.
 3. The prototype's **sample data must never ship**: `faresFor()` invents fares from a hash, `POL` is 9 sample cities, `INFO` is about 20 typed-in places, `CODES` and `FOREIGN`/`DOMS` are hard-coded lists. Each is replaced by a sourced or pipeline-backed equivalent (section 8).
 4. v1 uses **no language model**. The trip reader, booking reader, one-question rule and ask writer are rules and templates that run in the browser (D-096; the Nov 26 trip-box conditions). Copy must not say "AI" (section 9). A model reader (AI-01) is Wave 2.
-5. Stop at every gate (section 7). Each gate is the owner's.
+5. Stop at every gate (section 7). Each gate is the owner's decision: the agent opens an `owner-decision` issue and waits (section 4a). Merging, testing and paperwork are the agent's.
 
 ---
 
@@ -80,7 +80,18 @@ Log the answers as D-numbers. T0 starts only after Q2, Q3 and Q4 are answered (t
 
 Unchanged from Addendum M section 2 and Addendum S section 2, plus the T-specific rules below.
 
-**Unchanged (summary):** one PR per package; owner approval bound to the head commit; copy PRs wait for the Hub's Guard read; new behavior behind a flag, default off, flipped by a separate one-line PR the owner approves; `npm test` and `npm run check:copy` pass; the brand checks pass; disclosure beside every fare and partner link; no traveler dates, names or emails in URLs, logs, UTM tags, sub-IDs or images; never click fare or partner links on production; never send real emails while testing; the owner creates every secret; update `docs/handoff/BUILD_STATE.md` at the end of every session.
+**Unchanged (summary), except where 4a overrides:** one PR per package; copy PRs wait for the Hub's Guard read; new behavior behind a flag, default off, flipped by a separate one-line PR after the owner records the gate; `npm test` and `npm run check:copy` pass; the brand checks pass; disclosure beside every fare and partner link; no traveler dates, names or emails in URLs, logs, UTM tags, sub-IDs or images; never click fare or partner links on production; never send real emails while testing; the owner creates every secret; update `docs/handoff/BUILD_STATE.md` at the end of every session.
+
+### 4a. Autonomous mode (owner decision, 2026-12-06)
+
+The owner does not merge. The agent does, under these rules:
+
+1. **Merge only on green.** After opening a PR, run `gh pr checks <n> --watch`. Merge with `gh pr merge <n> --squash --delete-branch` only when every check has passed. Never merge with a failing, pending or skipped required check, never use `--admin`, never push to `main` directly.
+2. **After a merge, confirm the deploy.** Wait for the Cloudflare build on `main` to finish, then fetch the planner route on production and confirm it still answers 404 while `ENABLE_PLANNER_V11` is off. If anything that was dark is now visible, revert the merge commit at once with a new PR and merge that on green.
+3. **What still needs the owner's word (not their hands):** answers to Q1 to Q7; passing each gate in section 7; any PR that sets a flag to `"true"`; applying a migration to production; a Guard read before copy goes live. For each, open a GitHub issue labelled `owner-decision` (create the label if missing) with the question, the options, your recommendation and links, add a "WAITING ON OWNER" line to `BUILD_STATE.md`, and work on the next package that does not depend on it. Never treat silence as a yes.
+4. **Recording a decision.** When the owner answers in the issue, quote the answer in `state_DECISION_LOG.md` with the issue link, close the issue, then continue.
+5. **Production migrations.** Once the owner records Gate C, apply `0048` with `npm run migrate` if `wrangler whoami` shows a logged-in account; otherwise open an `owner-decision` issue asking the owner to run it.
+6. **Stop conditions.** Stop and open an issue if: two merges in a row need a revert; a test you did not touch starts failing on `main`; the hourly data workflow fails after one of your merges; or you are unsure whether a change is visible to visitors.
 
 **New for T:**
 - Branches `t/t1-3-step-library` and so on; commit messages start with the package ID (`T1.3: ...`).
@@ -249,7 +260,7 @@ ALTER TABLE home_cards ADD COLUMN trip_plan_id TEXT;
 
 Before writing the migration, read production with `wrangler d1 execute sparkfare-db --remote --command "PRAGMA table_info(home_cards)"` (the owner runs it) and drop any `ALTER` for a column that already exists; D1 migrations fail on a duplicate column. Editing a helper page reuses G9's existing `manage_hash` token (today it only removes); no new token column is needed.
 
-`away_plans` (G7) stays as is for now; `destination_country` is `NOT NULL` there, which domestic trips cannot meet. T2.4 decides whether reminders read `trip_plans` directly (recommended) and `away_plans` is retired after the flip. The owner applies the migration (`npm run migrate`) after Gate C; code must work, flag off, before it is applied.
+`away_plans` (G7) stays as is for now; `destination_country` is `NOT NULL` there, which domestic trips cannot meet. T2.4 decides whether reminders read `trip_plans` directly (recommended) and `away_plans` is retired after the flip. The migration is applied to production after Gate C (section 4a item 5); code must work, flag off, before it is applied.
 
 ### 5.7 Privacy
 
@@ -500,10 +511,10 @@ Optional. Claude Code can do the whole build; this section applies when Antigrav
 | `wrangler deploy` | Deploys the live Worker |
 | `wrangler d1 * --remote` | Production data |
 | `wrangler secret *` | Production secrets |
-| `git push origin main`, `gh pr merge *` | Reaches production |
+| `git push origin main`, `git push --force`, `gh pr merge --admin` | Skips the PR checks |
 | `npm install <pkg>@*`, `npm update` | Breaks the build (section 4) |
 
-**Workspace rule:** paste sections 0, 4 and 5.3 of this file as an Antigravity workspace rule. Hydrogen runs one package per session, ends with a PR and a `BUILD_STATE.md` entry.
+**Workspace rule:** paste sections 0, 4 and 5.3 of this file as an Antigravity workspace rule. Hydrogen runs one package per session and ends with a PR merged on green (section 4a) and a `BUILD_STATE.md` entry. The rule file lives in the repo at `.agents/rules/sparkfare-planner-v11.md`.
 
 **Split:** Carbon: T0.2 plan, T1.3, T1.4, T2.1, T2.3 (state, library, storage, tokens). Hydrogen: ports, screens, tests, T4.3 test rewrites. Owner: research checks, Guard reads, gates, merges, migrations, flips.
 
