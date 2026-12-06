@@ -3,7 +3,7 @@
 **Status:** PROPOSED. Nothing in this file is approved until the owner answers the decisions in section 3 and records them in `state_DECISION_LOG.md`. The letter "T" is proposed; the Hub may renumber.
 **For:** Claude Code, or Antigravity IDE (Orchestrator: Gemini 4 Carbon plans, Gemini 4 Hydrogen implements). Neither ever merges, deploys or applies a migration to production. The owner does.
 **From:** a Claude planning session, Sun Dec 6, 2026, at the owner's request.
-**Inputs:** prototype "Sparkfare prototype v11 rev 24" (banner: rev 24d), https://claude.ai/artifact/3X745kceqw2DT3nFivFp2k; gap analysis "Sparkfare v11 rev 24d: gap analysis and build plan", https://claude.ai/artifact/PtP7JveWac3o9mvoC8xHbk; "Sparkfare · AI opportunity deep dive (rev 23i)", https://claude.ai/artifact/2wccukKsh5v25dqZPaTX5x. Repo read at `main` commit `d5eb347` (2026-12-06 01:37 UTC).
+**Inputs:** prototype "Sparkfare prototype v11 rev 24" (banner: rev 24d), https://claude.ai/artifact/3X745kceqw2DT3nFivFp2k, saved in the repo as `docs/prototypes/sparkfare_prototype_v11_rev24d.html` (see `docs/prototypes/README.md`); gap analysis "Sparkfare v11 rev 24d: gap analysis and build plan", https://claude.ai/artifact/PtP7JveWac3o9mvoC8xHbk; "Sparkfare · AI opportunity deep dive (rev 23i)", https://claude.ai/artifact/2wccukKsh5v25dqZPaTX5x. Repo read at `main` commit `d5eb347` (2026-12-06 01:37 UTC).
 **Lane:** merge train (D-035). Not green-lane: every package touches copy, data, email, privacy or the homepage.
 
 **Where this file goes:** commit unchanged as `claude/handoff_CLAUDE_CODE_ADDENDUM_T_PLANNER_V11_2026-12-06.md` and `docs/handoff/ADDENDUM_T.md` in the T0 docs PR.
