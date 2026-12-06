@@ -182,7 +182,9 @@
     "ENABLE_CURATED_SERVING": "false",
     "ENABLE_ROW_ALERT_CARD": "true",
     // D-081: the homepage "Create alert" buttons go to Clerk sign-up instead of posting an email. Default off; only the exact string "true" turns it on.
-    "ENABLE_ALERT_VIA_SIGNUP": "true"
+    "ENABLE_ALERT_VIA_SIGNUP": "true",
+    // Addendum T (ROADMAP steps 197-223, D-069): planner v11 (rev 24d). Off: /start and every planner route 404 and the site is unchanged. Only the exact string "true" turns it on.
+    "ENABLE_PLANNER_V11": "false"
   },
   "d1_databases": [
     {
