@@ -125,7 +125,10 @@ test('homepage signup form payload includes source: "home"', () => {
 
 test('confirm zero exit-intent, pop-up, or scroll-triggered modals anywhere on site', () => {
   const root = new URL('../', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
-  const ignoreDirs = ['node_modules', '.git', 'scratch', 'tmp', '.wrangler'];
+  // 'prototypes': docs/prototypes/ holds frozen reference copies of design prototypes. They are never
+  // served (docs/ is in .assetsignore) and must stay byte-for-byte the artifact (docs/prototypes/README.md),
+  // so they are not site pages. Code ported from them is still checked here.
+  const ignoreDirs = ['node_modules', '.git', 'scratch', 'tmp', '.wrangler', 'prototypes'];
 
   function checkFiles(dir) {
     const entries = fs.readdirSync(dir, { withFileTypes: true });
