@@ -1,5 +1,7 @@
 # Addendum T: Planner v11 (rev 24d) build plan
 
+> **Amended Dec 7, 2026:** build from prototype v13, not rev 24d. Read `docs/handoff/ADDENDUM_T_AMENDMENT_1_V13.md` first; where they disagree, the amendment wins.
+
 **Status:** PROPOSED. Nothing in this file is approved until the owner answers the decisions in section 3 and records them in `state_DECISION_LOG.md`. The letter "T" is proposed; the Hub may renumber.
 **For:** Claude Code, or Antigravity IDE (Orchestrator: Gemini 4 Carbon plans, Gemini 4 Hydrogen implements). Autonomous mode (owner decision, 2026-12-06): the agent merges its own PRs once every required check is green (section 4a). It never deploys by hand; merges to `main` deploy through Cloudflare's build.
 **From:** a Claude planning session, Sun Dec 6, 2026, at the owner's request.

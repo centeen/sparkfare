@@ -5,7 +5,7 @@ description: "Sparkfare planner v11 (Addendum T) build rules for every agent ses
 
 # Sparkfare planner v11: build rules
 
-You are building the rev 24d planner from `docs/handoff/ADDENDUM_T.md`. Start every session with `git checkout main && git pull`, then read the addendum (section 4a is how you work), then read the latest entries at the end of `docs/handoff/BUILD_STATE.md`. The prototype is `docs/prototypes/sparkfare_prototype_v11_rev24d.html` (reference only; its data is fake).
+You are building the planner from `docs/handoff/ADDENDUM_T.md` as amended by `docs/handoff/ADDENDUM_T_AMENDMENT_1_V13.md` (Dec 7, 2026; the amendment wins where they disagree). Start every session with `git checkout main && git pull`, then read the amendment, then the addendum (section 4a is how you work), then the latest entries at the end of `docs/handoff/BUILD_STATE.md`. The prototype is `docs/prototypes/sparkfare_prototype_v13.html` (reference only; its data is fake). The older `docs/prototypes/sparkfare_prototype_v11_rev24d.html` is history; do not build from it.
 
 ## How to work
 - One package per conversation (for example T1.3). Work on a branch named `t/<package>-<slug>`; commit messages start with the package id (`T1.3: ...`).
