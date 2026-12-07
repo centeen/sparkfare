@@ -57,6 +57,20 @@
   --ledger: var(--ink);
   --ledger-muted: var(--ink-2);
 
+  /* Travel Pass palette (Addendum T Amendment 1 §9.1, owner decision 2026-12-07): for the v13 /away planner only.
+     New names, so no existing page changes. Day theme only: prototype v13 has no night values, so they must be
+     added under the dark block below before any public surface uses these. Text on --tp-gold is --tp-navy-deep. */
+  --tp-navy: #0F2F57;
+  --tp-navy-deep: #0A2342;
+  --tp-blue: #1B4F8A;
+  --tp-gold: #FFC93C;
+  --tp-gold-ink: #7A5200;
+  --tp-page: #EDF1F6;
+  --tp-card: #FFFFFF;
+  --tp-line: #D3DCE8;
+  --tp-muted: #55667C;
+  --tp-alert: #B42318;
+
   /* Follow the visitor's system theme: form controls, scrollbars and default backgrounds switch with the tokens below. */
   color-scheme: light dark;
 }
