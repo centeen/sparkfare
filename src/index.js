@@ -6529,6 +6529,27 @@ export default {
       return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     }
 
+    // Addendum T (T0.2, ROADMAP step 198): v13 planner prototype split. Flag-gated behind ENABLE_PLANNER_V11 (default off: 404).
+    if (url.pathname === '/start' || url.pathname === '/start.html') {
+      if (env.ENABLE_PLANNER_V11 !== 'true') {
+        return new Response('Not found', { status: 404 });
+      }
+      const html = await loadHtmlAsset(env, 'start.html');
+      return new Response(html, {
+        headers: {
+          'Content-Type': 'text/html; charset=utf-8',
+          'X-Robots-Tag': 'noindex',
+        },
+      });
+    }
+    if (url.pathname.startsWith('/planner/')) {
+      if (env.ENABLE_PLANNER_V11 !== 'true') {
+        return new Response('Not found', { status: 404 });
+      }
+      if (!env?.ASSETS) return new Response('Not found', { status: 404 });
+      return env.ASSETS.fetch(request);
+    }
+
     // Addendum G task G9: the Home card pages. The card itself is private (noindex, never cached, no partner links).
     if (url.pathname === '/home-card') {
       if (!homeCardEnabled(env)) return new Response('Not found', { status: 404 });
