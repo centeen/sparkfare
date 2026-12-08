@@ -17,7 +17,7 @@ export function tcard(id) {
   const o = handled(id);
   if (o && !needsMore(id)) {
     const st = id === 'flights'
-      ? (S.ch.flights === 'have' ? (S.booked ? 'Booked, from your confirmation' : 'You have them') : S.ch.flights === 'search' ? 'Searching, not bought yet' : 'Sorted')
+      ? (S.ch.flights === 'have' ? (S.booked ? 'Confirmed, from your paste' : 'You have them') : S.ch.flights === 'search' ? 'Searching, not bought yet' : 'Sorted')
       : (status(id, S.ch[id]) || [0, 'Sorted'])[1];
     const nm = id === 'pet' ? cap1(petN()) : w.l;
     return '<div class="tk fd" id="card-' + id + '"><span class="tki ok" aria-hidden="true">' + ic('check') + '</span><div class="tkt"><b>' + esc(nm) + '</b><span>' + esc(st) + '</span></div><button class="link" data-action="change" data-id="' + id + '">Change<span class="sr"> ' + esc(nm) + '</span></button></div>';
