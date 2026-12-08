@@ -372,6 +372,55 @@ test('T1.5 five Addendum T §11 persona flows & screenshot artifacts', () => {
   }
 });
 
+async function launchHeadlessChrome(exe) {
+  let lastErr;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const userDataDir = path.join(process.env.TEMP || '/tmp', `sf-t15-test-${Date.now()}-${attempt}`);
+    const args = [
+      '--headless=new',
+      '--disable-gpu',
+      '--no-first-run',
+      '--no-default-browser-check',
+      '--disable-extensions',
+      '--disable-background-networking',
+      '--disable-sync',
+      '--metrics-recording-only',
+      '--mute-audio',
+      ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'] : []),
+      '--remote-debugging-port=0',
+      `--user-data-dir=${userDataDir}`,
+      'about:blank',
+    ];
+    const chrome = spawn(exe, args, { stdio: ['ignore', 'ignore', 'pipe'] });
+    try {
+      const wsUrl = await new Promise((resolve, reject) => {
+        let buf = '';
+        let settled = false;
+        const finish = (fn, val) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          fn(val);
+        };
+        const timer = setTimeout(() => finish(reject, new Error('DevTools startup timeout: ' + buf)), 30000);
+        chrome.stderr.on('data', (d) => {
+          buf += d.toString();
+          const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+          if (m) finish(resolve, m[1]);
+        });
+        chrome.on('error', (err) => finish(reject, err));
+        chrome.on('exit', (code, sig) => finish(reject, new Error(`Chrome exited early (${code ?? sig}): ${buf}`)));
+      });
+      return { chrome, wsUrl, userDataDir };
+    } catch (err) {
+      lastErr = err;
+      try { chrome.kill(); } catch {}
+      try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch {}
+    }
+  }
+  throw lastErr;
+}
+
 test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44px targets, undo, A+, keyboard, lengths', async (t) => {
   const exe = findBrowserExecutable();
   if (!exe) {
@@ -402,28 +451,13 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
   });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  const userDataDir = path.join(process.env.TEMP || '/tmp', 'sf-t15-test-' + Date.now());
-  const chrome = spawn(exe, [
-    '--headless=new',
-    '--disable-gpu',
-    '--no-first-run',
-    '--no-default-browser-check',
-    '--remote-debugging-port=0',
-    `--user-data-dir=${userDataDir}`,
-    'about:blank',
-  ], { stdio: ['ignore', 'pipe', 'pipe'] });
-
+  let chrome;
+  let userDataDir;
   let pageWs;
   try {
-    const wsUrl = await new Promise((resolve, reject) => {
-      let buf = '';
-      chrome.stderr.on('data', (d) => {
-        buf += d.toString();
-        const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
-        if (m) resolve(m[1]);
-      });
-      setTimeout(() => reject(new Error('DevTools startup timeout: ' + buf)), 10000);
-    });
+    ({ chrome, wsUrl: globalThis._t15WsUrl, userDataDir } = await launchHeadlessChrome(exe));
+    const wsUrl = globalThis._t15WsUrl;
+    delete globalThis._t15WsUrl;
     const dbgPort = new URL(wsUrl).port;
     const targets = await (await fetch(`http://127.0.0.1:${dbgPort}/json/list`)).json();
     pageWs = new WebSocket(targets.find((x) => x.type === 'page').webSocketDebuggerUrl);
@@ -589,9 +623,9 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
     assert.ok(avgPlan <= 4.02 * 1.10, `Average planPage ${avgPlan.toFixed(2)} exceeded 4.02 + 10%`);
   } finally {
     if (pageWs) pageWs.close();
-    chrome.kill();
+    if (chrome) try { chrome.kill(); } catch {}
     await new Promise((r) => server.close(r));
-    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch {}
+    if (userDataDir) try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch {}
   }
 });
 
