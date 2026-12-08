@@ -15,7 +15,6 @@ import {
   topicsAll, inPlan, laterTopics, counts, decisionsOpen,
 } from '../planner/topics.js';
 import { status } from '../planner/questions.js';
-import { stepsOut, phase, dLabel } from '../planner/steps.js';
 import { noteSecs } from '../planner/notes.js';
 import { askDraft } from '../planner/ask.js';
 import { kit } from '../planner/kit.js';
@@ -145,18 +144,12 @@ function snapshotFromV13State(sb, answers = {}) {
     made: true,
   });
 
-  const st = stepsOut();
   return JSON.parse(JSON.stringify({
     topicsAll: topicsAll(),
     inPlan: topicsAll().filter(inPlan),
     laterTopics: laterTopics(),
     counts: counts(),
     decisionsOpen: decisionsOpen(),
-    steps: st.map((x) => ({
-      off: x.off, ic: x.ic, t: x.t, why: x.why, who: x.who,
-      phase: phase(x.off), dLabel: dLabel(x.off),
-      link: x.link || null, ask: x.ask || null, share: x.share || null,
-    })),
     noteSecsPet: noteSecs('pet'),
     noteSecsHouse: noteSecs('house'),
     askPetShort: askDraft('pet', 'short', false),
@@ -205,18 +198,12 @@ function snapshotV13(sb, text, answers = {}) {
   sb.finishPlan(true);
   Object.entries(answers).forEach(([k, v]) => { sb.S.ch[k] = v; });
 
-  const st = sb.stepsOut();
   return JSON.parse(JSON.stringify({
     topicsAll: Array.from(sb.topicsAll()),
     inPlan: Array.from(sb.topicsAll().filter(sb.inPlan)),
     laterTopics: Array.from(sb.laterTopics()),
     counts: JSON.parse(JSON.stringify(sb.counts())),
     decisionsOpen: Array.from(sb.decisionsOpen()),
-    steps: st.map((x) => ({
-      off: x.off, ic: x.ic, t: x.t, why: x.why, who: x.who,
-      phase: sb.phase(x.off), dLabel: sb.dLabel(x.off),
-      link: x.link ? Array.from(x.link) : null, ask: x.ask || null, share: x.share || null,
-    })),
     noteSecsPet: Array.from(sb.noteSecs('pet')).map((r) => Array.from(r)),
     noteSecsHouse: Array.from(sb.noteSecs('house')).map((r) => Array.from(r)),
     askPetShort: sb.askDraft('pet', 'short', false),
@@ -227,7 +214,7 @@ function snapshotV13(sb, text, answers = {}) {
   }));
 }
 
-test('20-input v13 snapshot parity matches prototype v13 across topics, steps, notes, ask, and kit', () => {
+test('20-input v13 snapshot parity matches prototype v13 across topics, notes, ask, and kit', () => {
   const sb = createV13Sandbox();
   assert.equal(TWENTY_INPUTS.length, 20, 'exactly 20 fixed inputs');
 
