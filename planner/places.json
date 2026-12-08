@@ -1,0 +1,5123 @@
+{
+  "version": 1,
+  "origins": [
+    {
+      "code": "JFK",
+      "city": "New York",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "LAX",
+      "city": "Los Angeles",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "ORD",
+      "city": "Chicago",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "ATL",
+      "city": "Atlanta",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "DFW",
+      "city": "Dallas",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "SFO",
+      "city": "San Francisco",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "MIA",
+      "city": "Miami",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "IAD",
+      "city": "Washington",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "EWR",
+      "city": "Newark",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "SEA",
+      "city": "Seattle",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "IAH",
+      "city": "Houston",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "BOS",
+      "city": "Boston",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "DEN",
+      "city": "Denver",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "PHX",
+      "city": "Phoenix",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "LAS",
+      "city": "Las Vegas",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "PHL",
+      "city": "Philadelphia",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "MSP",
+      "city": "Minneapolis",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "CLT",
+      "city": "Charlotte",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "DTW",
+      "city": "Detroit",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "FLL",
+      "city": "Fort Lauderdale",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "BWI",
+      "city": "Baltimore",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "AUS",
+      "city": "Austin",
+      "country": "US",
+      "us": true
+    },
+    {
+      "code": "TLV",
+      "city": "Tel Aviv",
+      "country": "IL",
+      "us": false
+    }
+  ],
+  "destinations": [
+    {
+      "display": "Bali, Indonesia",
+      "short": "Bali",
+      "name": "Bali",
+      "country": "ID",
+      "countryName": "Indonesia",
+      "abroad": true,
+      "code": "DPS",
+      "codes": [
+        "DPS"
+      ],
+      "aliases": [
+        "Bali, Indonesia",
+        "Bali",
+        "bali, indonesia",
+        "bali"
+      ]
+    },
+    {
+      "display": "Tokyo, Japan",
+      "short": "Tokyo",
+      "name": "Tokyo",
+      "country": "JP",
+      "countryName": "Japan",
+      "abroad": true,
+      "code": "NRT",
+      "codes": [
+        "NRT",
+        "HND"
+      ],
+      "aliases": [
+        "Tokyo, Japan",
+        "Tokyo",
+        "tokyo, japan",
+        "tokyo"
+      ]
+    },
+    {
+      "display": "Cape Town, South Africa",
+      "short": "Cape Town",
+      "name": "Cape Town",
+      "country": "ZA",
+      "countryName": "South Africa",
+      "abroad": true,
+      "code": "CPT",
+      "codes": [
+        "CPT"
+      ],
+      "aliases": [
+        "Cape Town, South Africa",
+        "Cape Town",
+        "cape town, south africa",
+        "cape town"
+      ]
+    },
+    {
+      "display": "Sydney, Australia",
+      "short": "Sydney",
+      "name": "Sydney",
+      "country": "AU",
+      "countryName": "Australia",
+      "abroad": true,
+      "code": "SYD",
+      "codes": [
+        "SYD"
+      ],
+      "aliases": [
+        "Sydney, Australia",
+        "Sydney",
+        "sydney, australia",
+        "sydney"
+      ]
+    },
+    {
+      "display": "Maldives (Male)",
+      "short": "Maldives",
+      "name": "the Maldives",
+      "country": "MV",
+      "countryName": "Maldives",
+      "abroad": true,
+      "code": "MLE",
+      "codes": [
+        "MLE"
+      ],
+      "aliases": [
+        "Maldives (Male)",
+        "Maldives",
+        "the Maldives",
+        "maldives (male)",
+        "maldives",
+        "Malé",
+        "Male"
+      ]
+    },
+    {
+      "display": "Buenos Aires, Argentina",
+      "short": "Buenos Aires",
+      "name": "Buenos Aires",
+      "country": "AR",
+      "countryName": "Argentina",
+      "abroad": true,
+      "code": "EZE",
+      "codes": [
+        "EZE",
+        "AEP"
+      ],
+      "aliases": [
+        "Buenos Aires, Argentina",
+        "Buenos Aires",
+        "buenos aires, argentina",
+        "buenos aires"
+      ]
+    },
+    {
+      "display": "Rio de Janeiro, Brazil",
+      "short": "Rio de Janeiro",
+      "name": "Rio de Janeiro",
+      "country": "BR",
+      "countryName": "Brazil",
+      "abroad": true,
+      "code": "GIG",
+      "codes": [
+        "GIG",
+        "SDU"
+      ],
+      "aliases": [
+        "Rio de Janeiro, Brazil",
+        "Rio de Janeiro",
+        "rio de janeiro, brazil",
+        "rio de janeiro"
+      ]
+    },
+    {
+      "display": "Phuket, Thailand",
+      "short": "Phuket",
+      "name": "Phuket",
+      "country": "TH",
+      "countryName": "Thailand",
+      "abroad": true,
+      "code": "HKT",
+      "codes": [
+        "HKT"
+      ],
+      "aliases": [
+        "Phuket, Thailand",
+        "Phuket",
+        "phuket, thailand",
+        "phuket"
+      ]
+    },
+    {
+      "display": "Ho Chi Minh City, Vietnam",
+      "short": "Ho Chi Minh City",
+      "name": "Ho Chi Minh City",
+      "country": "VN",
+      "countryName": "Vietnam",
+      "abroad": true,
+      "code": "SGN",
+      "codes": [
+        "SGN"
+      ],
+      "aliases": [
+        "Ho Chi Minh City, Vietnam",
+        "Ho Chi Minh City",
+        "ho chi minh city, vietnam",
+        "ho chi minh city"
+      ]
+    },
+    {
+      "display": "Taipei, Taiwan",
+      "short": "Taipei",
+      "name": "Taipei",
+      "country": "TW",
+      "countryName": "Taiwan",
+      "abroad": true,
+      "code": "TPE",
+      "codes": [
+        "TPE"
+      ],
+      "aliases": [
+        "Taipei, Taiwan",
+        "Taipei",
+        "taipei, taiwan",
+        "taipei"
+      ]
+    },
+    {
+      "display": "Amalfi Coast, Italy",
+      "short": "Amalfi Coast",
+      "name": "the Amalfi Coast",
+      "country": "IT",
+      "countryName": "Italy",
+      "abroad": true,
+      "code": "NAP",
+      "codes": [
+        "NAP"
+      ],
+      "aliases": [
+        "Amalfi Coast, Italy",
+        "Amalfi Coast",
+        "the Amalfi Coast",
+        "amalfi coast, italy",
+        "amalfi coast",
+        "Amalfi"
+      ]
+    },
+    {
+      "display": "Algarve, Portugal",
+      "short": "Algarve",
+      "name": "the Algarve",
+      "country": "PT",
+      "countryName": "Portugal",
+      "abroad": true,
+      "code": "FAO",
+      "codes": [
+        "FAO"
+      ],
+      "aliases": [
+        "Algarve, Portugal",
+        "Algarve",
+        "the Algarve",
+        "algarve, portugal",
+        "algarve",
+        "Faro"
+      ]
+    },
+    {
+      "display": "Athens, Greece",
+      "short": "Athens",
+      "name": "Athens",
+      "country": "GR",
+      "countryName": "Greece",
+      "abroad": true,
+      "code": "ATH",
+      "codes": [
+        "ATH"
+      ],
+      "aliases": [
+        "Athens, Greece",
+        "Athens",
+        "athens, greece",
+        "athens"
+      ]
+    },
+    {
+      "display": "Thessaloniki, Greece",
+      "short": "Thessaloniki",
+      "name": "Thessaloniki",
+      "country": "GR",
+      "countryName": "Greece",
+      "abroad": true,
+      "code": "SKG",
+      "codes": [
+        "SKG"
+      ],
+      "aliases": [
+        "Thessaloniki, Greece",
+        "Thessaloniki",
+        "thessaloniki, greece",
+        "thessaloniki"
+      ]
+    },
+    {
+      "display": "Larnaca, Cyprus",
+      "short": "Larnaca",
+      "name": "Larnaca",
+      "country": "CY",
+      "countryName": "Cyprus",
+      "abroad": true,
+      "code": "LCA",
+      "codes": [
+        "LCA"
+      ],
+      "aliases": [
+        "Larnaca, Cyprus",
+        "Larnaca",
+        "larnaca, cyprus",
+        "larnaca"
+      ]
+    },
+    {
+      "display": "Madrid, Spain",
+      "short": "Madrid",
+      "name": "Madrid",
+      "country": "ES",
+      "countryName": "Spain",
+      "abroad": true,
+      "code": "MAD",
+      "codes": [
+        "MAD"
+      ],
+      "aliases": [
+        "Madrid, Spain",
+        "Madrid",
+        "madrid, spain",
+        "madrid"
+      ]
+    },
+    {
+      "display": "Dubrovnik, Croatia",
+      "short": "Dubrovnik",
+      "name": "Dubrovnik",
+      "country": "HR",
+      "countryName": "Croatia",
+      "abroad": true,
+      "code": "DBV",
+      "codes": [
+        "DBV"
+      ],
+      "aliases": [
+        "Dubrovnik, Croatia",
+        "Dubrovnik",
+        "dubrovnik, croatia",
+        "dubrovnik"
+      ]
+    },
+    {
+      "display": "Tulum, Mexico",
+      "short": "Tulum",
+      "name": "Tulum",
+      "country": "MX",
+      "countryName": "Mexico",
+      "abroad": true,
+      "code": "CUN",
+      "codes": [
+        "CUN",
+        "TQO"
+      ],
+      "aliases": [
+        "Tulum, Mexico",
+        "Tulum",
+        "tulum, mexico",
+        "tulum"
+      ]
+    },
+    {
+      "display": "Mallorca, Spain",
+      "short": "Mallorca",
+      "name": "Mallorca",
+      "country": "ES",
+      "countryName": "Spain",
+      "abroad": true,
+      "code": "PMI",
+      "codes": [
+        "PMI"
+      ],
+      "aliases": [
+        "Mallorca, Spain",
+        "Mallorca",
+        "mallorca, spain",
+        "mallorca"
+      ]
+    },
+    {
+      "display": "San Jose, Costa Rica",
+      "short": "San Jose",
+      "name": "San José, Costa Rica",
+      "country": "CR",
+      "countryName": "Costa Rica",
+      "abroad": true,
+      "code": "SJO",
+      "codes": [
+        "SJO",
+        "LIR"
+      ],
+      "aliases": [
+        "San Jose, Costa Rica",
+        "San Jose",
+        "San José, Costa Rica",
+        "san jose, costa rica",
+        "san jose",
+        "San José"
+      ]
+    },
+    {
+      "display": "Da Nang, Vietnam",
+      "short": "Da Nang",
+      "name": "Da Nang",
+      "country": "VN",
+      "countryName": "Vietnam",
+      "abroad": true,
+      "code": "DAD",
+      "codes": [
+        "DAD"
+      ],
+      "aliases": [
+        "Da Nang, Vietnam",
+        "Da Nang",
+        "da nang, vietnam",
+        "da nang"
+      ]
+    },
+    {
+      "display": "Cebu, Philippines",
+      "short": "Cebu",
+      "name": "Cebu",
+      "country": "PH",
+      "countryName": "Philippines",
+      "abroad": true,
+      "code": "CEB",
+      "codes": [
+        "CEB"
+      ],
+      "aliases": [
+        "Cebu, Philippines",
+        "Cebu",
+        "cebu, philippines",
+        "cebu"
+      ]
+    },
+    {
+      "display": "Prague, Czechia",
+      "short": "Prague",
+      "name": "Prague",
+      "country": "CZ",
+      "countryName": "Czechia",
+      "abroad": true,
+      "code": "PRG",
+      "codes": [
+        "PRG"
+      ],
+      "aliases": [
+        "Prague, Czechia",
+        "Prague",
+        "prague, czechia",
+        "prague"
+      ]
+    },
+    {
+      "display": "Budapest, Hungary",
+      "short": "Budapest",
+      "name": "Budapest",
+      "country": "HU",
+      "countryName": "Hungary",
+      "abroad": true,
+      "code": "BUD",
+      "codes": [
+        "BUD"
+      ],
+      "aliases": [
+        "Budapest, Hungary",
+        "Budapest",
+        "budapest, hungary",
+        "budapest"
+      ]
+    },
+    {
+      "display": "Sofia / Borovets, Bulgaria",
+      "short": "Sofia / Borovets",
+      "name": "Sofia",
+      "country": "BG",
+      "countryName": "Bulgaria",
+      "abroad": true,
+      "code": "SOF",
+      "codes": [
+        "SOF"
+      ],
+      "aliases": [
+        "Sofia / Borovets, Bulgaria",
+        "Sofia / Borovets",
+        "Sofia",
+        "sofia / borovets, bulgaria",
+        "sofia / borovets",
+        "Borovets"
+      ]
+    },
+    {
+      "display": "Bogota, Colombia",
+      "short": "Bogota",
+      "name": "Bogotá",
+      "country": "CO",
+      "countryName": "Colombia",
+      "abroad": true,
+      "code": "BOG",
+      "codes": [
+        "BOG"
+      ],
+      "aliases": [
+        "Bogota, Colombia",
+        "Bogota",
+        "Bogotá",
+        "bogota, colombia",
+        "bogota"
+      ]
+    },
+    {
+      "display": "Krakow, Poland",
+      "short": "Krakow",
+      "name": "Kraków",
+      "country": "PL",
+      "countryName": "Poland",
+      "abroad": true,
+      "code": "KRK",
+      "codes": [
+        "KRK"
+      ],
+      "aliases": [
+        "Krakow, Poland",
+        "Krakow",
+        "Kraków",
+        "krakow, poland",
+        "krakow"
+      ]
+    },
+    {
+      "display": "Bucharest, Romania",
+      "short": "Bucharest",
+      "name": "Bucharest",
+      "country": "RO",
+      "countryName": "Romania",
+      "abroad": true,
+      "code": "OTP",
+      "codes": [
+        "OTP"
+      ],
+      "aliases": [
+        "Bucharest, Romania",
+        "Bucharest",
+        "bucharest, romania",
+        "bucharest"
+      ]
+    },
+    {
+      "display": "Guatemala City, Guatemala",
+      "short": "Guatemala City",
+      "name": "Guatemala City",
+      "country": "GT",
+      "countryName": "Guatemala",
+      "abroad": true,
+      "code": "GUA",
+      "codes": [
+        "GUA"
+      ],
+      "aliases": [
+        "Guatemala City, Guatemala",
+        "Guatemala City",
+        "guatemala city, guatemala",
+        "guatemala city"
+      ]
+    },
+    {
+      "display": "Marrakech, Morocco",
+      "short": "Marrakech",
+      "name": "Marrakech",
+      "country": "MA",
+      "countryName": "Morocco",
+      "abroad": true,
+      "code": "RAK",
+      "codes": [
+        "RAK"
+      ],
+      "aliases": [
+        "Marrakech, Morocco",
+        "Marrakech",
+        "marrakech, morocco",
+        "marrakech"
+      ]
+    },
+    {
+      "display": "Cappadocia, Turkey",
+      "short": "Cappadocia",
+      "name": "Cappadocia",
+      "country": "TR",
+      "countryName": "Turkey",
+      "abroad": true,
+      "code": "ASR",
+      "codes": [
+        "ASR",
+        "NAV"
+      ],
+      "aliases": [
+        "Cappadocia, Turkey",
+        "Cappadocia",
+        "cappadocia, turkey",
+        "cappadocia"
+      ]
+    },
+    {
+      "display": "Petra, Jordan",
+      "short": "Petra",
+      "name": "Petra",
+      "country": "JO",
+      "countryName": "Jordan",
+      "abroad": true,
+      "code": "AMM",
+      "codes": [
+        "AMM"
+      ],
+      "aliases": [
+        "Petra, Jordan",
+        "Petra",
+        "petra, jordan",
+        "petra"
+      ]
+    },
+    {
+      "display": "Oaxaca, Mexico",
+      "short": "Oaxaca",
+      "name": "Oaxaca",
+      "country": "MX",
+      "countryName": "Mexico",
+      "abroad": true,
+      "code": "OAX",
+      "codes": [
+        "OAX"
+      ],
+      "aliases": [
+        "Oaxaca, Mexico",
+        "Oaxaca",
+        "oaxaca, mexico",
+        "oaxaca"
+      ]
+    },
+    {
+      "display": "Cusco, Peru",
+      "short": "Cusco",
+      "name": "Cusco",
+      "country": "PE",
+      "countryName": "Peru",
+      "abroad": true,
+      "code": "CUZ",
+      "codes": [
+        "CUZ"
+      ],
+      "aliases": [
+        "Cusco, Peru",
+        "Cusco",
+        "cusco, peru",
+        "cusco"
+      ]
+    },
+    {
+      "display": "Luxor, Egypt",
+      "short": "Luxor",
+      "name": "Luxor",
+      "country": "EG",
+      "countryName": "Egypt",
+      "abroad": true,
+      "code": "LXR",
+      "codes": [
+        "LXR"
+      ],
+      "aliases": [
+        "Luxor, Egypt",
+        "Luxor",
+        "luxor, egypt",
+        "luxor"
+      ]
+    },
+    {
+      "display": "Tbilisi, Georgia",
+      "short": "Tbilisi",
+      "name": "Tbilisi",
+      "country": "GE",
+      "countryName": "Georgia",
+      "abroad": true,
+      "code": "TBS",
+      "codes": [
+        "TBS"
+      ],
+      "aliases": [
+        "Tbilisi, Georgia",
+        "Tbilisi",
+        "tbilisi, georgia",
+        "tbilisi"
+      ]
+    },
+    {
+      "display": "Baku, Azerbaijan",
+      "short": "Baku",
+      "name": "Baku",
+      "country": "AZ",
+      "countryName": "Azerbaijan",
+      "abroad": true,
+      "code": "GYD",
+      "codes": [
+        "GYD"
+      ],
+      "aliases": [
+        "Baku, Azerbaijan",
+        "Baku",
+        "baku, azerbaijan",
+        "baku"
+      ]
+    },
+    {
+      "display": "Antigua, Guatemala",
+      "short": "Antigua",
+      "name": "Antigua",
+      "country": "GT",
+      "countryName": "Guatemala",
+      "abroad": true,
+      "code": "GUA",
+      "codes": [
+        "GUA"
+      ],
+      "aliases": [
+        "Antigua, Guatemala",
+        "Antigua",
+        "antigua, guatemala",
+        "antigua"
+      ]
+    },
+    {
+      "display": "Muscat, Oman",
+      "short": "Muscat",
+      "name": "Muscat",
+      "country": "OM",
+      "countryName": "Oman",
+      "abroad": true,
+      "code": "MCT",
+      "codes": [
+        "MCT"
+      ],
+      "aliases": [
+        "Muscat, Oman",
+        "Muscat",
+        "muscat, oman",
+        "muscat"
+      ]
+    },
+    {
+      "display": "Lisbon, Portugal",
+      "short": "Lisbon",
+      "name": "Lisbon",
+      "country": "PT",
+      "countryName": "Portugal",
+      "abroad": true,
+      "code": "LIS",
+      "codes": [
+        "LIS"
+      ],
+      "aliases": [
+        "Lisbon, Portugal",
+        "Lisbon",
+        "lisbon, portugal",
+        "lisbon"
+      ]
+    }
+  ],
+  "countries": {
+    "AD": "Andorra",
+    "AE": "the UAE",
+    "AF": "Afghanistan",
+    "AG": "Antigua and Barbuda",
+    "AI": "Anguilla",
+    "AL": "Albania",
+    "AM": "Armenia",
+    "AO": "Angola",
+    "AR": "Argentina",
+    "AT": "Austria",
+    "AU": "Australia",
+    "AW": "Aruba",
+    "AZ": "Azerbaijan",
+    "BA": "Bosnia and Herzegovina",
+    "BB": "Barbados",
+    "BD": "Bangladesh",
+    "BE": "Belgium",
+    "BG": "Bulgaria",
+    "BH": "Bahrain",
+    "BJ": "Benin",
+    "BM": "Bermuda",
+    "BO": "Bolivia",
+    "BR": "Brazil",
+    "BS": "the Bahamas",
+    "BT": "Bhutan",
+    "BW": "Botswana",
+    "BZ": "Belize",
+    "CA": "Canada",
+    "CH": "Switzerland",
+    "CI": "Ivory Coast",
+    "CL": "Chile",
+    "CN": "China",
+    "CO": "Colombia",
+    "CR": "Costa Rica",
+    "CU": "Cuba",
+    "CV": "Cape Verde",
+    "CW": "Curaçao",
+    "CY": "Cyprus",
+    "CZ": "Czechia",
+    "DE": "Germany",
+    "DK": "Denmark",
+    "DM": "Dominica",
+    "DO": "the Dominican Republic",
+    "DZ": "Algeria",
+    "EC": "Ecuador",
+    "EE": "Estonia",
+    "EG": "Egypt",
+    "ES": "Spain",
+    "ET": "Ethiopia",
+    "FI": "Finland",
+    "FJ": "Fiji",
+    "FR": "France",
+    "GB": "the UK",
+    "GD": "Grenada",
+    "GE": "Georgia",
+    "GH": "Ghana",
+    "GI": "Gibraltar",
+    "GL": "Greenland",
+    "GR": "Greece",
+    "GT": "Guatemala",
+    "HK": "Hong Kong",
+    "HN": "Honduras",
+    "HR": "Croatia",
+    "HU": "Hungary",
+    "ID": "Indonesia",
+    "IE": "Ireland",
+    "IL": "Israel",
+    "IN": "India",
+    "IQ": "Iraq",
+    "IR": "Iran",
+    "IS": "Iceland",
+    "IT": "Italy",
+    "JM": "Jamaica",
+    "JO": "Jordan",
+    "JP": "Japan",
+    "KE": "Kenya",
+    "KG": "Kyrgyzstan",
+    "KH": "Cambodia",
+    "KN": "St. Kitts and Nevis",
+    "KR": "South Korea",
+    "KW": "Kuwait",
+    "KY": "the Cayman Islands",
+    "KZ": "Kazakhstan",
+    "LA": "Laos",
+    "LB": "Lebanon",
+    "LC": "St. Lucia",
+    "LI": "Liechtenstein",
+    "LK": "Sri Lanka",
+    "LT": "Lithuania",
+    "LU": "Luxembourg",
+    "LV": "Latvia",
+    "MA": "Morocco",
+    "MC": "Monaco",
+    "MD": "Moldova",
+    "ME": "Montenegro",
+    "MG": "Madagascar",
+    "MK": "North Macedonia",
+    "MM": "Myanmar",
+    "MN": "Mongolia",
+    "MO": "Macau",
+    "MQ": "Martinique",
+    "MT": "Malta",
+    "MU": "Mauritius",
+    "MV": "Maldives",
+    "MW": "Malawi",
+    "MX": "Mexico",
+    "MY": "Malaysia",
+    "MZ": "Mozambique",
+    "NA": "Namibia",
+    "NG": "Nigeria",
+    "NI": "Nicaragua",
+    "NL": "the Netherlands",
+    "NO": "Norway",
+    "NP": "Nepal",
+    "NZ": "New Zealand",
+    "OM": "Oman",
+    "PA": "Panama",
+    "PE": "Peru",
+    "PF": "French Polynesia",
+    "PG": "Papua New Guinea",
+    "PH": "Philippines",
+    "PK": "Pakistan",
+    "PL": "Poland",
+    "PT": "Portugal",
+    "PW": "Palau",
+    "PY": "Paraguay",
+    "QA": "Qatar",
+    "RO": "Romania",
+    "RS": "Serbia",
+    "RU": "Russia",
+    "RW": "Rwanda",
+    "SA": "Saudi Arabia",
+    "SC": "Seychelles",
+    "SE": "Sweden",
+    "SG": "Singapore",
+    "SI": "Slovenia",
+    "SK": "Slovakia",
+    "SL": "Sierra Leone",
+    "SM": "San Marino",
+    "SN": "Senegal",
+    "SV": "El Salvador",
+    "TC": "Turks and Caicos",
+    "TH": "Thailand",
+    "TJ": "Tajikistan",
+    "TN": "Tunisia",
+    "TO": "Tonga",
+    "TR": "Turkey",
+    "TT": "Trinidad and Tobago",
+    "TW": "Taiwan",
+    "TZ": "Tanzania",
+    "UA": "Ukraine",
+    "UG": "Uganda",
+    "US": "United States",
+    "UY": "Uruguay",
+    "UZ": "Uzbekistan",
+    "VA": "Vatican City",
+    "VC": "St. Vincent and the Grenadines",
+    "VE": "Venezuela",
+    "VN": "Vietnam",
+    "VU": "Vanuatu",
+    "WS": "Samoa",
+    "XK": "Kosovo",
+    "ZA": "South Africa",
+    "ZM": "Zambia",
+    "ZW": "Zimbabwe"
+  },
+  "abroad": [
+    {
+      "key": "afghanistan",
+      "name": "Afghanistan",
+      "country": "AF"
+    },
+    {
+      "key": "albania",
+      "name": "Albania",
+      "country": "AL"
+    },
+    {
+      "key": "algeria",
+      "name": "Algeria",
+      "country": "DZ"
+    },
+    {
+      "key": "andorra",
+      "name": "Andorra",
+      "country": "AD"
+    },
+    {
+      "key": "angola",
+      "name": "Angola",
+      "country": "AO"
+    },
+    {
+      "key": "anguilla",
+      "name": "Anguilla",
+      "country": "AI"
+    },
+    {
+      "key": "antigua",
+      "name": "Antigua",
+      "country": "GT"
+    },
+    {
+      "key": "argentina",
+      "name": "Argentina",
+      "country": "AR"
+    },
+    {
+      "key": "armenia",
+      "name": "Armenia",
+      "country": "AM"
+    },
+    {
+      "key": "aruba",
+      "name": "Aruba",
+      "country": "AW"
+    },
+    {
+      "key": "australia",
+      "name": "Australia",
+      "country": "AU"
+    },
+    {
+      "key": "austria",
+      "name": "Austria",
+      "country": "AT"
+    },
+    {
+      "key": "azerbaijan",
+      "name": "Azerbaijan",
+      "country": "AZ"
+    },
+    {
+      "key": "bahamas",
+      "name": "the Bahamas",
+      "country": "BS"
+    },
+    {
+      "key": "bahrain",
+      "name": "Bahrain",
+      "country": "BH"
+    },
+    {
+      "key": "bangladesh",
+      "name": "Bangladesh",
+      "country": "BD"
+    },
+    {
+      "key": "barbados",
+      "name": "Barbados",
+      "country": "BB"
+    },
+    {
+      "key": "belgium",
+      "name": "Belgium",
+      "country": "BE"
+    },
+    {
+      "key": "belize",
+      "name": "Belize",
+      "country": "BZ"
+    },
+    {
+      "key": "benin",
+      "name": "Benin",
+      "country": "BJ"
+    },
+    {
+      "key": "bermuda",
+      "name": "Bermuda",
+      "country": "BM"
+    },
+    {
+      "key": "bhutan",
+      "name": "Bhutan",
+      "country": "BT"
+    },
+    {
+      "key": "bolivia",
+      "name": "Bolivia",
+      "country": "BO"
+    },
+    {
+      "key": "bosnia",
+      "name": "Bosnia",
+      "country": "BA"
+    },
+    {
+      "key": "botswana",
+      "name": "Botswana",
+      "country": "BW"
+    },
+    {
+      "key": "brazil",
+      "name": "Brazil",
+      "country": "BR"
+    },
+    {
+      "key": "brunei",
+      "name": "Brunei",
+      "country": "BN"
+    },
+    {
+      "key": "bulgaria",
+      "name": "Bulgaria",
+      "country": "BG"
+    },
+    {
+      "key": "cambodia",
+      "name": "Cambodia",
+      "country": "KH"
+    },
+    {
+      "key": "cameroon",
+      "name": "Cameroon",
+      "country": "CM"
+    },
+    {
+      "key": "canada",
+      "name": "Canada",
+      "country": "CA"
+    },
+    {
+      "key": "cape verde",
+      "name": "Cape Verde",
+      "country": "CV"
+    },
+    {
+      "key": "cayman islands",
+      "name": "the Cayman Islands",
+      "country": "KY"
+    },
+    {
+      "key": "chile",
+      "name": "Chile",
+      "country": "CL"
+    },
+    {
+      "key": "china",
+      "name": "China",
+      "country": "CN"
+    },
+    {
+      "key": "colombia",
+      "name": "Colombia",
+      "country": "CO"
+    },
+    {
+      "key": "costa rica",
+      "name": "Costa Rica",
+      "country": "CR"
+    },
+    {
+      "key": "croatia",
+      "name": "Croatia",
+      "country": "HR"
+    },
+    {
+      "key": "cuba",
+      "name": "Cuba",
+      "country": "CU"
+    },
+    {
+      "key": "curacao",
+      "name": "Curaçao",
+      "country": "CW",
+      "aliases": [
+        "Curaçao",
+        "Curacao"
+      ]
+    },
+    {
+      "key": "cyprus",
+      "name": "Cyprus",
+      "country": "CY"
+    },
+    {
+      "key": "czech republic",
+      "name": "Czechia",
+      "country": "CZ"
+    },
+    {
+      "key": "czechia",
+      "name": "Czechia",
+      "country": "CZ"
+    },
+    {
+      "key": "denmark",
+      "name": "Denmark",
+      "country": "DK"
+    },
+    {
+      "key": "dominica",
+      "name": "Dominica",
+      "country": "DM"
+    },
+    {
+      "key": "dominican republic",
+      "name": "the Dominican Republic",
+      "country": "DO"
+    },
+    {
+      "key": "ecuador",
+      "name": "Ecuador",
+      "country": "EC"
+    },
+    {
+      "key": "egypt",
+      "name": "Egypt",
+      "country": "EG"
+    },
+    {
+      "key": "el salvador",
+      "name": "El Salvador",
+      "country": "SV"
+    },
+    {
+      "key": "england",
+      "name": "England",
+      "country": "GB"
+    },
+    {
+      "key": "estonia",
+      "name": "Estonia",
+      "country": "EE"
+    },
+    {
+      "key": "ethiopia",
+      "name": "Ethiopia",
+      "country": "ET"
+    },
+    {
+      "key": "fiji",
+      "name": "Fiji",
+      "country": "FJ"
+    },
+    {
+      "key": "finland",
+      "name": "Finland",
+      "country": "FI"
+    },
+    {
+      "key": "france",
+      "name": "France",
+      "country": "FR"
+    },
+    {
+      "key": "french polynesia",
+      "name": "French Polynesia",
+      "country": "PF"
+    },
+    {
+      "key": "germany",
+      "name": "Germany",
+      "country": "DE"
+    },
+    {
+      "key": "ghana",
+      "name": "Ghana",
+      "country": "GH"
+    },
+    {
+      "key": "gibraltar",
+      "name": "Gibraltar",
+      "country": "GI"
+    },
+    {
+      "key": "greece",
+      "name": "Greece",
+      "country": "GR"
+    },
+    {
+      "key": "greenland",
+      "name": "Greenland",
+      "country": "GL"
+    },
+    {
+      "key": "grenada",
+      "name": "Grenada",
+      "country": "GD"
+    },
+    {
+      "key": "guatemala",
+      "name": "Guatemala",
+      "country": "GT"
+    },
+    {
+      "key": "honduras",
+      "name": "Honduras",
+      "country": "HN"
+    },
+    {
+      "key": "hong kong",
+      "name": "Hong Kong",
+      "country": "HK"
+    },
+    {
+      "key": "hungary",
+      "name": "Hungary",
+      "country": "HU"
+    },
+    {
+      "key": "iceland",
+      "name": "Iceland",
+      "country": "IS"
+    },
+    {
+      "key": "india",
+      "name": "India",
+      "country": "IN"
+    },
+    {
+      "key": "indonesia",
+      "name": "Indonesia",
+      "country": "ID"
+    },
+    {
+      "key": "iran",
+      "name": "Iran",
+      "country": "IR"
+    },
+    {
+      "key": "iraq",
+      "name": "Iraq",
+      "country": "IQ"
+    },
+    {
+      "key": "ireland",
+      "name": "Ireland",
+      "country": "IE"
+    },
+    {
+      "key": "israel",
+      "name": "Israel",
+      "country": "IL"
+    },
+    {
+      "key": "italy",
+      "name": "Italy",
+      "country": "IT"
+    },
+    {
+      "key": "ivory coast",
+      "name": "Ivory Coast",
+      "country": "CI"
+    },
+    {
+      "key": "jamaica",
+      "name": "Jamaica",
+      "country": "JM"
+    },
+    {
+      "key": "japan",
+      "name": "Japan",
+      "country": "JP"
+    },
+    {
+      "key": "jordan",
+      "name": "Jordan",
+      "country": "JO",
+      "cap": 1
+    },
+    {
+      "key": "kazakhstan",
+      "name": "Kazakhstan",
+      "country": "KZ"
+    },
+    {
+      "key": "kenya",
+      "name": "Kenya",
+      "country": "KE"
+    },
+    {
+      "key": "south korea",
+      "name": "South Korea",
+      "country": "KR"
+    },
+    {
+      "key": "korea",
+      "name": "Korea",
+      "country": "KR"
+    },
+    {
+      "key": "kosovo",
+      "name": "Kosovo",
+      "country": "XK"
+    },
+    {
+      "key": "kuwait",
+      "name": "Kuwait",
+      "country": "KW"
+    },
+    {
+      "key": "kyrgyzstan",
+      "name": "Kyrgyzstan",
+      "country": "KG"
+    },
+    {
+      "key": "laos",
+      "name": "Laos",
+      "country": "LA"
+    },
+    {
+      "key": "latvia",
+      "name": "Latvia",
+      "country": "LV"
+    },
+    {
+      "key": "lebanon",
+      "name": "Lebanon",
+      "country": "LB"
+    },
+    {
+      "key": "liechtenstein",
+      "name": "Liechtenstein",
+      "country": "LI"
+    },
+    {
+      "key": "lithuania",
+      "name": "Lithuania",
+      "country": "LT"
+    },
+    {
+      "key": "luxembourg",
+      "name": "Luxembourg",
+      "country": "LU"
+    },
+    {
+      "key": "macau",
+      "name": "Macau",
+      "country": "MO"
+    },
+    {
+      "key": "madagascar",
+      "name": "Madagascar",
+      "country": "MG"
+    },
+    {
+      "key": "malawi",
+      "name": "Malawi",
+      "country": "MW"
+    },
+    {
+      "key": "malaysia",
+      "name": "Malaysia",
+      "country": "MY"
+    },
+    {
+      "key": "maldives",
+      "name": "the Maldives",
+      "country": "MV",
+      "aliases": [
+        "Maldives",
+        "the Maldives",
+        "Malé",
+        "Male",
+        "Maldives (Male)"
+      ]
+    },
+    {
+      "key": "malta",
+      "name": "Malta",
+      "country": "MT"
+    },
+    {
+      "key": "martinique",
+      "name": "Martinique",
+      "country": "MQ"
+    },
+    {
+      "key": "mauritius",
+      "name": "Mauritius",
+      "country": "MU"
+    },
+    {
+      "key": "mexico",
+      "name": "Mexico",
+      "country": "MX"
+    },
+    {
+      "key": "moldova",
+      "name": "Moldova",
+      "country": "MD"
+    },
+    {
+      "key": "monaco",
+      "name": "Monaco",
+      "country": "MC"
+    },
+    {
+      "key": "mongolia",
+      "name": "Mongolia",
+      "country": "MN"
+    },
+    {
+      "key": "montenegro",
+      "name": "Montenegro",
+      "country": "ME"
+    },
+    {
+      "key": "morocco",
+      "name": "Morocco",
+      "country": "MA"
+    },
+    {
+      "key": "mozambique",
+      "name": "Mozambique",
+      "country": "MZ"
+    },
+    {
+      "key": "myanmar",
+      "name": "Myanmar",
+      "country": "MM"
+    },
+    {
+      "key": "namibia",
+      "name": "Namibia",
+      "country": "NA"
+    },
+    {
+      "key": "nepal",
+      "name": "Nepal",
+      "country": "NP"
+    },
+    {
+      "key": "netherlands",
+      "name": "the Netherlands",
+      "country": "NL"
+    },
+    {
+      "key": "holland",
+      "name": "Holland",
+      "country": "NL"
+    },
+    {
+      "key": "new zealand",
+      "name": "New Zealand",
+      "country": "NZ"
+    },
+    {
+      "key": "nicaragua",
+      "name": "Nicaragua",
+      "country": "NI"
+    },
+    {
+      "key": "nigeria",
+      "name": "Nigeria",
+      "country": "NG"
+    },
+    {
+      "key": "north macedonia",
+      "name": "North Macedonia",
+      "country": "MK"
+    },
+    {
+      "key": "northern ireland",
+      "name": "Northern Ireland",
+      "country": "GB"
+    },
+    {
+      "key": "norway",
+      "name": "Norway",
+      "country": "NO"
+    },
+    {
+      "key": "oman",
+      "name": "Oman",
+      "country": "OM"
+    },
+    {
+      "key": "pakistan",
+      "name": "Pakistan",
+      "country": "PK"
+    },
+    {
+      "key": "palau",
+      "name": "Palau",
+      "country": "PW"
+    },
+    {
+      "key": "panama",
+      "name": "Panama",
+      "country": "PA"
+    },
+    {
+      "key": "papua new guinea",
+      "name": "Papua New Guinea",
+      "country": "PG"
+    },
+    {
+      "key": "paraguay",
+      "name": "Paraguay",
+      "country": "PY"
+    },
+    {
+      "key": "peru",
+      "name": "Peru",
+      "country": "PE"
+    },
+    {
+      "key": "philippines",
+      "name": "the Philippines",
+      "country": "PH"
+    },
+    {
+      "key": "poland",
+      "name": "Poland",
+      "country": "PL"
+    },
+    {
+      "key": "portugal",
+      "name": "Portugal",
+      "country": "PT"
+    },
+    {
+      "key": "qatar",
+      "name": "Qatar",
+      "country": "QA"
+    },
+    {
+      "key": "romania",
+      "name": "Romania",
+      "country": "RO"
+    },
+    {
+      "key": "russia",
+      "name": "Russia",
+      "country": "RU"
+    },
+    {
+      "key": "rwanda",
+      "name": "Rwanda",
+      "country": "RW"
+    },
+    {
+      "key": "saint lucia",
+      "name": "St. Lucia",
+      "country": "LC"
+    },
+    {
+      "key": "st lucia",
+      "name": "St. Lucia",
+      "country": "LC"
+    },
+    {
+      "key": "st kitts",
+      "name": "St. Kitts",
+      "country": "KN"
+    },
+    {
+      "key": "samoa",
+      "name": "Samoa",
+      "country": "WS"
+    },
+    {
+      "key": "san marino",
+      "name": "San Marino",
+      "country": "SM"
+    },
+    {
+      "key": "saudi arabia",
+      "name": "Saudi Arabia",
+      "country": "SA"
+    },
+    {
+      "key": "scotland",
+      "name": "Scotland",
+      "country": "GB"
+    },
+    {
+      "key": "senegal",
+      "name": "Senegal",
+      "country": "SN"
+    },
+    {
+      "key": "serbia",
+      "name": "Serbia",
+      "country": "RS"
+    },
+    {
+      "key": "seychelles",
+      "name": "Seychelles",
+      "country": "SC"
+    },
+    {
+      "key": "sierra leone",
+      "name": "Sierra Leone",
+      "country": "SL"
+    },
+    {
+      "key": "singapore",
+      "name": "Singapore",
+      "country": "SG"
+    },
+    {
+      "key": "slovakia",
+      "name": "Slovakia",
+      "country": "SK"
+    },
+    {
+      "key": "slovenia",
+      "name": "Slovenia",
+      "country": "SI"
+    },
+    {
+      "key": "south africa",
+      "name": "South Africa",
+      "country": "ZA"
+    },
+    {
+      "key": "spain",
+      "name": "Spain",
+      "country": "ES"
+    },
+    {
+      "key": "sri lanka",
+      "name": "Sri Lanka",
+      "country": "LK"
+    },
+    {
+      "key": "st vincent",
+      "name": "St. Vincent",
+      "country": "VC"
+    },
+    {
+      "key": "sweden",
+      "name": "Sweden",
+      "country": "SE"
+    },
+    {
+      "key": "switzerland",
+      "name": "Switzerland",
+      "country": "CH"
+    },
+    {
+      "key": "taiwan",
+      "name": "Taiwan",
+      "country": "TW"
+    },
+    {
+      "key": "tajikistan",
+      "name": "Tajikistan",
+      "country": "TJ"
+    },
+    {
+      "key": "tanzania",
+      "name": "Tanzania",
+      "country": "TZ"
+    },
+    {
+      "key": "thailand",
+      "name": "Thailand",
+      "country": "TH"
+    },
+    {
+      "key": "tonga",
+      "name": "Tonga",
+      "country": "TO"
+    },
+    {
+      "key": "trinidad",
+      "name": "Trinidad and Tobago",
+      "country": "TT"
+    },
+    {
+      "key": "tunisia",
+      "name": "Tunisia",
+      "country": "TN"
+    },
+    {
+      "key": "turkey",
+      "name": "Turkey",
+      "country": "TR",
+      "cap": 1
+    },
+    {
+      "key": "turkiye",
+      "name": "Türkiye",
+      "country": "TR",
+      "aliases": [
+        "Türkiye",
+        "Turkiye"
+      ]
+    },
+    {
+      "key": "turks and caicos",
+      "name": "Turks and Caicos",
+      "country": "TC"
+    },
+    {
+      "key": "uganda",
+      "name": "Uganda",
+      "country": "UG"
+    },
+    {
+      "key": "ukraine",
+      "name": "Ukraine",
+      "country": "UA"
+    },
+    {
+      "key": "united arab emirates",
+      "name": "the UAE",
+      "country": "AE"
+    },
+    {
+      "key": "uae",
+      "name": "the UAE",
+      "country": "AE"
+    },
+    {
+      "key": "united kingdom",
+      "name": "the UK",
+      "country": "GB"
+    },
+    {
+      "key": "uruguay",
+      "name": "Uruguay",
+      "country": "UY"
+    },
+    {
+      "key": "uzbekistan",
+      "name": "Uzbekistan",
+      "country": "UZ"
+    },
+    {
+      "key": "vanuatu",
+      "name": "Vanuatu",
+      "country": "VU"
+    },
+    {
+      "key": "vatican",
+      "name": "Vatican",
+      "country": "VA"
+    },
+    {
+      "key": "venezuela",
+      "name": "Venezuela",
+      "country": "VE"
+    },
+    {
+      "key": "vietnam",
+      "name": "Vietnam",
+      "country": "VN"
+    },
+    {
+      "key": "wales",
+      "name": "Wales",
+      "country": "GB"
+    },
+    {
+      "key": "zambia",
+      "name": "Zambia",
+      "country": "ZM"
+    },
+    {
+      "key": "zanzibar",
+      "name": "Zanzibar",
+      "country": "TZ"
+    },
+    {
+      "key": "zimbabwe",
+      "name": "Zimbabwe",
+      "country": "ZW"
+    },
+    {
+      "key": "europe",
+      "name": null,
+      "country": null
+    },
+    {
+      "key": "asia",
+      "name": null,
+      "country": null
+    },
+    {
+      "key": "africa",
+      "name": null,
+      "country": null
+    },
+    {
+      "key": "south america",
+      "name": null,
+      "country": null
+    },
+    {
+      "key": "central america",
+      "name": null,
+      "country": null
+    },
+    {
+      "key": "caribbean",
+      "name": null,
+      "country": null
+    },
+    {
+      "key": "scandinavia",
+      "name": null,
+      "country": null
+    },
+    {
+      "key": "middle east",
+      "name": null,
+      "country": null
+    },
+    {
+      "key": "southeast asia",
+      "name": null,
+      "country": null
+    },
+    {
+      "key": "abroad",
+      "name": null,
+      "country": null
+    },
+    {
+      "key": "overseas",
+      "name": null,
+      "country": null
+    },
+    {
+      "key": "london",
+      "name": "London",
+      "country": "GB"
+    },
+    {
+      "key": "paris",
+      "name": "Paris",
+      "country": "FR"
+    },
+    {
+      "key": "rome",
+      "name": "Rome",
+      "country": "IT"
+    },
+    {
+      "key": "florence",
+      "name": "Florence",
+      "country": "IT"
+    },
+    {
+      "key": "venice",
+      "name": "Venice",
+      "country": "IT"
+    },
+    {
+      "key": "milan",
+      "name": "Milan",
+      "country": "IT"
+    },
+    {
+      "key": "bologna",
+      "name": "Bologna",
+      "country": "IT"
+    },
+    {
+      "key": "turin",
+      "name": "Turin",
+      "country": "IT"
+    },
+    {
+      "key": "verona",
+      "name": "Verona",
+      "country": "IT"
+    },
+    {
+      "key": "pisa",
+      "name": "Pisa",
+      "country": "IT"
+    },
+    {
+      "key": "siena",
+      "name": "Siena",
+      "country": "IT"
+    },
+    {
+      "key": "sorrento",
+      "name": "Sorrento",
+      "country": "IT"
+    },
+    {
+      "key": "positano",
+      "name": "Positano",
+      "country": "IT"
+    },
+    {
+      "key": "capri",
+      "name": "Capri",
+      "country": "IT"
+    },
+    {
+      "key": "palermo",
+      "name": "Palermo",
+      "country": "IT"
+    },
+    {
+      "key": "catania",
+      "name": "Catania",
+      "country": "IT"
+    },
+    {
+      "key": "bari",
+      "name": "Bari",
+      "country": "IT"
+    },
+    {
+      "key": "lecce",
+      "name": "Lecce",
+      "country": "IT"
+    },
+    {
+      "key": "genoa",
+      "name": "Genoa",
+      "country": "IT"
+    },
+    {
+      "key": "lake como",
+      "name": "Lake Como",
+      "country": "IT"
+    },
+    {
+      "key": "como",
+      "name": "Como",
+      "country": "IT",
+      "cap": 1
+    },
+    {
+      "key": "cinque terre",
+      "name": "Cinque Terre",
+      "country": "IT"
+    },
+    {
+      "key": "amalfi coast",
+      "name": "the Amalfi Coast",
+      "country": "IT"
+    },
+    {
+      "key": "amalfi",
+      "name": "the Amalfi Coast",
+      "country": "IT"
+    },
+    {
+      "key": "tuscany",
+      "name": "Tuscany",
+      "country": "IT"
+    },
+    {
+      "key": "sicily",
+      "name": "Sicily",
+      "country": "IT"
+    },
+    {
+      "key": "sardinia",
+      "name": "Sardinia",
+      "country": "IT"
+    },
+    {
+      "key": "puglia",
+      "name": "Puglia",
+      "country": "IT"
+    },
+    {
+      "key": "dolomites",
+      "name": "the Dolomites",
+      "country": "IT"
+    },
+    {
+      "key": "madrid",
+      "name": "Madrid",
+      "country": "ES"
+    },
+    {
+      "key": "barcelona",
+      "name": "Barcelona",
+      "country": "ES"
+    },
+    {
+      "key": "seville",
+      "name": "Seville",
+      "country": "ES"
+    },
+    {
+      "key": "sevilla",
+      "name": "Sevilla",
+      "country": "ES"
+    },
+    {
+      "key": "granada",
+      "name": "Granada",
+      "country": "ES"
+    },
+    {
+      "key": "valencia",
+      "name": "Valencia",
+      "country": "ES"
+    },
+    {
+      "key": "malaga",
+      "name": "Málaga",
+      "country": "ES",
+      "aliases": [
+        "Málaga",
+        "Malaga"
+      ]
+    },
+    {
+      "key": "bilbao",
+      "name": "Bilbao",
+      "country": "ES"
+    },
+    {
+      "key": "san sebastian",
+      "name": "San Sebastián",
+      "country": "ES",
+      "aliases": [
+        "San Sebastián",
+        "San Sebastian"
+      ]
+    },
+    {
+      "key": "ibiza",
+      "name": "Ibiza",
+      "country": "ES"
+    },
+    {
+      "key": "majorca",
+      "name": "Majorca",
+      "country": "ES"
+    },
+    {
+      "key": "mallorca",
+      "name": "Mallorca",
+      "country": "ES"
+    },
+    {
+      "key": "menorca",
+      "name": "Menorca",
+      "country": "ES"
+    },
+    {
+      "key": "tenerife",
+      "name": "Tenerife",
+      "country": "ES"
+    },
+    {
+      "key": "gran canaria",
+      "name": "Gran Canaria",
+      "country": "ES"
+    },
+    {
+      "key": "canary islands",
+      "name": "the Canary Islands",
+      "country": "ES"
+    },
+    {
+      "key": "lisbon",
+      "name": "Lisbon",
+      "country": "PT"
+    },
+    {
+      "key": "porto",
+      "name": "Porto",
+      "country": "PT"
+    },
+    {
+      "key": "sintra",
+      "name": "Sintra",
+      "country": "PT"
+    },
+    {
+      "key": "faro",
+      "name": "Faro",
+      "country": "PT"
+    },
+    {
+      "key": "madeira",
+      "name": "Madeira",
+      "country": "PT"
+    },
+    {
+      "key": "azores",
+      "name": "the Azores",
+      "country": "PT"
+    },
+    {
+      "key": "algarve",
+      "name": "the Algarve",
+      "country": "PT"
+    },
+    {
+      "key": "amsterdam",
+      "name": "Amsterdam",
+      "country": "NL"
+    },
+    {
+      "key": "rotterdam",
+      "name": "Rotterdam",
+      "country": "NL"
+    },
+    {
+      "key": "the hague",
+      "name": "The Hague",
+      "country": "NL"
+    },
+    {
+      "key": "brussels",
+      "name": "Brussels",
+      "country": "BE"
+    },
+    {
+      "key": "bruges",
+      "name": "Bruges",
+      "country": "BE"
+    },
+    {
+      "key": "antwerp",
+      "name": "Antwerp",
+      "country": "BE"
+    },
+    {
+      "key": "ghent",
+      "name": "Ghent",
+      "country": "BE"
+    },
+    {
+      "key": "berlin",
+      "name": "Berlin",
+      "country": "DE"
+    },
+    {
+      "key": "munich",
+      "name": "Munich",
+      "country": "DE"
+    },
+    {
+      "key": "hamburg",
+      "name": "Hamburg",
+      "country": "DE"
+    },
+    {
+      "key": "frankfurt",
+      "name": "Frankfurt",
+      "country": "DE"
+    },
+    {
+      "key": "cologne",
+      "name": "Cologne",
+      "country": "DE"
+    },
+    {
+      "key": "heidelberg",
+      "name": "Heidelberg",
+      "country": "DE"
+    },
+    {
+      "key": "dresden",
+      "name": "Dresden",
+      "country": "DE"
+    },
+    {
+      "key": "bavaria",
+      "name": "Bavaria",
+      "country": "DE"
+    },
+    {
+      "key": "vienna",
+      "name": "Vienna",
+      "country": "AT"
+    },
+    {
+      "key": "salzburg",
+      "name": "Salzburg",
+      "country": "AT"
+    },
+    {
+      "key": "innsbruck",
+      "name": "Innsbruck",
+      "country": "AT"
+    },
+    {
+      "key": "hallstatt",
+      "name": "Hallstatt",
+      "country": "AT"
+    },
+    {
+      "key": "zurich",
+      "name": "Zürich",
+      "country": "CH",
+      "aliases": [
+        "Zürich",
+        "Zurich"
+      ]
+    },
+    {
+      "key": "geneva",
+      "name": "Geneva",
+      "country": "CH"
+    },
+    {
+      "key": "lucerne",
+      "name": "Lucerne",
+      "country": "CH"
+    },
+    {
+      "key": "interlaken",
+      "name": "Interlaken",
+      "country": "CH"
+    },
+    {
+      "key": "zermatt",
+      "name": "Zermatt",
+      "country": "CH"
+    },
+    {
+      "key": "bern",
+      "name": "Bern",
+      "country": "CH"
+    },
+    {
+      "key": "swiss alps",
+      "name": "the Swiss Alps",
+      "country": "CH"
+    },
+    {
+      "key": "prague",
+      "name": "Prague",
+      "country": "CZ"
+    },
+    {
+      "key": "cesky krumlov",
+      "name": "Český Krumlov",
+      "country": "CZ",
+      "aliases": [
+        "Český Krumlov",
+        "Cesky Krumlov"
+      ]
+    },
+    {
+      "key": "budapest",
+      "name": "Budapest",
+      "country": "HU"
+    },
+    {
+      "key": "krakow",
+      "name": "Kraków",
+      "country": "PL",
+      "aliases": [
+        "Kraków",
+        "Krakow"
+      ]
+    },
+    {
+      "key": "warsaw",
+      "name": "Warsaw",
+      "country": "PL"
+    },
+    {
+      "key": "gdansk",
+      "name": "Gdańsk",
+      "country": "PL",
+      "aliases": [
+        "Gdańsk",
+        "Gdansk"
+      ]
+    },
+    {
+      "key": "wroclaw",
+      "name": "Wrocław",
+      "country": "PL",
+      "aliases": [
+        "Wrocław",
+        "Wroclaw"
+      ]
+    },
+    {
+      "key": "copenhagen",
+      "name": "Copenhagen",
+      "country": "DK"
+    },
+    {
+      "key": "stockholm",
+      "name": "Stockholm",
+      "country": "SE"
+    },
+    {
+      "key": "oslo",
+      "name": "Oslo",
+      "country": "NO"
+    },
+    {
+      "key": "bergen",
+      "name": "Bergen",
+      "country": "NO"
+    },
+    {
+      "key": "tromso",
+      "name": "Tromsø",
+      "country": "NO",
+      "aliases": [
+        "Tromsø",
+        "Tromso"
+      ]
+    },
+    {
+      "key": "lofoten",
+      "name": "Lofoten",
+      "country": "NO"
+    },
+    {
+      "key": "helsinki",
+      "name": "Helsinki",
+      "country": "FI"
+    },
+    {
+      "key": "rovaniemi",
+      "name": "Rovaniemi",
+      "country": "FI"
+    },
+    {
+      "key": "lapland",
+      "name": "Lapland",
+      "country": "FI"
+    },
+    {
+      "key": "reykjavik",
+      "name": "Reykjavík",
+      "country": "IS",
+      "aliases": [
+        "Reykjavík",
+        "Reykjavik"
+      ]
+    },
+    {
+      "key": "dublin",
+      "name": "Dublin",
+      "country": "IE"
+    },
+    {
+      "key": "galway",
+      "name": "Galway",
+      "country": "IE"
+    },
+    {
+      "key": "cork",
+      "name": "Cork",
+      "country": "IE",
+      "cap": 1
+    },
+    {
+      "key": "kilkenny",
+      "name": "Kilkenny",
+      "country": "IE"
+    },
+    {
+      "key": "edinburgh",
+      "name": "Edinburgh",
+      "country": "GB"
+    },
+    {
+      "key": "glasgow",
+      "name": "Glasgow",
+      "country": "GB"
+    },
+    {
+      "key": "belfast",
+      "name": "Belfast",
+      "country": "GB"
+    },
+    {
+      "key": "manchester",
+      "name": "Manchester",
+      "country": "GB"
+    },
+    {
+      "key": "liverpool",
+      "name": "Liverpool",
+      "country": "GB"
+    },
+    {
+      "key": "oxford",
+      "name": "Oxford",
+      "country": "GB"
+    },
+    {
+      "key": "cardiff",
+      "name": "Cardiff",
+      "country": "GB"
+    },
+    {
+      "key": "highlands",
+      "name": "the Scottish Highlands",
+      "country": "GB"
+    },
+    {
+      "key": "isle of skye",
+      "name": "the Isle of Skye",
+      "country": "GB"
+    },
+    {
+      "key": "athens",
+      "name": "Athens",
+      "country": "GR"
+    },
+    {
+      "key": "thessaloniki",
+      "name": "Thessaloniki",
+      "country": "GR"
+    },
+    {
+      "key": "mykonos",
+      "name": "Mykonos",
+      "country": "GR"
+    },
+    {
+      "key": "santorini",
+      "name": "Santorini",
+      "country": "GR"
+    },
+    {
+      "key": "crete",
+      "name": "Crete",
+      "country": "GR"
+    },
+    {
+      "key": "rhodes",
+      "name": "Rhodes",
+      "country": "GR"
+    },
+    {
+      "key": "corfu",
+      "name": "Corfu",
+      "country": "GR"
+    },
+    {
+      "key": "naxos",
+      "name": "Naxos",
+      "country": "GR"
+    },
+    {
+      "key": "paros",
+      "name": "Paros",
+      "country": "GR"
+    },
+    {
+      "key": "larnaca",
+      "name": "Larnaca",
+      "country": "CY"
+    },
+    {
+      "key": "istanbul",
+      "name": "Istanbul",
+      "country": "TR"
+    },
+    {
+      "key": "cappadocia",
+      "name": "Cappadocia",
+      "country": "TR"
+    },
+    {
+      "key": "antalya",
+      "name": "Antalya",
+      "country": "TR"
+    },
+    {
+      "key": "bodrum",
+      "name": "Bodrum",
+      "country": "TR"
+    },
+    {
+      "key": "izmir",
+      "name": "Izmir",
+      "country": "TR"
+    },
+    {
+      "key": "dubrovnik",
+      "name": "Dubrovnik",
+      "country": "HR"
+    },
+    {
+      "key": "split",
+      "name": "Split",
+      "country": "HR",
+      "cap": 1
+    },
+    {
+      "key": "zagreb",
+      "name": "Zagreb",
+      "country": "HR"
+    },
+    {
+      "key": "hvar",
+      "name": "Hvar",
+      "country": "HR"
+    },
+    {
+      "key": "ljubljana",
+      "name": "Ljubljana",
+      "country": "SI"
+    },
+    {
+      "key": "bled",
+      "name": "Bled",
+      "country": "SI"
+    },
+    {
+      "key": "lake bled",
+      "name": "Lake Bled",
+      "country": "SI"
+    },
+    {
+      "key": "kotor",
+      "name": "Kotor",
+      "country": "ME"
+    },
+    {
+      "key": "sarajevo",
+      "name": "Sarajevo",
+      "country": "BA"
+    },
+    {
+      "key": "mostar",
+      "name": "Mostar",
+      "country": "BA"
+    },
+    {
+      "key": "belgrade",
+      "name": "Belgrade",
+      "country": "RS"
+    },
+    {
+      "key": "bucharest",
+      "name": "Bucharest",
+      "country": "RO"
+    },
+    {
+      "key": "sofia",
+      "name": "Sofia",
+      "country": "BG",
+      "cap": 1
+    },
+    {
+      "key": "borovets",
+      "name": "Borovets",
+      "country": "BG"
+    },
+    {
+      "key": "plovdiv",
+      "name": "Plovdiv",
+      "country": "BG"
+    },
+    {
+      "key": "tallinn",
+      "name": "Tallinn",
+      "country": "EE"
+    },
+    {
+      "key": "riga",
+      "name": "Riga",
+      "country": "LV"
+    },
+    {
+      "key": "vilnius",
+      "name": "Vilnius",
+      "country": "LT"
+    },
+    {
+      "key": "valletta",
+      "name": "Valletta",
+      "country": "MT"
+    },
+    {
+      "key": "gozo",
+      "name": "Gozo",
+      "country": "MT"
+    },
+    {
+      "key": "nice",
+      "name": "Nice",
+      "country": "FR",
+      "cap": 1
+    },
+    {
+      "key": "cannes",
+      "name": "Cannes",
+      "country": "FR"
+    },
+    {
+      "key": "marseille",
+      "name": "Marseille",
+      "country": "FR"
+    },
+    {
+      "key": "lyon",
+      "name": "Lyon",
+      "country": "FR"
+    },
+    {
+      "key": "bordeaux",
+      "name": "Bordeaux",
+      "country": "FR"
+    },
+    {
+      "key": "monte carlo",
+      "name": "Monte Carlo",
+      "country": "MC"
+    },
+    {
+      "key": "strasbourg",
+      "name": "Strasbourg",
+      "country": "FR"
+    },
+    {
+      "key": "chamonix",
+      "name": "Chamonix",
+      "country": "FR"
+    },
+    {
+      "key": "annecy",
+      "name": "Annecy",
+      "country": "FR"
+    },
+    {
+      "key": "provence",
+      "name": "Provence",
+      "country": "FR"
+    },
+    {
+      "key": "normandy",
+      "name": "Normandy",
+      "country": "FR"
+    },
+    {
+      "key": "loire valley",
+      "name": "the Loire Valley",
+      "country": "FR"
+    },
+    {
+      "key": "french riviera",
+      "name": "the French Riviera",
+      "country": "FR"
+    },
+    {
+      "key": "corsica",
+      "name": "Corsica",
+      "country": "FR"
+    },
+    {
+      "key": "tel aviv",
+      "name": "Tel Aviv",
+      "country": "IL"
+    },
+    {
+      "key": "jerusalem",
+      "name": "Jerusalem",
+      "country": "IL"
+    },
+    {
+      "key": "haifa",
+      "name": "Haifa",
+      "country": "IL"
+    },
+    {
+      "key": "eilat",
+      "name": "Eilat",
+      "country": "IL"
+    },
+    {
+      "key": "dead sea",
+      "name": "the Dead Sea",
+      "country": "JO"
+    },
+    {
+      "key": "petra",
+      "name": "Petra",
+      "country": "JO"
+    },
+    {
+      "key": "amman",
+      "name": "Amman",
+      "country": "JO"
+    },
+    {
+      "key": "wadi rum",
+      "name": "Wadi Rum",
+      "country": "JO"
+    },
+    {
+      "key": "cairo",
+      "name": "Cairo",
+      "country": "EG"
+    },
+    {
+      "key": "luxor",
+      "name": "Luxor",
+      "country": "EG"
+    },
+    {
+      "key": "aswan",
+      "name": "Aswan",
+      "country": "EG"
+    },
+    {
+      "key": "giza",
+      "name": "Giza",
+      "country": "EG"
+    },
+    {
+      "key": "marrakech",
+      "name": "Marrakech",
+      "country": "MA"
+    },
+    {
+      "key": "marrakesh",
+      "name": "Marrakech",
+      "country": "MA"
+    },
+    {
+      "key": "fes",
+      "name": "Fes",
+      "country": "MA"
+    },
+    {
+      "key": "fez",
+      "name": "Fez",
+      "country": "MA"
+    },
+    {
+      "key": "casablanca",
+      "name": "Casablanca",
+      "country": "MA"
+    },
+    {
+      "key": "chefchaouen",
+      "name": "Chefchaouen",
+      "country": "MA"
+    },
+    {
+      "key": "tangier",
+      "name": "Tangier",
+      "country": "MA"
+    },
+    {
+      "key": "essaouira",
+      "name": "Essaouira",
+      "country": "MA"
+    },
+    {
+      "key": "tunis",
+      "name": "Tunis",
+      "country": "TN"
+    },
+    {
+      "key": "dubai",
+      "name": "Dubai",
+      "country": "AE"
+    },
+    {
+      "key": "abu dhabi",
+      "name": "Abu Dhabi",
+      "country": "AE"
+    },
+    {
+      "key": "doha",
+      "name": "Doha",
+      "country": "QA"
+    },
+    {
+      "key": "muscat",
+      "name": "Muscat",
+      "country": "OM"
+    },
+    {
+      "key": "tbilisi",
+      "name": "Tbilisi",
+      "country": "GE"
+    },
+    {
+      "key": "baku",
+      "name": "Baku",
+      "country": "AZ"
+    },
+    {
+      "key": "yerevan",
+      "name": "Yerevan",
+      "country": "AM"
+    },
+    {
+      "key": "nairobi",
+      "name": "Nairobi",
+      "country": "KE"
+    },
+    {
+      "key": "cape town",
+      "name": "Cape Town",
+      "country": "ZA"
+    },
+    {
+      "key": "johannesburg",
+      "name": "Johannesburg",
+      "country": "ZA"
+    },
+    {
+      "key": "kruger",
+      "name": "Kruger",
+      "country": "ZA"
+    },
+    {
+      "key": "victoria falls",
+      "name": "Victoria Falls",
+      "country": "ZW"
+    },
+    {
+      "key": "serengeti",
+      "name": "Serengeti",
+      "country": "TZ"
+    },
+    {
+      "key": "kilimanjaro",
+      "name": "Kilimanjaro",
+      "country": "TZ"
+    },
+    {
+      "key": "tokyo",
+      "name": "Tokyo",
+      "country": "JP"
+    },
+    {
+      "key": "kyoto",
+      "name": "Kyoto",
+      "country": "JP"
+    },
+    {
+      "key": "osaka",
+      "name": "Osaka",
+      "country": "JP"
+    },
+    {
+      "key": "hiroshima",
+      "name": "Hiroshima",
+      "country": "JP"
+    },
+    {
+      "key": "nara",
+      "name": "Nara",
+      "country": "JP"
+    },
+    {
+      "key": "hokkaido",
+      "name": "Hokkaido",
+      "country": "JP"
+    },
+    {
+      "key": "sapporo",
+      "name": "Sapporo",
+      "country": "JP"
+    },
+    {
+      "key": "okinawa",
+      "name": "Okinawa",
+      "country": "JP"
+    },
+    {
+      "key": "seoul",
+      "name": "Seoul",
+      "country": "KR"
+    },
+    {
+      "key": "busan",
+      "name": "Busan",
+      "country": "KR"
+    },
+    {
+      "key": "jeju",
+      "name": "Jeju",
+      "country": "KR"
+    },
+    {
+      "key": "beijing",
+      "name": "Beijing",
+      "country": "CN"
+    },
+    {
+      "key": "shanghai",
+      "name": "Shanghai",
+      "country": "CN"
+    },
+    {
+      "key": "xi'an",
+      "name": "Xi'an",
+      "country": "CN"
+    },
+    {
+      "key": "chengdu",
+      "name": "Chengdu",
+      "country": "CN"
+    },
+    {
+      "key": "taipei",
+      "name": "Taipei",
+      "country": "TW"
+    },
+    {
+      "key": "bangkok",
+      "name": "Bangkok",
+      "country": "TH"
+    },
+    {
+      "key": "chiang mai",
+      "name": "Chiang Mai",
+      "country": "TH"
+    },
+    {
+      "key": "phuket",
+      "name": "Phuket",
+      "country": "TH"
+    },
+    {
+      "key": "krabi",
+      "name": "Krabi",
+      "country": "TH"
+    },
+    {
+      "key": "koh samui",
+      "name": "Koh Samui",
+      "country": "TH"
+    },
+    {
+      "key": "koh phi phi",
+      "name": "Koh Phi Phi",
+      "country": "TH"
+    },
+    {
+      "key": "hanoi",
+      "name": "Hanoi",
+      "country": "VN"
+    },
+    {
+      "key": "ho chi minh city",
+      "name": "Ho Chi Minh City",
+      "country": "VN"
+    },
+    {
+      "key": "saigon",
+      "name": "Saigon",
+      "country": "VN"
+    },
+    {
+      "key": "da nang",
+      "name": "da Nang",
+      "country": "VN",
+      "aliases": [
+        "Da Nang",
+        "da Nang"
+      ]
+    },
+    {
+      "key": "hoi an",
+      "name": "Hoi An",
+      "country": "VN"
+    },
+    {
+      "key": "ha long bay",
+      "name": "Ha Long Bay",
+      "country": "VN"
+    },
+    {
+      "key": "halong bay",
+      "name": "Ha Long Bay",
+      "country": "VN"
+    },
+    {
+      "key": "siem reap",
+      "name": "Siem Reap",
+      "country": "KH"
+    },
+    {
+      "key": "angkor wat",
+      "name": "Angkor Wat",
+      "country": "KH"
+    },
+    {
+      "key": "phnom penh",
+      "name": "Phnom Penh",
+      "country": "KH"
+    },
+    {
+      "key": "luang prabang",
+      "name": "Luang Prabang",
+      "country": "LA"
+    },
+    {
+      "key": "kuala lumpur",
+      "name": "Kuala Lumpur",
+      "country": "MY"
+    },
+    {
+      "key": "penang",
+      "name": "Penang",
+      "country": "MY"
+    },
+    {
+      "key": "langkawi",
+      "name": "Langkawi",
+      "country": "MY"
+    },
+    {
+      "key": "borneo",
+      "name": "Borneo",
+      "country": "MY"
+    },
+    {
+      "key": "bali",
+      "name": "Bali",
+      "country": "ID"
+    },
+    {
+      "key": "ubud",
+      "name": "Ubud",
+      "country": "ID"
+    },
+    {
+      "key": "lombok",
+      "name": "Lombok",
+      "country": "ID"
+    },
+    {
+      "key": "jakarta",
+      "name": "Jakarta",
+      "country": "ID"
+    },
+    {
+      "key": "manila",
+      "name": "Manila",
+      "country": "PH"
+    },
+    {
+      "key": "cebu",
+      "name": "Cebu",
+      "country": "PH"
+    },
+    {
+      "key": "palawan",
+      "name": "Palawan",
+      "country": "PH"
+    },
+    {
+      "key": "el nido",
+      "name": "El Nido",
+      "country": "PH"
+    },
+    {
+      "key": "boracay",
+      "name": "Boracay",
+      "country": "PH"
+    },
+    {
+      "key": "siargao",
+      "name": "Siargao",
+      "country": "PH"
+    },
+    {
+      "key": "delhi",
+      "name": "Delhi",
+      "country": "IN"
+    },
+    {
+      "key": "new delhi",
+      "name": "New Delhi",
+      "country": "IN"
+    },
+    {
+      "key": "mumbai",
+      "name": "Mumbai",
+      "country": "IN"
+    },
+    {
+      "key": "goa",
+      "name": "Goa",
+      "country": "IN"
+    },
+    {
+      "key": "jaipur",
+      "name": "Jaipur",
+      "country": "IN"
+    },
+    {
+      "key": "agra",
+      "name": "Agra",
+      "country": "IN"
+    },
+    {
+      "key": "udaipur",
+      "name": "Udaipur",
+      "country": "IN"
+    },
+    {
+      "key": "kerala",
+      "name": "Kerala",
+      "country": "IN"
+    },
+    {
+      "key": "kathmandu",
+      "name": "Kathmandu",
+      "country": "NP"
+    },
+    {
+      "key": "colombo",
+      "name": "Colombo",
+      "country": "LK"
+    },
+    {
+      "key": "kandy",
+      "name": "Kandy",
+      "country": "LK"
+    },
+    {
+      "key": "sydney",
+      "name": "Sydney",
+      "country": "AU"
+    },
+    {
+      "key": "melbourne",
+      "name": "Melbourne",
+      "country": "AU"
+    },
+    {
+      "key": "brisbane",
+      "name": "Brisbane",
+      "country": "AU"
+    },
+    {
+      "key": "perth",
+      "name": "Perth",
+      "country": "AU"
+    },
+    {
+      "key": "cairns",
+      "name": "Cairns",
+      "country": "AU"
+    },
+    {
+      "key": "gold coast",
+      "name": "Gold Coast",
+      "country": "AU"
+    },
+    {
+      "key": "adelaide",
+      "name": "Adelaide",
+      "country": "AU"
+    },
+    {
+      "key": "tasmania",
+      "name": "Tasmania",
+      "country": "AU"
+    },
+    {
+      "key": "great barrier reef",
+      "name": "the Great Barrier Reef",
+      "country": "AU"
+    },
+    {
+      "key": "auckland",
+      "name": "Auckland",
+      "country": "NZ"
+    },
+    {
+      "key": "queenstown",
+      "name": "Queenstown",
+      "country": "NZ"
+    },
+    {
+      "key": "wellington",
+      "name": "Wellington",
+      "country": "NZ"
+    },
+    {
+      "key": "christchurch",
+      "name": "Christchurch",
+      "country": "NZ"
+    },
+    {
+      "key": "rotorua",
+      "name": "Rotorua",
+      "country": "NZ"
+    },
+    {
+      "key": "bora bora",
+      "name": "Bora Bora",
+      "country": "PF"
+    },
+    {
+      "key": "tahiti",
+      "name": "Tahiti",
+      "country": "PF"
+    },
+    {
+      "key": "moorea",
+      "name": "Moorea",
+      "country": "PF"
+    },
+    {
+      "key": "toronto",
+      "name": "Toronto",
+      "country": "CA"
+    },
+    {
+      "key": "montreal",
+      "name": "Montreal",
+      "country": "CA",
+      "aliases": [
+        "Montréal",
+        "Montreal"
+      ]
+    },
+    {
+      "key": "vancouver",
+      "name": "Vancouver",
+      "country": "CA"
+    },
+    {
+      "key": "quebec city",
+      "name": "Quebec City",
+      "country": "CA",
+      "aliases": [
+        "Québec City",
+        "Quebec City"
+      ]
+    },
+    {
+      "key": "quebec",
+      "name": "Quebec",
+      "country": "CA",
+      "cap": 1,
+      "aliases": [
+        "Québec",
+        "Quebec"
+      ]
+    },
+    {
+      "key": "banff",
+      "name": "Banff",
+      "country": "CA"
+    },
+    {
+      "key": "calgary",
+      "name": "Calgary",
+      "country": "CA"
+    },
+    {
+      "key": "ottawa",
+      "name": "Ottawa",
+      "country": "CA"
+    },
+    {
+      "key": "whistler",
+      "name": "Whistler",
+      "country": "CA"
+    },
+    {
+      "key": "halifax",
+      "name": "Halifax",
+      "country": "CA"
+    },
+    {
+      "key": "victoria",
+      "name": "Victoria",
+      "country": "CA",
+      "cap": 1
+    },
+    {
+      "key": "niagara falls",
+      "name": "Niagara Falls",
+      "country": "CA"
+    },
+    {
+      "key": "mexico city",
+      "name": "Mexico City",
+      "country": "MX"
+    },
+    {
+      "key": "cancun",
+      "name": "Cancún",
+      "country": "MX",
+      "aliases": [
+        "Cancún",
+        "Cancun"
+      ]
+    },
+    {
+      "key": "tulum",
+      "name": "Tulum",
+      "country": "MX"
+    },
+    {
+      "key": "playa del carmen",
+      "name": "Playa del Carmen",
+      "country": "MX"
+    },
+    {
+      "key": "cozumel",
+      "name": "Cozumel",
+      "country": "MX"
+    },
+    {
+      "key": "puerto vallarta",
+      "name": "Puerto Vallarta",
+      "country": "MX"
+    },
+    {
+      "key": "cabo san lucas",
+      "name": "Cabo San Lucas",
+      "country": "MX"
+    },
+    {
+      "key": "cabo",
+      "name": "Cabo",
+      "country": "MX"
+    },
+    {
+      "key": "los cabos",
+      "name": "Los Cabos",
+      "country": "MX"
+    },
+    {
+      "key": "oaxaca",
+      "name": "Oaxaca",
+      "country": "MX"
+    },
+    {
+      "key": "guadalajara",
+      "name": "Guadalajara",
+      "country": "MX"
+    },
+    {
+      "key": "san miguel de allende",
+      "name": "San Miguel de Allende",
+      "country": "MX"
+    },
+    {
+      "key": "merida",
+      "name": "Mérida",
+      "country": "MX",
+      "aliases": [
+        "Mérida",
+        "Merida"
+      ]
+    },
+    {
+      "key": "isla mujeres",
+      "name": "Isla Mujeres",
+      "country": "MX"
+    },
+    {
+      "key": "riviera maya",
+      "name": "the Riviera Maya",
+      "country": "MX"
+    },
+    {
+      "key": "yucatan",
+      "name": "the Yucatán",
+      "country": "MX",
+      "aliases": [
+        "the Yucatán",
+        "Yucatán",
+        "Yucatan"
+      ]
+    },
+    {
+      "key": "havana",
+      "name": "Havana",
+      "country": "CU"
+    },
+    {
+      "key": "punta cana",
+      "name": "Punta Cana",
+      "country": "DO"
+    },
+    {
+      "key": "santo domingo",
+      "name": "Santo Domingo",
+      "country": "DO"
+    },
+    {
+      "key": "nassau",
+      "name": "Nassau",
+      "country": "BS"
+    },
+    {
+      "key": "exuma",
+      "name": "Exuma",
+      "country": "BS"
+    },
+    {
+      "key": "montego bay",
+      "name": "Montego Bay",
+      "country": "JM"
+    },
+    {
+      "key": "negril",
+      "name": "Negril",
+      "country": "JM"
+    },
+    {
+      "key": "ocho rios",
+      "name": "Ocho Rios",
+      "country": "JM"
+    },
+    {
+      "key": "bonaire",
+      "name": "Bonaire",
+      "country": "NL"
+    },
+    {
+      "key": "st maarten",
+      "name": "St. Maarten",
+      "country": "NL"
+    },
+    {
+      "key": "st martin",
+      "name": "St. Martin",
+      "country": "FR"
+    },
+    {
+      "key": "st barts",
+      "name": "St. Barts",
+      "country": "FR"
+    },
+    {
+      "key": "providenciales",
+      "name": "Providenciales",
+      "country": "TC"
+    },
+    {
+      "key": "grand cayman",
+      "name": "Grand Cayman",
+      "country": "KY"
+    },
+    {
+      "key": "roatan",
+      "name": "Roatan",
+      "country": "HN",
+      "aliases": [
+        "Roatán",
+        "Roatan"
+      ]
+    },
+    {
+      "key": "guatemala city",
+      "name": "Guatemala City",
+      "country": "GT"
+    },
+    {
+      "key": "antigua guatemala",
+      "name": "Antigua, Guatemala",
+      "country": "GT"
+    },
+    {
+      "key": "san jose, costa rica",
+      "name": "San Jose, Costa Rica",
+      "country": "CR",
+      "aliases": [
+        "San José, Costa Rica",
+        "San Jose, Costa Rica"
+      ]
+    },
+    {
+      "key": "lake atitlan",
+      "name": "Lake Atitlán",
+      "country": "GT",
+      "aliases": [
+        "Lake Atitlán",
+        "Lake Atitlan"
+      ]
+    },
+    {
+      "key": "monteverde",
+      "name": "Monteverde",
+      "country": "CR"
+    },
+    {
+      "key": "arenal",
+      "name": "Arenal",
+      "country": "CR"
+    },
+    {
+      "key": "guanacaste",
+      "name": "Guanacaste",
+      "country": "CR"
+    },
+    {
+      "key": "manuel antonio",
+      "name": "Manuel Antonio",
+      "country": "CR"
+    },
+    {
+      "key": "bogota",
+      "name": "Bogotá",
+      "country": "CO",
+      "aliases": [
+        "Bogotá",
+        "Bogota"
+      ]
+    },
+    {
+      "key": "medellin",
+      "name": "Medellín",
+      "country": "CO",
+      "aliases": [
+        "Medellín",
+        "Medellin"
+      ]
+    },
+    {
+      "key": "cartagena",
+      "name": "Cartagena",
+      "country": "CO"
+    },
+    {
+      "key": "cali",
+      "name": "Cali",
+      "country": "CO"
+    },
+    {
+      "key": "quito",
+      "name": "Quito",
+      "country": "EC"
+    },
+    {
+      "key": "galapagos",
+      "name": "the Galápagos",
+      "country": "EC",
+      "aliases": [
+        "the Galápagos",
+        "Galápagos",
+        "Galapagos"
+      ]
+    },
+    {
+      "key": "lima",
+      "name": "Lima",
+      "country": "PE"
+    },
+    {
+      "key": "cusco",
+      "name": "Cusco",
+      "country": "PE"
+    },
+    {
+      "key": "machu picchu",
+      "name": "Machu Picchu",
+      "country": "PE"
+    },
+    {
+      "key": "sacred valley",
+      "name": "Sacred Valley",
+      "country": "PE"
+    },
+    {
+      "key": "la paz",
+      "name": "La Paz",
+      "country": "BO"
+    },
+    {
+      "key": "uyuni",
+      "name": "Uyuni",
+      "country": "BO"
+    },
+    {
+      "key": "santiago",
+      "name": "Santiago",
+      "country": "CL",
+      "cap": 1
+    },
+    {
+      "key": "valparaiso",
+      "name": "Valparaíso",
+      "country": "CL",
+      "aliases": [
+        "Valparaíso",
+        "Valparaiso"
+      ]
+    },
+    {
+      "key": "atacama",
+      "name": "Atacama",
+      "country": "CL"
+    },
+    {
+      "key": "patagonia",
+      "name": "Patagonia",
+      "country": "AR"
+    },
+    {
+      "key": "torres del paine",
+      "name": "Torres del Paine",
+      "country": "CL"
+    },
+    {
+      "key": "buenos aires",
+      "name": "Buenos Aires",
+      "country": "AR"
+    },
+    {
+      "key": "mendoza",
+      "name": "Mendoza",
+      "country": "AR"
+    },
+    {
+      "key": "bariloche",
+      "name": "Bariloche",
+      "country": "AR"
+    },
+    {
+      "key": "ushuaia",
+      "name": "Ushuaia",
+      "country": "AR"
+    },
+    {
+      "key": "iguazu",
+      "name": "Iguazú",
+      "country": "AR",
+      "aliases": [
+        "Iguazú",
+        "Iguazu"
+      ]
+    },
+    {
+      "key": "rio de janeiro",
+      "name": "Rio de Janeiro",
+      "country": "BR"
+    },
+    {
+      "key": "sao paulo",
+      "name": "São Paulo",
+      "country": "BR",
+      "aliases": [
+        "São Paulo",
+        "Sao Paulo"
+      ]
+    },
+    {
+      "key": "salvador",
+      "name": "Salvador",
+      "country": "BR",
+      "cap": 1
+    },
+    {
+      "key": "florianopolis",
+      "name": "Florianópolis",
+      "country": "BR",
+      "aliases": [
+        "Florianópolis",
+        "Florianopolis"
+      ]
+    },
+    {
+      "key": "montevideo",
+      "name": "Montevideo",
+      "country": "UY"
+    },
+    {
+      "key": "punta del este",
+      "name": "Punta del Este",
+      "country": "UY"
+    },
+    {
+      "key": "bali, indonesia",
+      "name": "Bali",
+      "country": "ID",
+      "aliases": [
+        "Bali, Indonesia",
+        "Bali",
+        "bali, indonesia",
+        "bali"
+      ]
+    },
+    {
+      "key": "tokyo, japan",
+      "name": "Tokyo",
+      "country": "JP",
+      "aliases": [
+        "Tokyo, Japan",
+        "Tokyo",
+        "tokyo, japan",
+        "tokyo"
+      ]
+    },
+    {
+      "key": "cape town, south africa",
+      "name": "Cape Town",
+      "country": "ZA",
+      "aliases": [
+        "Cape Town, South Africa",
+        "Cape Town",
+        "cape town, south africa",
+        "cape town"
+      ]
+    },
+    {
+      "key": "sydney, australia",
+      "name": "Sydney",
+      "country": "AU",
+      "aliases": [
+        "Sydney, Australia",
+        "Sydney",
+        "sydney, australia",
+        "sydney"
+      ]
+    },
+    {
+      "key": "maldives (male)",
+      "name": "the Maldives",
+      "country": "MV",
+      "aliases": [
+        "Maldives (Male)",
+        "Maldives",
+        "the Maldives",
+        "maldives (male)",
+        "maldives",
+        "Malé",
+        "Male"
+      ]
+    },
+    {
+      "key": "buenos aires, argentina",
+      "name": "Buenos Aires",
+      "country": "AR",
+      "aliases": [
+        "Buenos Aires, Argentina",
+        "Buenos Aires",
+        "buenos aires, argentina",
+        "buenos aires"
+      ]
+    },
+    {
+      "key": "rio de janeiro, brazil",
+      "name": "Rio de Janeiro",
+      "country": "BR",
+      "aliases": [
+        "Rio de Janeiro, Brazil",
+        "Rio de Janeiro",
+        "rio de janeiro, brazil",
+        "rio de janeiro"
+      ]
+    },
+    {
+      "key": "phuket, thailand",
+      "name": "Phuket",
+      "country": "TH",
+      "aliases": [
+        "Phuket, Thailand",
+        "Phuket",
+        "phuket, thailand",
+        "phuket"
+      ]
+    },
+    {
+      "key": "ho chi minh city, vietnam",
+      "name": "Ho Chi Minh City",
+      "country": "VN",
+      "aliases": [
+        "Ho Chi Minh City, Vietnam",
+        "Ho Chi Minh City",
+        "ho chi minh city, vietnam",
+        "ho chi minh city"
+      ]
+    },
+    {
+      "key": "taipei, taiwan",
+      "name": "Taipei",
+      "country": "TW",
+      "aliases": [
+        "Taipei, Taiwan",
+        "Taipei",
+        "taipei, taiwan",
+        "taipei"
+      ]
+    },
+    {
+      "key": "amalfi coast, italy",
+      "name": "the Amalfi Coast",
+      "country": "IT",
+      "aliases": [
+        "Amalfi Coast, Italy",
+        "Amalfi Coast",
+        "the Amalfi Coast",
+        "amalfi coast, italy",
+        "amalfi coast",
+        "Amalfi"
+      ]
+    },
+    {
+      "key": "algarve, portugal",
+      "name": "the Algarve",
+      "country": "PT",
+      "aliases": [
+        "Algarve, Portugal",
+        "Algarve",
+        "the Algarve",
+        "algarve, portugal",
+        "algarve",
+        "Faro"
+      ]
+    },
+    {
+      "key": "athens, greece",
+      "name": "Athens",
+      "country": "GR",
+      "aliases": [
+        "Athens, Greece",
+        "Athens",
+        "athens, greece",
+        "athens"
+      ]
+    },
+    {
+      "key": "thessaloniki, greece",
+      "name": "Thessaloniki",
+      "country": "GR",
+      "aliases": [
+        "Thessaloniki, Greece",
+        "Thessaloniki",
+        "thessaloniki, greece",
+        "thessaloniki"
+      ]
+    },
+    {
+      "key": "larnaca, cyprus",
+      "name": "Larnaca",
+      "country": "CY",
+      "aliases": [
+        "Larnaca, Cyprus",
+        "Larnaca",
+        "larnaca, cyprus",
+        "larnaca"
+      ]
+    },
+    {
+      "key": "madrid, spain",
+      "name": "Madrid",
+      "country": "ES",
+      "aliases": [
+        "Madrid, Spain",
+        "Madrid",
+        "madrid, spain",
+        "madrid"
+      ]
+    },
+    {
+      "key": "dubrovnik, croatia",
+      "name": "Dubrovnik",
+      "country": "HR",
+      "aliases": [
+        "Dubrovnik, Croatia",
+        "Dubrovnik",
+        "dubrovnik, croatia",
+        "dubrovnik"
+      ]
+    },
+    {
+      "key": "tulum, mexico",
+      "name": "Tulum",
+      "country": "MX",
+      "aliases": [
+        "Tulum, Mexico",
+        "Tulum",
+        "tulum, mexico",
+        "tulum"
+      ]
+    },
+    {
+      "key": "mallorca, spain",
+      "name": "Mallorca",
+      "country": "ES",
+      "aliases": [
+        "Mallorca, Spain",
+        "Mallorca",
+        "mallorca, spain",
+        "mallorca"
+      ]
+    },
+    {
+      "key": "da nang, vietnam",
+      "name": "Da Nang",
+      "country": "VN",
+      "aliases": [
+        "Da Nang, Vietnam",
+        "Da Nang",
+        "da nang, vietnam",
+        "da nang"
+      ]
+    },
+    {
+      "key": "cebu, philippines",
+      "name": "Cebu",
+      "country": "PH",
+      "aliases": [
+        "Cebu, Philippines",
+        "Cebu",
+        "cebu, philippines",
+        "cebu"
+      ]
+    },
+    {
+      "key": "prague, czechia",
+      "name": "Prague",
+      "country": "CZ",
+      "aliases": [
+        "Prague, Czechia",
+        "Prague",
+        "prague, czechia",
+        "prague"
+      ]
+    },
+    {
+      "key": "budapest, hungary",
+      "name": "Budapest",
+      "country": "HU",
+      "aliases": [
+        "Budapest, Hungary",
+        "Budapest",
+        "budapest, hungary",
+        "budapest"
+      ]
+    },
+    {
+      "key": "sofia / borovets, bulgaria",
+      "name": "Sofia",
+      "country": "BG",
+      "aliases": [
+        "Sofia / Borovets, Bulgaria",
+        "Sofia / Borovets",
+        "Sofia",
+        "sofia / borovets, bulgaria",
+        "sofia / borovets",
+        "Borovets"
+      ]
+    },
+    {
+      "key": "bogota, colombia",
+      "name": "Bogotá",
+      "country": "CO",
+      "aliases": [
+        "Bogota, Colombia",
+        "Bogota",
+        "Bogotá",
+        "bogota, colombia",
+        "bogota"
+      ]
+    },
+    {
+      "key": "krakow, poland",
+      "name": "Kraków",
+      "country": "PL",
+      "aliases": [
+        "Krakow, Poland",
+        "Krakow",
+        "Kraków",
+        "krakow, poland",
+        "krakow"
+      ]
+    },
+    {
+      "key": "bucharest, romania",
+      "name": "Bucharest",
+      "country": "RO",
+      "aliases": [
+        "Bucharest, Romania",
+        "Bucharest",
+        "bucharest, romania",
+        "bucharest"
+      ]
+    },
+    {
+      "key": "guatemala city, guatemala",
+      "name": "Guatemala City",
+      "country": "GT",
+      "aliases": [
+        "Guatemala City, Guatemala",
+        "Guatemala City",
+        "guatemala city, guatemala",
+        "guatemala city"
+      ]
+    },
+    {
+      "key": "marrakech, morocco",
+      "name": "Marrakech",
+      "country": "MA",
+      "aliases": [
+        "Marrakech, Morocco",
+        "Marrakech",
+        "marrakech, morocco",
+        "marrakech"
+      ]
+    },
+    {
+      "key": "cappadocia, turkey",
+      "name": "Cappadocia",
+      "country": "TR",
+      "aliases": [
+        "Cappadocia, Turkey",
+        "Cappadocia",
+        "cappadocia, turkey",
+        "cappadocia"
+      ]
+    },
+    {
+      "key": "petra, jordan",
+      "name": "Petra",
+      "country": "JO",
+      "aliases": [
+        "Petra, Jordan",
+        "Petra",
+        "petra, jordan",
+        "petra"
+      ]
+    },
+    {
+      "key": "oaxaca, mexico",
+      "name": "Oaxaca",
+      "country": "MX",
+      "aliases": [
+        "Oaxaca, Mexico",
+        "Oaxaca",
+        "oaxaca, mexico",
+        "oaxaca"
+      ]
+    },
+    {
+      "key": "cusco, peru",
+      "name": "Cusco",
+      "country": "PE",
+      "aliases": [
+        "Cusco, Peru",
+        "Cusco",
+        "cusco, peru",
+        "cusco"
+      ]
+    },
+    {
+      "key": "luxor, egypt",
+      "name": "Luxor",
+      "country": "EG",
+      "aliases": [
+        "Luxor, Egypt",
+        "Luxor",
+        "luxor, egypt",
+        "luxor"
+      ]
+    },
+    {
+      "key": "tbilisi, georgia",
+      "name": "Tbilisi",
+      "country": "GE",
+      "aliases": [
+        "Tbilisi, Georgia",
+        "Tbilisi",
+        "tbilisi, georgia",
+        "tbilisi"
+      ]
+    },
+    {
+      "key": "baku, azerbaijan",
+      "name": "Baku",
+      "country": "AZ",
+      "aliases": [
+        "Baku, Azerbaijan",
+        "Baku",
+        "baku, azerbaijan",
+        "baku"
+      ]
+    },
+    {
+      "key": "antigua, guatemala",
+      "name": "Antigua",
+      "country": "GT",
+      "aliases": [
+        "Antigua, Guatemala",
+        "Antigua",
+        "antigua, guatemala",
+        "antigua"
+      ]
+    },
+    {
+      "key": "muscat, oman",
+      "name": "Muscat",
+      "country": "OM",
+      "aliases": [
+        "Muscat, Oman",
+        "Muscat",
+        "muscat, oman",
+        "muscat"
+      ]
+    },
+    {
+      "key": "lisbon, portugal",
+      "name": "Lisbon",
+      "country": "PT",
+      "aliases": [
+        "Lisbon, Portugal",
+        "Lisbon",
+        "lisbon, portugal",
+        "lisbon"
+      ]
+    }
+  ],
+  "domestic": {
+    "states": [
+      "alabama",
+      "alaska",
+      "arizona",
+      "arkansas",
+      "california",
+      "colorado",
+      "connecticut",
+      "delaware",
+      "district of columbia",
+      "florida",
+      "georgia",
+      "hawaii",
+      "idaho",
+      "illinois",
+      "indiana",
+      "iowa",
+      "kansas",
+      "kentucky",
+      "louisiana",
+      "maine",
+      "maryland",
+      "massachusetts",
+      "michigan",
+      "minnesota",
+      "mississippi",
+      "missouri",
+      "montana",
+      "nebraska",
+      "nevada",
+      "new hampshire",
+      "new jersey",
+      "new mexico",
+      "new york",
+      "north carolina",
+      "north dakota",
+      "ohio",
+      "oklahoma",
+      "oregon",
+      "pennsylvania",
+      "rhode island",
+      "south carolina",
+      "south dakota",
+      "tennessee",
+      "texas",
+      "utah",
+      "vermont",
+      "virginia",
+      "washington",
+      "west virginia",
+      "wisconsin",
+      "wyoming"
+    ],
+    "places": [
+      {
+        "key": "naples",
+        "name": "Naples"
+      },
+      {
+        "key": "sarasota",
+        "name": "Sarasota"
+      },
+      {
+        "key": "fort myers",
+        "name": "Fort Myers"
+      },
+      {
+        "key": "scottsdale",
+        "name": "Scottsdale"
+      },
+      {
+        "key": "sedona",
+        "name": "Sedona"
+      },
+      {
+        "key": "palm springs",
+        "name": "Palm Springs"
+      },
+      {
+        "key": "spokane",
+        "name": "Spokane"
+      },
+      {
+        "key": "asheville",
+        "name": "Asheville"
+      },
+      {
+        "key": "charleston",
+        "name": "Charleston"
+      },
+      {
+        "key": "santa fe",
+        "name": "Santa Fe"
+      },
+      {
+        "key": "myrtle beach",
+        "name": "Myrtle Beach"
+      },
+      {
+        "key": "berkshires",
+        "name": "Berkshires"
+      },
+      {
+        "key": "orlando",
+        "name": "Orlando"
+      },
+      {
+        "key": "tampa",
+        "name": "Tampa"
+      },
+      {
+        "key": "san diego",
+        "name": "San Diego"
+      },
+      {
+        "key": "nashville",
+        "name": "Nashville"
+      },
+      {
+        "key": "new orleans",
+        "name": "New Orleans"
+      },
+      {
+        "key": "savannah",
+        "name": "Savannah"
+      },
+      {
+        "key": "portland",
+        "name": "Portland"
+      },
+      {
+        "key": "outer banks",
+        "name": "Outer Banks"
+      },
+      {
+        "key": "cape cod",
+        "name": "Cape Cod"
+      },
+      {
+        "key": "key west",
+        "name": "Key West"
+      },
+      {
+        "key": "honolulu",
+        "name": "Honolulu"
+      },
+      {
+        "key": "maui",
+        "name": "Maui"
+      },
+      {
+        "key": "kauai",
+        "name": "Kauai"
+      },
+      {
+        "key": "puerto rico",
+        "name": "Puerto Rico"
+      },
+      {
+        "key": "new york",
+        "name": "New York",
+        "aliases": [
+          "New York City",
+          "NYC"
+        ]
+      },
+      {
+        "key": "los angeles",
+        "name": "Los Angeles"
+      },
+      {
+        "key": "chicago",
+        "name": "Chicago"
+      },
+      {
+        "key": "atlanta",
+        "name": "Atlanta"
+      },
+      {
+        "key": "dallas",
+        "name": "Dallas"
+      },
+      {
+        "key": "san francisco",
+        "name": "San Francisco"
+      },
+      {
+        "key": "miami",
+        "name": "Miami"
+      },
+      {
+        "key": "washington dc",
+        "name": "Washington DC",
+        "aliases": [
+          "Washington, DC",
+          "Washington D.C."
+        ]
+      },
+      {
+        "key": "newark",
+        "name": "Newark"
+      },
+      {
+        "key": "seattle",
+        "name": "Seattle"
+      },
+      {
+        "key": "houston",
+        "name": "Houston"
+      },
+      {
+        "key": "boston",
+        "name": "Boston"
+      },
+      {
+        "key": "denver",
+        "name": "Denver"
+      },
+      {
+        "key": "phoenix",
+        "name": "Phoenix"
+      },
+      {
+        "key": "las vegas",
+        "name": "Las Vegas"
+      },
+      {
+        "key": "philadelphia",
+        "name": "Philadelphia"
+      },
+      {
+        "key": "minneapolis",
+        "name": "Minneapolis"
+      },
+      {
+        "key": "charlotte",
+        "name": "Charlotte"
+      },
+      {
+        "key": "detroit",
+        "name": "Detroit"
+      },
+      {
+        "key": "fort lauderdale",
+        "name": "Fort Lauderdale"
+      },
+      {
+        "key": "baltimore",
+        "name": "Baltimore"
+      },
+      {
+        "key": "austin",
+        "name": "Austin"
+      },
+      {
+        "key": "yellowstone",
+        "name": "Yellowstone"
+      },
+      {
+        "key": "yosemite",
+        "name": "Yosemite"
+      },
+      {
+        "key": "grand canyon",
+        "name": "Grand Canyon"
+      },
+      {
+        "key": "zion",
+        "name": "Zion"
+      },
+      {
+        "key": "acadia",
+        "name": "Acadia"
+      },
+      {
+        "key": "glacier national park",
+        "name": "Glacier National Park"
+      },
+      {
+        "key": "grand teton",
+        "name": "Grand Teton"
+      },
+      {
+        "key": "bryce canyon",
+        "name": "Bryce Canyon"
+      },
+      {
+        "key": "joshua tree",
+        "name": "Joshua Tree"
+      },
+      {
+        "key": "rocky mountain",
+        "name": "Rocky Mountain"
+      },
+      {
+        "key": "great smoky mountains",
+        "name": "Great Smoky Mountains"
+      },
+      {
+        "key": "arches national park",
+        "name": "Arches National Park"
+      },
+      {
+        "key": "olympic national park",
+        "name": "Olympic National Park"
+      },
+      {
+        "key": "shenandoah",
+        "name": "Shenandoah"
+      },
+      {
+        "key": "everglades",
+        "name": "Everglades"
+      },
+      {
+        "key": "sequoia",
+        "name": "Sequoia"
+      },
+      {
+        "key": "the lake",
+        "name": "the lake",
+        "lower": true
+      },
+      {
+        "key": "the beach",
+        "name": "the beach",
+        "lower": true
+      },
+      {
+        "key": "the shore",
+        "name": "the shore",
+        "lower": true
+      },
+      {
+        "key": "the mountains",
+        "name": "the mountains",
+        "lower": true
+      },
+      {
+        "key": "camping",
+        "name": "camping",
+        "lower": true
+      },
+      {
+        "key": "national park",
+        "name": "national park",
+        "lower": true
+      }
+    ]
+  },
+  "codes": {
+    "AEP": {
+      "name": "Buenos Aires",
+      "abroad": true,
+      "country": "AR"
+    },
+    "AMM": {
+      "name": "Petra",
+      "abroad": true,
+      "country": "JO"
+    },
+    "AMS": {
+      "name": "Amsterdam",
+      "abroad": true,
+      "country": "NL"
+    },
+    "APF": {
+      "name": "Naples",
+      "abroad": false,
+      "country": "US"
+    },
+    "ASR": {
+      "name": "Cappadocia",
+      "abroad": true,
+      "country": "TR"
+    },
+    "ATH": {
+      "name": "Athens",
+      "abroad": true,
+      "country": "GR"
+    },
+    "ATL": {
+      "name": "Atlanta",
+      "abroad": false,
+      "country": "US"
+    },
+    "AUA": {
+      "name": "Aruba",
+      "abroad": true,
+      "country": "AW"
+    },
+    "AUS": {
+      "name": "Austin",
+      "abroad": false,
+      "country": "US"
+    },
+    "BCN": {
+      "name": "Barcelona",
+      "abroad": true,
+      "country": "ES"
+    },
+    "BNA": {
+      "name": "Nashville",
+      "abroad": false,
+      "country": "US"
+    },
+    "BOG": {
+      "name": "Bogotá",
+      "abroad": true,
+      "country": "CO"
+    },
+    "BOS": {
+      "name": "Boston",
+      "abroad": false,
+      "country": "US"
+    },
+    "BUD": {
+      "name": "Budapest",
+      "abroad": true,
+      "country": "HU"
+    },
+    "BWI": {
+      "name": "Baltimore",
+      "abroad": false,
+      "country": "US"
+    },
+    "CDG": {
+      "name": "Paris",
+      "abroad": true,
+      "country": "FR"
+    },
+    "CEB": {
+      "name": "Cebu",
+      "abroad": true,
+      "country": "PH"
+    },
+    "CLT": {
+      "name": "Charlotte",
+      "abroad": false,
+      "country": "US"
+    },
+    "CPT": {
+      "name": "Cape Town",
+      "abroad": true,
+      "country": "ZA"
+    },
+    "CTG": {
+      "name": "Cartagena",
+      "abroad": true,
+      "country": "CO"
+    },
+    "CUN": {
+      "name": "Cancún",
+      "abroad": true,
+      "country": "MX"
+    },
+    "CUZ": {
+      "name": "Cusco",
+      "abroad": true,
+      "country": "PE"
+    },
+    "DAD": {
+      "name": "Da Nang",
+      "abroad": true,
+      "country": "VN"
+    },
+    "DBV": {
+      "name": "Dubrovnik",
+      "abroad": true,
+      "country": "HR"
+    },
+    "DEN": {
+      "name": "Denver",
+      "abroad": false,
+      "country": "US"
+    },
+    "DFW": {
+      "name": "Dallas",
+      "abroad": false,
+      "country": "US"
+    },
+    "DPS": {
+      "name": "Bali",
+      "abroad": true,
+      "country": "ID"
+    },
+    "DTW": {
+      "name": "Detroit",
+      "abroad": false,
+      "country": "US"
+    },
+    "DUB": {
+      "name": "Dublin",
+      "abroad": true,
+      "country": "IE"
+    },
+    "EWR": {
+      "name": "Newark",
+      "abroad": false,
+      "country": "US"
+    },
+    "EZE": {
+      "name": "Buenos Aires",
+      "abroad": true,
+      "country": "AR"
+    },
+    "FAO": {
+      "name": "the Algarve",
+      "abroad": true,
+      "country": "PT"
+    },
+    "FCO": {
+      "name": "Rome",
+      "abroad": true,
+      "country": "IT"
+    },
+    "FLL": {
+      "name": "Fort Lauderdale",
+      "abroad": false,
+      "country": "US"
+    },
+    "GIG": {
+      "name": "Rio de Janeiro",
+      "abroad": true,
+      "country": "BR"
+    },
+    "GUA": {
+      "name": "Guatemala City",
+      "abroad": true,
+      "country": "GT"
+    },
+    "GYD": {
+      "name": "Baku",
+      "abroad": true,
+      "country": "AZ"
+    },
+    "HKT": {
+      "name": "Phuket",
+      "abroad": true,
+      "country": "TH"
+    },
+    "HND": {
+      "name": "Tokyo",
+      "abroad": true,
+      "country": "JP"
+    },
+    "HNL": {
+      "name": "Honolulu",
+      "abroad": false,
+      "country": "US"
+    },
+    "IAD": {
+      "name": "Washington DC",
+      "abroad": false,
+      "country": "US"
+    },
+    "IAH": {
+      "name": "Houston",
+      "abroad": false,
+      "country": "US"
+    },
+    "JFK": {
+      "name": "New York",
+      "abroad": false,
+      "country": "US"
+    },
+    "KRK": {
+      "name": "Kraków",
+      "abroad": true,
+      "country": "PL"
+    },
+    "LAS": {
+      "name": "Las Vegas",
+      "abroad": false,
+      "country": "US"
+    },
+    "LAX": {
+      "name": "Los Angeles",
+      "abroad": false,
+      "country": "US"
+    },
+    "LCA": {
+      "name": "Larnaca",
+      "abroad": true,
+      "country": "CY"
+    },
+    "LGW": {
+      "name": "London",
+      "abroad": true,
+      "country": "GB"
+    },
+    "LHR": {
+      "name": "London",
+      "abroad": true,
+      "country": "GB"
+    },
+    "LIM": {
+      "name": "Lima",
+      "abroad": true,
+      "country": "PE"
+    },
+    "LIR": {
+      "name": "Costa Rica",
+      "abroad": true,
+      "country": "CR"
+    },
+    "LIS": {
+      "name": "Lisbon",
+      "abroad": true,
+      "country": "PT"
+    },
+    "LXR": {
+      "name": "Luxor",
+      "abroad": true,
+      "country": "EG"
+    },
+    "MAD": {
+      "name": "Madrid",
+      "abroad": true,
+      "country": "ES"
+    },
+    "MBJ": {
+      "name": "Jamaica",
+      "abroad": true,
+      "country": "JM"
+    },
+    "MCO": {
+      "name": "Orlando",
+      "abroad": false,
+      "country": "US"
+    },
+    "MCT": {
+      "name": "Muscat",
+      "abroad": true,
+      "country": "OM"
+    },
+    "MDE": {
+      "name": "Medellín",
+      "abroad": true,
+      "country": "CO"
+    },
+    "MEX": {
+      "name": "Mexico City",
+      "abroad": true,
+      "country": "MX"
+    },
+    "MIA": {
+      "name": "Miami",
+      "abroad": false,
+      "country": "US"
+    },
+    "MLE": {
+      "name": "the Maldives",
+      "abroad": true,
+      "country": "MV"
+    },
+    "MSP": {
+      "name": "Minneapolis",
+      "abroad": false,
+      "country": "US"
+    },
+    "MSY": {
+      "name": "New Orleans",
+      "abroad": false,
+      "country": "US"
+    },
+    "NAP": {
+      "name": "the Amalfi Coast",
+      "abroad": true,
+      "country": "IT"
+    },
+    "NAS": {
+      "name": "the Bahamas",
+      "abroad": true,
+      "country": "BS"
+    },
+    "NAV": {
+      "name": "Cappadocia",
+      "abroad": true,
+      "country": "TR"
+    },
+    "NRT": {
+      "name": "Tokyo",
+      "abroad": true,
+      "country": "JP"
+    },
+    "OAX": {
+      "name": "Oaxaca",
+      "abroad": true,
+      "country": "MX"
+    },
+    "OPO": {
+      "name": "Porto",
+      "abroad": true,
+      "country": "PT"
+    },
+    "ORD": {
+      "name": "Chicago",
+      "abroad": false,
+      "country": "US"
+    },
+    "OTP": {
+      "name": "Bucharest",
+      "abroad": true,
+      "country": "RO"
+    },
+    "PHL": {
+      "name": "Philadelphia",
+      "abroad": false,
+      "country": "US"
+    },
+    "PHX": {
+      "name": "Phoenix",
+      "abroad": false,
+      "country": "US"
+    },
+    "PMI": {
+      "name": "Mallorca",
+      "abroad": true,
+      "country": "ES"
+    },
+    "PRG": {
+      "name": "Prague",
+      "abroad": true,
+      "country": "CZ"
+    },
+    "PVR": {
+      "name": "Puerto Vallarta",
+      "abroad": true,
+      "country": "MX"
+    },
+    "RAK": {
+      "name": "Marrakech",
+      "abroad": true,
+      "country": "MA"
+    },
+    "RSW": {
+      "name": "Fort Myers",
+      "abroad": false,
+      "country": "US"
+    },
+    "SAN": {
+      "name": "San Diego",
+      "abroad": false,
+      "country": "US"
+    },
+    "SDU": {
+      "name": "Rio de Janeiro",
+      "abroad": true,
+      "country": "BR"
+    },
+    "SEA": {
+      "name": "Seattle",
+      "abroad": false,
+      "country": "US"
+    },
+    "SFO": {
+      "name": "San Francisco",
+      "abroad": false,
+      "country": "US"
+    },
+    "SGN": {
+      "name": "Ho Chi Minh City",
+      "abroad": true,
+      "country": "VN"
+    },
+    "SJD": {
+      "name": "Cabo",
+      "abroad": true,
+      "country": "MX"
+    },
+    "SJO": {
+      "name": "Costa Rica",
+      "abroad": true,
+      "country": "CR"
+    },
+    "SKG": {
+      "name": "Thessaloniki",
+      "abroad": true,
+      "country": "GR"
+    },
+    "SOF": {
+      "name": "Sofia",
+      "abroad": true,
+      "country": "BG"
+    },
+    "SYD": {
+      "name": "Sydney",
+      "abroad": true,
+      "country": "AU"
+    },
+    "TBS": {
+      "name": "Tbilisi",
+      "abroad": true,
+      "country": "GE"
+    },
+    "TLV": {
+      "name": "Tel Aviv",
+      "abroad": true,
+      "country": "IL"
+    },
+    "TPA": {
+      "name": "Tampa",
+      "abroad": false,
+      "country": "US"
+    },
+    "TPE": {
+      "name": "Taipei",
+      "abroad": true,
+      "country": "TW"
+    },
+    "TQO": {
+      "name": "Tulum",
+      "abroad": true,
+      "country": "MX"
+    },
+    "YUL": {
+      "name": "Montreal",
+      "abroad": true,
+      "country": "CA"
+    },
+    "YVR": {
+      "name": "Vancouver",
+      "abroad": true,
+      "country": "CA"
+    },
+    "YYZ": {
+      "name": "Toronto",
+      "abroad": true,
+      "country": "CA"
+    }
+  }
+}

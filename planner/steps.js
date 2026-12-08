@@ -2,7 +2,7 @@ import {
   S, add, sh, fmt, getToday, money, esc, cap1, rel,
   trip, petN, wl, hasX, coldHome, hotHome, helperIds, mailPage, wantsFlights,
 } from './state.js';
-import { COLD, HOT, UD, NEAR, MONTHS, polFind, airName, faresFor } from './places.js';
+import { COLD, HOT, MONTHS, polFind, airName, fareEstimateFor } from './places.js';
 
 export function linkBtn(x) {
   const t = x[1] === 'p' ? '' : x[1] === 'o' ? '<em class="o">Official</em>' : '<em class="f">Free link</em>';
@@ -46,11 +46,8 @@ export function stepsOut() {
   if (c.papers === 'unsure') A({ off: -60, ic: 'pass', t: "Check every passport's expiry date", why: "Many countries want 6 months left after you get home. Check the kids' too.", who: 'You', link: ['Passport rules', 'o'] });
   if (c.papers === 'ok') A({ off: -30, ic: 'pass', t: 'Check the entry rules for ' + wh, why: 'Some places want a form or a fee before you land.', who: 'You', link: ['Entry rules', 'o'] });
   if (wantsFlights() && c.flights !== 'have') {
-    const l = (S.where || '').toLowerCase();
-    const d = UD.filter((u) => u.c.toLowerCase() === l)[0];
-    const nr = NEAR[l];
-    const ref = d ? d.c : nr;
-    const f = ref && S.home ? faresFor(S.home, t.leave).filter((x) => x.c === ref)[0] : null;
+    const est = fareEstimateFor(S.where, S.home, t.leave);
+    const f = est ? est.fare : null;
     A({
       off: -60, ic: 'plane', t: 'Get your flights to ' + (S.where || 'your destination'),
       why: f ? "Lowest we've seen from " + home + ': ' + money(f.p) + ' round trip.' : 'Your dates and airports are already filled in.',

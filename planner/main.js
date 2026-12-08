@@ -3,7 +3,7 @@ import {
   setState, resetState, trip, wl, wantsFlights,
   save, loadSaved, snapshot, restoreSnap, keepUser,
 } from './state.js';
-import { UD, MONTHS, HOL, airName, airOpts, guessAbroad, faresFor, badge, fareArt } from './places.js';
+import { MONTHS, HOL, airName, airOpts, guessAbroad, faresFor, badge, fareArt } from './places.js';
 import { partyCount } from './people.js';
 import { readWords, finishPlanState } from './reader.js';
 import { W, counts, laterTopics } from './topics.js';
