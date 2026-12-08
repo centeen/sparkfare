@@ -32,5 +32,6 @@ export function decLater(id) {
 export function addTopic(id) {
   S.added = S.added || {};
   S.added[id] = 1;
+  if (S.decLater) S.decLater = S.decLater.filter((x) => x !== id);
   S.decFirst = id;
 }

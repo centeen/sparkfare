@@ -7,6 +7,7 @@ import { MONTHS, HOL, airName, airOpts, guessAbroad, faresFor, badge, fareArt } 
 import { partyCount } from './people.js';
 import { readWords, finishPlanState } from './reader.js';
 import { W, counts, laterTopics } from './topics.js';
+import { isValidAnswerId } from './plan-answers.js';
 import { getPto, setPto, isOff, windows, wname, optByKey } from './questions.js';
 import { drawAsk } from './ask.js';
 import { renderChecklist } from './render-checklist.js';
@@ -260,6 +261,7 @@ function makePlan() {
 }
 
 function choose(id, k) {
+  if (!isValidAnswerId(id, k)) return;
   if (k.indexOf('m:') === 0) {
     S.mode = k.slice(2);
     S.w.getting = true;
@@ -272,6 +274,7 @@ function choose(id, k) {
   S.w[id] = true;
   S.ch[id] = k;
   (S.userCh = S.userCh || {})[id] = 1;
+  if (S.decFirst === id) S.decFirst = null;
   renderPlan();
 
   if (S.view !== 'pass' && S.view !== 'print') {

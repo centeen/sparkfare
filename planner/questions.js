@@ -1,12 +1,12 @@
 import {
   S, D, iso, add, fmt, getToday, money, esc, ic, cap1,
-  trip, crossesHol, petN, wl, helperOf, wantsFlights, destLabel,
+  trip, petN, wl, wantsFlights, destLabel,
 } from './state.js';
 import {
   MONTHS, HOL, POL, UKW, SCH,
   airName, airOpts, overWater, polFind, fareEstimateFor, badge,
 } from './places.js';
-import { wById, cardIds } from './topics.js';
+import { wById } from './topics.js';
 import { askBtn } from './ask.js';
 import { linkBtn } from './steps.js';
 
@@ -81,14 +81,47 @@ export function wname(w) {
   return MONTHS[m] + ' getaway';
 }
 
-export function Q(id) {
-  const ab = S.abroad;
-  const m = S.mode;
-  const hol = crossesHol(trip(), HOL);
-  const N = S.nights || 7;
+const resolveState = (state) => (state && typeof state === 'object' && !Array.isArray(state) ? state : S);
+
+function tripOf(state) {
+  const n = state.nights || 7;
+  return { leave: state.leave, nights: n, back: state.leave ? add(state.leave, n) : null };
+}
+
+function crossesHolOf(state) {
+  const t = tripOf(state);
+  if (!t.leave) return state.month === 11 || state.month === 10;
+  for (let d = new Date(t.leave); d <= t.back; d = add(d, 1)) {
+    if (HOL && HOL[iso(d)]) return true;
+  }
+  return false;
+}
+
+function petNOf(state) {
+  if (state === S) return petN();
+  const pet = state.pet || {};
+  if (!pet.name && pet.kinds && pet.kinds.length > 1) return 'your animals';
+  return pet.name || (pet.kind && pet.kind !== 'pet' ? 'the ' + pet.kind : 'your pet');
+}
+
+function wlOf(state) {
+  if (state === S) return wl();
+  return state.stops && state.stops.length > 1 ? state.stops.join(' and ') : (state.where || '');
+}
+
+function helperOfState(id, state) {
+  return (((state.helper || {})[id]) || '').trim();
+}
+
+export function Q(id, stateArg) {
+  const state = resolveState(stateArg);
+  const ab = state.abroad;
+  const m = state.mode;
+  const hol = crossesHolOf(state);
+  const N = state.nights || 7;
   const long = N > 30;
-  const p = petN();
-  const wh = wl() || 'your destination';
+  const p = petNOf(state);
+  const wh = wlOf(state) || 'your destination';
 
   // v13 overrides (lines 1964-1969)
   if (id === 'visa') {
@@ -137,10 +170,10 @@ export function Q(id) {
       return {
         q: "Who's got " + p + '?',
         o: [
-          ['known', 'Family or a friend', "We'll write up care notes you can send them", "We'll write up care notes for " + (helperOf('pet') || 'them') + '. Send them in one tap.', null, 'page'],
+          ['known', 'Family or a friend', "We'll write up care notes you can send them", "We'll write up care notes for " + (helperOfState('pet', state) || 'them') + '. Send them in one tap.', null, 'page'],
           ['usual', 'Our usual sitter', "Check they're free on your dates", "Ask early. Holidays fill up first. We'll write their care notes.", null, 'page'],
-          ['paid', 'A new sitter', 'Find one near you', "Meet them first. Sparkfare doesn't vet sitters.", ['Rover', 'f']],
-          ['board', 'Boarding', 'Kennels near you', hol ? 'Holiday weeks fill up. Reserve soon.' : 'Reserve a few weeks ahead.', ['Kennels near you', 'f']],
+          ['paid', 'A new sitter', 'Find one near you', "Meet them first. Sparkfare doesn't vet sitters.", ['Pet sitters near you', 'f']],
+          ['board', 'Boarding', 'Kennels near you', hol ? 'Holiday weeks fill up. Line it up soon.' : 'Line it up a few weeks ahead.', ['Kennels near you', 'f']],
           ['with', 'Coming with us', '', ab ? 'Pet entry rules can take weeks. Check them early.' : 'Pack food, meds and the leash.', ab ? ['Pet entry rules', 'o'] : null],
         ],
       };
@@ -149,11 +182,11 @@ export function Q(id) {
         q: 'Anyone checking on your place?',
         o: [
           ['police', 'Free police vacation check', 'Many cities check on empty homes for free', 'We find your city program and what it covers.', null, 'police'],
-          ['known', 'Someone I know', 'A neighbor, friend or family', "We'll write up house notes for " + (helperOf('house') || 'them') + '.', null, 'page'],
+          ['known', 'Someone I know', 'A neighbor, friend or family', "We'll write up house notes for " + (helperOfState('house', state) || 'them') + '.', null, 'page'],
           ['find', 'Not sure yet', 'We\'ll put "find someone" on your list', "Ask a neighbor, friend or family first. If nobody can, look for a local house-sitter. Sparkfare doesn't vet them.", ['House-sitters near you', 'f']],
           ['check', 'Pay someone to check in', 'A local house-check service', "Meet or call them first. Sparkfare doesn't vet them.", ['House-check services near you', 'f']],
-          ['paid', 'A house-sitter stays', 'Free sitters who stay over', "Sparkfare doesn't vet sitters.", ['TrustedHousesitters', 'f']],
-          ['nobody', S.renter ? "Nobody needed, it's an apartment" : 'Nobody, just lock up', N >= 14 ? 'For ' + N + ' nights, think about someone looking in' : "We'll give you a quick checklist for the day you leave", (N >= 14 ? 'The house will be empty for ' + N + ' nights. ' : '') + 'On the day: lock up, a lamp on a timer, heat or AC on low.'],
+          ['paid', 'A house-sitter stays', 'Free sitters who stay over', "Sparkfare doesn't vet sitters.", ['House-sitters near you', 'f']],
+          ['nobody', state.renter ? "Nobody needed, it's an apartment" : 'Nobody, just lock up', N >= 14 ? 'For ' + N + ' nights, think about someone looking in' : "We'll give you a quick checklist for the day you leave", (N >= 14 ? 'The house will be empty for ' + N + ' nights. ' : '') + 'On the day: lock up, a lamp on a timer, heat or AC on low.'],
         ],
       };
     case 'mail': {
@@ -165,7 +198,7 @@ export function Q(id) {
       return { q: 'What about the mail?', o: mo };
     }
     case 'plants':
-      return S.lawn
+      return state.lawn
         ? {
           q: 'Who looks after the yard and plants?',
           o: [
@@ -198,7 +231,7 @@ export function Q(id) {
         return {
           q: 'How are you getting there?',
           o: [['m:plane', 'Flying', ''], ['m:car', 'Driving', ''], ['m:bus', 'Train or bus', ''], ['m:boat', 'Boat or cruise', '']]
-            .filter((o) => !overWater(S) || o[0] === 'm:plane' || o[0] === 'm:boat'),
+            .filter((o) => !overWater(state) || o[0] === 'm:plane' || o[0] === 'm:boat'),
         };
       }
       if (m === 'car') {
@@ -223,7 +256,7 @@ export function Q(id) {
         return {
           q: 'How are you getting to the port?',
           o: [
-            ['park', 'Park at the port', 'Compare lots nearby', 'Reserve ahead on busy weeks.', ['Port parking', 'p']],
+            ['park', 'Park at the port', 'Compare lots nearby', 'Line it up ahead on busy weeks.', ['Port parking', 'p']],
             ['ride', 'Get a ride', 'Taxi, rideshare or a friend', ''],
           ],
         };
@@ -231,7 +264,7 @@ export function Q(id) {
       return {
         q: 'How are you getting to the airport?',
         o: [
-          ['park', 'Park at the airport', 'Compare lots and prices', hol ? 'Lots fill up on holiday weeks. Reserve early.' : 'Reserving ahead is usually cheaper.', ['Airport parking', 'p']],
+          ['park', 'Park at the airport', 'Compare lots and prices', hol ? 'Lots fill up on holiday weeks. Line it up early.' : 'Lining it up ahead is usually cheaper.', ['Airport parking', 'p']],
           ['ride', 'Taxi or rideshare', '', "We'll add a step to line up your ride."],
           ['drop', 'Someone drops me off', '', ''],
         ].concat(ab ? [['pick', 'And a ride waiting when I land', 'A driver meets you at arrivals', '', ['Welcome Pickups', 'p']]] : []),
@@ -239,7 +272,7 @@ export function Q(id) {
     case 'papers':
       return ab
         ? {
-          q: S.trav === 1 ? 'Is your passport good?' : 'Are the passports good?',
+          q: state.trav === 1 ? 'Is your passport good?' : 'Are the passports good?',
           o: [
             ['ok', 'Yes, all valid', 'Many countries want 6 months left on it', 'Worth a quick look at the entry rules.', ['Entry rules', 'o']],
             ['renew', 'One needs renewing', 'Renewals take weeks', 'Start now. The State Department has the forms.', ['Passport renewal', 'o']],
@@ -263,53 +296,24 @@ export function Q(id) {
   return null;
 }
 
-export function optByKey(id, k) {
-  const q = Q(id);
+export function optByKey(id, k, stateArg) {
+  const state = resolveState(stateArg);
+  const q = Q(id, state);
   if (!q) return null;
   for (let i = 0; i < q.o.length; i++) if (q.o[i][0] === k) return q.o[i];
   return null;
 }
 
-export function handled(id) {
-  if (id === 'flights') return !!S.ch.flights;
-  return !!S.ch[id] && !!optByKey(id, S.ch[id]);
+export function handled(id, stateArg) {
+  const state = resolveState(stateArg);
+  const ch = state.ch || {};
+  if (id === 'flights') return !!ch.flights;
+  return !!ch[id] && !!optByKey(id, ch[id], state);
 }
 
-export const STAT = {
-  'pet.known': 'Family or a friend',
-  'pet.paid': 'A sitter at home',
-  'pet.board': 'Boarding',
-  'pet.with': 'Coming along',
-  'house.known': 'Someone you know',
-  'house.paid': 'A house-sitter',
-  'house.nobody': 'Locked up',
-  'mail.hold': 'On hold at the post office',
-  'mail.grab': "Someone's picking it up",
-  'mail.scan': 'Forwarded and scanned',
-  'plants.grab': "Someone's watering",
-  'plants.self': 'Self-watering',
-  'money.wise': 'No-fee travel card',
-  'money.usual': 'Your usual card',
-  'money.bills': 'Bills paid ahead',
-  'money.set': 'All set',
-  'getting.park': 'Parking at the airport',
-  'getting.ride': 'Taxi or rideshare',
-  'getting.drop': 'Getting dropped off',
-  'getting.pick': 'Ride waiting on arrival',
-  'getting.ok': 'All set',
-  'getting.chk': 'Quick check first',
-  'getting.need': 'Tickets to get',
-  'papers.ok': 'All valid',
-  'papers.renew': 'One to renew',
-  'papers.unsure': 'To check',
-  'papers.kid': 'To check',
-  'phone.esim': 'eSIM',
-  'phone.carrier': 'Carrier travel plan',
-  'phone.wifi': 'Wi-Fi only',
-};
-
-export function status(id, k) {
-  const N = S.nights || 7;
+export function status(id, k, stateArg) {
+  const state = resolveState(stateArg);
+  const N = state.nights || 7;
   // v13 overrides (lines 1970-1972)
   const T13 = {
     'security.alarm': ['todo', 'Tell the alarm company'],
@@ -327,7 +331,7 @@ export function status(id, k) {
   };
   if (T13[id + '.' + k]) return T13[id + '.' + k];
 
-  const h = (x) => cap1(String(S.helper[x] || '').replace(/^your /, ''));
+  const h = (x) => cap1(String((state.helper || {})[x] || '').replace(/^your /, ''));
   const W2 = {
     'house.nobody': N >= 14 ? 'Nobody checking for ' + N + ' nights' : null,
     'house.find': 'Still need someone',
@@ -339,13 +343,13 @@ export function status(id, k) {
   if (W2[id + '.' + k]) return ['warn', W2[id + '.' + k]];
   const T = {
     'pet.paid': 'Sitter to find',
-    'pet.board': 'Boarding to reserve',
+    'pet.board': 'Boarding to line up',
     'mail.hold': 'Mail hold to set up',
     'pet.usual': 'Ask your sitter',
     'getting.ride': 'Ride to line up',
     'getting.drop': 'Drop-off to confirm',
     'mail.scan': 'Forwarding to set up',
-    'getting.park': 'Parking to reserve',
+    'getting.park': 'Parking to line up',
     'getting.chk': 'Car check to do',
     'getting.need': 'Tickets to get',
     'getting.pick': 'Ride to arrange',
@@ -360,7 +364,7 @@ export function status(id, k) {
     'house.police': 'City check to sign up for',
   };
   if (T[id + '.' + k]) return ['todo', T[id + '.' + k]];
-  if (k === 'known' && (id === 'pet' || id === 'house') && !(S.conf || {})[id]) {
+  if (k === 'known' && (id === 'pet' || id === 'house') && !(state.conf || {})[id]) {
     return ['todo', 'Ask ' + String(h(id) || 'them').replace(/^The /, 'the ') + ' to confirm'];
   }
   const O = {
@@ -376,33 +380,6 @@ export function status(id, k) {
     'phone.wifi': 'Wi-Fi only',
   };
   return ['ok', O[id + '.' + k] || 'Decided'];
-}
-
-export function glanceRows() {
-  const c = S.ch;
-  const rows = [];
-  cardIds().forEach((id) => {
-    if (id === 'flights') return;
-    const w = wById(id);
-    const k = c[id];
-    const nm = id === 'pet' ? cap1(petN()) : w.l;
-    if (k && optByKey(id, k)) {
-      const s = status(id, k);
-      rows.push([w.ic, nm, s[1], s[0], 1, id]);
-    } else {
-      rows.push([w.ic, nm, 'Still to decide', 'open', 0]);
-    }
-  });
-  if (wantsFlights()) {
-    const f = S.ch.flights;
-    rows.unshift([
-      'plane', 'Flights',
-      f === 'have' ? (S.booked ? 'Booked, from your confirmation' : 'You have them') : f === 'search' ? 'Searched, not bought yet' : 'Still to decide',
-      f === 'have' ? 'ok' : f === 'search' ? 'todo' : 'open',
-      f ? 1 : 0,
-    ]);
-  }
-  return rows;
 }
 
 export function monthYr(m) {
