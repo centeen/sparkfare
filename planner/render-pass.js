@@ -1,6 +1,6 @@
 import {
-  S, fmt, getToday, esc, ic, cap1,
-  trip, wl, helperIds, wantsFlights, wantsWatch,
+  S, fmt, getToday, esc, ic, gsvg, cap1,
+  trip, petN, wl, helperIds, wantsFlights, wantsWatch,
 } from './state.js';
 import { MONTHS, airName, knownCode, info } from './places.js';
 import { decisionsOpen, laterTopics } from './topics.js';
@@ -24,8 +24,6 @@ export function saveBox() {
   const wn = remPlan();
   const wj = wn.length > 1 ? wn.slice(0, -1).join(', ') + ' and ' + wn[wn.length - 1] : wn[0];
   const wal = '<div class="k3w">'
-    + '<button class="wbtn sm" type="button" data-action="need-acct" data-msg="Added to Apple Wallet (prototype)"><span class="wl">Add to</span>Apple Wallet</button>'
-    + '<button class="wbtn sm" type="button" data-action="need-acct" data-msg="Saved to Google Wallet (prototype)"><span class="wl">Save to</span>Google Wallet</button>'
     + '<button class="sv cal" type="button" data-action="need-acct" data-msg="Your steps are in your calendar (prototype)">Add to calendar</button></div>';
 
   if (S.email) {
@@ -36,15 +34,15 @@ export function saveBox() {
   }
   return '<form class="keep2 k3" id="saveBox" aria-labelledby="k3H" data-submit="send-plan"><h2 class="k2h" id="k3H">Keep this plan</h2>'
     + '<fieldset class="k2o"><legend class="sr">What to email you</legend>'
-    + '<label class="k2c"><input type="checkbox" id="kLink" checked><span>Email me a link to this plan<small>Unlocks Apple and Google Wallet and your calendar</small></span></label>'
-    + '<label class="k2c"><input type="checkbox" id="kRem" checked><span>Email me reminders before I leave<small>' + esc(cap1(wj)) + ", with only what's still open</small></span></label>"
+    + '<label class="k2c"><input type="checkbox" id="kLink" checked><span>Email me a link to this plan<small>Open it on any device, plus a calendar file for your dated steps</small></span></label>'
+    + '<label class="k2c"><input type="checkbox" id="kRem"><span>Email me reminders before I leave<small>' + esc(cap1(wj)) + ", with only what's still open</small></span></label>"
     + '<button class="link k2s" type="button" aria-expanded="false" aria-controls="remS" data-action="toggle-rem-sample">See a sample reminder</button>'
     + '<div id="remS" hidden>' + remSample() + '</div>'
     + (fw ? '<label class="k2c"><input type="checkbox" id="kFw"><span>Watch round-trip fares from ' + esc(ap) + '<small>At most one email a day, only if the lowest fare to ' + esc(wl()) + ' drops</small></span></label>' : '')
     + '</fieldset><label class="k2l" for="kIn">Your email</label>'
     + '<div class="ef"><input type="email" id="kIn" autocomplete="email" required><button class="b1" type="submit">Save &amp; send</button></div>'
     + '<div class="k2or"><span>or</span></div>'
-    + '<button class="gbtn" type="button" data-action="google-save">' + ic('check').replace('<svg class="i"><use href="#i-check"/></svg>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"/></svg>') + 'Continue with Google</button>'
+    + '<button class="gbtn" type="button" data-action="google-save">' + gsvg() + 'Continue with Google</button>'
     + wal
     + '<p class="fine">Free. No password. Unsubscribe anytime. Sparkfare shows everyone the same fares, account or not.</p></form>';
 }
@@ -57,8 +55,10 @@ export function renderPass() {
   const inf = info(S.where);
   const days = t.leave ? Math.max(0, Math.round((t.leave - today) / 864e5)) : null;
   S.done2 = S.done2 || {};
+  const doneSet = new Set(Array.isArray(S.done) ? S.done : []);
   st.forEach((x, i) => {
-    x.key = 'o' + i + x.t.length;
+    x.key = x.id || ('o' + i + x.t.length);
+    if (doneSet.has(x.key)) S.done2[x.key] = true;
     x.wn = whoN(x.who);
   });
   const N = st.length;
@@ -73,7 +73,9 @@ export function renderPass() {
   const showF = ((S.trav || 1) > 1 || helperIds().length > 0) && people.length > 1;
   const f = showF && S.pf && people.indexOf(S.pf) >= 0 ? S.pf : null;
   const vis = st.filter((x) => !f || x.wn === f);
-  const nx = vis.filter((x) => x.off <= 0 && !S.done2[x.key])[0] || null;
+  const nx = vis.find((x) => x.off != null && x.off <= 0 && !S.done2[x.key])
+    || vis.find((x) => x.off == null && !S.done2[x.key])
+    || null;
   if (!S.tab || S.tab === 'know') S.tab = 'todo';
   if (S.tab === 'helpers' && !helperIds().length) S.tab = 'todo';
 
@@ -133,13 +135,13 @@ export function renderPass() {
   let kh = inf
     ? '<div class="know"><div><small>Money</small><b>' + esc(inf[0]) + '</b></div><div><small>Plugs</small><b>' + esc(inf[1]) + '</b></div><div><small>Language</small><b>' + esc(inf[2]) + '</b></div><div><small>Weather</small><b>' + esc(inf[3]) + '</b></div></div>'
     : '<p class="gsub">' + (w ? "We don't have local basics for " + esc(w) + ' yet.' : "Tell us where you're going and we'll add money, plugs, language and weather.") + '</p>';
-  kh += '<div class="kg"><h4>Don\'t forget to pack</h4><ul class="pack">' + packList(inf).map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul></div>' + destStrip();
+  kh += '<div class="kg"><h3>Don\'t forget to pack</h3><ul class="pack">' + packList(inf).map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul></div>' + destStrip();
 
   const g = kit();
   const ks = Object.keys(g);
   if (ks.length) {
     kh += '<p class="gsub">Picked for ' + esc(w || 'this trip') + '. Some of these links earn us a small commission, at no cost to you.</p>'
-      + ks.map((k) => '<div class="kg"><h4>' + k + '</h4><div class="kgrid">' + g[k].map((x) => {
+      + ks.map((k) => '<div class="kg"><h3>' + esc(k) + '</h3><div class="kgrid">' + g[k].map((x) => {
         const tg = x.type === 'p' ? '' : x.type === 'o' ? '<em class="o">Official</em>' : '<em class="f">Free link</em>';
         return '<div class="kc"><span class="ic">' + ic(x.ic) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.why) + '</span><button class="sv go3" data-action="toast" data-msg="Opens the site (prototype)">' + esc(x.btn) + ' ↗ ' + tg + '</button></div>';
       }).join('') + '</div></div>').join('');
@@ -160,7 +162,7 @@ export function printList(st) {
     if (idx[p] == null) { idx[p] = g.length; g.push({ p, L: [] }); }
     g[idx[p]].L.push(x);
   });
-  return g.map((G) => `<section class="pdg"><h3>${esc(G.p)}</h3>${G.L.map((x) => `<div class="pdr"><span class="pdx" aria-label="Not done"></span><div><span class="pdt">${esc(x.t)}</span>${x.why ? `<span class="pdw">${esc(x.why)}</span>` : ''}<div class="pdm"><em>${esc(dLabel(x.off))}</em><em class="who">${esc(cap1(String(x.who).replace(/^your /, '')))}</em></div></div></div>`).join('')}</section>`).join('');
+  return g.map((G) => `<section class="pdg"><h2>${esc(G.p)}</h2>${G.L.map((x) => `<div class="pdr"><span class="pdx" aria-hidden="true"></span><div><span class="pdt">${esc(x.t)}</span>${x.why ? `<span class="pdw">${esc(x.why)}</span>` : ''}<div class="pdm"><em>${esc(dLabel(x.off))}</em><em class="who">${esc(cap1(String(x.who).replace(/^your /, '')))}</em></div></div></div>`).join('')}</section>`).join('');
 }
 
 export function renderPrint() {

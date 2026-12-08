@@ -42,14 +42,14 @@ export function bpFields(t) {
     ['trav', 'Travelers', String(n) + (S.travGuess ? '?' : '')],
     ['where', 'Trip', S.abroad ? 'Abroad' : S.abroad === false ? 'In the US' : 'Abroad?'],
   ];
-  return '<div class="bpf">' + f.map((x, i) => '<button class="bpx' + (S.edit === x[0] && i !== 1 ? ' on' : '') + '" data-action="edit-fact" data-key="' + x[0] + '" aria-label="Change ' + x[1].toLowerCase() + ': ' + esc(x[2]) + '"><small>' + x[1] + '</small><b>' + esc(x[2]) + '</b></button>').join('') + '</div>';
+  return '<div class="bpf">' + f.map((x, i) => '<button class="bpx' + (S.edit === x[0] && i !== 1 ? ' on' : '') + '" data-action="edit-fact" data-key="' + x[0] + '"><small>' + x[1] + '</small><b>' + esc(x[2]) + '</b><span class="sr">, change ' + x[1].toLowerCase() + '</span></button>').join('') + '</div>';
 }
 
 export function peopleRow() {
   const p = S.party && S.party.length ? S.party : ['You'];
   const n = S.trav || 1;
   const extra = Math.max(0, n - partyCount(p));
-  return '<div class="ppl" aria-label="Who\'s going">'
+  return '<div class="ppl" role="group" aria-label="Who\'s going">'
     + p.map((x) => {
       const nm = x.replace(/^your /i, '');
       const k = /^\d+ kids?/.test(x);
@@ -99,7 +99,7 @@ export function renderChecklist() {
   let h = '<div class="v13"><div class="obar"><button class="link quiet" data-action="to-top">← Home</button><span class="obr"><button class="link" data-action="start-over">↺ Start over</button></span></div>';
   h += '<h1 id="ucH" class="uch">Here\'s what I understood</h1><p class="ucs">Tap anything on the pass that\'s wrong.</p>';
   h += '<section class="bp" aria-label="Your trip pass"><div class="bpt"><span class="bpk">Sparkfare · Trip pass</span><span class="bpk">' + (t.leave ? Math.max(0, Math.round((t.leave - today) / 864e5)) + ' days to go' : '') + '</span></div>'
-    + '<button class="bpr" data-action="edit-fact" data-key="where" aria-label="Change where you\'re going: ' + esc(w || 'not set') + '"><span class="bpc"><small>From</small>' + codeB(from, 'Home') + '<em>' + esc(S.home && wantsFlights() ? airName(S.home) : 'Home') + '</em></span><span class="bpa" aria-hidden="true">' + ic('plane') + '</span><span class="bpc r"><small>To</small>' + codeB(to, w ? cap1(w) : 'Where to?') + '<em>' + esc(w ? cap1(w) : 'Add where') + '</em></span></button>'
+    + '<button class="bpr" data-action="edit-fact" data-key="where"><span class="bpc"><small>From</small>' + codeB(from, 'Home') + '<em>' + esc(S.home && wantsFlights() ? airName(S.home) : 'Home') + '</em></span><span class="bpa" aria-hidden="true">' + ic('plane') + '</span><span class="bpc r"><small>To</small>' + codeB(to, w ? cap1(w) : 'Where to?') + '<em>' + esc(w ? cap1(w) : 'Add where') + '</em></span><span class="sr">, change destination</span></button>'
     + bpFields(t)
     + (S.edit && S.edit !== 'home' ? '<div class="bped" role="group" aria-label="Change this detail">' + uedit(S.edit) + '<button class="b1" data-action="edit-done">Done</button></div>' : '')
     + '<div class="bpperf" aria-hidden="true"></div><div class="bps">' + peopleRow()

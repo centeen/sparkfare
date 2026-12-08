@@ -47,9 +47,9 @@
     <label class="sr" for="tellIn">Tell us about your trip</label>
     <textarea id="tellIn" rows="2" placeholder="Where to, and what needs sorting at home?" data-input="autosize" data-keydown="tell-key"></textarea>
     <div class="ctl">
-     <button class="tool" data-action="open-paste" aria-label="Paste a confirmation email"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg><span>Paste<span class="lg"> a confirmation</span></span></button>
+     <button class="tool" data-action="open-paste" aria-label="Paste a confirmation email"><svg class="i" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg><span>Paste<span class="lg"> a confirmation</span></span></button>
      <span class="sp"></span>
-     <button class="speak2" id="micBtn" data-action="toggle-mic" aria-label="Say it instead of typing"><svg class="i"><use href="#i-mic"/></svg></button><span class="sr" id="micL">Say it</span>
+     <button class="speak2" id="micBtn" data-action="toggle-mic" aria-label="Say it instead of typing"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg></button><span class="sr" id="micL">Say it</span>
      <button class="sendbtn" data-action="make-plan"><span id="startLbl">Start my plan</span><span aria-hidden="true">→</span></button>
     </div>
    </div>
@@ -59,11 +59,11 @@
    <div class="quick"><b>Or tap what needs sorting</b><div class="row" id="quick"></div></div>
    <p class="vlinks">Still deciding? <a href="#days" data-action="go-sec" data-sec="days">Stretch your vacation days</a> or <a href="#deals" data-action="go-sec" data-sec="deals">see fares</a> below.</p>
   </div>
-  <div class="ex" aria-label="Example plan">
+  <aside class="ex" aria-label="Example plan">
    <span class="tag">Example plan</span>
-   <div class="exh"><div><h3>Christmas in Lapland</h3><span>Rovaniemi, Finland · 6 nights · flying from Chicago</span></div><div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--tp-line)" stroke-width="4"/><circle id="exRing" cx="18" cy="18" r="15.5" fill="none" stroke="var(--tp-blue)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100" style="transition:stroke-dasharray .5s"/></svg><b id="exPct">0/6</b></div></div>
+   <div class="exh"><div><h2>Christmas in Lapland</h2><span>Rovaniemi, Finland · 6 nights · flying from Chicago</span></div><div class="ring" id="exRingWrap" role="img" aria-label="0 of 6 example steps done"><svg aria-hidden="true" focusable="false" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--tp-line)" stroke-width="4"/><circle id="exRing" cx="18" cy="18" r="15.5" fill="none" stroke="var(--tp-blue)" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100" style="transition:stroke-dasharray .5s"/></svg><b id="exPct" aria-hidden="true">0/6</b></div></div>
    <div class="exl" id="exl"></div>
-  </div>
+  </aside>
  </div>
 </div>
 
@@ -133,24 +133,24 @@
   </svg>
   <div class="hwcaps"><span>Tell us your trip<small>Type it, say it, or paste a confirmation</small></span><span>Pets, house, mail: covered<small>Tap who handles each one</small></span><span>Leave worry-free<small>A dated to-do list, plus notes for your helpers</small></span></div>
  </figure>
- <p class="hwtrust"><span><svg class="i"><use href="#i-card"/></svg>Free</span><span><svg class="i"><use href="#i-lock"/></svg>Dates stay private</span><span><svg class="i"><use href="#i-check"/></svg>No account to start</span></p>
+ <p class="hwtrust"><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-card"/></svg>Free</span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-lock"/></svg>Dates stay private</span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>No account to start</span></p>
 </section>
 
-<section id="deals" class="wrap sec">
+<section id="deals" class="wrap sec" aria-labelledby="dealsH">
  <div class="sech"><h2 id="dealsH">Going abroad? Fares worth a look</h2><p>Lowest round-trip fares we've seen, per person. Not quotes.</p><label class="minisel">From <select id="dealFrom" data-change="deal-from"></select></label></div>
  <div class="fgrid" id="fgrid"></div>
 </section>
 
-<section id="days" class="wrap sec">
+<section id="days" class="wrap sec" aria-labelledby="daysH">
  <div class="vd2">
-  <div class="vdh"><h2>More days away, fewer days off</h2><p>Line your time off up with weekends and holidays.</p>
+  <div class="vdh"><h2 id="daysH">More days away, fewer days off</h2><p>Line your time off up with weekends and holidays.</p>
    <div class="pto sm"><button aria-label="One fewer day" data-action="bump" data-delta="-1">−</button><span>I have <b class="num" id="pto">10</b> days off</span><button aria-label="One more day" data-action="bump" data-delta="1">+</button></div></div>
   <div class="wins2" id="wins"></div>
  </div>
 </section>
 
-<div class="wrap"><div class="foot"><span>Prototype. Fares are samples.</span><a href="/disclosure" data-action="toast" data-msg="Opens the disclosure page (prototype)">Disclosure</a><a href="/privacy" data-action="toast" data-msg="Opens the privacy page (prototype)">Privacy</a></div></div>
 </main>
+<footer class="wrap"><div class="foot"><span>Prototype. Fares are samples.</span><a href="/disclosure" data-action="toast" data-msg="Opens the disclosure page (prototype)">Disclosure</a><a href="/privacy" data-action="toast" data-msg="Opens the privacy page (prototype)">Privacy</a></div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="undo" id="undo" role="status" aria-live="polite" hidden><span id="undoMsg"></span><button id="undoBtn" type="button" data-action="undo-restore">Undo</button></div>
 
