@@ -3,8 +3,8 @@ import {
   trip, crossesHol, petN, wl, helperOf, wantsFlights, destLabel,
 } from './state.js';
 import {
-  UD, NEAR, MONTHS, HOL, POL, UKW, SCH,
-  airName, airOpts, overWater, polFind, faresFor, badge,
+  MONTHS, HOL, POL, UKW, SCH,
+  airName, airOpts, overWater, polFind, fareEstimateFor, badge,
 } from './places.js';
 import { wById, cardIds } from './topics.js';
 import { askBtn } from './ask.js';
@@ -523,11 +523,9 @@ export function flightsCard() {
   }
   const back = t.back ? iso(t.back) : '';
   const lv = t.leave ? iso(t.leave) : '';
-  const l = (S.where || '').toLowerCase();
-  const d = UD.filter((u) => u.c.toLowerCase() === l)[0];
-  const nr = NEAR[l];
-  const ref = d ? d.c : nr;
-  const f = ref && S.home ? faresFor(S.home, t.leave || null).filter((x) => x.c === ref)[0] : null;
+  const est = fareEstimateFor(S.where, S.home, t.leave || null);
+  const f = est ? est.fare : null;
+  const nr = est ? est.nearby : null;
   h += '<div class="fform">'
     + '<label class="ff"><span>From</span><select data-change="home">' + airOpts(S.home) + '</select></label>'
     + '<label class="ff"><span>To</span><input value="' + esc(S.where) + '" placeholder="City" data-change="flight-where"></label>'

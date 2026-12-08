@@ -11,6 +11,7 @@
     "content/destinations.json": "bundled by the Worker",
     "content/fare_tips.json": "bundled by the Worker",
     "content/pto_destination_fit.json": "bundled by the Worker",
+    "planner/places.json": "generated places data imported by planner/places.js (gated behind ENABLE_PLANNER_V11 via run_worker_first /planner/*)",
     "scripts/brand-baseline.json": "tooling baseline read in CI; harmless, candidate to ignore later",
     "scripts/brand-checks-baseline.json": "tooling baseline read in CI; harmless, candidate to ignore later",
     "scripts/brand-checks-baseline-dark.json": "tooling baseline read in CI; harmless, candidate to ignore later",

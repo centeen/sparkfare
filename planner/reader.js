@@ -1,6 +1,6 @@
 import { S, D, getToday, norm, wantsFlights } from './state.js';
 import {
-  AIR, UD, NEAR, FOREIGN, GAZ, STATES, DOMS, MONTHS, nice, overWater,
+  ORIGINS, ABROAD_PLACES, DOMESTIC_PLACES, STATES, MONTHS, nice, overWater, resolveCountry,
 } from './places.js';
 import { readParty } from './people.js';
 import { W, GROUPS, sel } from './topics.js';
@@ -54,12 +54,6 @@ export const EXTRA = [
 
 const CANONICAL_TOPICS = GROUPS.flatMap(([, ids]) => ids);
 
-const EXTRA_GAZ = [
-  ['victoria', 'Victoria', 1],
-  ['rovaniemi', 'Rovaniemi', 0],
-  ['finland', 'Finland', 0],
-];
-
 const EXTRA_ALIASES = {
   'tel aviv': 'TLV',
   'washington dc': 'IAD',
@@ -70,70 +64,6 @@ const EXTRA_ALIASES = {
   'new york': 'JFK',
   philadelphia: 'PHL',
   minneapolis: 'MSP',
-};
-
-const LOWER_DOMS = new Set([
-  'the lake', 'the beach', 'the shore', 'the mountains', 'camping', 'national park',
-]);
-
-const COUNTRY_BY_PLACE = {
-  Portugal: 'PT', Lisbon: 'PT', Porto: 'PT', 'the Algarve': 'PT', Sintra: 'PT', Faro: 'PT', Madeira: 'PT', 'the Azores': 'PT',
-  Japan: 'JP', Tokyo: 'JP', Kyoto: 'JP', Osaka: 'JP', Hiroshima: 'JP', Nara: 'JP', Hokkaido: 'JP', Sapporo: 'JP', Okinawa: 'JP',
-  Mexico: 'MX', 'Mexico City': 'MX', 'Cancún': 'MX', Tulum: 'MX', 'Playa del Carmen': 'MX', Cozumel: 'MX', 'Puerto Vallarta': 'MX', Cabo: 'MX', 'Cabo San Lucas': 'MX', 'Los Cabos': 'MX', Oaxaca: 'MX', Guadalajara: 'MX', 'San Miguel de Allende': 'MX', Merida: 'MX', 'Isla Mujeres': 'MX', 'the Riviera Maya': 'MX', 'the Yucatán': 'MX',
-  Finland: 'FI', Lapland: 'FI', Helsinki: 'FI', Rovaniemi: 'FI',
-  Spain: 'ES', Madrid: 'ES', Barcelona: 'ES', Seville: 'ES', Sevilla: 'ES', Granada: 'ES', Valencia: 'ES', Malaga: 'ES', Bilbao: 'ES', 'San Sebastian': 'ES', Ibiza: 'ES', Majorca: 'ES', Mallorca: 'ES', Menorca: 'ES', Tenerife: 'ES', 'Gran Canaria': 'ES', 'the Canary Islands': 'ES',
-  Greece: 'GR', Athens: 'GR', Thessaloniki: 'GR', Mykonos: 'GR', Santorini: 'GR', Crete: 'GR', Rhodes: 'GR', Corfu: 'GR', Naxos: 'GR', Paros: 'GR',
-  'the UK': 'GB', England: 'GB', Scotland: 'GB', Wales: 'GB', 'Northern Ireland': 'GB', London: 'GB', Edinburgh: 'GB', Glasgow: 'GB', Belfast: 'GB', Manchester: 'GB', Liverpool: 'GB', Oxford: 'GB', Cardiff: 'GB', 'the Scottish Highlands': 'GB', 'the Isle of Skye': 'GB',
-  France: 'FR', Paris: 'FR', Nice: 'FR', Cannes: 'FR', Marseille: 'FR', Lyon: 'FR', Bordeaux: 'FR', 'Monte Carlo': 'FR', Strasbourg: 'FR', Chamonix: 'FR', Annecy: 'FR', Provence: 'FR', Normandy: 'FR', 'the Loire Valley': 'FR', 'the French Riviera': 'FR', Corsica: 'FR',
-  Croatia: 'HR', Dubrovnik: 'HR', Split: 'HR', Zagreb: 'HR', Hvar: 'HR',
-  Turkey: 'TR', 'Türkiye': 'TR', Istanbul: 'TR', Cappadocia: 'TR', Antalya: 'TR', Bodrum: 'TR', Izmir: 'TR',
-  Jordan: 'JO', Petra: 'JO', Amman: 'JO', 'Wadi Rum': 'JO',
-  Ireland: 'IE', Dublin: 'IE', Galway: 'IE', Cork: 'IE', Kilkenny: 'IE',
-  Italy: 'IT', Rome: 'IT', Florence: 'IT', Venice: 'IT', Milan: 'IT', Bologna: 'IT', Turin: 'IT', Verona: 'IT', Pisa: 'IT', Siena: 'IT', Sorrento: 'IT', Positano: 'IT', Capri: 'IT', Palermo: 'IT', Catania: 'IT', Bari: 'IT', Lecce: 'IT', Genoa: 'IT', 'Lake Como': 'IT', Como: 'IT', 'Cinque Terre': 'IT', 'the Amalfi Coast': 'IT', Tuscany: 'IT', Sicily: 'IT', Sardinia: 'IT', Puglia: 'IT', 'the Dolomites': 'IT',
-  'the Netherlands': 'NL', Holland: 'NL', Amsterdam: 'NL', Rotterdam: 'NL', 'The Hague': 'NL',
-  'Costa Rica': 'CR', Monteverde: 'CR', Arenal: 'CR', Guanacaste: 'CR', 'Manuel Antonio': 'CR',
-  Australia: 'AU', Sydney: 'AU', Melbourne: 'AU', Brisbane: 'AU', Perth: 'AU', Cairns: 'AU', 'Gold Coast': 'AU', Adelaide: 'AU', Tasmania: 'AU', 'the Great Barrier Reef': 'AU',
-  Thailand: 'TH', Bangkok: 'TH', 'Chiang Mai': 'TH', Phuket: 'TH', Krabi: 'TH', 'Koh Samui': 'TH', 'Koh Phi Phi': 'TH',
-  Brazil: 'BR', 'Rio de Janeiro': 'BR', 'São Paulo': 'BR', Salvador: 'BR', Florianopolis: 'BR',
-  Indonesia: 'ID', Bali: 'ID', Ubud: 'ID', Lombok: 'ID', Jakarta: 'ID',
-  Colombia: 'CO', 'Bogotá': 'CO', 'Medellín': 'CO', Cartagena: 'CO', Cali: 'CO',
-  Poland: 'PL', 'Kraków': 'PL', Warsaw: 'PL', Gdansk: 'PL', Wroclaw: 'PL',
-  Peru: 'PE', Lima: 'PE', Cusco: 'PE', 'Machu Picchu': 'PE', 'Sacred Valley': 'PE',
-  Morocco: 'MA', Marrakech: 'MA', Marrakesh: 'MA', Fes: 'MA', Fez: 'MA', Casablanca: 'MA', Chefchaouen: 'MA', Tangier: 'MA', Essaouira: 'MA',
-  'South Africa': 'ZA', 'Cape Town': 'ZA', Johannesburg: 'ZA', Kruger: 'ZA',
-  Taiwan: 'TW', Taipei: 'TW',
-  Czechia: 'CZ', Prague: 'CZ', 'Cesky Krumlov': 'CZ',
-  Hungary: 'HU', Budapest: 'HU',
-  Germany: 'DE', Berlin: 'DE', Munich: 'DE', Hamburg: 'DE', Frankfurt: 'DE', Cologne: 'DE', Heidelberg: 'DE', Dresden: 'DE', Bavaria: 'DE',
-  Austria: 'AT', Vienna: 'AT', Salzburg: 'AT', Innsbruck: 'AT', Hallstatt: 'AT',
-  Switzerland: 'CH', 'Zürich': 'CH', Geneva: 'CH', Lucerne: 'CH', Interlaken: 'CH', Zermatt: 'CH', Bern: 'CH', 'the Swiss Alps': 'CH',
-  Belgium: 'BE', Brussels: 'BE', Bruges: 'BE', Antwerp: 'BE', Ghent: 'BE',
-  Canada: 'CA', Toronto: 'CA', Montreal: 'CA', Vancouver: 'CA', 'Quebec City': 'CA', Quebec: 'CA', Banff: 'CA', Calgary: 'CA', Ottawa: 'CA', Whistler: 'CA', Halifax: 'CA', Victoria: 'CA',
-  'the Bahamas': 'BS', Nassau: 'BS', Exuma: 'BS',
-  'the Dominican Republic': 'DO', 'Punta Cana': 'DO', 'Santo Domingo': 'DO',
-  Aruba: 'AW',
-  Jamaica: 'JM', 'Montego Bay': 'JM', Negril: 'JM', 'Ocho Rios': 'JM',
-  Vietnam: 'VN', Hanoi: 'VN', 'Ho Chi Minh City': 'VN', Saigon: 'VN', 'da Nang': 'VN', 'Da Nang': 'VN', 'Hoi An': 'VN', 'Ha Long Bay': 'VN',
-  Iceland: 'IS', 'Reykjavík': 'IS',
-  Bulgaria: 'BG', Sofia: 'BG', Plovdiv: 'BG',
-  Belize: 'BZ',
-  Denmark: 'DK', Copenhagen: 'DK',
-  Sweden: 'SE', Stockholm: 'SE',
-  Norway: 'NO', Oslo: 'NO', Bergen: 'NO', 'Tromsø': 'NO', Lofoten: 'NO',
-  'South Korea': 'KR', Korea: 'KR', Seoul: 'KR', Busan: 'KR', Jeju: 'KR',
-  China: 'CN', Beijing: 'CN', Shanghai: 'CN', "Xi'an": 'CN', Chengdu: 'CN',
-  India: 'IN', Delhi: 'IN', 'New Delhi': 'IN', Mumbai: 'IN', Goa: 'IN', Jaipur: 'IN', Agra: 'IN', Udaipur: 'IN', Kerala: 'IN',
-  Egypt: 'EG', Cairo: 'EG', Luxor: 'EG', Aswan: 'EG', Giza: 'EG',
-  'New Zealand': 'NZ', Auckland: 'NZ', Queenstown: 'NZ', Wellington: 'NZ', Christchurch: 'NZ', Rotorua: 'NZ',
-  Argentina: 'AR', 'Buenos Aires': 'AR', Mendoza: 'AR', Bariloche: 'AR', Ushuaia: 'AR', Patagonia: 'AR',
-  Chile: 'CL', Santiago: 'CL', Valparaiso: 'CL', Atacama: 'CL', 'Torres del Paine': 'CL',
-  Israel: 'IL', 'Tel Aviv': 'IL', Jerusalem: 'IL', Haifa: 'IL', Eilat: 'IL',
-  'the UAE': 'AE', Dubai: 'AE', 'Abu Dhabi': 'AE',
-  Singapore: 'SG',
-  'the Philippines': 'PH', Manila: 'PH', Cebu: 'PH', Palawan: 'PH', 'El Nido': 'PH', Boracay: 'PH', Siargao: 'PH',
-  Guatemala: 'GT', 'Guatemala City': 'GT', 'Antigua, Guatemala': 'GT', 'Lake Atitlán': 'GT',
-  Panama: 'PA',
-  Ecuador: 'EC', Quito: 'EC', 'the Galápagos': 'EC',
 };
 
 const TYPO_MAP = [
@@ -239,15 +169,6 @@ function isPersonContext(sN, l, startIdx, endIdx) {
   if (/(?:my|our)\s+(?:friend|sister|brother|cousin|aunt|uncle|neighbor|neighbour|mom|dad)\s+$/.test(pre)) return true;
   if (/^\s+(?:is|are|will|feeds?|feeding|watches|watching|walks?|walking|checks?|checking|takes|taking|looks|looking|keeps?|keeping)\b/.test(post)) return true;
   return false;
-}
-
-function resolveCountry(where, abroad) {
-  if (!where) return null;
-  if (abroad === false) return 'US';
-  if (COUNTRY_BY_PLACE[where]) return COUNTRY_BY_PLACE[where];
-  const nearTarget = NEAR[norm(where).toLowerCase()];
-  if (nearTarget && COUNTRY_BY_PLACE[nearTarget]) return COUNTRY_BY_PLACE[nearTarget];
-  return null;
 }
 
 function parseTripInternal(rawText, today = getToday()) {
@@ -418,15 +339,9 @@ function parseTripInternal(rawText, today = getToday()) {
     }
   }
 
-  UD.forEach((d) => fnd(norm(d.c.toLowerCase()), d.c, true));
-  Object.keys(NEAR).forEach((k) => fnd(norm(k), nice(norm(k)), true));
-  FOREIGN.forEach((k) => {
-    if (k === 'turkey') return;
-    fnd(k, /abroad|overseas|europe/.test(k) ? null : nice(k), true);
-  });
-  DOMS.forEach((k) => fnd(k, LOWER_DOMS.has(k) ? k : nice(k), false));
-  GAZ.forEach((g) => fnd(norm(g[0]), g[1], true, g[2]));
-  EXTRA_GAZ.forEach((g) => fnd(norm(g[0]), g[1], true, g[2]));
+  ABROAD_PLACES.forEach((p) => fnd(p.key, p.name, true, p.cap));
+  DOMESTIC_PLACES.forEach((p) => fnd(p.key, p.name, false));
+  STATES.forEach((s) => fnd(s, nice(s), false));
 
   found.sort((a, b) => a.i - b.i || (b.e - b.i) - (a.e - a.i));
   found = found.filter((f, k) => !found.slice(0, k).some((g) => f.i < g.e && f.e > g.i));
@@ -489,8 +404,8 @@ function parseTripInternal(rawText, today = getToday()) {
   while ((hm2 = homeRx.exec(l))) {
     const cand = hm2[1].trim();
     Object.keys(AL).forEach((k) => { if (!home && cand.indexOf(k) === 0) home = AL[k]; });
-    AIR.forEach((a) => {
-      if (!home && (cand.indexOf(a[0].toLowerCase()) === 0 || cand.indexOf(a[1].toLowerCase()) === 0)) home = a[0];
+    ORIGINS.forEach((o) => {
+      if (!home && (cand.indexOf(o.code.toLowerCase()) === 0 || cand.indexOf(o.city.toLowerCase()) === 0)) home = o.code;
     });
     if (home) break;
   }
