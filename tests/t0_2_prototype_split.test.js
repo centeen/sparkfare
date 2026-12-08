@@ -114,38 +114,39 @@ const TWENTY_INPUTS = [
   'Turkey dinner at home before driving to the beach for 4 nights.',
 ];
 
-function snapshotModules(text, answers = {}) {
+function snapshotFromV13State(sb, answers = {}) {
   setToday(D(2026, 11, 7));
-  resetState();
-  readWords(text);
-  S.text = text;
-  finishPlanState(true);
-  Object.entries(answers).forEach(([k, v]) => { S.ch[k] = v; });
+  resetState({
+    where: sb.S.where || '',
+    stops: Array.from(sb.S.stops || []),
+    abroad: sb.S.abroad,
+    home: sb.S.home,
+    nights: sb.S.nights,
+    month: sb.S.month,
+    leave: sb.S.leave ? new Date(sb.S.leave.getTime()) : null,
+    trav: sb.S.trav,
+    party: Array.from(sb.S.party || []),
+    kids: !!sb.S.kids,
+    family: !!sb.S.family,
+    nKids: sb.S.nKids || 0,
+    kidAges: Array.from(sb.S.kidAges || []),
+    travGuess: !!sb.S.travGuess,
+    mode: sb.S.mode || null,
+    w: JSON.parse(JSON.stringify(sb.S.w || {})),
+    said: JSON.parse(JSON.stringify(sb.S.said || {})),
+    ch: Object.assign(JSON.parse(JSON.stringify(sb.S.ch || {})), answers),
+    helper: JSON.parse(JSON.stringify(sb.S.helper || {})),
+    pet: JSON.parse(JSON.stringify(sb.S.pet || {})),
+    extras: Array.from(sb.S.extras || []),
+    renter: !!sb.S.renter,
+    lawn: !!sb.S.lawn,
+    occ: sb.S.occ || null,
+    ask: JSON.parse(JSON.stringify(sb.S.ask || {})),
+    made: true,
+  });
 
   const st = stepsOut();
   return JSON.parse(JSON.stringify({
-    where: S.where || '',
-    stops: S.stops || [],
-    abroad: S.abroad,
-    home: S.home,
-    nights: S.nights,
-    month: S.month,
-    leave: S.leave ? S.leave.toISOString().slice(0, 10) : null,
-    trav: S.trav,
-    party: S.party || [],
-    kids: !!S.kids,
-    nKids: S.nKids || 0,
-    kidAges: S.kidAges || [],
-    travGuess: !!S.travGuess,
-    w: S.w,
-    said: S.said,
-    ch: S.ch,
-    helper: S.helper,
-    pet: S.pet,
-    extras: S.extras || [],
-    renter: !!S.renter,
-    lawn: !!S.lawn,
-    occ: S.occ || null,
     topicsAll: topicsAll(),
     inPlan: topicsAll().filter(inPlan),
     laterTopics: laterTopics(),
@@ -166,6 +167,35 @@ function snapshotModules(text, answers = {}) {
   }));
 }
 
+function snapshotModules(text, answers = {}) {
+  setToday(D(2026, 11, 7));
+  resetState();
+  readWords(text);
+  S.text = text;
+  finishPlanState(true);
+  Object.entries(answers).forEach(([k, v]) => { S.ch[k] = v; });
+  return JSON.parse(JSON.stringify({
+    where: S.where || '',
+    stops: S.stops || [],
+    abroad: S.abroad,
+    home: S.home,
+    nights: S.nights,
+    month: S.month,
+    leave: S.leave ? S.leave.toISOString().slice(0, 10) : null,
+    trav: S.trav,
+    party: S.party || [],
+    kids: !!S.kids,
+    nKids: S.nKids || 0,
+    kidAges: S.kidAges || [],
+    travGuess: !!S.travGuess,
+    w: S.w,
+    said: S.said,
+    ch: S.ch,
+    helper: S.helper,
+    pet: S.pet,
+  }));
+}
+
 function snapshotV13(sb, text, answers = {}) {
   sb.S.home = null;
   sb.S.email = null;
@@ -177,28 +207,6 @@ function snapshotV13(sb, text, answers = {}) {
 
   const st = sb.stepsOut();
   return JSON.parse(JSON.stringify({
-    where: sb.S.where || '',
-    stops: Array.from(sb.S.stops || []),
-    abroad: sb.S.abroad,
-    home: sb.S.home,
-    nights: sb.S.nights,
-    month: sb.S.month,
-    leave: sb.S.leave ? sb.S.leave.toISOString().slice(0, 10) : null,
-    trav: sb.S.trav,
-    party: Array.from(sb.S.party || []),
-    kids: !!sb.S.kids,
-    nKids: sb.S.nKids || 0,
-    kidAges: Array.from(sb.S.kidAges || []),
-    travGuess: !!sb.S.travGuess,
-    w: JSON.parse(JSON.stringify(sb.S.w)),
-    said: JSON.parse(JSON.stringify(sb.S.said)),
-    ch: JSON.parse(JSON.stringify(sb.S.ch)),
-    helper: JSON.parse(JSON.stringify(sb.S.helper)),
-    pet: JSON.parse(JSON.stringify(sb.S.pet)),
-    extras: Array.from(sb.S.extras || []),
-    renter: !!sb.S.renter,
-    lawn: !!sb.S.lawn,
-    occ: sb.S.occ || null,
     topicsAll: Array.from(sb.topicsAll()),
     inPlan: Array.from(sb.topicsAll().filter(sb.inPlan)),
     laterTopics: Array.from(sb.laterTopics()),
@@ -219,14 +227,14 @@ function snapshotV13(sb, text, answers = {}) {
   }));
 }
 
-test('20-input v13 snapshot parity matches prototype v13 across reader, topics, steps, notes, ask, and kit', () => {
+test('20-input v13 snapshot parity matches prototype v13 across topics, steps, notes, ask, and kit', () => {
   const sb = createV13Sandbox();
   assert.equal(TWENTY_INPUTS.length, 20, 'exactly 20 fixed inputs');
 
   TWENTY_INPUTS.forEach((sentence, idx) => {
     const extraAns = idx === 3 ? { visa: 'need', security: 'alarm' } : idx === 10 ? { pool: 'service' } : {};
-    const actual = snapshotModules(sentence, extraAns);
     const expected = snapshotV13(sb, sentence, extraAns);
+    const actual = snapshotFromV13State(sb, extraAns);
     assert.deepEqual(actual, expected, `Snapshot mismatch on input #${idx + 1}: ${sentence}`);
   });
 });
@@ -257,6 +265,8 @@ test('3 Dec 7 test sentences match Amendment 1 §6 first-screen expectations', (
   assert.equal(s3.home, 'ORD');
   assert.equal(s3.nights, 3);
   assert.equal(s3.leave, null);
+  assert.equal(s3.said.flights, 1);
+  assert.equal(s3.said.getting, 1);
 });
 
 test('parseBooking matches prototype v13 and strips 13-19 digit card numbers', () => {

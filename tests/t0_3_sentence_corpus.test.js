@@ -392,7 +392,7 @@ test('T0.2 reader baseline evaluation on T0.3 corpus (mocked clock 2026-12-07, n
 
     // Print per-field accuracy summary for CI logs (Addendum T §11)
     const pct = (hit, den) => `${hit}/${den} (${((hit / den) * 100).toFixed(1)}%)`;
-    console.log('\n[T0.3] T0.2 Prototype v13 Reader Baseline Accuracy (asOf 2026-12-07):');
+    console.log('\n[T0.3] Planner Reader Accuracy on T0.3 Corpus (asOf 2026-12-07):');
     for (const [field, hit] of Object.entries(metrics)) {
       if (field === 'safety_no_pet_total') continue;
       const den = field === 'safety_no_pet_invented' ? metrics.safety_no_pet_total : total;
@@ -406,8 +406,8 @@ test('T0.2 reader baseline evaluation on T0.3 corpus (mocked clock 2026-12-07, n
     assert.equal(byId.s117.trip.leave, '2026-12-11', '"this weekend" resolves to Fri 2026-12-11');
     assert.equal(byId.s118.trip.leave, '2026-12-18', '"next weekend" resolves to Fri 2026-12-18');
 
-    // Known T1.1 gap documented in Amendment 1 §3: T0.2 prototype v13 misses flights & getting in said for "flying from Chicago"
-    assert.deepEqual(byId.s003.said, [], 'T0.2 prototype misses flights/getting in said for "flying from Chicago" (T1.1 fix)');
+    // Amendment 1 §3 & §6: T1.1 fixes "flying from Chicago" so flights & getting appear in said
+    assert.deepEqual(byId.s003.said, ['flights', 'getting'], 'T1.1 fixes flights/getting in said for "flying from Chicago"');
     assert.deepEqual(corpus.sentences.find((x) => x.id === 's003').expected.said, ['flights', 'getting']);
   } finally {
     globalThis.fetch = realFetch;
