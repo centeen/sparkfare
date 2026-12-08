@@ -1,8 +1,9 @@
 import {
-  S, add, sh, fmt, getToday, money, esc, cap1, rel,
-  trip, petN, wl, hasX, coldHome, hotHome, helperIds, mailPage, wantsFlights,
+  S, add, iso, fmt, getToday, esc, cap1, rel,
+  trip, petN, wl, hasX, coldHome, hotHome, mailPage, wantsFlights,
 } from './state.js';
-import { COLD, HOT, MONTHS, polFind, airName, fareEstimateFor } from './places.js';
+import { COLD, HOT, MONTHS, polFind, airName, fareEstimateFor, resolveCountry } from './places.js';
+import { buildPlanSteps } from './plan-steps.js';
 
 export function linkBtn(x) {
   const t = x[1] === 'p' ? '' : x[1] === 'o' ? '<em class="o">Official</em>' : '<em class="f">Free link</em>';
@@ -23,128 +24,75 @@ export function whoChip(w) {
   return '<span class="who2' + (w === 'You' ? ' you' : '') + '">' + esc(w) + '</span>';
 }
 
+// Thin browser adapter over the unified step library (src/data/planSteps.js -> planner/plan-steps.js).
 export function stepsOut() {
   const t = trip();
-  const c = S.ch;
-  const out = [];
-  const ab = S.abroad;
-  const m = S.mode;
+  const c = S.ch || {};
+  const ab = S.abroad !== false;
   const wh = wl() || 'your destination';
-  const home = airName(S.home);
-  const N = t.nights;
-  const kind = S.pet.kind;
-  function A(o) { out.push(o); }
-  const H = (id) => S.helper[id] || '';
-  const careWhy = (S.pet.diet ? 'Include the special diet. ' : '')
-    + (kind === 'cat'
-      ? "Feeding, litter, the vet's number and the little quirks, all on one page."
-      : kind === 'dog'
-        ? "Feeding, walks, the vet's number and the little quirks, all on one page."
-        : "Feeding, the vet's number and the little quirks, all on one page.");
+  const primaryStop = (S.stops && S.stops[0]) || S.where || '';
+  const country = ab ? (S.country || resolveCountry(S.where, S.abroad) || resolveCountry(primaryStop, S.abroad)) : 'US';
+  const pr = c.house === 'police' ? polFind(S.polCity) : null;
+  const est = wantsFlights() && c.flights !== 'have' ? fareEstimateFor(S.where, S.home, t.leave) : null;
 
-  if (c.papers === 'renew') A({ off: -90, ic: 'pass', t: 'Start the passport renewal', why: 'Routine renewals can take weeks.', who: 'You', link: ['Renew online', 'o'] });
-  if (c.papers === 'unsure') A({ off: -60, ic: 'pass', t: "Check every passport's expiry date", why: "Many countries want 6 months left after you get home. Check the kids' too.", who: 'You', link: ['Passport rules', 'o'] });
-  if (c.papers === 'ok') A({ off: -30, ic: 'pass', t: 'Check the entry rules for ' + wh, why: 'Some places want a form or a fee before you land.', who: 'You', link: ['Entry rules', 'o'] });
-  if (wantsFlights() && c.flights !== 'have') {
-    const est = fareEstimateFor(S.where, S.home, t.leave);
-    const f = est ? est.fare : null;
-    A({
-      off: -60, ic: 'plane', t: 'Get your flights to ' + (S.where || 'your destination'),
-      why: f ? "Lowest we've seen from " + home + ': ' + money(f.p) + ' round trip.' : 'Your dates and airports are already filled in.',
-      who: 'You', link: ['Search flights', 'p'],
-    });
-  }
-  if (c.pet === 'known') {
-    A({ off: -30, ic: 'paw', t: 'Check the dates with ' + (H('pet') || "whoever's taking " + petN()), why: 'Easier to sort now than the week you leave.', who: H('pet') || 'Helper', ask: 'pet' });
-    A({ off: -3, ic: 'paw', t: 'Send ' + (H('pet') || 'them') + ' the care notes for ' + petN(), why: careWhy, who: 'You', share: 'pet' });
-  }
-  if (c.pet === 'paid') {
-    A({ off: -42, ic: 'paw', t: 'Find a sitter for ' + petN() + ' and meet them', why: "Good sitters fill up early. Sparkfare doesn't vet sitters, so read reviews.", who: 'You', link: ['Find a sitter', 'f'] });
-    A({ off: -3, ic: 'paw', t: 'Send the sitter the care notes', why: careWhy, who: 'You', share: 'pet' });
-  }
-  if (c.pet === 'usual') {
-    A({ off: -42, ic: 'paw', t: 'Ask ' + (H('pet') || 'your sitter') + " if they're free on your dates", why: "Good sitters fill up early, holidays first. If they're booked, look for a backup now.", who: 'You', link: ['Find a backup sitter', 'f'], ask: 'pet' });
-    A({ off: -3, ic: 'paw', t: 'Send ' + (H('pet') || 'your sitter') + ' the care notes for ' + petN(), why: careWhy, who: 'You', share: 'pet' });
-  }
-  if (S.w.pet && !c.pet) A({ off: -42, ic: 'paw', t: "Decide who's looking after " + petN(), why: 'Family, a sitter or boarding. Good sitters fill up early.', who: 'You', link: ['Find a sitter', 'f'] });
-  if (S.w.house && !c.house) A({ off: -21, ic: 'home', t: "Decide who'll look in on the house", why: 'A neighbor or friend, a house-check service, or your city police vacation check.', who: 'You', link: ['Find house help', 'f'] });
-  if (S.w.mail && !c.mail) A({ off: -7, ic: 'mail', t: 'Put your mail on hold', why: 'Free, about two minutes on the USPS site.', who: 'You', link: ['Hold mail', 'o'] });
-  if (S.w.papers && !c.papers && S.abroad) A({ off: -60, ic: 'pass', t: "Check every passport's expiry date", why: 'Many countries want 6 months left after you get home.', who: 'You', link: ['Passport rules', 'o'] });
-  if (c.pet === 'board') A({ off: -42, ic: 'paw', t: 'Reserve a boarding spot for ' + petN(), why: 'Bring the vaccination records. Most kennels ask for them.', who: 'You', link: ['Kennels near you', 'f'] });
-  if (c.house === 'known') {
-    A({ off: -21, ic: 'home', t: H('house') ? 'Ask ' + H('house') + ' to look in on the house' : 'Ask a neighbor or friend to look in on the house', why: 'Twice a week is plenty for most homes.', who: H('house') || 'You', ask: 'house' });
-    A({ off: -3, ic: 'home', t: H('house') ? 'Send ' + H('house') + ' the house notes' : "Send the house notes to whoever's looking in", why: 'Trash day, where the water shutoff is, who to call.', who: 'You', share: 'house' });
-  }
-  if (c.house === 'police') {
-    const pr = polFind(S.polCity);
-    A({
-      off: -(pr && pr.lead ? Math.max(pr.lead, 3) : 14), ic: 'home',
-      t: pr ? 'Sign up for the ' + pr.c.split(',')[0] + ' police vacation check' : "Find out if your city's police check on empty homes",
-      why: pr ? pr.lim.join('. ') + '.' : "Many cities do it free. Search your city's website for 'vacation house check'.",
-      who: 'You', link: [pr ? 'City police page' : "Your city's website", 'o'],
-    });
-  }
-  if (c.house === 'check') A({ off: -28, ic: 'home', t: 'Line up a house-check service', why: 'Agree how often they come and what they check. Meet or call them first.', who: 'You', link: ['House-check services near you', 'f'] });
-  if (N >= 14 && S.w.house && !S.renter) {
-    A({ off: -3, ic: 'home', t: 'Decide about the main water valve', why: 'Gone ' + N + ' nights: some people shut it off; leave it on if the pool or sprinklers need it. Show your helper where it is.', who: 'You' });
-    A({ off: -2, ic: 'home', t: 'Put a few lights on timers', why: "So the house doesn't sit dark for " + N + ' nights.', who: 'You' });
-    if (coldHome(COLD)) A({ off: -7, ic: 'home', t: 'Ask who clears snow from the driveway', why: "A cleared drive is one less sign nobody's home.", who: 'You' });
-  }
-  if (c.house === 'find') A({ off: -21, ic: 'home', t: 'Line up someone to look in on the house', why: "A neighbor, friend or family. Once you pick, we'll write their notes.", who: 'You' });
-  if (c.house === 'nobody' && N >= 14) A({ off: -21, ic: 'home', t: 'Think about someone looking in now and then', why: 'The house will be empty for ' + N + ' nights. A neighbor, friend or family could check once a week.', who: 'You' });
-  if (c.house === 'paid') A({ off: -30, ic: 'home', t: 'Find a house-sitter', why: 'They stay over, so the house never sits empty.', who: 'You', link: ['Find a house-sitter', 'f'] });
-  if (c.money === 'wise') A({ off: -21, ic: 'card', t: 'Order a travel card with no foreign fees', why: 'Order now so it arrives in time.', who: 'You', link: ['Get the card', 'p'] });
-  if (c.money === 'usual') A({ off: -7, ic: 'card', t: 'Tell your bank your travel dates', why: "So your card doesn't get blocked abroad.", who: 'You' });
-  if (c.money === 'bills') A({ off: -7, ic: 'card', t: "Pay bills due while you're away", why: '', who: 'You' });
-  if (c.getting === 'park') A({ off: -14, ic: 'car', t: 'Reserve parking' + (m === 'boat' ? ' at the port' : (S.home ? ' at ' + home + ' airport (' + S.home + ')' : ' at the airport')), why: 'Reserving ahead is usually cheaper than the drive-up rate.', who: 'You', link: ['Compare parking', 'p'] });
-  if (c.getting === 'pick') A({ off: -7, ic: 'car', t: 'Arrange a ride from the airport in ' + wh, why: 'A driver meets you at arrivals with your name on a sign.', who: 'You', link: ['See rides', 'p'] });
-  if (c.getting === 'ride') A({ off: -1, ic: 'car', t: 'Line up your ride to ' + (S.home ? home + ' airport' : 'the airport'), why: 'Set a pickup time for the morning you leave.', who: 'You' });
-  if (c.getting === 'drop') A({ off: -3, ic: 'car', t: "Confirm who's driving you to the airport", why: '', who: 'You' });
-  if (c.getting === 'need') A({ off: -21, ic: 'bus', t: 'Get your train or bus tickets', why: '', who: 'You' });
-  if (c.getting === 'chk') A({ off: -7, ic: 'car', t: 'Quick car check', why: 'Tires, oil and wipers.', who: 'You' });
-  if (c.mail === 'hold') A({ off: -7, ic: 'mail', t: 'Put your mail on hold', why: N > 30 ? "Holds stop at 30 days and you're away " + N + ' nights. Start it as late as you can, and ask someone to grab what comes after.' : 'Free, about two minutes on the USPS site.', who: 'You', link: ['Hold mail', 'o'] });
-  if (c.mail === 'scan') A({ off: -21, ic: 'mail', t: 'Set up mail forwarding and scanning', why: 'For trips longer than 30 days.', who: 'You', link: ['Set it up', 'p'] });
-  if (c.mail === 'grab' && !mailPage()) A({ off: -3, ic: 'mail', t: 'Ask someone to grab the mail and packages', why: "A neighbor or friend. Pick who, and we'll put it on their page.", who: 'You' });
-  if (c.mail === 'grab' && mailPage()) A({ off: -3, ic: 'mail', t: 'Mail and packages are on ' + (H(mailPage()) || 'your helper') + "'s page", why: 'What to bring in and where to put it.', who: 'You', share: mailPage() });
-  if (hasX('bags')) A({ off: -1, ic: 'plane', t: "Weigh the bags and check your airline's bag rules", why: 'You mentioned suitcases.', who: 'You', link: ['Airline bag rules', 'o'] });
-  if (hasX('sump')) A({ off: -3, ic: 'home', t: 'Show ' + (H('house') || 'whoever looks in') + ' the sump pump', why: "You mentioned it. It's on the house notes too.", who: 'You' });
-  if (hasX('rx')) A({ off: -14, ic: 'card', t: 'Refill prescriptions for the whole trip', why: 'You mentioned prescriptions. Ask your pharmacy about a supply for ' + N + ' nights.', who: 'You' });
-  if (hasX('pool')) A({ off: -7, ic: 'home', t: 'Give the pool service your dates', why: "You mentioned the pool. Leave them a contact while you're away.", who: 'You' });
-  if (hasX('mow') && c.plants !== 'self' && c.plants !== 'grab') A({ off: -2, ic: 'plant', t: 'Mow the lawn before you go', why: 'You mentioned the lawn.', who: 'You' });
-  if (hasX('mow') && c.plants === 'grab') A({ off: -14, ic: 'plant', t: "Agree who mows while you're away", why: "It's on their page.", who: 'You' });
-  if (hasX('pkg')) A({ off: -3, ic: 'mail', t: 'Pause or redirect deliveries', why: "A post office hold doesn't stop UPS, FedEx or Amazon. Pause orders, or send them to a pickup point.", who: 'You' });
-  if (hasX('hoa')) A({ off: -14, ic: 'home', t: 'Tell the HOA your dates, if they ask', why: 'You mentioned the HOA.', who: 'You' });
-  if (hasX('pipes') || coldHome(COLD)) A({ off: 0, ic: 'home', t: 'Keep the heat on low, not off', why: (hasX('pipes') ? 'You mentioned pipes. ' : "It's winter where you live. ") + 'Know where the water shutoff is.', who: 'You' });
-  if (hasX('ac') || hotHome(HOT)) A({ off: 0, ic: 'home', t: 'Set the AC higher, not off', why: "Keeps the house from heating up while it's empty.", who: 'You' });
-  if (c.phone === 'esim') A({ off: -5, ic: 'sim', t: 'Install your eSIM', why: 'Do it at home on Wi-Fi. It switches on when you land.', who: 'You', link: ['Get an eSIM', 'p'] });
-  if (c.plants === 'self') A({ off: -1, ic: 'plant', t: S.lawn ? 'Mow, and water the yard and plants deeply' : 'Water the plants deeply and group them', why: 'Out of direct sun, so they dry out slower.', who: 'You' });
-  if (m === 'plane' && t.leave) A({ off: -1, ic: 'plane', t: 'Check in online', why: 'Most airlines open check-in 24 hours before.', who: 'You' });
-  const tempDone = hasX('pipes') || coldHome(COLD) || hasX('ac') || hotHome(HOT);
-  A({ off: 0, ic: 'lock', t: 'Lock up' + (c.house === 'nobody' ? ', lamp on a timer' : '') + (tempDone ? '' : ', heat or AC on low'), why: '', who: 'You' });
-  if (c.mail === 'hold' && N <= 30) {
-    let mb = N + 1;
-    if (t.leave && add(t.leave, mb).getUTCDay() === 0) mb++;
-    A({ off: mb, ic: 'mail', t: 'Mail delivery starts again', why: "The hold ends the day after you're home (no mail on Sundays).", who: 'USPS' });
-  }
-  if (m === 'plane' && ab) A({ off: N + 1, ic: 'plane', t: 'Flight delayed or canceled?', why: 'You may be able to claim compensation. Takes a minute to check.', who: 'You', link: ['Check a flight', 'p'] });
+  const worries = Object.assign({}, S.w || {});
+  if (S.said) Object.keys(S.said).forEach((k) => { if (S.said[k]) worries[k] = true; });
+  if (S.added) Object.keys(S.added).forEach((k) => { if (S.added[k]) worries[k] = true; });
 
-  // v13 new topic steps (lines 1989-2002)
-  const hp = S.helper.house || S.helper.pet || '';
-  if (c.visa === 'need') A({ off: -75, ic: 'globe', t: 'Check visa and entry rules for ' + wh, why: 'Rules depend on your passport. Some permits take weeks.', who: 'You', link: ['Official entry rules', 'o'] });
-  if (c.visa === 'checked') A({ off: -30, ic: 'globe', t: 'Look at the entry rules again', why: 'Rules change. A quick recheck a month out.', who: 'You', link: ['Official entry rules', 'o'] });
-  if (c.visa === 'applied') A({ off: -21, ic: 'globe', t: 'Check your visa or permit came through', why: 'Keep the approval with your passport.', who: 'You' });
-  if (c.security === 'alarm') A({ off: -7, ic: 'shield', t: 'Tell your alarm company your dates', why: "And who has a key while you're away.", who: 'You' });
-  if (c.security === 'lights') A({ off: -10, ic: 'shield', t: 'Put two lamps on timers', why: 'Rooms you use in the evening look lived-in.', who: 'You', link: ['Smart plugs', 'p'] });
-  if (c.pool === 'service') A({ off: -14, ic: 'pool', t: 'Tell your pool service your dates', why: 'Ask them to keep their usual visits.', who: 'You' });
-  if (c.pool === 'someone') A({ off: -3, ic: 'pool', t: 'Add pool checks to ' + (hp ? hp + "'s" : "your helper's") + ' page', why: 'Skimmer, water level and the pump timer.', who: 'You', share: 1 });
-  if (c.pool === 'self') A({ off: -1, ic: 'pool', t: 'Balance the pool and set the pump timer', why: 'A day before you leave.', who: 'You' });
-  if (c.car === 'drive') A({ off: -7, ic: 'key', t: 'Ask someone to move the car now and then', why: "A car that moves looks like someone's home.", who: 'You' });
-  if (c.car === 'garage' && N >= 21) A({ off: -2, ic: 'key', t: 'Hook up a battery maintainer', why: "So the car starts when you're back after " + N + ' nights.', who: 'You' });
+  const { steps } = buildPlanSteps({
+    destination: S.where || '',
+    whereLabel: wh,
+    country,
+    abroad: ab,
+    departureDate: t.leave ? iso(t.leave) : null,
+    nights: t.nights,
+    mode: S.mode || null,
+    homeCode: S.home || null,
+    homeCity: airName(S.home),
+    worries,
+    answers: c,
+    pet: S.pet || {},
+    helpers: S.helper || {},
+    extras: S.extras || [],
+    renter: !!S.renter,
+    lawn: !!S.lawn,
+    coldHome: coldHome(COLD),
+    hotHome: hotHome(HOT),
+    policeProgram: pr || null,
+    fareEstimate: est || null,
+    today: iso(getToday()),
+    overrides: S.overrides || null,
+    includeLegacyLeaveBy: false,
+  });
 
-  return out.sort((a, b) => a.off - b.off);
+  return steps.map((s) => {
+    const out = {
+      id: s.id,
+      off: s.off,
+      ic: s.icon,
+      t: s.title,
+      why: s.why || '',
+      who: s.who,
+      status: s.status,
+      actByDate: s.actByDate,
+      actByText: s.actByText,
+      source: s.source,
+      heldNotice: s.heldNotice,
+    };
+    if (s.link) {
+      out.link = [
+        s.link.label,
+        s.link.type === 'official' ? 'o' : s.link.type === 'partner' ? 'p' : 'f',
+      ];
+    }
+    if (s.ask) out.ask = s.ask;
+    if (s.share) out.share = s.share === 'pet' || s.share === 'house' ? s.share : 1;
+    return out;
+  });
 }
 
 export function phase(off) {
+  if (off == null) return 'Good to know';
   const t = trip();
   const today = getToday();
   if (off > 0) return "When you're back";
@@ -162,6 +110,7 @@ export function phase(off) {
 }
 
 export function dLabel(off) {
+  if (off == null) return 'Anytime';
   const t = trip();
   const today = getToday();
   if (t.leave) {
@@ -174,13 +123,16 @@ export function dLabel(off) {
 
 export function railDate(x, t) {
   const today = getToday();
-  if (!t.leave) return x.off > 0 ? ['After', 'back'] : x.off === 0 ? ['Go', 'day'] : ['Flex', ''];
+  if (x.off == null || !t.leave) {
+    return x.off != null && x.off > 0 ? ['After', 'back'] : x.off === 0 ? ['Go', 'day'] : ['Flex', ''];
+  }
   const d = add(t.leave, x.off);
   if (x.off < 0 && d < today) return ['Now', ''];
   return [String(d.getUTCDate()), fmt(d, { weekday: 'short' })];
 }
 
 export function railGroup(x, t) {
+  if (x.off == null) return 'Good to know';
   const today = getToday();
   if (x.off > 0) return "When you're back";
   if (x.off === 0) return 'Leaving day';
@@ -195,7 +147,7 @@ export function introLine() {
   const c = S.ch;
   const bits = [];
   const N = t.nights;
-  const left = stepsOut().filter((x) => x.off <= 0).length;
+  const left = stepsOut().filter((x) => x.off != null && x.off <= 0).length;
   const w = wl();
   if (c.pet === 'known') bits.push(petN() + ' is with ' + (S.helper.pet || 'family or a friend'));
   else if (c.pet === 'paid') bits.push("you'll line up a sitter for " + petN());
@@ -226,7 +178,7 @@ export function remSample() {
   const c = S.ch;
   const pr = c.house === 'police' ? polFind(S.polCity) : null;
   const L = [];
-  const st = stepsOut().filter((x) => x.off <= 0 && x.off >= -7);
+  const st = stepsOut().filter((x) => x.off != null && x.off <= 0 && x.off >= -7);
   if (S.w.house) {
     if (c.house === 'police') {
       const ah = pr ? pr.lim.filter((x) => /ahead|before/.test(x))[0] : '';
