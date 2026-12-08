@@ -54,7 +54,6 @@ export function drawAsk(id) {
     + '<button class="link" data-action="copy-ask" data-id="' + id + '">Copy</button>'
     + '<button class="b1" data-action="send-ask" data-id="' + id + '">Send as a text</button>'
     + '</div>'
-    + '<p class="fine">Written with AI from your plan. Check it before you send. Sparkfare doesn\'t send it: it goes from your phone. Leave out door and alarm codes.</p>'
-    + '<p class="pend">Prototype: the wording comes from a template, not a model.</p>'
+    + '<p class="fine">Written from a template using your plan. Check it before you send. Sparkfare doesn\'t send it: it goes from your phone. Leave out door and alarm codes.</p>'
     + '<button class="link quiet" data-action="close-rv">Not now</button>';
 }

@@ -177,19 +177,30 @@ export function Q(id, stateArg) {
           ['with', 'Coming with us', '', ab ? 'Pet entry rules can take weeks. Check them early.' : 'Pack food, meds and the leash.', ab ? ['Pet entry rules', 'o'] : null],
         ],
       };
-    case 'house':
+    case 'house': {
+      const opts = [
+        ['police', 'Free police vacation check', 'Many cities check on empty homes for free', 'We find your city program and what it covers.', null, 'police'],
+        ['known', 'Someone I know', 'A neighbor, friend or family', "We'll write up house notes for " + (helperOfState('house', state) || 'them') + '.', null, 'page'],
+        ['find', 'Not sure yet', 'We\'ll put "find someone" on your list', "Ask a neighbor, friend or family first. If nobody can, look for a local house-sitter. Sparkfare doesn't vet them.", ['House-sitters near you', 'f']],
+        ['check', 'Pay someone to check in', 'A local house-check service', "Meet or call them first. Sparkfare doesn't vet them.", ['House-check services near you', 'f']],
+        ['paid', 'A house-sitter stays', 'Free sitters who stay over', "Sparkfare doesn't vet sitters.", ['House-sitters near you', 'f']],
+        ['nobody', state.renter ? "Nobody needed, it's an apartment" : 'Nobody, just lock up', N >= 14 ? 'For ' + N + ' nights, think about someone looking in' : "We'll give you a quick checklist for the day you leave", (N >= 14 ? 'The house will be empty for ' + N + ' nights. ' : '') + 'On the day: lock up, a lamp on a timer, heat or AC on low.'],
+      ];
       return {
         q: 'Anyone checking on your place?',
-        o: [
-          ['police', 'Free police vacation check', 'Many cities check on empty homes for free', 'We find your city program and what it covers.', null, 'police'],
-          ['known', 'Someone I know', 'A neighbor, friend or family', "We'll write up house notes for " + (helperOfState('house', state) || 'them') + '.', null, 'page'],
-          ['find', 'Not sure yet', 'We\'ll put "find someone" on your list', "Ask a neighbor, friend or family first. If nobody can, look for a local house-sitter. Sparkfare doesn't vet them.", ['House-sitters near you', 'f']],
-          ['check', 'Pay someone to check in', 'A local house-check service', "Meet or call them first. Sparkfare doesn't vet them.", ['House-check services near you', 'f']],
-          ['paid', 'A house-sitter stays', 'Free sitters who stay over', "Sparkfare doesn't vet sitters.", ['House-sitters near you', 'f']],
-          ['nobody', state.renter ? "Nobody needed, it's an apartment" : 'Nobody, just lock up', N >= 14 ? 'For ' + N + ' nights, think about someone looking in' : "We'll give you a quick checklist for the day you leave", (N >= 14 ? 'The house will be empty for ' + N + ' nights. ' : '') + 'On the day: lock up, a lamp on a timer, heat or AC on low.'],
-        ],
+        o: state.home === 'TLV' ? opts.filter((o) => o[0] !== 'police') : opts,
       };
+    }
     case 'mail': {
+      if (state.home === 'TLV') {
+        return {
+          q: 'What about the mail?',
+          o: [
+            ['hold', 'Hold it at the post office', 'Ask your post office about holding mail', 'It goes on your list for the week before.'],
+            ['grab', 'Someone grabs it', "Added to your helper's page", "We'll add mail and packages to their page."],
+          ],
+        };
+      }
       const mo = [
         ['hold', 'Hold it at the post office', long ? "Free, but holds stop at 30 days. You're away " + N + ' nights' : 'Free, up to 30 days', long ? 'Holds stop at 30 days. Start it as late as you can and ask someone to grab what comes after.' : 'It goes on your list for the week before.', ['USPS Hold Mail', 'o']],
         ['grab', 'Someone grabs it', "Added to your helper's page", "We'll add mail and packages to their page."],
@@ -273,11 +284,17 @@ export function Q(id, stateArg) {
       return ab
         ? {
           q: state.trav === 1 ? 'Is your passport good?' : 'Are the passports good?',
-          o: [
-            ['ok', 'Yes, all valid', 'Many countries want 6 months left on it', 'Worth a quick look at the entry rules.', ['Entry rules', 'o']],
-            ['renew', 'One needs renewing', 'Renewals take weeks', 'Start now. The State Department has the forms.', ['Passport renewal', 'o']],
-            ['unsure', 'Not sure', "We'll show you what to check", 'Look at the expiry date on each one, kids too.'],
-          ],
+          o: state.home === 'TLV'
+            ? [
+              ['ok', 'Yes, all valid', 'Many countries want 6 months left on it', 'Check your destination\'s official entry rules.'],
+              ['renew', 'One needs renewing', 'Renewals take weeks', 'Start now through your government passport office.'],
+              ['unsure', 'Not sure', "We'll show you what to check", 'Look at the expiry date on each one, kids too.'],
+            ]
+            : [
+              ['ok', 'Yes, all valid', 'Many countries want 6 months left on it', 'Worth a quick look at the entry rules.', ['Entry rules', 'o']],
+              ['renew', 'One needs renewing', 'Renewals take weeks', 'Start now. The State Department has the forms.', ['Passport renewal', 'o']],
+              ['unsure', 'Not sure', "We'll show you what to check", 'Look at the expiry date on each one, kids too.'],
+            ],
         }
         : {
           q: 'IDs for everyone?',
@@ -451,6 +468,7 @@ export function ppNeed() {
 }
 
 export function ppHTML() {
+  if (S.home === 'TLV') return '';
   const pp = S.pp || {};
   const yr = getToday().getUTCFullYear();
   let r = '';
@@ -473,6 +491,7 @@ export function ppHTML() {
 }
 
 export function polHTML() {
+  if (S.home === 'TLV') return '';
   const r = S.polCity ? polFind(S.polCity) : null;
   const N = S.nights || 7;
   let w = '';
@@ -525,7 +544,7 @@ export function cardHTML(id) {
   const c = S.ch[id];
   const o = c ? optByKey(id, c) : null;
   let h = '<div class="wk' + (o ? ' ok' : '') + (['money', 'phone', 'papers', 'getting', 'plants'].indexOf(id) >= 0 ? ' cmp' : '') + '" id="card-' + id + '"><div class="wkh"><span class="ic">' + ic(o ? 'check' : w.ic) + '</span><h3>' + esc(title) + '</h3>' + (o ? '<button class="chg" data-action="change" data-id="' + id + '">Change</button>' : '') + '</div><div class="wkb">';
-  if (id === 'papers' && S.abroad) h += ppHTML();
+  if (id === 'papers' && S.abroad && S.home !== 'TLV') h += ppHTML();
   if (!o) {
     const ORD = { house: ['known', 'police', 'nobody', 'find'], pet: ['known', 'usual', 'board', 'paid'] };
     const oo = q.o.slice();

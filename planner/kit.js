@@ -12,7 +12,7 @@ export function kit() {
     (g[grp] = g[grp] || []).push({ ic: ic2, t, why, btn, type });
   }
   if (m === 'plane' && ab && c.flights !== 'have') A('Getting there', 'plane', 'Flights to ' + S.where, 'Search with your dates and airport filled in.', 'Search flights', 'p');
-  if (m === 'plane' && (!c.getting || c.getting === 'park')) A('Getting there', 'car', 'Parking at ' + home, 'Reserving ahead is usually cheaper than driving up.', 'Compare parking', 'p');
+  if (m === 'plane' && (!c.getting || c.getting === 'park')) A('Getting there', 'car', 'Parking at ' + home, 'Lining it up ahead is usually cheaper than driving up.', 'Compare parking', 'p');
   if (ab && m === 'plane' && (!c.getting || c.getting === 'pick')) A('Getting there', 'car', 'A driver waiting when you land', 'Meets you at arrivals with your name on a sign.', 'See rides', 'p');
   if (ab) A('Money and phone', 'card', 'Spend like a local', 'A card with no foreign fees and the real exchange rate.', 'Get the card', 'p');
   if (ab) A('Money and phone', 'sim', 'Phone data from the moment you land', 'An eSIM: keep your number, skip the roaming bill.', 'Get an eSIM', 'p');
@@ -25,7 +25,7 @@ export function kit() {
   if (S.w.pet && c.pet !== 'known' && c.pet !== 'with') A('At home', 'paw', S.w.pet ? 'A sitter for ' + petN() : "Pet care while you're away", "Read reviews and meet them first. Sparkfare doesn't vet sitters.", 'Find a sitter', 'f');
   if (c.house !== 'known' && c.house !== 'paid') A('At home', 'home', 'A house-sitter', "Free sitters who stay over while you're away.", 'Find a house-sitter', 'f');
   if (c.house !== 'check' && c.house !== 'known') A('At home', 'home', 'A house-check service', "Someone local looks in on a schedule. Meet or call them first. Sparkfare doesn't vet them.", 'Find one near you', 'f');
-  if (c.mail !== 'grab' && c.mail !== 'scan') A('At home', 'mail', 'Hold your mail', 'Free on the USPS site, for up to 30 days.', 'Hold mail', 'o');
+  if (S.home !== 'TLV' && c.mail !== 'grab' && c.mail !== 'scan') A('At home', 'mail', 'Hold your mail', 'Free on the USPS site, for up to 30 days.', 'Hold mail', 'o');
   if ((S.nights || 7) > 21) A('At home', 'mail', 'Your mail, online', 'A virtual mailbox scans your letters so you can read them anywhere. Check how they handle your mail before you sign up.', 'Get a mailbox', 'p');
   if (m === 'plane' && ab) A('After the trip', 'plane', 'Flight delayed or canceled?', 'You may be able to claim compensation. Takes a minute to check.', 'Check a flight', 'p');
   return g;
@@ -44,7 +44,10 @@ export function destStrip() {
   const gs = guideFor(w);
   const T = [];
   const cg = countryFor(w);
-  if (cg) T.push(tile('pass', 'Our ' + cg[0] + ' travel guide', 'Entry, money, phones, plugs, tipping and getting around, written for U.S. travelers. Free to read.', 'Read the ' + cg[0] + ' guide', '<em class="f">Free</em>', 'https://sparkfare.com/blog/' + cg[1] + '-travel-guide'));
+  const guideWhy = S.home === 'TLV'
+    ? 'Entry, money, phones, plugs, tipping and getting around. Free to read.'
+    : 'Entry, money, phones, plugs, tipping and getting around, written for U.S. travelers. Free to read.';
+  if (cg) T.push(tile('pass', 'Our ' + cg[0] + ' travel guide', guideWhy, 'Read the ' + cg[0] + ' guide', '<em class="f">Free</em>', 'https://sparkfare.com/blog/' + cg[1] + '-travel-guide'));
   if (gs) T.push(tile('pass', 'Our ' + w + ' guide', "Sparkfare's own guide to " + w + ', on our blog. Free to read.', 'Read the guide', '<em class="f">Free</em>', 'https://sparkfare.com/blog/' + gs));
   T.push(tile('check', 'Tours and tickets in ' + w, 'Skip-the-line tickets, day trips and tours. Compare them before you go.', 'See tours and tickets'));
   return `<section class="dest" aria-labelledby="dsH"><h3 id="dsH">Once you're in ${esc(w)}</h3><p>Our guides, and things to see and do when you get there.</p><div class="awl">${T.join('')}</div></section>`;
@@ -54,11 +57,7 @@ export function perks() {
   const helperName = S.helper.pet || S.helper.house || '';
   const L = [];
   if (helperIds().length) L.push({ id: 'pages', ic: 'paw', t: 'Live pages for your helpers', d: (helperName ? cap1(helperName.replace(/^your /, '')) + ' gets' : 'Your helpers get') + ' a private link. Change a detail and their page updates.', on: 'Open helper pages' });
-  L.push({ id: 'wallet', ic: 'card', t: 'Wallet and calendar', d: 'Each step pops up on your phone on the right day.', on: 'Add to Wallet' });
-  if (S.mode === 'plane' || (S.abroad && !S.mode)) L.push({ id: 'delay', ic: 'plane', t: 'Flight delay check', d: "Add your flight. If it lands 3+ hours late, we'll show you how to claim.", on: 'Add my flight' });
-  L.push({ id: 'next', ic: 'home', t: 'Your next trip, already started', d: 'Pets, helpers and your home airport carry over.', on: '✓ Saved for next time' });
   L.push({ id: 'days', ic: 'check', t: 'Days-off tracker', d: 'See how many vacation days you have left and the best breaks ahead.', on: 'Open tracker' });
-  L.push({ id: 'share', ic: 'mail', t: 'Plan it together', d: "Share with whoever's coming. You both tick things off.", on: 'Invite someone' });
   return L;
 }
 

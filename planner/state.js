@@ -57,7 +57,7 @@ export function esc(s) {
 }
 
 export function ic(n) {
-  return '<svg class="i"><use href="#i-' + n + '"/></svg>';
+  return '<svg class="i" aria-hidden="true" focusable="false"><use href="#i-' + n + '"/></svg>';
 }
 
 export function cap(s) {

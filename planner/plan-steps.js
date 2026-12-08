@@ -1524,8 +1524,11 @@ export function buildPlanSteps({
   };
 
   const matched = [];
+  const isTlv = String(ctx.homeCode || '').toUpperCase() === 'TLV';
+  const tlvSkip = new Set(['step', 'house-police-check', 'usps-forwarding', 'mail-resumes', 'brazil-evisa', 'indonesia-levy']);
   for (let idx = 0; idx < PLAN_STEPS.length; idx++) {
     const baseRule = PLAN_STEPS[idx];
+    if (isTlv && tlvSkip.has(baseRule.id)) continue;
     if (!matchesStepWhen(baseRule, ctx)) continue;
 
     const ov = overrides ? overrides[baseRule.id] : null;
@@ -1538,6 +1541,7 @@ export function buildPlanSteps({
 
     // Held rule: notice + official link only; no dates, no why, no source quote, no partner.
     if (status === 'held') {
+      const heldLink = isTlv ? null : (link && link.type === 'official' ? link : null);
       matched.push({
         id: rule.id,
         worry: rule.worry,
@@ -1550,8 +1554,8 @@ export function buildPlanSteps({
         who: resolveWho(rule.who, ctx),
         actByDate: null,
         actByText: null,
-        officialUrl: link && link.type === 'official' ? link.target : null,
-        link: link && link.type === 'official' ? link : null,
+        officialUrl: heldLink ? heldLink.target : null,
+        link: heldLink,
         ask: null,
         share: null,
         source: null,
@@ -1572,6 +1576,29 @@ export function buildPlanSteps({
     let why = interpolateText(rule.why, ctx);
     let stepLink = link;
     let stepSource = rule.source ? { ...rule.source } : null;
+    let stepWho = resolveWho(rule.who, ctx);
+
+    if (isTlv) {
+      if (rule.id === 'papers-renew') {
+        why = 'Renewals can take weeks, so start early.';
+        stepLink = null;
+        stepSource = null;
+      } else if (rule.id === 'papers-check-expiry' || rule.id === 'papers-check-expiry-open' || rule.id === 'papers-entry-rules' || rule.id === 'pet-travel-abroad') {
+        stepLink = null;
+      } else if (rule.id === 'papers-kids-id') {
+        stepLink = null;
+      } else if (rule.id === 'house-decide') {
+        why = 'A neighbor or friend, or a local house-check service.';
+      } else if (rule.id === 'mail-hold-open' || rule.id === 'usps-hold-mail') {
+        why = 'Ask your local post office about holding mail while you are away.';
+        stepLink = null;
+        stepSource = null;
+      } else if (rule.id === 'idp') {
+        why = 'Check whether you need an International Driving Permit for your licence.';
+        stepLink = null;
+        stepSource = null;
+      }
+    }
 
     if (rule.id === 'flights-search' && ctx.fareEstimate && ctx.fareEstimate.fare) {
       const price = Math.round(Number(ctx.fareEstimate.fare.p)).toLocaleString('en-US');
@@ -1603,7 +1630,7 @@ export function buildPlanSteps({
       heldNotice: null,
       title,
       why,
-      who: resolveWho(rule.who, ctx),
+      who: stepWho,
       actByDate,
       actByText,
       officialUrl: stepLink && stepLink.type === 'official' ? stepLink.target : null,

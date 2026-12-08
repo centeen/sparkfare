@@ -176,26 +176,26 @@ export function remPlan() {
 
 export function remSample() {
   const c = S.ch;
-  const pr = c.house === 'police' ? polFind(S.polCity) : null;
+  const tlv = S.home === 'TLV';
+  const pr = !tlv && c.house === 'police' ? polFind(S.polCity) : null;
   const L = [];
   const st = stepsOut().filter((x) => x.off != null && x.off <= 0 && x.off >= -7);
   if (S.w.house) {
-    if (c.house === 'police') {
+    if (!tlv && c.house === 'police') {
       const ah = pr ? pr.lim.filter((x) => /ahead|before/.test(x))[0] : '';
       L.push(["Who's checking on the house?", pr ? 'Sign up for the ' + pr.c.split(',')[0] + ' police vacation check.' + (ah ? ' ' + ah + '.' : '') : 'Check whether your city\'s police offer a free vacation check.']);
     } else if (!c.house || c.house === 'find' || c.house === 'nobody') {
-      L.push(["Who's checking on the house?", "A neighbor, friend or family, or your city's free police vacation check, where there is one."]);
+      L.push(["Who's checking on the house?", tlv ? 'A neighbor, friend or family, or a local house-check service.' : "A neighbor, friend or family, or your city's free police vacation check, where there is one."]);
     }
   }
-  L.push(['If a hard freeze is forecast at home', 'Set the heat to at least 55°F and know where your main water valve is.', 1]);
   if (S.w.pet && (!c.pet || c.pet === 'paid' || c.pet === 'usual')) {
-    L.push(['Pet care sorted?', (c.pet === 'usual' ? 'Check your sitter is free on your dates. ' : '') + 'Still need someone? Rover ↗ (Sparkfare may earn a commission, at no cost to you).']);
+    L.push(['Pet care sorted?', (c.pet === 'usual' ? 'Check your sitter is free on your dates. ' : '') + 'Still need someone? Look for a local pet sitter and read reviews first.']);
   }
   if (S.w.mail || hasX('pkg')) {
-    L.push(['Packages', "A mail hold doesn't stop UPS, FedEx or Amazon. Switch deliveries to pickup, or pause them."]);
+    L.push(['Packages', tlv ? 'Pause deliveries or switch them to pickup while you are away.' : "A mail hold doesn't stop UPS, FedEx or Amazon. Switch deliveries to pickup, or pause them."]);
   }
   st.forEach((x) => { if (L.length < 6 && !/^Lock up/.test(x.t)) L.push([x.t, dLabel(x.off)]); });
-  return `<div class="remail" aria-label="Sample reminder email"><div class="rh"><small>Sample email · subject line</small><b>Still open before you leave</b></div>${L.map((l) => `<div class="rl${l[2] ? ' dim' : ''}"><b>${esc(l[0])}</b>${esc(l[1])}${l[2] ? ' Sent only when one is forecast.' : ''}</div>`).join('')}<div class="rf">You asked for reminders for this trip. Separate from fare emails. Unsubscribe anytime.</div></div>`;
+  return `<div class="remail" role="region" aria-label="Sample reminder email"><div class="rh"><small>Sample email · subject line</small><b>Still open before you leave</b></div>${L.map((l) => `<div class="rl"><b>${esc(l[0])}</b>${esc(l[1])}</div>`).join('')}<div class="rf">You asked for reminders for this trip. Separate from fare emails. Unsubscribe anytime.</div></div>`;
 }
 
 export function packList(inf) {

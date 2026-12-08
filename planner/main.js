@@ -20,6 +20,7 @@ import {
 import { initMic, toggleMic, stopMic } from './speech.js';
 
 const $ = (id) => document.getElementById(id);
+const motionBehavior = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 let tt;
 export function toast(m) {
@@ -61,6 +62,8 @@ function renderEx() {
   let k = 0;
   function set(j) {
     $('exPct').textContent = j + '/' + n;
+    const wrap = $('exRingWrap');
+    if (wrap) wrap.setAttribute('aria-label', j + ' of ' + n + ' example steps done');
     $('exRing').setAttribute('stroke-dasharray', Math.round(j / n * 100) + ' 100');
   }
   function done(e) {
@@ -186,7 +189,7 @@ function applyView(v) {
 export function go(v, o = {}) {
   if (v !== 'home' && !S.made) v = 'home';
   applyView(v);
-  if (v === 'home') window.scrollTo({ top: 0, behavior: o.instant ? 'auto' : 'smooth' });
+  if (v === 'home') window.scrollTo({ top: 0, behavior: o.instant ? 'auto' : motionBehavior() });
   else window.scrollTo(0, 0);
   save();
   renderResume();
@@ -209,7 +212,7 @@ function resetPlan(quiet) {
   save();
   if (!quiet) {
     renderResume();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: motionBehavior() });
   }
 }
 
@@ -378,13 +381,13 @@ function handleAction(el, e) {
       if (sec) {
         requestAnimationFrame(() => requestAnimationFrame(() => {
           const y = sec.getBoundingClientRect().top + window.pageYOffset - 64;
-          window.scrollTo({ top: y, behavior: 'smooth' });
+          window.scrollTo({ top: y, behavior: motionBehavior() });
         }));
       }
       break;
     }
     case 'back-to-my-plan':
-      if (!S.made) window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (!S.made) window.scrollTo({ top: 0, behavior: motionBehavior() });
       else go(S.lastView || 'plan');
       break;
     case 'toggle-text': {
@@ -400,7 +403,7 @@ function handleAction(el, e) {
         setTimeout(() => {
           const b = $('saveBox');
           if (b) {
-            b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            b.scrollIntoView({ behavior: motionBehavior(), block: 'center' });
             const i = $('kIn');
             if (i) i.focus({ preventScroll: true });
           }
@@ -470,7 +473,7 @@ function handleAction(el, e) {
         go('plan');
         toast('Dates set. Every step now has its day.');
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: motionBehavior() });
         const ta = $('tellIn');
         if (ta) {
           ta.value = 'Leaving ' + fmt(x.b, { month: 'long', day: 'numeric' }) + ' for ' + (x.len - 1) + ' nights. ';
@@ -482,7 +485,7 @@ function handleAction(el, e) {
     }
     case 'deal-pick': {
       const c = el.dataset.city;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: motionBehavior() });
       const ta = $('tellIn');
       if (ta) {
         if (ta.value.toLowerCase().indexOf(c.toLowerCase()) < 0) {
@@ -603,6 +606,7 @@ function handleAction(el, e) {
       const k = el.dataset.key;
       S.done2 = S.done2 || {};
       S.done2[k] = !S.done2[k];
+      S.done = Object.keys(S.done2).filter((id) => S.done2[id]);
       renderPlan();
       if (el.dataset.fromUp) {
         toast("Done. Here's what's next.");
@@ -684,7 +688,7 @@ function handleAction(el, e) {
         S.tab = 'helpers';
         renderPlan();
         const ot = document.querySelector('.otabs');
-        if (ot) ot.scrollIntoView({ behavior: 'smooth' });
+        if (ot) ot.scrollIntoView({ behavior: motionBehavior() });
         break;
       }
       const m = {

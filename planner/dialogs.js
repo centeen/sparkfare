@@ -1,7 +1,7 @@
 import {
   S, sh, esc, cap1, getToday, trip, petN, wl, helperIds, wantsFlights, gsvg,
 } from './state.js';
-import { airName, destCode } from './places.js';
+import { airName, knownCode } from './places.js';
 import { decisionsOpen } from './topics.js';
 import { stepsOut } from './steps.js';
 import { parseBooking, SAMPLE } from './booking.js';
@@ -19,6 +19,10 @@ export function closeRv() {
     _activeCleanup = null;
   }
   if (bd) bd.remove();
+  const top = document.querySelector('header.top');
+  const main = document.getElementById('main');
+  if (top) top.inert = false;
+  if (main) main.inert = false;
   if (!d) return;
   const from = d._from;
   if (d.open && d.close) d.close();
@@ -30,6 +34,10 @@ export function showSheet(d) {
   closeRv();
   const from = document.activeElement;
   d._from = from;
+  const top = document.querySelector('header.top');
+  const main = document.getElementById('main');
+  if (top) top.inert = true;
+  if (main) main.inert = true;
   const bd = document.createElement('div');
   bd.className = 'sheet-backdrop';
   bd.id = 'sheetBackdrop';
@@ -104,7 +112,7 @@ export function readPaste(toast) {
   const homeChips = [['pet', 'Pets'], ['house', 'The house'], ['mail', 'Mail & packages'], ['plants', 'Plants & garden']];
   window.__pbw = {};
   const h = '<p class="kicker" style="margin:0 0 6px">Here\'s what we found</p>'
-    + '<h2 style="font-size:1.5rem">' + esc(cap1(r.where || 'Your trip')) + '</h2>'
+    + '<h2 id="pbH" style="font-size:1.5rem">' + esc(cap1(r.where || 'Your trip')) + '</h2>'
     + '<ul class="pbf">'
     + it(!!r.where, 'Going to ', r.where || "not found, we'll ask")
     + it(!!r.leave, 'Dates ', r.leave ? sh(r.leave) + ' to ' + sh(r.back) + (r.nights ? ' · ' + r.nights + ' nights' : '') : "not found, we'll ask")
@@ -145,12 +153,13 @@ export function signSheet() {
   d.id = 'rv';
   d.setAttribute('role', 'dialog');
   d.setAttribute('aria-modal', 'true');
+  d.setAttribute('aria-labelledby', 'sgH');
   d.innerHTML = '<div class="rvs"><p class="kicker" style="margin:0 0 6px">Free account</p>'
-    + '<h2 style="font-size:1.6rem">Turn it all on</h2>'
-    + '<p class="tiny" style="margin:4px 0 12px">Live helper pages, Wallet and calendar, and your next trip already started. One email address, no password. Sparkfare shows everyone the same fares, account or not.</p>'
+    + '<h2 id="sgH" style="font-size:1.6rem">Save your plan</h2>'
+    + '<p class="tiny" style="margin:4px 0 12px">Live helper pages and your calendar. One email address, no password. Sparkfare shows everyone the same fares, account or not.</p>'
     + '<button class="gbtn big" data-action="signup-google">' + gsvg() + 'Continue with Google</button>'
-    + '<div class="ef" style="margin-top:8px"><input type="email" id="rvIn" placeholder="or your email" autocomplete="email"><button class="b1" data-action="signup-email">Go</button></div>'
-    + '<p class="fine" style="font-size:.76rem;color:var(--ink2);margin:8px 0 0">Free. No password. We\'ll email you about your trip. Unsubscribe anytime.</p>'
+    + '<div class="ef" style="margin-top:8px"><input type="email" id="rvIn" aria-label="Your email" placeholder="or your email" autocomplete="email"><button class="b1" data-action="signup-email">Go</button></div>'
+    + '<p class="fine" style="font-size:max(var(--text-xs),.8rem);color:var(--ink2);margin:8px 0 0">Free. No password. We\'ll email you about your trip. Unsubscribe anytime.</p>'
     + '<button class="link quiet" style="margin-top:4px" data-action="close-rv">Not now</button></div>';
   showSheet(d);
 }
@@ -176,8 +185,8 @@ export function openPass() {
   const w = wl() || 'Your trip';
   const dec = decisionsOpen().length;
   const days = t.leave ? Math.max(0, Math.round((t.leave - today) / 864e5)) : null;
-  const from = (wantsFlights() && S.home) || 'HOME';
-  const to = destCode(w);
+  const fromCode = wantsFlights() && S.home ? S.home : '';
+  const toCode = wl() ? knownCode(wl()) : '';
   const hl = helperIds().map((id) => [
     S.helper[id] ? cap1(String(S.helper[id]).replace(/^your /i, '')) : S.ch[id] === 'paid' ? 'A paid sitter' : S.ch[id] === 'usual' ? 'Your usual sitter' : 'Someone you know',
     id === 'pet' ? cap1(petN()) : 'The house',
@@ -189,12 +198,16 @@ export function openPass() {
   d.setAttribute('aria-modal', 'true');
   d.setAttribute('aria-labelledby', 'apH');
   d.innerHTML = '<div class="rvs"><div class="apass"><div class="apt"><span class="apk">Sparkfare · Away Pass</span><button class="apx" data-action="close-rv" aria-label="Close the Away Pass">×</button></div>'
-    + '<h2 id="apH" class="apr"><span>' + esc(from) + '</span><i aria-hidden="true">→</i><span>' + esc(to) + '</span></h2>'
+    + '<h2 id="apH" class="apr">'
+    + (fromCode ? '<span>' + esc(fromCode) + '</span>' : '<span class="bpn">Home</span>')
+    + '<i aria-hidden="true">→</i>'
+    + (toCode ? '<span>' + esc(toCode) + '</span>' : '<span class="bpn">' + esc(cap1(w)) + '</span>')
+    + '</h2>'
     + '<p class="apw">' + esc(cap1(w)) + (t.leave ? ' · ' + esc(sh(t.leave) + ' to ' + sh(t.back)) : ' · dates to pick') + '</p>'
     + '<div class="apg"><div><small>Countdown</small><b>' + (days != null ? days + ' days' : '—') + '</b></div><div><small>Steps</small><b>' + st.length + '</b></div><div><small>To decide</small><b>' + dec + '</b></div><div><small>Travelers</small><b>' + (S.trav || 1) + '</b></div></div>'
     + (hl.length ? '<div class="aph"><small>Helpers</small>' + hl.map((x) => '<span><b>' + esc(x[0]) + '</b> · ' + esc(x[1]) + '</span>').join('') + '</div>' : '')
-    + '<div class="apperf" aria-hidden="true"></div><div class="apbar" aria-hidden="true"></div><p class="apn">Sample pass. Nothing is sent or saved.</p></div>'
-    + '<div class="apac"><button class="wbtn sm" data-action="need-acct" data-msg="Added to Apple Wallet (prototype)"><span class="wl">Add to</span>Apple Wallet</button><button class="wbtn sm" data-action="need-acct" data-msg="Saved to Google Wallet (prototype)"><span class="wl">Save to</span>Google Wallet</button><button class="sv" data-action="print-from-pass">Print</button></div></div>';
+    + '<div class="apperf" aria-hidden="true"></div><div class="apbar" aria-hidden="true"></div><p class="apn">Summary of your plan on this device.</p></div>'
+    + '<div class="apac"><button class="sv" data-action="print-from-pass">Print</button></div></div>';
   showSheet(d);
   setTimeout(() => { const x = d.querySelector('.apx'); if (x) x.focus(); }, 30);
 }
