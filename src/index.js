@@ -302,6 +302,7 @@ import { archiveEditions, archiveWeeklyEditions, weekEndingSunday, handleDigestR
 import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
 import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardUpdate, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
 import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, purgeTripPlans } from './tripPlans.js';
+import { handleFareWatchCreate, handleFareWatchConfirm, handleFareWatchCancel, runTripFareWatches, tripFareWatchEnabled } from './tripFareWatch.js';
 import { runTripReminders, tripPlanCoversTrip } from './tripReminders.js';
 import { DESTINATION_COUNTRY_MAP as TRIP_COUNTRY_MAP } from './data/leaveByRules.js';
 import { planRemindersEnabled, handlePlanOptin, handlePlanConfirm, handlePlanStop, handlePlanDone, runPlanReminders, runYoureSetEmails, planCoversTrip } from './planReminders.js';
@@ -5052,6 +5053,9 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
   if (url.pathname === '/api/plan/confirm' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanConfirm(request, env);
   if (url.pathname === '/api/plan/stop' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanStop(request, env);
   if (url.pathname === '/api/plan/done' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanDone(request, env);
+  if (url.pathname === '/api/trip-fare-watch' && request.method === 'POST') return handleFareWatchCreate(request, env);
+  if (url.pathname === '/api/trip-fare-watch/confirm' && (request.method === 'GET' || request.method === 'POST')) return handleFareWatchConfirm(request, env);
+  if (url.pathname === '/api/trip-fare-watch/cancel' && (request.method === 'GET' || request.method === 'POST')) return handleFareWatchCancel(request, env);
   if (url.pathname === '/api/plan-reminders/optin' && request.method === 'POST') return handlePlanOptin(request, env);
   if (url.pathname === '/api/plan-reminders/confirm' && (request.method === 'GET' || request.method === 'POST')) return handlePlanConfirm(request, env, { logEvent });
   if (url.pathname === '/api/plan-reminders/stop' && (request.method === 'GET' || request.method === 'POST')) return handlePlanStop(request, env);
@@ -5072,7 +5076,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
 
   // Addendum T (T1.9, ROADMAP step 208): what the planner page may offer. Flag off: 404, so a page that asks learns nothing.
   // Carries only which features are switched on; no user data, no dates, nothing per visitor, so it can be cached for a minute.
-  // fareWatch stays false until the fare watch (T2.5) exists and has its own flag.
+  // fareWatch follows ENABLE_TRIP_FARE_WATCH (T2.5), which also needs the planner flag.
   if (url.pathname === '/api/planner/status' && request.method === 'GET') {
     if (env.ENABLE_PLANNER_V11 !== 'true') return jsonResponse(404, { ok: false, error: 'Not found' });
     return new Response(JSON.stringify({
@@ -5081,7 +5085,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
       passportCheck: env.ENABLE_PASSPORT_CHECK === 'true',
       reminders: planRemindersEnabled(env),
       homeCard: homeCardEnabled(env),
-      fareWatch: false,
+      fareWatch: tripFareWatchEnabled(env),
     }), {
       status: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' },
@@ -6198,6 +6202,12 @@ async function runGeneralJobs(env, phase = 'all') {
       await runTripReminders(env);
     } catch (error) {
       console.error('Scheduled trip plan reminders failed:', error);
+    }
+    if (recipients) try {
+      // T2.5: planner v11 per-trip fare watches; a fare email, so it runs after the digest and the alerts the reader set. Dark unless its flag is on.
+      await runTripFareWatches(env);
+    } catch (error) {
+      console.error('Scheduled trip fare watches failed:', error);
     }
     try {
       // G9: delete Home cards the day after they expire, and any the traveler removed.
