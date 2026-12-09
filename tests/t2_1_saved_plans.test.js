@@ -140,7 +140,7 @@ test('confirm: opening the link (GET) changes nothing; the POST confirms; a wron
   assert.ok((await rows(e))[0].confirmed_at);
 });
 
-test('stop: GET shows a button, POST stops and schedules deletion; a confirm token cannot stop', async () => {
+test('stop: GET shows a button, POST deletes the plan at once; a confirm token cannot stop', async () => {
   const e = mkEnv();
   await save(e);
   const stopToken = tokenIn(sent[0].html, 'stop');
@@ -150,7 +150,7 @@ test('stop: GET shows a button, POST stops and schedules deletion; a confirm tok
   await worker.fetch(new Request('https://sparkfare.com/api/plan/stop?token=' + confirmToken, { method: 'POST' }), e, { waitUntil() {} });
   assert.equal((await rows(e))[0].stopped_at, null);
   await worker.fetch(new Request('https://sparkfare.com/api/plan/stop?token=' + stopToken, { method: 'POST' }), e, { waitUntil() {} });
-  assert.ok((await rows(e))[0].stopped_at);
+  assert.equal((await rows(e)).length, 0, 'the plan is deleted at once');
   assert.equal(sent[0].headers['List-Unsubscribe'].includes('/api/plan/stop?token='), true);
 });
 

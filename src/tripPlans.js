@@ -49,6 +49,21 @@ export async function ensureTripPlanTables(env) {
   ).run();
   await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_trip_plans_email ON trip_plans(email)').run();
   await env.DB.prepare('CREATE INDEX IF NOT EXISTS idx_trip_plans_delete ON trip_plans(delete_after)').run();
+  // T2.4's reminder log lives here too, so deleting a plan can always delete its reminder rows (their due days imply the trip date).
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS trip_plan_reminders (
+       plan_id TEXT NOT NULL, slot INTEGER NOT NULL, send_on TEXT NOT NULL,
+       status TEXT NOT NULL DEFAULT 'scheduled', attempts INTEGER NOT NULL DEFAULT 0, sent_at TEXT,
+       PRIMARY KEY (plan_id, slot))`
+  ).run();
+}
+
+// Deleting a saved plan deletes every row that carries or implies its dates: the plan, its reminder log and the helper pages made for it.
+// (Gate C, D-188: a deleted plan must leave nothing behind.) Fare watches are separate and have their own cancel link.
+export async function deleteTripPlan(env, planId) {
+  await env.DB.prepare('DELETE FROM trip_plan_reminders WHERE plan_id = ?').bind(planId).run();
+  try { await env.DB.prepare('DELETE FROM home_cards WHERE trip_plan_id = ?').bind(planId).run(); } catch { /* home_cards or its trip_plan_id column does not exist yet: nothing to delete */ }
+  await env.DB.prepare('DELETE FROM trip_plans WHERE id = ?').bind(planId).run();
 }
 
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -195,6 +210,7 @@ async function tokenAction(request, env, { now, kind, title, intro, button, appl
   await ensureTripPlanTables(env);
   const row = await env.DB.prepare('SELECT * FROM trip_plans WHERE id = ?').bind(id).first();
   const todayIso = now.toISOString().slice(0, 10);
+  if (!row && kind === 'tripstop') return page(done.title, done.body); // already deleted: say so, not "expired"
   if (!row) return page('This plan has expired', '<p>Plans that are not confirmed within a week are deleted. You can save a plan again from the planner.</p>');
   return (await apply(row, todayIso)) || page(done.title, done.body);
 }
@@ -216,9 +232,9 @@ export async function handleTripPlanConfirm(request, env, { now = new Date() } =
 export async function handleTripPlanStop(request, env, { now = new Date() } = {}) {
   return tokenAction(request, env, {
     now, kind: 'tripstop', title: 'Stop and delete this plan',
-    intro: 'We will stop all emails about this plan and delete it.', button: 'Stop and delete',
-    apply: (row) => env.DB.prepare('UPDATE trip_plans SET stopped_at = COALESCE(stopped_at, ?), delete_after = ? WHERE id = ?').bind(now.toISOString(), now.toISOString().slice(0, 10), row.id).run().then(() => null),
-    done: { title: 'Plan stopped', body: '<p>This plan is stopped and will be deleted.</p>' },
+    intro: 'We will stop all emails about this plan and delete it now, with its reminders and any helper pages made for it.', button: 'Stop and delete',
+    apply: (row) => deleteTripPlan(env, row.id).then(() => null), // deleted at once, with its reminder rows and helper pages
+    done: { title: 'Plan deleted', body: '<p>This plan is deleted, with its reminders and any helper pages made for it.</p>' },
   });
 }
 
@@ -227,8 +243,11 @@ export async function purgeTripPlans(env, { now = new Date() } = {}) {
   if (!tripPlansEnabled(env) || !env?.DB) return { purged: 0 };
   await ensureTripPlanTables(env);
   const todayIso = now.toISOString().slice(0, 10);
-  const r = await env.DB.prepare('DELETE FROM trip_plans WHERE delete_after < ? OR (confirmed_at IS NULL AND pending_until < ?)').bind(todayIso, todayIso).run();
-  return { purged: r?.meta?.changes ?? 0 };
+  const due = (await env.DB.prepare('SELECT id FROM trip_plans WHERE delete_after < ? OR (confirmed_at IS NULL AND pending_until < ?)').bind(todayIso, todayIso).all()).results || [];
+  for (const r of due) await deleteTripPlan(env, r.id);
+  // A reminder row whose plan is gone for any other reason is removed too: nothing about a plan's dates outlives it.
+  await env.DB.prepare('DELETE FROM trip_plan_reminders WHERE plan_id NOT IN (SELECT id FROM trip_plans)').run();
+  return { purged: due.length };
 }
 
 // ---- GET /p/<token>: the saved plan, T2.2 ---------------------------------------------------------------------------------------------
@@ -264,6 +283,7 @@ export async function renderTripPlanHtml(row, env, token, now) {
   const built = stepsForPlan(state, { todayIso, overrides });
   const done = new Set(state.done || []);
   const secret = env.UNSUBSCRIBE_SECRET;
+  const deleteToken = secret ? await signPlanToken(secret, 'tripstop', row.id) : '';
   const item = async (st, past) => {
     const isDone = done.has(st.id);
     const link = st.link && st.link.type === 'official' && /^https:\/\//i.test(st.link.target || '') ? st.link : null;
@@ -302,6 +322,7 @@ a{color:var(--sage)}button{font:inherit;min-height:44px;padding:var(--space-2) v
 <p class="sub">${dates}</p>
 ${lists.join('\n') || '<p>Nothing is due yet.</p>'}
 ${lists.length ? `<p class="sub"><a href="/api/plan/ics?token=${esc(token)}">Add the dated steps to your calendar</a></p>` : ''}
+${deleteToken ? `<form method="post" action="/api/plan/stop?token=${encodeURIComponent(deleteToken)}"><button type="submit">Delete this plan</button></form><p class="sub">Deleting removes the plan, its reminders and any helper pages made for it.</p>` : ''}
 <p class="sub">This page is private: anyone with the link can see it. Sparkfare shows everyone the same fares, account or not.</p>
 </div></div></main></body></html>`;
 }
