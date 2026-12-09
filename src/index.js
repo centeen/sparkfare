@@ -300,7 +300,7 @@ import { originCity } from './emailTemplates/helpers.js';
 import { skipUnchangedEnabled, classifyDeals, shouldSkipUser, loadPreviousSnapshot, recordSnapshot, lastSentBefore } from './digestChange.js';
 import { archiveEditions, archiveWeeklyEditions, weekEndingSunday, handleDigestRequest, renderDigestSitemap, archiveEnabled, archiveWriteEnabled } from './digestArchive.js';
 import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
-import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
+import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardUpdate, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
 import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, purgeTripPlans } from './tripPlans.js';
 import { planRemindersEnabled, handlePlanOptin, handlePlanConfirm, handlePlanStop, handlePlanDone, runPlanReminders, runYoureSetEmails, planCoversTrip } from './planReminders.js';
 import { computeSignupSource, confirmPendingReferral, computeGrowth, growthAdminPageHtml } from './growth.js';
@@ -5043,6 +5043,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
   // link in it is confirmed by a POST (a scanner that only opens the link changes nothing). Stopping ends ALL plan emails to the address.
   // G9: the Home card. Flag-gated inside each handler (ENABLE_HOME_CARD, default off: 404).
   if (url.pathname === '/api/home-card' && request.method === 'POST') return handleCardCreate(request, env, { logEvent });
+  if (url.pathname === '/api/home-card/update' && request.method === 'POST') return handleCardUpdate(request, env);
   if (url.pathname === '/api/home-card/remove' && (request.method === 'GET' || request.method === 'POST')) return handleCardRemove(request, env);
   // Planner v11 saved plans (T2.1). Flag ENABLE_PLANNER_V11 off: 404.
   if (url.pathname === '/api/plan' && request.method === 'POST') return handleTripPlanSave(request, env);
