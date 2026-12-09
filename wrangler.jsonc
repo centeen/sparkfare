@@ -195,7 +195,7 @@
     // fare watches and reminders stay off (they need ENABLE_PLANNER_V11). To end the shadow set it back to "false".
     "ENABLE_PLANNER_START": "true",
     // Addendum T, T4.2: the deal board also served at /deals (same page). Off: /deals is 404. While the homepage is still the board it is noindex.
-    "ENABLE_DEALS_PAGE": "false",
+    "ENABLE_DEALS_PAGE": "true",
     // Addendum T, T4.3 (and the T4.5 flip): the planner as the homepage. Needs ENABLE_PLANNER_START (or V11) and ENABLE_DEALS_PAGE too, so the board is
     // already at /deals. Off: "/" is the deal board. Rollback: set to "false" and merge.
     "ENABLE_PLANNER_HOME": "false",
