@@ -1,5 +1,6 @@
 import { S, esc, ic, cap1, petN, wl, helperIds } from './state.js';
-import { SPANISH, airName, guideFor, countryFor } from './places.js';
+import { SPANISH, airName, guideFor, countryFor, resolveCountry } from './places.js';
+import { PLAN_TIPS, tipsFor } from './plan-tips.js';
 import { resolveLink, KIT_LINKS, GROUP_DISCLOSURE } from './plan-links.js';
 import { livePartners } from './partners.js';
 import { bucketForDays } from '../leave-by-rules.js';
@@ -50,12 +51,27 @@ export function tile(icn, t, why, btn, tg, url) {
   return `<div class="awt"><span class="aic">${ic(icn)}</span><p class="att">${esc(t)}</p><p class="awy">${esc(why)}${tg ? ` <span class="awtg">${tg}</span>` : ''}</p>${btnHtml}</div>`;
 }
 
+// The destination's approved country guide (T3.2), or null. Money, plugs, language and weather come only from it.
+export function destGuide() {
+  if (S.abroad === false || !S.where) return null;
+  return tipsFor(PLAN_TIPS, S.country || resolveCountry(S.where, S.abroad));
+}
+
+export function destTipsHTML() {
+  const g = destGuide();
+  if (!g) return '';
+  return '<div class="know">' + g.tips.map((x) => '<div><small>' + esc(x.label) + '</small><b>' + esc(x.text) + '</b>'
+    + (x.url ? '<a class="tipsrc" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">Official page ↗</a>' : '')
+    + (x.asOf ? '<span class="tiny">Checked ' + esc(x.asOf) + '</span>' : '') + '</div>').join('') + '</div>';
+}
+
 export function destStrip() {
   const w = S.where;
   if (!w) return '';
   const gs = guideFor(w);
   const T = [];
-  const cg = countryFor(w);
+  const dg = destGuide();
+  const cg = dg ? [dg.country, dg.slug] : null;
   const guideWhy = S.home === 'TLV'
     ? 'Entry, money, phones, plugs, tipping and getting around. Free to read.'
     : 'Entry, money, phones, plugs, tipping and getting around, written for U.S. travelers. Free to read.';

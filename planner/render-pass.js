@@ -2,7 +2,7 @@ import {
   S, fmt, getToday, esc, ic, cap1,
   trip, petN, wl, helperIds, wantsFlights, wantsWatch,
 } from './state.js';
-import { MONTHS, airName, knownCode, info } from './places.js';
+import { MONTHS, airName, knownCode } from './places.js';
 import { decisionsOpen, laterTopics } from './topics.js';
 import {
   stepsOut, phase, dLabel, railDate, railGroup,
@@ -10,7 +10,7 @@ import {
 } from './steps.js';
 import { askBtn } from './ask.js';
 import { noteSecs, noteCard } from './notes.js';
-import { kit, destStrip, perksHTML, kitLink, GROUP_DISCLOSURE } from './kit.js';
+import { kit, destStrip, perksHTML, kitLink, GROUP_DISCLOSURE, destGuide, destTipsHTML } from './kit.js';
 import { renderNextToDecide, renderAnythingElse } from './render-next.js';
 
 export function stepAct(x) {
@@ -47,7 +47,6 @@ export function renderPass() {
   const today = getToday();
   const st = stepsOut();
   const w = wl();
-  const inf = info(S.where);
   const days = t.leave ? Math.max(0, Math.round((t.leave - today) / 864e5)) : null;
   S.done2 = S.done2 || {};
   const doneSet = new Set(Array.isArray(S.done) ? S.done : []);
@@ -127,10 +126,11 @@ export function renderPass() {
     h += '<div class="opanel" id="panel-helpers" role="tabpanel" aria-labelledby="tab-helpers" tabindex="0"' + (S.tab === 'helpers' ? '' : ' hidden') + '><p class="gsub">A private page for each person helping out. Fill in the blanks, then copy the link and send it however you like.</p><div class="hpv">' + helperIds().map(noteCard).join('') + '</div></div>';
   }
 
-  let kh = inf
-    ? '<div class="know"><div><small>Money</small><b>' + esc(inf[0]) + '</b></div><div><small>Plugs</small><b>' + esc(inf[1]) + '</b></div><div><small>Language</small><b>' + esc(inf[2]) + '</b></div><div><small>Weather</small><b>' + esc(inf[3]) + '</b></div></div>'
-    : '<p class="gsub">' + (w ? "We don't have local basics for " + esc(w) + ' yet.' : "Tell us where you're going and we'll add money, plugs, language and weather.") + '</p>';
-  kh += '<div class="kg"><h3>Don\'t forget to pack</h3><ul class="pack">' + packList(inf).map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul></div>' + destStrip();
+  // T3.2: tips only from an approved country guide; with no guide the packing list stands alone.
+  const hasGuide = !!destGuide();
+  let kh = hasGuide ? destTipsHTML() : (w ? '' : '<p class="gsub">Tell us where you\'re going and we\'ll add money, plugs, language and weather where we have a guide.</p>');
+  if (!hasGuide) kh += '<div class="kg"><h3>Don\'t forget to pack</h3><ul class="pack">' + packList(null).map((p) => '<li>' + esc(p) + '</li>').join('') + '</ul></div>';
+  kh += destStrip();
 
   const g = kit();
   const ks = Object.keys(g);
