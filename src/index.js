@@ -299,6 +299,18 @@ import { recordLanding, storeSignupAttribution, normalizeAttribution, normalizeU
 import { originCity } from './emailTemplates/helpers.js';
 import { skipUnchangedEnabled, classifyDeals, shouldSkipUser, loadPreviousSnapshot, recordSnapshot, lastSentBefore } from './digestChange.js';
 import { archiveEditions, archiveWeeklyEditions, weekEndingSunday, handleDigestRequest, renderDigestSitemap, archiveEnabled, archiveWriteEnabled } from './digestArchive.js';
+// T4.2: the deal board also lives at /deals (ENABLE_DEALS_PAGE, default off). Until the homepage flip (ENABLE_PLANNER_HOME, T4.5, not built yet)
+// the board is still the front page, so /deals is served noindex with its canonical pointing at "/" and stays out of the sitemap. After the
+// flip it becomes the indexable home of the board (canonical /deals, in the sitemap).
+export function dealsPageEnabled(env) { return env?.ENABLE_DEALS_PAGE === 'true'; }
+export function dealsPageIndexable(env) { return dealsPageEnabled(env) && env?.ENABLE_PLANNER_HOME === 'true'; }
+export function renderDealsPage(html, indexable) {
+  const url = indexable ? 'https://sparkfare.com/deals' : 'https://sparkfare.com/';
+  return html
+    .replace('<link rel="canonical" href="https://sparkfare.com/">', `<link rel="canonical" href="${url}">`)
+    .replace('<meta property="og:url" content="https://sparkfare.com/">', `<meta property="og:url" content="${url}">`);
+}
+
 // T4.1: ENABLE_PLANNER_START turns on only the /start page, its /planner/ files and the planner's own event logging and click tags
 // (the two-week shadow). Everything else in the planner (saved plans, emails, fare watches, reminders) still needs ENABLE_PLANNER_V11.
 export function plannerStartEnabled(env) {
@@ -6593,6 +6605,15 @@ export default {
       return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     }
 
+    // Addendum T (T4.2, ROADMAP step 222): the deal board at /deals. Flag ENABLE_DEALS_PAGE off: 404. Same page and scripts as the homepage.
+    if (url.pathname === '/deals') {
+      if (!dealsPageEnabled(env)) return new Response('Not found', { status: 404 });
+      let html;
+      try { html = await loadHtmlAsset(env, 'index.html'); } catch { html = await loadHtmlAsset(env, ''); }
+      const indexable = dealsPageIndexable(env);
+      return new Response(renderDealsPage(html, indexable), { headers: { 'Content-Type': 'text/html; charset=utf-8', ...(indexable ? {} : { 'X-Robots-Tag': 'noindex' }) } });
+    }
+
     // Addendum T (T0.2, ROADMAP step 198): v13 planner prototype split. Flag-gated behind ENABLE_PLANNER_V11 (default off: 404).
     if (url.pathname === '/start' || url.pathname === '/start.html') {
       if (!plannerStartEnabled(env)) {
@@ -6755,6 +6776,7 @@ export default {
         }
       }
       
+      if (dealsPageIndexable(env)) urls.push('https://sparkfare.com/deals');
       if (ptoEnabled(env)) urls.push(...ptoSitemapUrls(env.APP_URL || 'https://sparkfare.com'));
       // G179 country guides: indexable, listed only while ENABLE_COUNTRY_GUIDES is on (D-172).
       {
