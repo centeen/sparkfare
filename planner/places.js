@@ -19,18 +19,6 @@ export const MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-export const HOL = {
-  '2026-12-25': 'Christmas',
-  '2027-01-01': "New Year's Day",
-  '2027-05-31': 'Memorial Day',
-  '2027-07-05': 'July 4th',
-  '2027-09-06': 'Labor Day',
-  '2027-11-25': 'Thanksgiving',
-  '2027-11-26': 'Day after Thanksgiving',
-  '2027-12-24': 'Christmas (observed)',
-  '2027-12-31': "New Year's Day (observed)",
-};
-
 export const MODES = [['plane', 'Plane', 'plane'], ['car', 'Car', 'car'], ['bus', 'Train or bus', 'bus'], ['boat', 'Boat', 'boat']];
 export const LAND = ['canada', 'toronto', 'montreal', 'vancouver', 'quebec', 'mexico', 'tulum', 'oaxaca', 'cancun', 'playa del carmen', 'puerto vallarta', 'cabo', 'guadalajara', 'tijuana'];
 

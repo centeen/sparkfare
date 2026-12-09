@@ -3,13 +3,14 @@ import {
   trip, petN, wl, wantsFlights, destLabel,
 } from './state.js';
 import {
-  MONTHS, HOL, POL,
+  MONTHS, POL,
   airName, airOpts, overWater, polFind, fareEstimateFor, badge, resolveCountry, PLACES,
 } from './places.js';
 import { checkPassport, LEAVE_BY_RULES, stateDeptCountryUrl } from '../leave-by-rules.js';
 import { wById } from './topics.js';
 import { askBtn } from './ask.js';
 import { linkBtn } from './steps.js';
+import { holidayMap, suggestBreaks, breaksIn, breakName } from './pto.js';
 
 let _pto = 10;
 
@@ -22,64 +23,37 @@ export function setPto(n) {
   return _pto;
 }
 
-export function isOff(d) {
-  return d.getUTCDay() === 0 || d.getUTCDay() === 6 || !!HOL[iso(d)];
-}
-
-export function blocks() {
-  const today = getToday();
-  const out = [];
-  const st = add(today, 14);
-  const end = add(today, 330);
-  for (let s = new Date(st); s <= end; s = add(s, 1)) {
-    if (!isOff(s) || isOff(add(s, -1))) continue;
-    for (let L = 4; L <= 23; L++) {
-      const e = add(s, L - 1);
-      if (e > add(end, 10)) break;
-      if (!isOff(e) || isOff(add(e, 1))) continue;
-      let c = 0;
-      const hs = [];
-      for (let q = new Date(s); q <= e; q = add(q, 1)) {
-        if (!isOff(q)) c++;
-        else if (HOL[iso(q)] && hs.indexOf(HOL[iso(q)]) < 0) hs.push(HOL[iso(q)]);
-      }
-      if (c > 0) out.push({ b: new Date(s), e, len: L, pto: c, hol: hs, r: L / c });
-    }
+// Holidays and breaks come from planner/pto.js (the browser copy of src/ptoCalendar.js); these are thin adapters
+// that keep the Date-based shape the screens already use.
+let _holKey = '';
+let _hol = {};
+export function holName(day) {
+  const key = iso(getToday());
+  if (key !== _holKey) {
+    _holKey = key;
+    _hol = holidayMap(iso(add(getToday(), -1)), iso(add(getToday(), 420)));
   }
-  return out;
+  return _hol[typeof day === 'string' ? day : iso(day)] || '';
 }
 
-export function ov(a, b) {
-  return !(a.e < add(b.b, -10) || a.b > add(b.e, 10));
+export function isOff(d) {
+  return d.getUTCDay() === 0 || d.getUTCDay() === 6 || !!holName(d);
 }
+
+const toBreak = (w) => ({
+  b: new Date(w.start + 'T00:00:00Z'), e: new Date(w.end + 'T00:00:00Z'), len: w.len, pto: w.ptoUsed, hol: w.holidays, r: w.ratio,
+});
 
 export function windows(N) {
-  const raw = blocks().filter((w) => w.pto <= N && w.len >= 5);
-  raw.sort((a, b) => b.r - a.r || b.len - a.len);
-  const pick = [];
-  let left = N;
-  raw.forEach((w) => {
-    if (pick.length >= 3 || w.pto > left || pick.some((p) => ov(w, p))) return;
-    pick.push(w);
-    left -= w.pto;
-  });
-  return pick.sort((a, b) => a.b - b.b);
+  return suggestBreaks(iso(getToday()), N).map(toBreak);
 }
 
 export function windowsIn(m, N, want) {
-  const out = blocks().filter((w) => w.pto <= N && w.len >= Math.min(Math.max(want, 4), 9) && (m == null || w.b.getUTCMonth() === m));
-  out.sort((a, b) => b.r - a.r || a.pto - b.pto);
-  const pick = [];
-  out.forEach((w) => {
-    if (pick.length < 3 && !pick.some((p) => ov(w, p))) pick.push(w);
-  });
-  return pick.sort((a, b) => a.b - b.b);
+  return breaksIn(iso(getToday()), m, N, want).map(toBreak);
 }
 
 export function wname(w) {
-  if (w.hol.length) return w.hol.slice(0, 2).join(' & ');
-  const m = new Date((w.b.getTime() + w.e.getTime()) / 2).getUTCMonth();
-  return MONTHS[m] + ' getaway';
+  return breakName({ holidays: w.hol, start: iso(w.b), end: iso(w.e) });
 }
 
 const resolveState = (state) => (state && typeof state === 'object' && !Array.isArray(state) ? state : S);
@@ -93,7 +67,7 @@ function crossesHolOf(state) {
   const t = tripOf(state);
   if (!t.leave) return state.month === 11 || state.month === 10;
   for (let d = new Date(t.leave); d <= t.back; d = add(d, 1)) {
-    if (HOL && HOL[iso(d)]) return true;
+    if (holName(d)) return true;
   }
   return false;
 }

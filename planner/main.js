@@ -3,12 +3,12 @@ import {
   setState, resetState, trip, wl, wantsFlights,
   save, loadSaved, snapshot, restoreSnap, keepUser,
 } from './state.js';
-import { MONTHS, HOL, airName, airOpts, guessAbroad, faresFor, badge, fareArt } from './places.js';
+import { MONTHS, airName, airOpts, guessAbroad, faresFor, badge, fareArt } from './places.js';
 import { partyCount } from './people.js';
 import { readWords, finishPlanState } from './reader.js';
 import { W, counts, laterTopics } from './topics.js';
 import { isValidAnswerId } from './plan-answers.js';
-import { getPto, setPto, isOff, windows, wname, optByKey, ppCheckForState } from './questions.js';
+import { getPto, setPto, isOff, holName, windows, wname, optByKey, ppCheckForState } from './questions.js';
 import { drawAsk } from './ask.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
@@ -109,7 +109,7 @@ function renderWins() {
     ? w.map((x, i) => {
       let strip = '';
       for (let q = new Date(x.b); q <= x.e; q = new Date(q.getTime() + 864e5)) {
-        strip += '<i class="' + (HOL[iso(q)] ? 'h' : isOff(q) ? 'o' : 'p') + '"></i>';
+        strip += '<i class="' + (holName(q) ? 'h' : isOff(q) ? 'o' : 'p') + '"></i>';
       }
       return '<button class="wc2" data-action="use-break" data-idx="' + i + '"><span class="big">' + x.len + '</span><span class="lbl">days away</span><span class="for">for ' + x.pto + ' day' + (x.pto > 1 ? 's' : '') + ' off</span><span class="strip">' + strip + '</span><span class="nm2">' + esc(wname(x)) + '</span><span class="dd2">' + fmt(x.b, { month: 'short', day: 'numeric' }) + ' to ' + fmt(x.e, { month: 'short', day: 'numeric' }) + '</span><span class="go4">Plan this trip →</span></button>';
     }).join('')
