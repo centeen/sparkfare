@@ -405,3 +405,6 @@ Tool: Claude Code (Sonnet 5.5), unattended. Build tool switched from Antigravity
 
 ## 2026-12-09 Gate B recorded (D-187)
 Tool: Claude Code (Sonnet 5.5). Owner accepted the Hub Guard CONDITIONAL result. Gate B complete; conditions C1 to C7 open. C1 (fake Google sign-in removed from the save box and sign-up sheet) done in this PR. C2-C4 close inside T2 packages; C5, C6 before any flag flip; C7 before Gate E. Next: T2.1 (migration 0048). Still dark: ENABLE_PLANNER_V11 "false".
+
+## 2026-12-09 T2.1 saved plans
+Tool: Claude Code (Sonnet 5.5), unattended. Built `src/tripPlans.js` (POST /api/plan, GET/POST /api/plan/confirm and /api/plan/stop, purge in the daily run), `sendTripPlanConfirmEmail`, migration `0048_trip_plans.sql` (trip_plans and trip_fare_watches; home_cards ALTERs deferred to T2.3 pending the owner PRAGMA check) and the schema snapshot. Server only: the planner page does not call /api/plan yet. Verified: 13 new tests on real SQLite, full suite 2358 pass, check:copy and brand-lint pass, 4 planted bugs caught. Not verified: migration NOT applied to production (the Worker also creates trip_plans inline); no real email sent. Status BUILT - NOT DEPLOYED ON. Next: T2.2 saved plan view.

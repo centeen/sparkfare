@@ -1682,6 +1682,29 @@ export async function sendPlanConfirmEmail({ email, confirmUrl, stopUrl }, env =
   return { ok: true, mocked: false, response };
 }
 
+export async function sendTripPlanConfirmEmail({ email, confirmUrl, stopUrl, viewUrl }, env = {}) {
+  const resend = getResendClient(env);
+  if (!resend) return { ok: true, mocked: true, message: 'RESEND_API_KEY not set; trip plan confirmation mocked' };
+  const response = await sendEmailWithGuard(resend, env, {
+    stream: 'transactional',
+    from: env.EMAIL_FROM || process.env.EMAIL_FROM || 'Sparkfare <hello@sparkfare.com>',
+    to: email,
+    subject: 'Keep your trip plan?',
+    headers: planEmailHeaders(stopUrl),
+    html: emailShell(`
+      ${paragraphHtml("Confirm and we'll keep your plan so you can open it again. Nothing is saved until you confirm, and an unconfirmed plan is deleted after a week.")}
+      <p style="margin:0 0 16px;">${linkHtml(escapeHtml(confirmUrl), 'Keep my plan')}</p>
+      ${paragraphHtml('Your private plan link, which works once you confirm: ' + escapeHtml(viewUrl))}
+      ${paragraphHtml("If you didn't ask for this, ignore this email.")}
+      ${unsubscribeHtml(stopUrl, 'Stop and delete this plan')}
+    `),
+    text: "Confirm and we'll keep your plan so you can open it again. Nothing is saved until you confirm, and an unconfirmed plan is deleted after a week.\n\n" + confirmUrl + '\n\nYour private plan link, which works once you confirm: ' + viewUrl + "\n\nIf you didn't ask for this, ignore this email.\n\nStop and delete this plan: " + stopUrl + '\n',
+  });
+  if (response.deferred) return deferredResult(response);
+  if (response.error) return { ok: false, mocked: false, error: response.error };
+  return { ok: true, mocked: false, response };
+}
+
 export async function sendPlanReminderEmail({ email, items, stopUrl, bucket, now }, env = {}) {
   const resend = getResendClient(env);
   if (!resend) return { ok: true, mocked: true, message: 'RESEND_API_KEY not set; plan reminder mocked' };
