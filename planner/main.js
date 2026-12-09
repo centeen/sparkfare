@@ -13,6 +13,7 @@ import { W, counts, laterTopics } from './topics.js';
 import { isValidAnswerId } from './plan-answers.js';
 import { getPto, setPto, isOff, holName, windows, wname, optByKey, ppCheckForState } from './questions.js';
 import { drawAsk } from './ask.js';
+import { planner } from './events.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
 import { renderPass, renderPrint } from './render-pass.js';
@@ -263,6 +264,7 @@ function makePlan() {
   renderQuick();
   renderDeals();
   go('plan');
+  planner.plan();
   if (old && !editing) {
     undoBar('New plan started. Your ' + cap1((old.stops && old.stops.length > 1 ? old.stops.join(' and ') : old.where) || 'earlier') + ' plan was replaced.', snap, old.lastView);
   }
@@ -283,6 +285,7 @@ function choose(id, k) {
   S.w[id] = true;
   S.ch[id] = k;
   (S.userCh = S.userCh || {})[id] = 1;
+  planner.question(id, k);
   if (S.decFirst === id) S.decFirst = null;
   renderPlan();
 
@@ -638,6 +641,7 @@ function handleAction(el, e) {
     case 'copy-ask': {
       const v = $('akIn') ? $('akIn').value : '';
       try { navigator.clipboard.writeText(v); } catch (err) {}
+      planner.ask(el.dataset.id, (S.askT && S.askT.tone) || 'short');
       S.asked = S.asked || {};
       S.asked[el.dataset.id] = true;
       closeRv();
@@ -649,6 +653,7 @@ function handleAction(el, e) {
       const v = $('akIn') ? $('akIn').value : '';
       const id = el.dataset.id;
       const done = (msg) => {
+        planner.ask(id, (S.askT && S.askT.tone) || 'short');
         S.asked = S.asked || {};
         S.asked[id] = true;
         closeRv();
@@ -665,6 +670,7 @@ function handleAction(el, e) {
     case 'open-pass': openPass(); break;
     case 'print-from-pass': closeRv(); go('print'); break;
     case 'do-print':
+      planner.print();
       try { window.print(); } catch (err) {}
       toast("If no print window opened, use your browser's Print or Share menu.");
       break;
@@ -813,6 +819,7 @@ function handleChange(el) {
 export function initPlanner() {
   if (typeof document === 'undefined') return;
   window.S = S;
+  planner.start();
   onFaresChange(() => { renderDeals(); if (S.made) renderPlan(); });
 
   document.addEventListener('click', (e) => {

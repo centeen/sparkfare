@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { makeSqliteD1 } from './helpers/sqliteD1.js';
 import { logEvent } from '../src/index.js';
 import { EVENT_REGISTRY, isRegistered, missingRequired, uaClassOf } from '../src/events/registry.js';
-import { CLIENT_PLAN_EVENTS } from '../src/planEvents.js';
+import { CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS } from '../src/planEvents.js';
 import { runMetric, NOT_BOT } from '../src/metrics/definitions.js';
 
 const MIGRATIONS = fs.readdirSync(new URL('../migrations/', import.meta.url)).filter((f) => f.endsWith('.sql')).sort().map((f) => `migrations/${f}`);
@@ -28,6 +28,7 @@ test('every event name the code writes or reads by name is in the registry', () 
     if (allowed) for (const n of allowed[1].matchAll(/'([a-z_0-9]+)'/g)) add(n[1], file);
   }
   for (const name of CLIENT_PLAN_EVENTS) add(name, 'src/planEvents.js');
+  for (const name of PLANNER_CLIENT_EVENTS) add(name, 'src/planEvents.js');
   const missing = [...found].filter(([name]) => !isRegistered(name)).map(([name, file]) => `${name} (${path.basename(file)})`);
   assert.deepEqual(missing, [], `add these to src/events/registry.js: ${missing.join(', ')}`);
   assert.ok(found.size >= 45, `the scan found only ${found.size} names; it has stopped working`);
