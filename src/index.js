@@ -301,7 +301,7 @@ import { skipUnchangedEnabled, classifyDeals, shouldSkipUser, loadPreviousSnapsh
 import { archiveEditions, archiveWeeklyEditions, weekEndingSunday, handleDigestRequest, renderDigestSitemap, archiveEnabled, archiveWriteEnabled } from './digestArchive.js';
 import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
 import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
-import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, purgeTripPlans } from './tripPlans.js';
+import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, purgeTripPlans } from './tripPlans.js';
 import { planRemindersEnabled, handlePlanOptin, handlePlanConfirm, handlePlanStop, handlePlanDone, runPlanReminders, runYoureSetEmails, planCoversTrip } from './planReminders.js';
 import { computeSignupSource, confirmPendingReferral, computeGrowth, growthAdminPageHtml } from './growth.js';
 import { ensureClickSchema, recordDelivered, handleClick, markClickedByEmail, purgeDeliveryTimes, PAUSE_RULE } from './clickSignal.js';
@@ -5048,6 +5048,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
   if (url.pathname === '/api/plan' && request.method === 'POST') return handleTripPlanSave(request, env);
   if (url.pathname === '/api/plan/confirm' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanConfirm(request, env);
   if (url.pathname === '/api/plan/stop' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanStop(request, env);
+  if (url.pathname === '/api/plan/done' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanDone(request, env);
   if (url.pathname === '/api/plan-reminders/optin' && request.method === 'POST') return handlePlanOptin(request, env);
   if (url.pathname === '/api/plan-reminders/confirm' && (request.method === 'GET' || request.method === 'POST')) return handlePlanConfirm(request, env, { logEvent });
   if (url.pathname === '/api/plan-reminders/stop' && (request.method === 'GET' || request.method === 'POST')) return handlePlanStop(request, env);
@@ -6594,6 +6595,8 @@ export default {
       const html = await loadHtmlAsset(env, 'home-card.html');
       return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
     }
+    // Planner v11 (T2.2): the saved plan view. Flag ENABLE_PLANNER_V11 off: 404.
+    if (url.pathname.startsWith('/p/')) return handleTripPlanView(request, env, url.pathname.slice(3));
     if (url.pathname.startsWith('/card/')) return handleCardView(request, env, url.pathname.slice(6), { logEvent });
 
     // Addendum G task G5: the standalone passport page. Flag-gated (ENABLE_PASSPORT_CHECK, default off: 404). The blocks are
