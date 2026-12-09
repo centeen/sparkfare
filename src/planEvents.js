@@ -2,6 +2,7 @@
 // Nothing here ever carries a travel date, a passport detail, an email address or anything a visitor typed: a field that is not in the
 // shape for its event is dropped, and a value that is not on its list becomes null (or the event is refused).
 import { COUNTRY_NAMES, LEAVE_BY_RULES } from './data/leaveByRules.js';
+import { isValidTopicId, isValidAnswerId, CANONICAL_TOPIC_IDS } from './data/planAnswers.js';
 
 export const PLAN_SOURCE = 'away-plan';
 export const TRIP_BUCKETS = ['weekend', '4-6', '7-10', '11-14', '2+ weeks', '30_plus'];
@@ -12,6 +13,13 @@ export const TASK_COUNT_BUCKETS = ['1-3', '4-9', '10+'];
 export const CLIENT_PLAN_EVENTS = ['plan_start', 'plan_complete', 'item_done', 'away_mode_view'];
 // Logged only by the Worker, when those features exist (reminders: G7, the Home card: G9). A browser can never send them.
 export const SERVER_PLAN_EVENTS = ['reminder_optin', 'homecard_created', 'homecard_open'];
+
+// The planner (Addendum T, T1.10). What the browser may send to POST /api/events while ENABLE_PLANNER_V11 is on. Same rules as above:
+// a fixed shape, tokens and small numbers only, never a date, a name, a place the visitor typed, a message or an address.
+export const PLANNER_SOURCE = 'planner';
+export const PLANNER_CLIENT_EVENTS = ['planner_start', 'planner_question', 'planner_plan', 'planner_ask', 'planner_print'];
+export const PLANNER_ENTRY_SOURCES = ['direct', 'home', 'away-mode', 'route', 'check', 'time-off', 'other'];
+export const ASK_TONES = ['short', 'warm'];
 
 const RULE_IDS = new Set(LEAVE_BY_RULES.map((r) => r.id));
 
@@ -35,6 +43,28 @@ export function planEventMeta(type, m) {
       if (!country || !RULE_IDS.has(x.rule_id)) return null;
       return { rule_id: x.rule_id, country, trip_length_bucket: bucketOrNull(x.trip_length_bucket) };
     }
+    case 'planner_start': // opened /start; where the visitor came from, as a token
+      return { src: PLANNER_ENTRY_SOURCES.includes(x.src) ? x.src : 'other' };
+    case 'planner_question': { // answered one worry's question: the worry and the answer, both from the fixed table
+      if (!isValidTopicId(x.worry) || !isValidAnswerId(x.worry, x.answer)) return null;
+      return { worry: x.worry, answer: x.answer };
+    }
+    case 'planner_plan': { // made a plan: trip-length bucket, country code, how many worries, abroad or not
+      const n = Number(x.worries_count);
+      const abroad = x.abroad === true;
+      return {
+        trip_length_bucket: bucketOrNull(x.trip_length_bucket),
+        country: abroad ? countryOrNull(x.country) : null,
+        worries_count: Number.isInteger(n) ? Math.min(CANONICAL_TOPIC_IDS.length, Math.max(0, n)) : null,
+        abroad,
+      };
+    }
+    case 'planner_ask': { // opened or used the ask-someone draft: which worry and the tone, never the message or the helper's name
+      if (!isValidTopicId(x.worry) || !ASK_TONES.includes(x.tone)) return null;
+      return { worry: x.worry, tone: x.tone };
+    }
+    case 'planner_print': // a count only
+      return {};
     case 'away_mode_view': // a visit to /away-mode, counted so partner clicks can be compared per 100 views
       return {};
     case 'reminder_optin':

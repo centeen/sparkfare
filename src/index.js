@@ -299,7 +299,7 @@ import { recordLanding, storeSignupAttribution, normalizeAttribution, normalizeU
 import { originCity } from './emailTemplates/helpers.js';
 import { skipUnchangedEnabled, classifyDeals, shouldSkipUser, loadPreviousSnapshot, recordSnapshot, lastSentBefore } from './digestChange.js';
 import { archiveEditions, archiveWeeklyEditions, weekEndingSunday, handleDigestRequest, renderDigestSitemap, archiveEnabled, archiveWriteEnabled } from './digestArchive.js';
-import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLAN_SOURCE } from './planEvents.js';
+import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
 import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
 import { planRemindersEnabled, handlePlanOptin, handlePlanConfirm, handlePlanStop, handlePlanDone, runPlanReminders, runYoureSetEmails, planCoversTrip } from './planReminders.js';
 import { computeSignupSource, confirmPendingReferral, computeGrowth, growthAdminPageHtml } from './growth.js';
@@ -5531,6 +5531,20 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
           ctx.waitUntil(logEvent(env, {
             event_type: data.event_type,
             source: PLAN_SOURCE,
+            meta: { ...pm, ua_class: classifyUserAgent(request.headers.get('User-Agent')) }
+          }));
+        }
+        return jsonResponse(200, { ok: true });
+      }
+
+      // T1.10: the planner's client-sent events, only while ENABLE_PLANNER_V11 is on (otherwise they are not logged and the caller learns
+      // nothing). Each has a fixed shape (src/planEvents.js); a field outside it is dropped and an event that does not fit is not logged.
+      if (env.ENABLE_PLANNER_V11 === 'true' && PLANNER_CLIENT_EVENTS.includes(data.event_type)) {
+        const pm = planEventMeta(data.event_type, data.meta);
+        if (pm) {
+          ctx.waitUntil(logEvent(env, {
+            event_type: data.event_type,
+            source: PLANNER_SOURCE,
             meta: { ...pm, ua_class: classifyUserAgent(request.headers.get('User-Agent')) }
           }));
         }
