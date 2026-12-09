@@ -50,15 +50,6 @@ export const POL = [
   { k: ['weare'], c: 'Weare, NH', d: "Officers make random checks until you're back.", lim: ['Fill out the vacant property check form'] },
 ];
 
-export const UKW = ['london', 'england', 'scotland', 'edinburgh', 'wales', 'manchester', 'united kingdom'];
-export const SCH = [
-  'lisbon', 'porto', 'algarve', 'athens', 'santorini', 'madrid', 'barcelona', 'mallorca', 'kraków', 'krakow',
-  'prague', 'budapest', 'dubrovnik', 'croatia', 'rome', 'paris', 'italy', 'france', 'spain', 'portugal',
-  'greece', 'germany', 'berlin', 'austria', 'vienna', 'switzerland', 'netherlands', 'amsterdam', 'belgium',
-  'norway', 'sweden', 'denmark', 'finland', 'iceland', 'poland', 'hungary', 'czechia', 'czech republic',
-  'amalfi', 'europe',
-];
-
 export const INFO = {
   'costa rica': ['Costa Rican colón; US dollars are widely taken', 'Same plugs as the US (A/B)', 'Spanish', 'Hot and humid; rainy season runs roughly May to November', 'beach'],
   cancun: ['Mexican peso; many places take US dollars', 'Same plugs as the US (A/B)', 'Spanish', 'Hot and sunny most of the year', 'beach'],

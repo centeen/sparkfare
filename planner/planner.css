@@ -993,3 +993,27 @@ dialog.cfm[open] {
   transform: translate(-50%, -50%);
   margin: 0;
 }
+
+/* T1.6: Passport check quote, source metadata, urgent link, and official anchor styling */
+.ppq {
+  margin: 8px 0 4px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--tp-line-strong);
+  background: var(--tp-surface-soft);
+  border-radius: 0 10px 10px 0;
+  font-size: max(var(--text-xs), .85rem);
+  color: var(--ink);
+}
+.ppm {
+  font-size: max(var(--text-xs), .82rem);
+  color: var(--ink2);
+  margin: 4px 0 0;
+  display: block;
+}
+.ppu {
+  font-weight: 700;
+  color: var(--tp-blue);
+}
+a.sv {
+  text-decoration: none;
+}

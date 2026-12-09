@@ -179,13 +179,14 @@ export const LEAVE_BY_DESTINATIONS = [
   "Lisbon, Portugal"
 ];
 
-// Verified 2026-10-16: each of these State Department addresses returned the country page.
+// Verified State Department addresses returning the country page (2026-10-16 baseline + 2026-11-29 country guides).
 export const COUNTRY_SLUGS = {
   ID: 'indonesia', JP: 'japan', ZA: 'south-africa', AU: 'australia', MV: 'maldives', AR: 'argentina', BR: 'brazil',
   TH: 'thailand', VN: 'vietnam', TW: 'taiwan', IT: 'italy', PT: 'portugal', GR: 'greece', CY: 'cyprus', ES: 'spain',
   HR: 'croatia', MX: 'mexico', CR: 'costa-rica', PH: 'philippines', CZ: 'czechia', HU: 'hungary', BG: 'bulgaria',
   CO: 'colombia', PL: 'poland', RO: 'romania', GT: 'guatemala', MA: 'morocco', TR: 'turkey', JO: 'jordan', PE: 'peru',
-  EG: 'egypt', GE: 'georgia', AZ: 'azerbaijan', OM: 'oman'
+  EG: 'egypt', GE: 'georgia', AZ: 'azerbaijan', OM: 'oman',
+  GB: 'united-kingdom', FR: 'france', AT: 'austria', DK: 'denmark', IS: 'iceland', AW: 'aruba', BS: 'bahamas', DO: 'dominican-republic'
 };
 
 export function stateDeptCountryUrl(code) {
@@ -193,8 +194,12 @@ export function stateDeptCountryUrl(code) {
   return slug ? `https://travel.state.gov/en/international-travel/travel-advisories/${slug}.html` : 'https://travel.state.gov';
 }
 
-// The 14 destinations in the 30 ETIAS countries (EU ETIAS site, read 2026-10-16).
-const ETIAS_COUNTRIES = ['PT', 'ES', 'IT', 'GR', 'CY', 'HU', 'CZ', 'PL', 'HR', 'RO', 'BG'];
+// The 30 European countries requiring ETIAS (EU ETIAS site, travel-europe.europa.eu/en/etias).
+export const ETIAS_COUNTRIES = [
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+  'DE', 'GR', 'HU', 'IS', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT',
+  'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'CH'
+];
 
 const COMMISSION_LINE = 'Sparkfare may earn a commission if you buy through this link, at no extra cost to you.';
 
@@ -379,6 +384,22 @@ export const LEAVE_BY_RULES = [
     asOf: '2026-10-16',
     quote: 'ETIAS is currently not in operation and no applications for travel authorisations are collected at this point.',
     status: 'not_yet_required',
+    partner: null
+  },
+  {
+    id: 'uk-eta',
+    kind: 'entry',
+    shortRank: 1,
+    title: 'Apply for a UK Electronic Travel Authorisation (ETA)',
+    appliesWhen: { countries: ['GB'] },
+    actBy: { kind: 'suggested', daysBefore: 7 },
+    why: 'Most visitors from the US need an ETA before travelling to the UK. Apply on GOV.UK, the official site.',
+    officialUrl: 'https://www.gov.uk/eta',
+    sourceUrl: 'https://www.gov.uk/eta',
+    sourceName: 'GOV.UK, Get an electronic travel authorisation (ETA) to visit the UK',
+    asOf: '2026-12-08',
+    quote: 'You usually need an ETA rather than a visa if you\u2019re from Europe, the USA, Australia, Canada or certain other countries.',
+    status: 'active',
     partner: null
   },
 
@@ -895,6 +916,8 @@ const PASSPORT_DISCLAIMER = (countryName) => 'Based on a US passport. Check the 
 // of its month, the conservative choice. Results: 'fine', 'renew', 'check' (the rule is held or unclear) or 'hidden' (TLV origin).
 export function checkPassport({
   destination,
+  country = null,
+  countryName: countryNameArg = null,
   departureDate,
   returnDate,
   expiryMonth,
@@ -904,8 +927,13 @@ export function checkPassport({
   overrides = null,
   origin = null
 } = {}) {
-  const code = getCountryForDestination(destination);
-  const countryName = (code && COUNTRY_NAMES[code]) || 'your destination';
+  const explicitCode = typeof country === 'string' && /^[A-Z]{2}$/.test(country.trim().toUpperCase())
+    ? country.trim().toUpperCase()
+    : null;
+  const code = explicitCode || getCountryForDestination(destination);
+  const countryName = (code && COUNTRY_NAMES[code])
+    || (typeof countryNameArg === 'string' && countryNameArg.trim() ? countryNameArg.trim() : null)
+    || 'your destination';
   const countryUrl = stateDeptCountryUrl(code);
   const base = { country: code || null, countryName, countryUrl, disclaimer: PASSPORT_DISCLAIMER(countryName), rule: null };
 

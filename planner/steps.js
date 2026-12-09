@@ -7,11 +7,17 @@ import { buildPlanSteps } from './plan-steps.js';
 
 export function linkBtn(x) {
   const t = x[1] === 'p' ? '' : x[1] === 'o' ? '<em class="o">Official</em>' : '<em class="f">Free link</em>';
+  if (x[1] === 'o' && x[2] && /^https:\/\//i.test(x[2])) {
+    return '<a class="sv" href="' + esc(x[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + ' ↗ ' + t + '</a>';
+  }
   return '<button class="sv" data-action="toast" data-stop="1" data-msg="Opens ' + esc(x[0]) + ' (prototype)">' + esc(x[0]) + ' ↗ ' + t + '</button>';
 }
 
 export function linkHTML(l) {
   const t = l[1] === 'p' ? '' : l[1] === 'o' ? '<em class="o">Official</em>' : '<em class="f">Free</em>';
+  if (l[1] === 'o' && l[2] && /^https:\/\//i.test(l[2])) {
+    return '<a class="sv go3" href="' + esc(l[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + ' ↗ ' + t + '</a>';
+  }
   return '<button class="sv go3" data-action="toast" data-msg="Opens the site (prototype)">' + esc(l[0]) + ' ↗ ' + t + '</button>';
 }
 
@@ -84,6 +90,7 @@ export function stepsOut() {
         s.link.label,
         s.link.type === 'official' ? 'o' : s.link.type === 'partner' ? 'p' : 'f',
       ];
+      if (s.link.target) out.link.push(s.link.target);
     }
     if (s.ask) out.ask = s.ask;
     if (s.share) out.share = s.share === 'pet' || s.share === 'house' ? s.share : 1;
