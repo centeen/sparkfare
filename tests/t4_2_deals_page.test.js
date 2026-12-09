@@ -47,5 +47,5 @@ test('wrangler.jsonc ships the flag false and routes /deals through the Worker',
   const raw = fs.readFileSync('wrangler.jsonc', 'utf8');
   assert.match(raw, /"ENABLE_DEALS_PAGE":\s*"false"/);
   assert.match(raw, /"run_worker_first"\s*:\s*\[[^\]]*"\/deals"/);
-  assert.doesNotMatch(raw, /ENABLE_PLANNER_HOME/);
+  assert.match(raw, /"ENABLE_PLANNER_HOME":\s*"false"/); // added by T4.3, still off
 });

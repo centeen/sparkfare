@@ -45,6 +45,7 @@
       "/plan",
       "/start",
       "/deals",
+      "/",
       "/start.html",
       "/planner/*",
       "/home-card",
@@ -195,6 +196,9 @@
     "ENABLE_PLANNER_START": "false",
     // Addendum T, T4.2: the deal board also served at /deals (same page). Off: /deals is 404. While the homepage is still the board it is noindex.
     "ENABLE_DEALS_PAGE": "false",
+    // Addendum T, T4.3 (and the T4.5 flip): the planner as the homepage. Needs ENABLE_PLANNER_START (or V11) and ENABLE_DEALS_PAGE too, so the board is
+    // already at /deals. Off: "/" is the deal board. Rollback: set to "false" and merge.
+    "ENABLE_PLANNER_HOME": "false",
     // Addendum T, T2.5: the no-account per-trip fare watch. Needs ENABLE_PLANNER_V11 too. Off: its routes 404 and nothing is checked or sent.
     "ENABLE_TRIP_FARE_WATCH": "false"
   },

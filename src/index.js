@@ -302,7 +302,6 @@ import { archiveEditions, archiveWeeklyEditions, weekEndingSunday, handleDigestR
 // T4.2: the deal board also lives at /deals (ENABLE_DEALS_PAGE, default off). Until the homepage flip (ENABLE_PLANNER_HOME, T4.5, not built yet)
 // the board is still the front page, so /deals is served noindex with its canonical pointing at "/" and stays out of the sitemap. After the
 // flip it becomes the indexable home of the board (canonical /deals, in the sitemap).
-export function dealsPageEnabled(env) { return env?.ENABLE_DEALS_PAGE === 'true'; }
 export function dealsPageIndexable(env) { return dealsPageEnabled(env) && env?.ENABLE_PLANNER_HOME === 'true'; }
 export function renderDealsPage(html, indexable) {
   const url = indexable ? 'https://sparkfare.com/deals' : 'https://sparkfare.com/';
@@ -313,9 +312,9 @@ export function renderDealsPage(html, indexable) {
 
 // T4.1: ENABLE_PLANNER_START turns on only the /start page, its /planner/ files and the planner's own event logging and click tags
 // (the two-week shadow). Everything else in the planner (saved plans, emails, fare watches, reminders) still needs ENABLE_PLANNER_V11.
-export function plannerStartEnabled(env) {
-  return env?.ENABLE_PLANNER_START === 'true' || env?.ENABLE_PLANNER_V11 === 'true';
-}
+import { plannerStartEnabled, dealsPageEnabled } from './plannerFlags.js';
+import { homePageEnabled, renderHomePage } from './homePage.js';
+export { plannerStartEnabled, dealsPageEnabled };
 import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
 import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardUpdate, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
 import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, handleTripPlanIcs, purgeTripPlans } from './tripPlans.js';
@@ -6603,6 +6602,16 @@ export default {
       }
       const html = await loadHtmlAsset(env, 'plan.html');
       return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    }
+
+    // Addendum T (T4.3, ROADMAP step 222): the planner homepage at "/" when ENABLE_PLANNER_HOME (and the start and deals flags) are on.
+    // Otherwise "/" is the deal board, served from assets exactly as before.
+    if (url.pathname === '/' && (request.method === 'GET' || request.method === 'HEAD')) {
+      if (homePageEnabled(env)) {
+        const html = renderHomePage(await loadHtmlAsset(env, 'start.html'));
+        return new Response(request.method === 'HEAD' ? null : html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      }
+      if (env?.ASSETS) return env.ASSETS.fetch(request);
     }
 
     // Addendum T (T4.2, ROADMAP step 222): the deal board at /deals. Flag ENABLE_DEALS_PAGE off: 404. Same page and scripts as the homepage.
