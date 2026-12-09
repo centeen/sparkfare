@@ -5061,6 +5061,24 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
     });
   }
 
+  // Addendum T (T1.9, ROADMAP step 208): what the planner page may offer. Flag off: 404, so a page that asks learns nothing.
+  // Carries only which features are switched on; no user data, no dates, nothing per visitor, so it can be cached for a minute.
+  // fareWatch stays false until the fare watch (T2.5) exists and has its own flag.
+  if (url.pathname === '/api/planner/status' && request.method === 'GET') {
+    if (env.ENABLE_PLANNER_V11 !== 'true') return jsonResponse(404, { ok: false, error: 'Not found' });
+    return new Response(JSON.stringify({
+      ok: true,
+      enabled: true,
+      passportCheck: env.ENABLE_PASSPORT_CHECK === 'true',
+      reminders: planRemindersEnabled(env),
+      homeCard: homeCardEnabled(env),
+      fareWatch: false,
+    }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' },
+    });
+  }
+
   // The standalone passport page asks this once: which passport rules are on hold or newly confirmed. Flag off: 404.
   if (url.pathname === '/api/passport-check/status' && request.method === 'GET') {
     if (env.ENABLE_PASSPORT_CHECK !== 'true') return jsonResponse(404, { ok: false, error: 'Not found' });
