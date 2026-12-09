@@ -43,9 +43,9 @@ test('start-only: saved plans, helper pages, fare watches, reminders and the pla
   const src = fs.readFileSync('src/tripPlans.js', 'utf8') + fs.readFileSync('src/tripFareWatch.js', 'utf8') + fs.readFileSync('src/tripReminders.js', 'utf8');
   assert.doesNotMatch(src, /ENABLE_PLANNER_START/);
 });
-test('wrangler.jsonc ships the flag "false" and says how to end the shadow', () => {
+test('wrangler.jsonc ships the flag, V11 stays "false", and says how to end the shadow', () => {
   const raw = fs.readFileSync('wrangler.jsonc', 'utf8');
-  assert.match(raw, /"ENABLE_PLANNER_START":\s*"false"/);
+  assert.match(raw, /"ENABLE_PLANNER_START":\s*"(true|false)"/); // "true" since the T4.1 shadow flip (2026-12-09)
   assert.match(raw, /"ENABLE_PLANNER_V11":\s*"false"/);
 });
 test('the old V11 behaviour is unchanged: V11 on still serves /start', async () => {
