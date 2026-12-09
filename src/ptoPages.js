@@ -570,6 +570,7 @@ function plannerCards({ origin, budget, keys, now, appUrl, leaveReady, faresStor
     : '<p class="muted">Try a bigger PTO budget, or add more holidays to your set.</p>';
 
   const formCard = `    <div class="card">
+      <p class="planner-entry" data-planner-entry hidden style="font-size: 0.9rem; margin: -4px 0 12px;">Planning the rest of the trip? <a href="/start">Make a plan for the house, pets, mail and paperwork</a>.</p>
       <h1>${origin ? `Long weekends from ${escapeHtml(city)}: 2026-2027` : 'Long weekends and PTO planner, 2026-2027'}</h1>
       <p class="sub">${origin
     ? 'Tell us how many PTO days you have and which holidays your employer gives. We find the blocks that turn the fewest days off into the most days away, then show destinations that fit each one.'

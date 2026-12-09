@@ -85,15 +85,17 @@ test('/start is in no sitemap and has no link from any page or the shared header
     assert.doesNotMatch(xml, /\/start\b|\/planner\//, p);
   }
   const header = read('src/siteHeader.js') + read('site-footer.js') + read('index.html');
-  assert.doesNotMatch(header, /href="\/start"|href="\/start\.html"/);
+  assert.doesNotMatch(header, /href="\/start"|href="\/start\.html"/); // T4.4 added "My plan" by script (brand/header.js), not as markup
   const linked = [];
   for (const dir of ['.', 'blog', 'data']) {
     for (const f of fs.readdirSync(path.join(ROOT, dir))) {
       if (!f.endsWith('.html') || f === 'start.html') continue;
-      if (/href="\/start(\.html)?"/.test(read(path.join(dir, f)))) linked.push(path.join(dir, f));
+      // T4.4: the only allowed links are the hidden entry blocks (revealed by brand/header.js only when the planner status route says on).
+      const page = read(path.join(dir, f)).replace(/<(p|div)[^>]*data-planner-entry hidden[\s\S]*?<\/\1>/g, '');
+      if (/href="\/start(\.html)?"/.test(page)) linked.push(path.join(dir, f));
     }
   }
-  assert.deepEqual(linked, [], 'no page may link to /start yet');
+  assert.deepEqual(linked, [], 'no page may link to /start except a hidden entry block');
 });
 
 test('routing: /api/* reaches the Worker, so the status route is served by it and not as a static file', () => {
