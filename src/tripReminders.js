@@ -34,15 +34,7 @@ export function reminderOffsets(nights) {
 
 const STEP_IDS = new Set(PLAN_STEPS.map((s) => s.id));
 
-async function ensureTripReminderTable(env) {
-  await ensureTripPlanTables(env);
-  await env.DB.prepare(
-    `CREATE TABLE IF NOT EXISTS trip_plan_reminders (
-       plan_id TEXT NOT NULL, slot INTEGER NOT NULL, send_on TEXT NOT NULL,
-       status TEXT NOT NULL DEFAULT 'scheduled', attempts INTEGER NOT NULL DEFAULT 0, sent_at TEXT,
-       PRIMARY KEY (plan_id, slot))`
-  ).run();
-}
+const ensureTripReminderTable = ensureTripPlanTables; // the reminder log table is created with the plans, so deleting a plan can always delete it
 
 export async function runTripReminders(env, { now = new Date() } = {}) {
   if (!tripRemindersEnabled(env) || !env?.DB || !env.UNSUBSCRIBE_SECRET) return { ok: true, skipped: true };
