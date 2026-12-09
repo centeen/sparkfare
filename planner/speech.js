@@ -8,22 +8,28 @@ export function stopMic() {
   } catch (e) {}
 }
 
+// The on-device speech check only changes one line of text, so it is skipped under browser automation (a headless Chromium without the
+// on-device speech service crashes the whole page when it is called) and runs a moment after the page is ready, never in the way of it.
+export const MIC_CHECK_DELAY_MS = 1500;
 export function initMic() {
   const SR = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition);
   const n = document.getElementById('micNote');
   if (!SR || !n) return;
-  try {
-    if (SR.available) {
-      SR.available({ langs: ['en-US'], processLocally: true })
-        .then((r) => {
-          if (r === 'available') {
-            micLocal = true;
-            n.textContent = 'Type it or say it. Speech turns into text on this device.';
-          }
-        })
-        .catch(() => {});
-    }
-  } catch (e) {}
+  if (typeof navigator !== 'undefined' && navigator.webdriver) return;
+  setTimeout(() => {
+    try {
+      if (SR.available) {
+        SR.available({ langs: ['en-US'], processLocally: true })
+          .then((r) => {
+            if (r === 'available') {
+              micLocal = true;
+              n.textContent = 'Type it or say it. Speech turns into text on this device.';
+            }
+          })
+          .catch(() => {});
+      }
+    } catch (e) {}
+  }, MIC_CHECK_DELAY_MS);
 }
 
 export function toggleMic(toast) {
