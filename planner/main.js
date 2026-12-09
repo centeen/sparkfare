@@ -8,7 +8,7 @@ import { partyCount } from './people.js';
 import { readWords, finishPlanState } from './reader.js';
 import { W, counts, laterTopics } from './topics.js';
 import { isValidAnswerId } from './plan-answers.js';
-import { getPto, setPto, isOff, windows, wname, optByKey } from './questions.js';
+import { getPto, setPto, isOff, windows, wname, optByKey, ppCheckForState } from './questions.js';
 import { drawAsk } from './ask.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
@@ -745,12 +745,11 @@ function handleChange(el) {
     case 'pp': {
       const m = $('ppM').value;
       const y = $('ppY').value;
-      const b = trip().back;
-      const need = b ? new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth() + 6, b.getUTCDate())) : null;
       S.pp = { m: m === '' ? null : +m, y: y ? +y : null };
-      if (S.pp.m != null && S.pp.y && need) {
+      const res = ppCheckForState(S);
+      if (res && res.ok) {
         (S.userCh = S.userCh || {}).papers = 1;
-        S.ch.papers = new Date(Date.UTC(S.pp.y, S.pp.m, 1)) >= need ? 'ok' : 'renew';
+        S.ch.papers = res.result === 'fine' ? 'ok' : res.result === 'renew' ? 'renew' : 'unsure';
       }
       renderPlan();
       break;

@@ -6,6 +6,7 @@ import { optByKey, handled, status, cardHTML, whenRow } from './questions.js';
 
 export function needsMore(id) {
   if (id === 'flights') return false;
+  if (id === 'papers' && S.pp && S.pp.m && S.pp.y) return true;
   const k = S.ch[id];
   const o = k && optByKey(id, k);
   return !!(o && o[5] === 'page' && !S.helper[id]);

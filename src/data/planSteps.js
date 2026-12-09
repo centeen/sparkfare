@@ -6,7 +6,11 @@ export const LATE_PLAN_DAYS = 7;
 export const PASSPORT_URGENT_URL = 'https://travel.state.gov/en/passports/apply/get-fast.html';
 export const FASTEST_ROUTE_LINE = "Here's the fastest official route now.";
 
-export const ETIAS_COUNTRIES = ['PT', 'ES', 'IT', 'GR', 'CY', 'HU', 'CZ', 'PL', 'HR', 'RO', 'BG'];
+export const ETIAS_COUNTRIES = [
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+  'DE', 'GR', 'HU', 'IS', 'IT', 'LV', 'LI', 'LT', 'LU', 'MT',
+  'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'CH',
+];
 
 export const COUNTRY_SLUGS = {
   ID: 'indonesia', JP: 'japan', ZA: 'south-africa', AU: 'australia', MV: 'maldives', AR: 'argentina', BR: 'brazil',
@@ -14,6 +18,7 @@ export const COUNTRY_SLUGS = {
   HR: 'croatia', MX: 'mexico', CR: 'costa-rica', PH: 'philippines', CZ: 'czechia', HU: 'hungary', BG: 'bulgaria',
   CO: 'colombia', PL: 'poland', RO: 'romania', GT: 'guatemala', MA: 'morocco', TR: 'turkey', JO: 'jordan', PE: 'peru',
   EG: 'egypt', GE: 'georgia', AZ: 'azerbaijan', OM: 'oman',
+  GB: 'united-kingdom', FR: 'france', AT: 'austria', DK: 'denmark', IS: 'iceland', AW: 'aruba', BS: 'bahamas', DO: 'dominican-republic',
 };
 
 export function stateDeptCountryUrl(code) {
@@ -294,6 +299,26 @@ export const PLAN_STEPS = [
       asOf: '2026-10-16',
     },
     status: 'not_yet_required',
+  },
+  {
+    id: 'uk-eta',
+    worry: 'entry',
+    icon: 'globe',
+    when: { abroad: true, countries: ['GB'] },
+    actBy: { daysBefore: 7 },
+    title: 'Apply for a UK Electronic Travel Authorisation (ETA)',
+    why: 'Most visitors from the US need an ETA before travelling to the UK. Apply on GOV.UK, the official site.',
+    who: 'you',
+    link: { type: 'official', label: 'Apply on GOV.UK', target: 'https://www.gov.uk/eta' },
+    ask: null,
+    share: null,
+    source: {
+      url: 'https://www.gov.uk/eta',
+      name: 'GOV.UK, Get an electronic travel authorisation (ETA) to visit the UK',
+      quote: 'You usually need an ETA rather than a visa if you\u2019re from Europe, the USA, Australia, Canada or certain other countries.',
+      asOf: '2026-12-08',
+    },
+    status: 'active',
   },
 
   // Visa topic (Amendment 1 §4 — official-links only, no visa rule stated)
@@ -1525,7 +1550,7 @@ export function buildPlanSteps({
 
   const matched = [];
   const isTlv = String(ctx.homeCode || '').toUpperCase() === 'TLV';
-  const tlvSkip = new Set(['step', 'house-police-check', 'usps-forwarding', 'mail-resumes', 'brazil-evisa', 'indonesia-levy']);
+  const tlvSkip = new Set(['step', 'house-police-check', 'usps-forwarding', 'mail-resumes', 'brazil-evisa', 'indonesia-levy', 'uk-eta', 'etias']);
   for (let idx = 0; idx < PLAN_STEPS.length; idx++) {
     const baseRule = PLAN_STEPS[idx];
     if (isTlv && tlvSkip.has(baseRule.id)) continue;
@@ -1583,7 +1608,7 @@ export function buildPlanSteps({
         why = 'Renewals can take weeks, so start early.';
         stepLink = null;
         stepSource = null;
-      } else if (rule.id === 'papers-check-expiry' || rule.id === 'papers-check-expiry-open' || rule.id === 'papers-entry-rules' || rule.id === 'pet-travel-abroad') {
+      } else if (rule.id === 'papers-check-expiry' || rule.id === 'papers-check-expiry-open' || rule.id === 'papers-entry-rules' || rule.id === 'pet-travel-abroad' || rule.id === 'visa-need' || rule.id === 'visa-checked') {
         stepLink = null;
       } else if (rule.id === 'papers-kids-id') {
         stepLink = null;

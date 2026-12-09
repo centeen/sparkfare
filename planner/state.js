@@ -201,7 +201,9 @@ export function save() {
       localStorage.removeItem(SKEY);
       return;
     }
-    localStorage.setItem(SKEY, JSON.stringify(S));
+    const toStore = Object.assign({}, S);
+    delete toStore.pp;
+    localStorage.setItem(SKEY, JSON.stringify(toStore));
   } catch (e) {}
 }
 

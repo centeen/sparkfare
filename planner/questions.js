@@ -3,9 +3,10 @@ import {
   trip, petN, wl, wantsFlights, destLabel,
 } from './state.js';
 import {
-  MONTHS, HOL, POL, UKW, SCH,
-  airName, airOpts, overWater, polFind, fareEstimateFor, badge,
+  MONTHS, HOL, POL,
+  airName, airOpts, overWater, polFind, fareEstimateFor, badge, resolveCountry, PLACES,
 } from './places.js';
+import { checkPassport, LEAVE_BY_RULES, stateDeptCountryUrl } from '../leave-by-rules.js';
 import { wById } from './topics.js';
 import { askBtn } from './ask.js';
 import { linkBtn } from './steps.js';
@@ -113,6 +114,21 @@ function helperOfState(id, state) {
   return (((state.helper || {})[id]) || '').trim();
 }
 
+function resolveStateCountry(state) {
+  if (!state || state.abroad === false) return state && state.abroad === false ? 'US' : null;
+  if (state.country && /^[A-Z]{2}$/.test(String(state.country).trim().toUpperCase())) {
+    return String(state.country).trim().toUpperCase();
+  }
+  const primaryStop = (state.stops && state.stops[0]) || state.where || '';
+  return resolveCountry(state.where, true) || resolveCountry(primaryStop, true) || null;
+}
+
+function resolveStateCountryName(state, code) {
+  if (code && PLACES && PLACES.countries && PLACES.countries[code]) return PLACES.countries[code];
+  const primaryStop = (state && state.stops && state.stops[0]) || (state && state.where) || '';
+  return primaryStop || 'your destination';
+}
+
 export function Q(id, stateArg) {
   const state = resolveState(stateArg);
   const ab = state.abroad;
@@ -125,11 +141,14 @@ export function Q(id, stateArg) {
 
   // v13 overrides (lines 1964-1969)
   if (id === 'visa') {
+    const tlv = state.home === 'TLV';
+    const countryUrl = stateDeptCountryUrl(resolveStateCountry(state));
+    const oLink = tlv ? null : ['Official entry rules', 'o', countryUrl];
     return {
       q: 'Visa or entry permit for ' + wh + '?',
       o: [
-        ['need', 'I need to check', 'We add the official page to your list', 'Rules depend on your passport. Check the official government page.', ['Official entry rules', 'o']],
-        ['checked', 'Already checked', 'Keep the official page handy', 'Rules change. Look again a month before you go.', ['Official entry rules', 'o']],
+        ['need', 'I need to check', 'We add the official page to your list', 'Rules depend on your passport. Check the official government page.', oLink],
+        ['checked', 'Already checked', 'Keep the official page handy', 'Rules change. Look again a month before you go.', oLink],
         ['applied', 'Applied, waiting', 'We remind you to look for it', 'Keep the approval with your passport.'],
       ],
     };
@@ -280,7 +299,8 @@ export function Q(id, stateArg) {
           ['drop', 'Someone drops me off', '', ''],
         ].concat(ab ? [['pick', 'And a ride waiting when I land', 'A driver meets you at arrivals', '', ['Welcome Pickups', 'p']]] : []),
       };
-    case 'papers':
+    case 'papers': {
+      const countryUrl = stateDeptCountryUrl(resolveStateCountry(state));
       return ab
         ? {
           q: state.trav === 1 ? 'Is your passport good?' : 'Are the passports good?',
@@ -291,8 +311,8 @@ export function Q(id, stateArg) {
               ['unsure', 'Not sure', "We'll show you what to check", 'Look at the expiry date on each one, kids too.'],
             ]
             : [
-              ['ok', 'Yes, all valid', 'Many countries want 6 months left on it', 'Worth a quick look at the entry rules.', ['Entry rules', 'o']],
-              ['renew', 'One needs renewing', 'Renewals take weeks', 'Start now. The State Department has the forms.', ['Passport renewal', 'o']],
+              ['ok', 'Yes, all valid', 'Many countries want 6 months left on it', 'Worth a quick look at the entry rules.', ['Entry rules', 'o', countryUrl]],
+              ['renew', 'One needs renewing', 'Renewals take weeks', 'Start now. The State Department has the forms.', ['Passport renewal', 'o', 'https://travel.state.gov/en/passports/apply/help/processing-time.html']],
               ['unsure', 'Not sure', "We'll show you what to check", 'Look at the expiry date on each one, kids too.'],
             ],
         }
@@ -300,6 +320,7 @@ export function Q(id, stateArg) {
           q: 'IDs for everyone?',
           o: [['ok', 'Yes', '', ''], ['kid', 'Kids need one too?', '', 'Check what your carrier needs for kids.']],
         };
+    }
     case 'phone':
       return {
         q: 'Phone data abroad?',
@@ -462,32 +483,134 @@ export function whenRow() {
   return h + '</div>';
 }
 
-export function ppNeed() {
-  const b = trip().back;
-  return b ? new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth() + 6, b.getUTCDate())) : null;
+export function ppCheckForState(stateArg) {
+  const state = resolveState(stateArg);
+  if (state.abroad === false) return null;
+  if (String(state.home || '').toUpperCase() === 'TLV') return null;
+  const pp = state.pp || {};
+  if (pp.m == null || pp.m === '' || !pp.y) return null;
+  const code = resolveStateCountry(state);
+  const countryName = resolveStateCountryName(state, code);
+  const t = tripOf(state);
+  if (!t.leave || !t.back) {
+    return { ok: false, error: 'dates', country: code, countryName };
+  }
+  return checkPassport({
+    destination: state.where || '',
+    country: code,
+    countryName,
+    departureDate: iso(t.leave),
+    returnDate: iso(t.back),
+    expiryMonth: pp.m,
+    expiryYear: pp.y,
+    today: iso(getToday()),
+    overrides: state.overrides || null,
+    origin: state.home || null,
+  });
 }
 
-export function ppHTML() {
-  if (S.home === 'TLV') return '';
-  const pp = S.pp || {};
-  const yr = getToday().getUTCFullYear();
-  let r = '';
-  const need = ppNeed();
-  if (pp.m != null && pp.y) {
-    const exp = D(pp.y, pp.m, 1);
-    if (!need) r = '<p class="ppr warn">Add your dates and we\'ll check it against your trip.</p>';
-    else r = exp >= need
-      ? `<p class="ppr ok">✓ Fine for this trip</p><p class="pend">Good for 6 months past your return, the rule many countries use. Check ${esc(destLabel())}'s own rule on the official page.</p>`
-      : '<p class="ppr warn">Renew before you go</p><p class="pend">It runs out within 6 months of your return. Routine renewal takes 4 to 6 weeks plus mail (State Department).</p>';
+export function entryLinesForState(stateArg) {
+  const state = resolveState(stateArg);
+  if (state.abroad === false) return [];
+  if (String(state.home || '').toUpperCase() === 'TLV') return [];
+  const code = resolveStateCountry(state);
+  if (!code) return [];
+  const overrides = state.overrides || {};
+  const lines = [];
+  for (const id of ['uk-eta', 'etias']) {
+    const rule = LEAVE_BY_RULES.find((r) => r.id === id);
+    if (!rule || !rule.appliesWhen || !rule.appliesWhen.countries) continue;
+    if (!rule.appliesWhen.countries.includes(code)) continue;
+    const ov = overrides[id];
+    const held = rule.status === 'held' || Boolean(ov && ov.status === 'held');
+    const asOf = ov && ov.status === 'confirmed' && ov.asOf ? ov.asOf : rule.asOf;
+    if (held) {
+      lines.push({
+        id,
+        held: true,
+        title: rule.title,
+        heldNotice: ov && ov.status === 'held' ? 'This changed recently. Check the official page:' : 'Check the official page:',
+        officialUrl: rule.officialUrl,
+        sourceName: rule.sourceName,
+        asOf: null,
+      });
+    } else {
+      lines.push({
+        id,
+        held: false,
+        title: rule.title,
+        status: rule.status,
+        why: rule.why,
+        quote: rule.quote,
+        officialUrl: rule.officialUrl,
+        sourceName: rule.sourceName,
+        asOf,
+      });
+    }
   }
-  const w = (S.where || '').toLowerCase();
-  let ent = '';
-  if (UKW.some((k) => w.indexOf(k) >= 0)) ent += '<li><b>UK: you need an ETA before you fly</b>Apply on GOV.UK, the official site.</li>';
-  if (SCH.some((k) => w.indexOf(k) >= 0)) ent += '<li><b>Europe\'s ETIAS: not required yet</b>No start date has been set. The official page is travel-europe.europa.eu.</li>';
-  const mo = '<option value="">Month</option>' + MONTHS.map((M, i) => `<option value="${i}"${pp.m === i ? ' selected' : ''}>${M.slice(0, 3)}</option>`).join('');
-  let yo = '<option value="">Year</option>';
-  for (let y = yr; y <= yr + 10; y++) yo += `<option${pp.y === y ? ' selected' : ''}>${y}</option>`;
-  return `<div class="ppc"><b>Is your passport good for this trip?</b><div class="prow"><label class="sr" for="ppM">Expiry month</label><select id="ppM" data-change="pp">${mo}</select><label class="sr" for="ppY">Expiry year</label><select id="ppY" data-change="pp">${yo}</select><span class="tiny">When it expires. Month and year only.</span></div>${r}${ent ? `<ul class="ent">${ent}</ul>` : ''}<p class="pend">Based on a US passport. In the real version each line links the official page and shows the date we checked it.</p></div>`;
+  return lines;
+}
+
+export function ppHTML(stateArg) {
+  const state = resolveState(stateArg);
+  if (state.abroad === false) return '';
+  if (String(state.home || '').toUpperCase() === 'TLV') return '';
+
+  const pp = state.pp || {};
+  const yr = getToday().getUTCFullYear();
+  const code = resolveStateCountry(state);
+  const countryName = resolveStateCountryName(state, code);
+  const countryUrl = stateDeptCountryUrl(code);
+  const checkEnabled = state.passportCheckEnabled !== false;
+
+  let verdictHtml = '';
+  if (checkEnabled) {
+    const res = ppCheckForState(state);
+    if (res) {
+      if (!res.ok && res.error === 'dates') {
+        verdictHtml = '<p class="ppr warn">Add your dates and we\'ll check it against your trip.</p>';
+      } else if (!res.ok) {
+        verdictHtml = '<p class="ppr warn">Choose the month and year your passport expires.</p>';
+      } else if (res.result === 'check') {
+        verdictHtml = `<p class="ppr warn">${esc(res.headline)}</p>`
+          + `<p class="pend">${esc(res.heldNotice || 'Check the official page:')} <a href="${esc(res.countryUrl)}" target="_blank" rel="noopener noreferrer">State Department page for ${esc(res.countryName)}</a>.</p>`;
+      } else if (res.result === 'fine') {
+        verdictHtml = `<p class="ppr ok">✓ ${esc(res.headline)}</p>`
+          + `<p class="pend">${esc(res.rule.requirementText)}${res.rule.recommendation ? ' ' + esc(res.rule.recommendation) : ''}</p>`
+          + `<blockquote class="ppq">${esc(res.rule.quote)}</blockquote>`
+          + `<p class="ppm">Source: <a href="${esc(res.rule.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(res.rule.sourceName)}</a>. Page last updated ${esc(res.rule.pageDate)}. Checked on ${esc(res.rule.asOf)}.</p>`;
+      } else if (res.result === 'renew') {
+        verdictHtml = `<p class="ppr warn">${esc(res.headline)}</p>`
+          + `<p class="pend">${esc(res.rule.requirementText)}</p>`
+          + `<blockquote class="ppq">${esc(res.rule.quote)}</blockquote>`
+          + `<p class="pend"><b>${esc(res.renew.actByText)}</b>. ${esc(res.renew.note)}</p>`
+          + (res.renew.pastDue && res.renew.urgentUrl
+            ? `<p class="pend">${esc(res.renew.urgentNote)} <a class="ppu" href="${esc(res.renew.urgentUrl)}" target="_blank" rel="noopener noreferrer">Urgent passport travel</a>.</p>`
+            : '')
+          + `<p class="ppm">Source: <a href="${esc(res.rule.sourceUrl)}" target="_blank" rel="noopener noreferrer">${esc(res.rule.sourceName)}</a> (updated ${esc(res.rule.pageDate)}, checked on ${esc(res.rule.asOf)}) · <a href="${esc(res.renew.processing.sourceUrl)}" target="_blank" rel="noopener noreferrer">Passport processing times</a> (checked on ${esc(res.renew.processing.asOf)}).</p>`;
+      }
+    }
+  }
+
+  const ent = entryLinesForState(state).map((line) => {
+    if (line.held) {
+      return `<li><b>${esc(line.title)}</b>${esc(line.heldNotice)} <a href="${esc(line.officialUrl)}" target="_blank" rel="noopener noreferrer">${esc(line.sourceName || 'Official page')}</a></li>`;
+    }
+    if (line.id === 'uk-eta') {
+      return `<li><b>UK: you need an ETA before you fly</b>${esc(line.why)} <a href="${esc(line.officialUrl)}" target="_blank" rel="noopener noreferrer">GOV.UK ETA</a> <span class="ppm">Checked on ${esc(line.asOf)}.</span></li>`;
+    }
+    return `<li><b>Europe's ETIAS: not required yet</b>${esc(line.why)} <a href="${esc(line.officialUrl)}" target="_blank" rel="noopener noreferrer">Official ETIAS site</a> <span class="ppm">Checked on ${esc(line.asOf)}.</span></li>`;
+  }).join('');
+
+  let controls = '';
+  if (checkEnabled) {
+    const mo = '<option value="">Month</option>' + MONTHS.map((M, i) => `<option value="${i + 1}"${Number(pp.m) === i + 1 ? ' selected' : ''}>${M.slice(0, 3)}</option>`).join('');
+    let yo = '<option value="">Year</option>';
+    for (let y = yr - 1; y <= yr + 15; y++) yo += `<option value="${y}"${Number(pp.y) === y ? ' selected' : ''}>${y}</option>`;
+    controls = `<b>Is your passport good for this trip?</b><div class="prow"><label class="sr" for="ppM">Expiry month</label><select id="ppM" data-change="pp">${mo}</select><label class="sr" for="ppY">Expiry year</label><select id="ppY" data-change="pp">${yo}</select><span class="tiny">When it expires. Month and year only.</span></div>${verdictHtml}`;
+  }
+
+  return `<div class="ppc">${controls}${ent ? `<ul class="ent">${ent}</ul>` : ''}<p class="pend">Based on a US passport. Check the <a href="${esc(countryUrl)}" target="_blank" rel="noopener noreferrer">State Department page for ${esc(countryName)}</a> before you travel.</p></div>`;
 }
 
 export function polHTML() {

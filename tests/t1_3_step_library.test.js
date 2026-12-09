@@ -109,6 +109,15 @@ const TRIGGER_CASES = [
     answers: { getting: 'need' },
   },
   {
+    destination: 'London',
+    country: 'GB',
+    abroad: true,
+    departureDate: DEP_FAR,
+    nights: 7,
+    mode: 'plane',
+    answers: { visa: 'need', papers: 'ok' },
+  },
+  {
     destination: 'Tokyo, Japan',
     country: 'JP',
     abroad: true,
@@ -118,6 +127,15 @@ const TRIGGER_CASES = [
     worries: { papers: true, pet: true, house: true, mail: true },
     answers: {},
     extras: ['mow'],
+  },
+  {
+    destination: 'London',
+    country: 'GB',
+    abroad: true,
+    departureDate: DEP_FAR,
+    nights: 7,
+    mode: 'plane',
+    answers: { visa: 'need', papers: 'ok' },
   },
   {
     destination: 'Tokyo, Japan',
@@ -187,8 +205,8 @@ test('every factual why-line with a number has a complete source or is in ADVICE
   }
 });
 
-test('LEAVE_BY_RULES parity: all 18 LEAVE_BY_RULES IDs exist in PLAN_STEPS with matching source and status', () => {
-  assert.equal(LEAVE_BY_RULES.length, 18);
+test('LEAVE_BY_RULES parity: all 19 LEAVE_BY_RULES IDs exist in PLAN_STEPS with matching source and status', () => {
+  assert.equal(LEAVE_BY_RULES.length, 19);
   const byId = new Map(PLAN_STEPS.map((s) => [s.id, s]));
 
   for (const legacy of LEAVE_BY_RULES) {
