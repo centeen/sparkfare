@@ -1,4 +1,5 @@
 import { esc, norm, cap, hash } from './state.js';
+import { POLICE_CHECKS, findPoliceCheck, toPlannerProgram } from './police-checks.js';
 import placesData from './places.json' with { type: 'json' };
 
 export const PLACES = placesData;
@@ -336,9 +337,16 @@ export function guessAbroad(v) {
   return hit ? hit.abroad : null;
 }
 
+// Cities whose page the rule watcher is holding (set from the plan status route); a held row is not shown as current.
+let heldPolice = [];
+export function setHeldPolice(ids) { heldPolice = Array.isArray(ids) ? ids.filter((x) => typeof x === 'string') : []; }
+
 export function polFind(v) {
   v = norm(v || '').toLowerCase().trim();
   if (!v) return null;
+  // T3.3: a sourced row (official page, quote, as-of date) comes first; the older built-in cities below are used until T3.4 research replaces them.
+  const sourced = findPoliceCheck(v, POLICE_CHECKS, heldPolice);
+  if (sourced) return toPlannerProgram(sourced);
   for (let i = 0; i < POL.length; i++) {
     if (POL[i].k.some((k) => v.indexOf(k) >= 0)) return POL[i];
   }

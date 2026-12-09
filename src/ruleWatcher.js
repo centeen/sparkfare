@@ -9,7 +9,12 @@
 // rule in /admin/rules. The first time a page is seen it only records a baseline: nothing is held.
 //
 // Only the owner can lift a hold. Nothing here writes to the rules file; holds and confirmations live in D1.
-import { ALL_WATCHED_RULES } from './data/leaveByRules.js';
+import { ALL_WATCHED_RULES as LEAVE_AND_PASSPORT_RULES } from './data/leaveByRules.js';
+import { policeRules } from './data/policeChecks.js';
+
+// Every rule the watcher knows: leave-by, passport, and the police vacation-check rows (T3.3; empty until T3.4 research is entered).
+export const WATCHED_RULES = [...LEAVE_AND_PASSPORT_RULES, ...policeRules()];
+const ALL_WATCHED_RULES = WATCHED_RULES;
 import { sendRuleWatcherSummaryEmail } from './email.js';
 
 export const RULE_WATCHER = {
