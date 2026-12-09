@@ -191,9 +191,12 @@ CREATE TABLE "home_cards" (
   "leave_date" TEXT NOT NULL,
   "manage_hash" TEXT NOT NULL,
   "notes_json" TEXT NOT NULL,
+  "page_type" TEXT,
   "plan_id" TEXT,
   "removed_at" TEXT,
+  "sections_json" TEXT,
   "tasks_json" TEXT NOT NULL,
+  "trip_plan_id" TEXT,
   "view_hash" TEXT PRIMARY KEY(1)
 );
 
