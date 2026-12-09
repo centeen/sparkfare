@@ -301,6 +301,7 @@ import { skipUnchangedEnabled, classifyDeals, shouldSkipUser, loadPreviousSnapsh
 import { archiveEditions, archiveWeeklyEditions, weekEndingSunday, handleDigestRequest, renderDigestSitemap, archiveEnabled, archiveWriteEnabled } from './digestArchive.js';
 import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
 import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
+import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, purgeTripPlans } from './tripPlans.js';
 import { planRemindersEnabled, handlePlanOptin, handlePlanConfirm, handlePlanStop, handlePlanDone, runPlanReminders, runYoureSetEmails, planCoversTrip } from './planReminders.js';
 import { computeSignupSource, confirmPendingReferral, computeGrowth, growthAdminPageHtml } from './growth.js';
 import { ensureClickSchema, recordDelivered, handleClick, markClickedByEmail, purgeDeliveryTimes, PAUSE_RULE } from './clickSignal.js';
@@ -5043,6 +5044,10 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
   // G9: the Home card. Flag-gated inside each handler (ENABLE_HOME_CARD, default off: 404).
   if (url.pathname === '/api/home-card' && request.method === 'POST') return handleCardCreate(request, env, { logEvent });
   if (url.pathname === '/api/home-card/remove' && (request.method === 'GET' || request.method === 'POST')) return handleCardRemove(request, env);
+  // Planner v11 saved plans (T2.1). Flag ENABLE_PLANNER_V11 off: 404.
+  if (url.pathname === '/api/plan' && request.method === 'POST') return handleTripPlanSave(request, env);
+  if (url.pathname === '/api/plan/confirm' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanConfirm(request, env);
+  if (url.pathname === '/api/plan/stop' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanStop(request, env);
   if (url.pathname === '/api/plan-reminders/optin' && request.method === 'POST') return handlePlanOptin(request, env);
   if (url.pathname === '/api/plan-reminders/confirm' && (request.method === 'GET' || request.method === 'POST')) return handlePlanConfirm(request, env, { logEvent });
   if (url.pathname === '/api/plan-reminders/stop' && (request.method === 'GET' || request.method === 'POST')) return handlePlanStop(request, env);
@@ -6187,6 +6192,7 @@ async function runGeneralJobs(env, phase = 'all') {
     try {
       // G9: delete Home cards the day after they expire, and any the traveler removed.
       if (daily) await purgeHomeCards(env).catch((e) => console.error('Home card purge failed:', e));
+      if (daily) await purgeTripPlans(env).catch((e) => console.error('Trip plan purge failed:', e));
       // "You're set" (G8): sent at most once per plan, so a second chance on this run does no harm.
       if (phase === 'all' && !localMorningEnabled(env)) await runYoureSetEmails(env, { homeCardSummary });
     } catch (error) {

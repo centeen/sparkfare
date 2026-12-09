@@ -380,6 +380,44 @@ CREATE TABLE "stress_valve_deliveries" (
   "trip_id" TEXT PRIMARY KEY(1)
 );
 
+CREATE TABLE "trip_fare_watches" (
+  "cancelled_at" TEXT,
+  "confirmed_at" TEXT,
+  "created_at" TEXT NOT NULL,
+  "delete_after" TEXT NOT NULL,
+  "destination" TEXT NOT NULL,
+  "email" TEXT NOT NULL,
+  "id" TEXT PRIMARY KEY(1),
+  "last_checked_at" TEXT,
+  "last_fare" INTEGER,
+  "last_sent_at" TEXT,
+  "month" INTEGER,
+  "nights" INTEGER,
+  "origin" TEXT NOT NULL,
+  "pending_until" TEXT NOT NULL,
+  "plan_id" TEXT
+);
+
+CREATE TABLE "trip_plans" (
+  "back_date" TEXT,
+  "confirmed_at" TEXT,
+  "created_at" TEXT NOT NULL,
+  "delete_after" TEXT NOT NULL,
+  "destination" TEXT,
+  "destination_country" TEXT,
+  "email" TEXT NOT NULL,
+  "id" TEXT PRIMARY KEY(1),
+  "leave_date" TEXT,
+  "origin" TEXT,
+  "pending_until" TEXT NOT NULL,
+  "state_json" TEXT NOT NULL,
+  "state_version" INTEGER NOT NULL,
+  "stopped_at" TEXT,
+  "view_token_hash" TEXT NOT NULL
+);
+CREATE INDEX "idx_trip_plans_delete" ON "trip_plans" ("delete_after");
+CREATE INDEX "idx_trip_plans_email" ON "trip_plans" ("email");
+
 CREATE TABLE "trip_stream_deliveries" (
   "created_at" TEXT DEFAULT datetime('now'),
   "email" TEXT NOT NULL,
