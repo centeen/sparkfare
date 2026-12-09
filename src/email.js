@@ -1705,6 +1705,63 @@ export async function sendTripPlanConfirmEmail({ email, confirmUrl, stopUrl, vie
   return { ok: true, mocked: false, response };
 }
 
+// Addendum T, T2.5: the one email before a fare watch starts. A confirmation link only (the button on the page it opens POSTs); no fares, no partner links.
+export async function sendTripFareWatchConfirmEmail({ email, destination, confirmUrl, cancelUrl }, env = {}) {
+  const resend = getResendClient(env);
+  if (!resend) return { ok: true, mocked: true, message: 'RESEND_API_KEY not set; fare watch confirmation mocked' };
+  const response = await sendEmailWithGuard(resend, env, {
+    stream: 'transactional',
+    from: env.EMAIL_FROM || process.env.EMAIL_FROM || 'Sparkfare <hello@sparkfare.com>',
+    to: email,
+    subject: 'Watch fares to ' + destination + '?',
+    headers: planEmailHeaders(cancelUrl),
+    html: emailShell(`
+      ${paragraphHtml('Confirm and we will check the search data each day for ' + escapeHtml(destination) + ' and email you only when the lowest fare we see drops. At most one email a day. Nothing starts until you confirm, and an unconfirmed watch is deleted after a week.')}
+      <p style="margin:0 0 16px;">${linkHtml(escapeHtml(confirmUrl), 'Yes, watch this fare')}</p>
+      ${paragraphHtml("If you didn't ask for this, ignore this email.")}
+      ${unsubscribeHtml(cancelUrl, 'Stop and delete this watch')}
+    `),
+  });
+  if (response.deferred) return deferredResult(response);
+  if (response.error) return { ok: false, mocked: false, error: response.error };
+  return { ok: true, mocked: false, response };
+}
+
+// Addendum T, T2.5: a watched fare dropped. A fare email (stream 'alert'), so the one-fare-email-a-day budget applies. The commission line comes
+// before the fare link; the fare is "lowest seen in search data", not a quote; dates stay out of the subject.
+export async function sendTripFareWatchEmail({ email, origin, fare, cancelUrl, now }, env = {}) {
+  const resend = getResendClient(env);
+  if (!resend) return { ok: true, mocked: true, message: 'RESEND_API_KEY not set; fare watch alert mocked' };
+  const appUrl = env?.APP_URL || 'https://sparkfare.com';
+  const price = '$' + Number(fare.price).toLocaleString('en-US');
+  const from = originCity(origin);
+  const href = fare.bookingLink
+    ? appUrl + '/out/aviasales?url=' + encodeURIComponent(fare.bookingLink) + '&src=trip_watch'
+    : appUrl + '/flight/' + encodeURIComponent(origin) + '/' + encodeURIComponent(fare.display) + '?src=trip_watch';
+  const dates = fare.departureDay ? fare.departureDay + (fare.returnDay ? ' to ' + fare.returnDay : '') : '';
+  const response = await sendEmailWithGuard(resend, env, {
+    stream: 'alert',
+    kind: 'trip_fare_watch',
+    budgetNow: now,
+    from: env.EMAIL_FROM || process.env.EMAIL_FROM || 'Sparkfare <hello@sparkfare.com>',
+    to: email,
+    subject: 'A lower fare to ' + fare.city + ' from ' + from + ': ' + price,
+    headers: planEmailHeaders(cancelUrl),
+    html: emailShell(`
+      ${disclosureHtml('Fare links lead to the site that handles purchase and payment. Sparkfare may earn a commission if you buy through links in this email, at no extra cost to you. Fares come from search data and can change or disappear; this is not a quote. Sparkfare does not sell travel.')}
+      ${paragraphHtml('The lowest fare we have seen for ' + escapeHtml(fare.display) + ' from ' + escapeHtml(from) + ' is now <strong style="font-family:' + FONT_NUMERALS + ';">' + price + '</strong>' + (dates ? ', for ' + escapeHtml(dates) : '') + '.')}
+      ${fare.note ? paragraphHtml(escapeHtml(fare.note)) : ''}
+      <p style="margin:0 0 16px;">${linkHtml(escapeHtml(href), 'View fare ↗')}</p>
+      ${paragraphHtml("We'll only email you again if the lowest fare drops further.")}
+      ${unsubscribeHtml(cancelUrl, 'Stop watching this fare')}
+    `),
+    text: 'The lowest fare we have seen for ' + fare.display + ' from ' + from + ' is now ' + price + (dates ? ', for ' + dates : '') + '.\n\nSparkfare may earn a commission if you buy through the link. Fares come from search data and are not a quote.\n\n' + href + '\n\nStop watching this fare: ' + cancelUrl + '\n',
+  });
+  if (response.deferred) return deferredResult(response);
+  if (response.error) return { ok: false, mocked: false, error: response.error };
+  return { ok: true, mocked: false, response };
+}
+
 export async function sendPlanReminderEmail({ email, items, stopUrl, bucket, now }, env = {}) {
   const resend = getResendClient(env);
   if (!resend) return { ok: true, mocked: true, message: 'RESEND_API_KEY not set; plan reminder mocked' };
