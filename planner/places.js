@@ -374,84 +374,32 @@ export function countryFor(w) {
   return null;
 }
 
-// Temporary pre-T1.8 fare-preview shims; T1.8 deletes faresFor()/season() and reads ranked-deals data.
-const ORIGIN_FARE_FACTOR = {
-  JFK: 1, LAX: 1.04, ORD: 1.06, ATL: 1.05, DFW: 1.08, SFO: 1.04, MIA: 0.98, IAD: 1.02,
-  EWR: 1, SEA: 1.05, IAH: 1.06, BOS: 1, DEN: 1.1, PHX: 1.09, LAS: 1.08, PHL: 1.03,
-  MSP: 1.1, CLT: 1.07, DTW: 1.08, FLL: 0.98, BWI: 1.04, AUS: 1.07,
-};
+// A Sparkfare destination (one of the 40 with fare data) for what the visitor typed, or null. Real data only: no estimates.
+export function sparkfareDestination(where) {
+  const hit = DEST_INDEX.get(normLow(where));
+  return hit ? { display: hit.display, city: hit.short || hit.name, code: hit.code || '' } : null;
+}
 
-const PREVIEW_ROUTES = [
-  { c: 'Lisbon', co: 'Portugal', m: 'hills', pal: ['var(--tp-gold-soft)', 'var(--tp-blue)'], u: 640 },
-  { c: 'Oaxaca', co: 'Mexico', m: 'domes', pal: ['var(--tp-gold)', 'var(--tp-alert)'], u: 470 },
-  { c: 'Kraków', co: 'Poland', m: 'hills', pal: ['var(--tp-line)', 'var(--tp-muted)'], u: 560 },
-  { c: 'Athens', co: 'Greece', m: 'columns', pal: ['var(--tp-gold-soft)', 'var(--tp-gold-ink)'], u: 820 },
-  { c: 'Tokyo', co: 'Japan', m: 'pagoda', pal: ['var(--tp-gold-soft)', 'var(--tp-navy)'], u: 1180 },
-  { c: 'Marrakech', co: 'Morocco', m: 'arches', pal: ['var(--tp-gold)', 'var(--tp-alert)'], u: 760 },
-  { c: 'Tulum', co: 'Mexico', m: 'palms', pal: ['var(--tp-kid-av)', 'var(--tp-blue)'], u: 420 },
-  { c: 'Cusco', co: 'Peru', m: 'peaks', pal: ['var(--tp-line)', 'var(--tp-blue)'], u: 610 },
-  { c: 'Taipei', co: 'Taiwan', m: 'city', pal: ['var(--tp-line)', 'var(--tp-navy)'], u: 1150 },
-  { c: 'Cape Town', co: 'South Africa', m: 'table', pal: ['var(--tp-kid-av)', 'var(--tp-navy)'], u: 1350 },
+export function badge(verdict) {
+  if (!verdict) return '';
+  return verdict.kind === 'deal' ? '<span class="badge deal">Deal</span>' : '<span class="badge typ">Typical</span>';
+}
+
+const TILE_COLOURS = [
+  ['var(--tp-gold-soft)', 'var(--tp-blue)'], ['var(--tp-gold)', 'var(--tp-alert)'], ['var(--tp-line)', 'var(--tp-muted)'],
+  ['var(--tp-gold-soft)', 'var(--tp-navy)'], ['var(--tp-kid-av)', 'var(--tp-blue)'], ['var(--tp-line)', 'var(--tp-navy)'],
 ];
 
-const PREVIEW_NEARBY = {
-  'cancún': 'Tulum',
-  cancun: 'Tulum',
-  'playa del carmen': 'Tulum',
-  'mexico city': 'Oaxaca',
-  porto: 'Lisbon',
-  algarve: 'Lisbon',
-  kyoto: 'Tokyo',
-  osaka: 'Tokyo',
-  santorini: 'Athens',
-  'machu picchu': 'Cusco',
-};
-
-export function season(d) {
-  return [0.95, 0.9, 0.92, 1, 1.05, 1.15, 1.25, 1.25, 1, 0.95, 1, 1.3][d.getUTCMonth()];
-}
-
-export function faresFor(o, when) {
-  const f = ORIGIN_FARE_FACTOR[o] || 1;
-  const sf = when ? season(when) : 1;
-  return PREVIEW_ROUTES.map((d) => {
-    const x = hash(d.c + o);
-    const u = Math.round(d.u * f / 5) * 5;
-    const pct = (x % 4 === 0) ? (16 + x % 10) : (x % 3 === 0 ? -(1 + x % 4) : 2 + x % 7);
-    return Object.assign({}, d, {
-      u: Math.round(u * sf / 5) * 5,
-      p: Math.round(u * sf * (1 - pct / 100) / 5) * 5,
-    });
-  }).sort((a, b) => a.p / a.u - b.p / b.u);
-}
-
-export function fareEstimateFor(where, home, leave) {
-  const l = String(where || '').toLowerCase();
-  if (!l || !home) return null;
-  const direct = PREVIEW_ROUTES.find((u) => u.c.toLowerCase() === l);
-  const nearby = PREVIEW_NEARBY[l] || null;
-  const ref = direct ? direct.c : nearby;
-  if (!ref) return null;
-  const fare = faresFor(home, leave || null).find((x) => x.c === ref) || null;
-  return fare ? { fare, nearby } : null;
-}
-
-export function badge(d) {
-  return d.p <= d.u * 0.9
-    ? '<span class="badge deal">' + Math.round((1 - d.p / d.u) * 100) + '% under usual</span>'
-    : '<span class="badge typ">Typical</span>';
-}
-
-export function fareArt(d) {
-  const hid = hash(d.c);
-  return '<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice">'
+// A plain colour tile with the city name. It is not a photo and does not pretend to be one.
+export function fareArt(city) {
+  const hid = hash(city);
+  const pal = TILE_COLOURS[hid % TILE_COLOURS.length];
+  return '<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'
     + '<defs><linearGradient id="g' + hid + '" x1="0" y1="0" x2="0" y2="1">'
-    + '<stop offset="0" stop-color="' + d.pal[0] + '"/>'
-    + '<stop offset="1" stop-color="' + d.pal[1] + '"/>'
+    + '<stop offset="0" stop-color="' + pal[0] + '"/>'
+    + '<stop offset="1" stop-color="' + pal[1] + '"/>'
     + '</linearGradient></defs>'
     + '<rect width="300" height="200" fill="url(#g' + hid + ')"/>'
-    + '<circle cx="230" cy="58" r="24" fill="var(--tp-gold-soft)" opacity=".85"/>'
-    + '<path d="M0 150 Q80 120 150 140 T300 132 V200 H0Z" fill="rgba(10,35,66,.35)"/>'
-    + '<text x="18" y="182" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="26" fill="var(--tp-card)">' + esc(d.c) + '</text>'
+    + '<text x="18" y="182" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="26" fill="var(--tp-card)">' + esc(city) + '</text>'
     + '</svg>';
 }

@@ -1626,8 +1626,8 @@ export function buildPlanSteps({
     }
 
     if (rule.id === 'flights-search' && ctx.fareEstimate && ctx.fareEstimate.fare) {
-      const price = Math.round(Number(ctx.fareEstimate.fare.p)).toLocaleString('en-US');
-      why = `Lowest we've seen from ${ctx.homeCity || ctx.homeCode || 'your airport'}: $${price} round trip.`;
+      const price = Math.round(Number(ctx.fareEstimate.fare.price)).toLocaleString('en-US');
+      why = `Lowest in our search data from ${ctx.homeCity || ctx.homeCode || 'your airport'}: ${price} round trip. Price can differ on Aviasales.`;
     }
 
     if (rule.id === 'house-police-check' && ctx.policeProgram) {
