@@ -8,7 +8,8 @@
 // Never stored: the raw trip text, a booking paste, pet or helper names, passport expiry, the police-check city. Those fields are
 // dropped if sent. Every id (topic, answer, step, extra, pet kind) is checked against the single tables; an unknown id is a 400.
 import { COUNTRY_NAMES, LEAVE_BY_RULES, addDaysIso, daysBetweenIso } from './data/leaveByRules.js';
-import { PLAN_STEPS } from './data/planSteps.js';
+import { PLAN_STEPS, buildPlanSteps } from './data/planSteps.js';
+import { getRuleOverrides, ruleWatcherEnabled } from './ruleWatcher.js';
 import { validateAnswers, isValidTopicId, CANONICAL_TOPIC_IDS } from './data/planAnswers.js';
 import { looksLikeSecret } from './data/secretCheck.js';
 import { ORIGIN_TIME_ZONES } from './originZones.js';
@@ -227,4 +228,112 @@ export async function purgeTripPlans(env, { now = new Date() } = {}) {
   const todayIso = now.toISOString().slice(0, 10);
   const r = await env.DB.prepare('DELETE FROM trip_plans WHERE delete_after < ? OR (confirmed_at IS NULL AND pending_until < ?)').bind(todayIso, todayIso).run();
   return { purged: r?.meta?.changes ?? 0 };
+}
+
+// ---- GET /p/<token>: the saved plan, T2.2 ---------------------------------------------------------------------------------------------
+// The page is private. It is found only by a 192-bit token (hash-only storage), is never indexed, cached or sent a referrer, and shows no
+// fares, no partner links and no emails. Unknown, unconfirmed, stopped and expired plans all get the same 404, so a guess learns nothing.
+const TOKEN_SHAPE = /^[0-9a-f]{48}$/;
+const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PRIVATE_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' };
+const inactive = () => new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Plan not found | Sparkfare</title></head><body><main><h1>This plan is no longer active.</h1><p><a href="/">Sparkfare</a></p></main></body></html>', { status: 404, headers: PRIVATE_HEADERS });
+const dayLabel = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' });
+
+async function activePlanByToken(env, token, now) {
+  if (!env?.DB || !TOKEN_SHAPE.test(token || '')) return null;
+  await ensureTripPlanTables(env);
+  const r = await env.DB.prepare('SELECT * FROM trip_plans WHERE view_token_hash = ?').bind(await hashViewToken(token)).first();
+  if (!r || !r.confirmed_at || r.stopped_at || r.delete_after < now.toISOString().slice(0, 10)) return null;
+  return r;
+}
+
+export function stepsForPlan(state, { todayIso, overrides = null } = {}) {
+  const t = state.trip || {};
+  return buildPlanSteps({
+    destination: t.where || '', whereLabel: t.where || '', country: t.country, abroad: t.abroad, departureDate: t.leave, nights: t.nights || 7, mode: t.mode,
+    homeCode: t.home, worries: state.worries, answers: state.answers, pet: state.pet, extras: state.extras, renter: state.renter, lawn: state.lawn,
+    today: todayIso, overrides,
+  });
+}
+
+export async function renderTripPlanHtml(row, env, token, now) {
+  const state = JSON.parse(row.state_json);
+  const todayIso = now.toISOString().slice(0, 10);
+  const overrides = ruleWatcherEnabled(env) ? await getRuleOverrides(env) : null;
+  const built = stepsForPlan(state, { todayIso, overrides });
+  const done = new Set(state.done || []);
+  const secret = env.UNSUBSCRIBE_SECRET;
+  const item = async (st, past) => {
+    const isDone = done.has(st.id);
+    const link = st.link && st.link.type === 'official' && /^https:\/\//i.test(st.link.target || '') ? st.link : null;
+    const form = isDone
+      ? '<span class="done">Done</span>'
+      : `<form method="post" action="/api/plan/done?step=${encodeURIComponent(st.id)}&amp;token=${encodeURIComponent(await signPlanToken(secret, 'tripdone-' + st.id, row.id))}"><input type="hidden" name="view" value="${esc(token)}"><button type="submit">Mark done</button></form>`;
+    return `<li class="${isDone ? 'is-done' : ''}"><b>${esc(st.title)}</b>`
+      + (st.heldNotice ? `<p>${esc(st.heldNotice)}</p>` : st.why ? `<p>${esc(st.why)}</p>` : '')
+      + (past ? `<p class="meta">${esc(st.pastNote || '')}</p>` : st.actByText ? `<p class="meta">${esc(st.actByText)}</p>` : '')
+      + (link ? `<p><a href="${esc(link.target)}" target="_blank" rel="noopener noreferrer">${esc(link.label || 'Official page')} ↗</a> <em>Official</em></p>` : '')
+      + form + '</li>';
+  };
+  const lists = [];
+  if (built.steps.length) lists.push(`<ul class="steps">${(await Promise.all(built.steps.map((x) => item(x, false)))).join('')}</ul>`);
+  if (built.pastItems.length) lists.push(`<h2>Past their window</h2><ul class="steps">${(await Promise.all(built.pastItems.map((x) => item(x, true)))).join('')}</ul>`);
+  const t = state.trip || {};
+  const dates = row.leave_date ? `${esc(dayLabel(row.leave_date))}${row.back_date ? ' to ' + esc(dayLabel(row.back_date)) : ''}` : 'Dates not set yet';
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Your trip plan | Sparkfare</title>
+<link rel="stylesheet" href="/brand/tokens.css"><link rel="stylesheet" href="/brand/fonts.css">
+<style>
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);line-height:1.5}
+.wrap{max-width:40rem;margin:var(--space-5) auto;padding:0 var(--space-4)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-5)}
+h1{font-family:var(--font-display);font-weight:500;font-size:var(--text-xl);margin:0 0 var(--space-1)}
+h2{font-family:var(--font-display);font-weight:500;font-size:var(--text-lg);margin:var(--space-5) 0 var(--space-1)}
+.sub,.meta{color:var(--ink-2);font-size:var(--text-sm);margin:var(--space-1) 0}
+.steps{list-style:none;margin:var(--space-3) 0;padding:0}.steps li{padding:var(--space-3) 0;border-top:1px solid var(--line)}.steps p{margin:var(--space-1) 0}
+.is-done b{text-decoration:line-through;color:var(--ink-2)}.done{color:var(--ink-2);font-size:var(--text-sm)}
+a{color:var(--sage)}button{font:inherit;min-height:44px;padding:var(--space-2) var(--space-4);background:var(--card);color:var(--sage);border:1.5px solid var(--sage);border-radius:var(--radius);cursor:pointer}
+@media print{body{background:white}.card{border:0}form{display:none}}
+</style></head><body><main id="main"><div class="wrap"><div class="card">
+<h1>${t.where ? esc(t.where) : 'Your trip'}</h1>
+<p class="sub">${dates}</p>
+${lists.join('\n') || '<p>Nothing is due yet.</p>'}
+<p class="sub">This page is private: anyone with the link can see it. Sparkfare shows everyone the same fares, account or not.</p>
+</div></div></main></body></html>`;
+}
+
+export async function handleTripPlanView(request, env, token, { now = new Date() } = {}) {
+  if (!tripPlansEnabled(env)) return NOT_FOUND();
+  let row;
+  try { row = await activePlanByToken(env, token, now); } catch (error) { console.error('Trip plan view failed:', error); return inactive(); }
+  if (!row) return inactive();
+  try { return new Response(await renderTripPlanHtml(row, env, token, now), { status: 200, headers: PRIVATE_HEADERS }); } catch (error) { console.error('Trip plan render failed:', error); return inactive(); }
+}
+
+// ---- POST /api/plan/done: a tick on the saved page, written back to the plan (G8 pattern: a signed link; opening it changes nothing) -----
+export async function handleTripPlanDone(request, env, { now = new Date() } = {}) {
+  if (!tripPlansEnabled(env)) return NOT_FOUND();
+  const url = new URL(request.url);
+  const step = url.searchParams.get('step') || '';
+  const planId = STEP_IDS.has(step) ? await verifyPlanToken(env?.UNSUBSCRIBE_SECRET, 'tripdone-' + step, url.searchParams.get('token') || '') : null;
+  if (!planId) return page('This link is not valid', '<p>It may have been copied wrongly.</p>');
+  if (request.method !== 'POST') {
+    return page('Mark this done?', `<form method="post" action="${esc(url.pathname + url.search)}"><button type="submit">Mark done</button></form>`);
+  }
+  if (!env?.DB) return json(503, { ok: false, error: 'Not available' });
+  await ensureTripPlanTables(env);
+  const row = await env.DB.prepare('SELECT * FROM trip_plans WHERE id = ?').bind(planId).first();
+  if (!row || !row.confirmed_at || row.stopped_at) return page('This plan is no longer active', '<p>Nothing was changed.</p>');
+  const state = JSON.parse(row.state_json);
+  const done = new Set(state.done || []); done.add(step);
+  state.done = [...done].slice(0, 80);
+  await env.DB.prepare('UPDATE trip_plans SET state_json = ? WHERE id = ?').bind(JSON.stringify(state), planId).run();
+  let view = '';
+  try { view = String((await request.formData()).get('view') || ''); } catch { /* no form body */ }
+  if (TOKEN_SHAPE.test(view) && (await hashViewToken(view)) === row.view_token_hash) {
+    return new Response(null, { status: 303, headers: { Location: '/p/' + view, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+  }
+  return page('Marked done', '<p>This step is marked done.</p>');
 }
