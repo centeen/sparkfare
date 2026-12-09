@@ -5,21 +5,29 @@ import {
 import { routeFare } from './fares.js';
 import { COLD, HOT, MONTHS, polFind, airName, resolveCountry } from './places.js';
 import { buildPlanSteps } from './plan-steps.js';
+import { resolveLink } from './plan-links.js';
+import { livePartners } from './partners.js';
+import { bucketForDays } from '../leave-by-rules.js';
 
-export function linkBtn(x) {
-  const t = x[1] === 'p' ? '' : x[1] === 'o' ? '<em class="o">Official</em>' : '<em class="f">Free link</em>';
-  if (x[1] === 'o' && x[2] && /^https:\/\//i.test(x[2])) {
-    return '<a class="sv" href="' + esc(x[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + ' ↗ ' + t + '</a>';
-  }
-  return '<span class="sv" data-stop="1">' + esc(x[0]) + ' ' + t + '</span>';
+export function linkBtn(x, ruleId) {
+  const r = resolveStepLink(x, { id: ruleId || 'question' });
+  if (!r || !r.href) return '';
+  const t = r.tag ? '<em class="' + (r.kind === 'official' ? 'o' : 'f') + '">' + (r.kind === 'free' ? 'Free link' : r.tag) + '</em>' : '';
+  return '<a class="sv" href="' + esc(r.href) + '" target="_blank" rel="' + r.rel + '">' + esc(x[0]) + ' ↗ ' + t + '</a>';
 }
 
-export function linkHTML(l) {
-  const t = l[1] === 'p' ? '' : l[1] === 'o' ? '<em class="o">Official</em>' : '<em class="f">Free</em>';
-  if (l[1] === 'o' && l[2] && /^https:\/\//i.test(l[2])) {
-    return '<a class="sv go3" href="' + esc(l[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + ' ↗ ' + t + '</a>';
-  }
-  return '<span class="sv go3">' + esc(l[0]) + ' ' + t + '</span>';
+// A step's link, resolved (T3.1): official pages and free searches get a real link; a partner only when it is live, through /out with the step id and
+// trip-length bucket; anything else shows no button. `x` is the step (id, officialUrl); `res` is the already-resolved link when the caller has it.
+export const LINK_TYPES = { o: 'official', p: 'partner', f: 'free' };
+export function resolveStepLink(l, x) {
+  const nights = trip().nights;
+  return resolveLink({ type: LINK_TYPES[l[1]] || 'free', target: l[2] || '' }, { livePartners, ruleId: x && x.id, bucket: bucketForDays(nights), officialUrl: x && x.officialUrl });
+}
+export function linkHTML(l, x) {
+  const r = resolveStepLink(l, x);
+  if (!r || !r.href) return '';
+  const t = r.tag ? '<em class="' + (r.kind === 'official' ? 'o' : 'f') + '">' + r.tag + '</em>' : '';
+  return '<a class="sv go3" href="' + esc(r.href) + '" target="_blank" rel="' + r.rel + '">' + esc(l[0]) + ' ↗ ' + t + '</a>';
 }
 
 export function whoN(w) {
@@ -86,6 +94,7 @@ export function stepsOut() {
       actByText: s.actByText,
       source: s.source,
       heldNotice: s.heldNotice,
+      officialUrl: s.officialUrl || null,
     };
     if (s.link) {
       out.link = [

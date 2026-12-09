@@ -133,7 +133,7 @@ export function Q(id, stateArg) {
       q: 'Any home security to set up?',
       o: [
         ['alarm', 'We have an alarm or cameras', 'Tell the monitoring company your dates', "Tell them who has a key while you're away."],
-        ['lights', 'Lights on timers', 'So the house looks lived-in', 'Two lamps on timers, in rooms you use in the evening.', ['Smart plugs', 'p']],
+        ['lights', 'Lights on timers', 'So the house looks lived-in', 'Two lamps on timers, in rooms you use in the evening.', ['Smart plugs', 'f', 'search:smart-plugs']],
         ['basic', 'Just lock up', 'Doors, windows, garage', 'It goes on your leaving-day list.'],
       ],
     };
@@ -166,8 +166,8 @@ export function Q(id, stateArg) {
         o: [
           ['known', 'Family or a friend', "We'll write up care notes you can send them", "We'll write up care notes for " + (helperOfState('pet', state) || 'them') + '. Send them in one tap.', null, 'page'],
           ['usual', 'Our usual sitter', "Check they're free on your dates", "Ask early. Holidays fill up first. We'll write their care notes.", null, 'page'],
-          ['paid', 'A new sitter', 'Find one near you', "Meet them first. Sparkfare doesn't vet sitters.", ['Pet sitters near you', 'f']],
-          ['board', 'Boarding', 'Kennels near you', hol ? 'Holiday weeks fill up. Line it up soon.' : 'Line it up a few weeks ahead.', ['Kennels near you', 'f']],
+          ['paid', 'A new sitter', 'Find one near you', "Meet them first. Sparkfare doesn't vet sitters.", ['Pet sitters near you', 'f', 'search:pet-sitters']],
+          ['board', 'Boarding', 'Kennels near you', hol ? 'Holiday weeks fill up. Line it up soon.' : 'Line it up a few weeks ahead.', ['Kennels near you', 'f', 'search:pet-boarding']],
           ['with', 'Coming with us', '', ab ? 'Pet entry rules can take weeks. Check them early.' : 'Pack food, meds and the leash.', ab ? ['Pet entry rules', 'o'] : null],
         ],
       };
@@ -175,9 +175,9 @@ export function Q(id, stateArg) {
       const opts = [
         ['police', 'Free police vacation check', 'Many cities check on empty homes for free', 'We find your city program and what it covers.', null, 'police'],
         ['known', 'Someone I know', 'A neighbor, friend or family', "We'll write up house notes for " + (helperOfState('house', state) || 'them') + '.', null, 'page'],
-        ['find', 'Not sure yet', 'We\'ll put "find someone" on your list', "Ask a neighbor, friend or family first. If nobody can, look for a local house-sitter. Sparkfare doesn't vet them.", ['House-sitters near you', 'f']],
-        ['check', 'Pay someone to check in', 'A local house-check service', "Meet or call them first. Sparkfare doesn't vet them.", ['House-check services near you', 'f']],
-        ['paid', 'A house-sitter stays', 'Free sitters who stay over', "Sparkfare doesn't vet sitters.", ['House-sitters near you', 'f']],
+        ['find', 'Not sure yet', 'We\'ll put "find someone" on your list', "Ask a neighbor, friend or family first. If nobody can, look for a local house-sitter. Sparkfare doesn't vet them.", ['House-sitters near you', 'f', 'search:house-sitters']],
+        ['check', 'Pay someone to check in', 'A local house-check service', "Meet or call them first. Sparkfare doesn't vet them.", ['House-check services near you', 'f', 'search:house-check-services']],
+        ['paid', 'A house-sitter stays', 'Free sitters who stay over', "Sparkfare doesn't vet sitters.", ['House-sitters near you', 'f', 'search:house-sitters']],
         ['nobody', state.renter ? "Nobody needed, it's an apartment" : 'Nobody, just lock up', N >= 14 ? 'For ' + N + ' nights, think about someone looking in' : "We'll give you a quick checklist for the day you leave", (N >= 14 ? 'The house will be empty for ' + N + ' nights. ' : '') + 'On the day: lock up, a lamp on a timer, heat or AC on low.'],
       ];
       return {
@@ -199,7 +199,7 @@ export function Q(id, stateArg) {
         ['hold', 'Hold it at the post office', long ? "Free, but holds stop at 30 days. You're away " + N + ' nights' : 'Free, up to 30 days', long ? 'Holds stop at 30 days. Start it as late as you can and ask someone to grab what comes after.' : 'It goes on your list for the week before.', ['USPS Hold Mail', 'o']],
         ['grab', 'Someone grabs it', "Added to your helper's page", "We'll add mail and packages to their page."],
       ];
-      if (long) mo.unshift(['scan', 'Forward and scan it', 'Read it online while away, for trips over 30 days', 'Set it up about three weeks before.', ['Mail scanning', 'p']]);
+      if (long) mo.unshift(['scan', 'Forward and scan it', 'Read it online while away, for trips over 30 days', 'Set it up about three weeks before.', ['Mail scanning', 'p', 'us-global-mail']]);
       return { q: 'What about the mail?', o: mo };
     }
     case 'plants':
@@ -223,7 +223,7 @@ export function Q(id, stateArg) {
         ? {
           q: 'How will you pay abroad?',
           o: [
-            ['wise', 'A no-fee travel card', 'Spend at the real exchange rate', 'Order a week or two ahead so it arrives.', ['Wise', 'p']],
+            ['wise', 'A no-fee travel card', 'Spend at the real exchange rate', 'Order a week or two ahead so it arrives.', ['Wise', 'p', 'wise']],
             ['usual', 'My usual card', 'Check it has no foreign fees', 'Telling your bank goes on your list.'],
           ],
         }
@@ -261,7 +261,7 @@ export function Q(id, stateArg) {
         return {
           q: 'How are you getting to the port?',
           o: [
-            ['park', 'Park at the port', 'Compare lots nearby', 'Line it up ahead on busy weeks.', ['Port parking', 'p']],
+            ['park', 'Park at the port', 'Compare lots nearby', 'Line it up ahead on busy weeks.', ['Port parking', 'f', 'search:port-parking']],
             ['ride', 'Get a ride', 'Taxi, rideshare or a friend', ''],
           ],
         };
@@ -269,10 +269,10 @@ export function Q(id, stateArg) {
       return {
         q: 'How are you getting to the airport?',
         o: [
-          ['park', 'Park at the airport', 'Compare lots and prices', hol ? 'Lots fill up on holiday weeks. Line it up early.' : 'Lining it up ahead is usually cheaper.', ['Airport parking', 'p']],
+          ['park', 'Park at the airport', 'Compare lots and prices', hol ? 'Lots fill up on holiday weeks. Line it up early.' : 'Lining it up ahead is usually cheaper.', ['Airport parking', 'p', 'parking-access']],
           ['ride', 'Taxi or rideshare', '', "We'll add a step to line up your ride."],
           ['drop', 'Someone drops me off', '', ''],
-        ].concat(ab ? [['pick', 'And a ride waiting when I land', 'A driver meets you at arrivals', '', ['Welcome Pickups', 'p']]] : []),
+        ].concat(ab ? [['pick', 'And a ride waiting when I land', 'A driver meets you at arrivals', '', ['Welcome Pickups', 'p', 'welcome-pickups']]] : []),
       };
     case 'papers': {
       const countryUrl = stateDeptCountryUrl(resolveStateCountry(state));
@@ -300,7 +300,7 @@ export function Q(id, stateArg) {
       return {
         q: 'Phone data abroad?',
         o: [
-          ['esim', 'An eSIM', 'Keep your number, no SIM swap', 'Install it before you fly.', ['Yesim eSIM', 'p']],
+          ['esim', 'An eSIM', 'Keep your number, no SIM swap', 'Install it before you fly.', ['Yesim eSIM', 'p', 'yesim']],
           ['carrier', "My carrier's travel plan", 'Easy, often pricier', 'Check the daily rate before you go.'],
           ['wifi', 'Wi-Fi only', '', 'Download offline maps first.'],
         ],
@@ -674,7 +674,7 @@ export function cardHTML(id) {
     h += '<p class="done1">' + esc(o[1]) + '</p>' + (o[3] ? '<p class="then">' + esc(o[3]) + '</p>' : '');
     if (o[5] === 'police') h += polHTML();
     if (o[5] === 'page') h += '<div class="hrow"><input value="' + esc(S.helper[id] || '') + '" placeholder="Their name" aria-label="Their name" data-change="helper" data-id="' + id + '">' + askBtn(id) + '</div>';
-    if (o[4]) h += '<div class="svc">' + linkBtn(o[4]) + '</div>';
+    if (o[4]) { const lb = linkBtn(o[4], id); if (lb) h += '<div class="svc">' + lb + '</div>'; }
   }
   return h + '</div></div>';
 }

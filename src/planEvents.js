@@ -80,6 +80,11 @@ export function planEventMeta(type, m) {
 
 // Plan clicks arrive on /out/<partner>?src=away-plan&rule=<id>&bucket=<bucket>. Only a known rule id and a known bucket are kept.
 export function planClickMeta(searchParams) {
+  // T3.1: a click from the planner (src=planner) keeps the step id (plain token only) and the bucket.
+  if (searchParams.get('src') === 'planner') {
+    const r = searchParams.get('rule') || '';
+    return { rule_id: /^[a-z0-9-]{1,60}$/.test(r) ? r : null, trip_length_bucket: bucketOrNull(searchParams.get('bucket')) };
+  }
   if (searchParams.get('src') !== PLAN_SOURCE) return {};
   const rule = searchParams.get('rule');
   const bucket = searchParams.get('bucket');
