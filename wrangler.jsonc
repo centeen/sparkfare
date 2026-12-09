@@ -189,6 +189,9 @@
     "ENABLE_ALERT_VIA_SIGNUP": "true",
     // Addendum T (ROADMAP steps 197-223, D-182): planner v11 (rev 24d). Off: /start and every planner route 404 and the site is unchanged. Only the exact string "true" turns it on.
     "ENABLE_PLANNER_V11": "false",
+    // Addendum T, T4.1: the /start shadow only. "true" serves /start (noindex, no nav link), /planner/* and the planner's event logging; saved plans, emails,
+    // fare watches and reminders stay off (they need ENABLE_PLANNER_V11). To end the shadow set it back to "false".
+    "ENABLE_PLANNER_START": "false",
     // Addendum T, T2.5: the no-account per-trip fare watch. Needs ENABLE_PLANNER_V11 too. Off: its routes 404 and nothing is checked or sent.
     "ENABLE_TRIP_FARE_WATCH": "false"
   },

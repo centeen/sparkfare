@@ -299,6 +299,11 @@ import { recordLanding, storeSignupAttribution, normalizeAttribution, normalizeU
 import { originCity } from './emailTemplates/helpers.js';
 import { skipUnchangedEnabled, classifyDeals, shouldSkipUser, loadPreviousSnapshot, recordSnapshot, lastSentBefore } from './digestChange.js';
 import { archiveEditions, archiveWeeklyEditions, weekEndingSunday, handleDigestRequest, renderDigestSitemap, archiveEnabled, archiveWriteEnabled } from './digestArchive.js';
+// T4.1: ENABLE_PLANNER_START turns on only the /start page, its /planner/ files and the planner's own event logging and click tags
+// (the two-week shadow). Everything else in the planner (saved plans, emails, fare watches, reminders) still needs ENABLE_PLANNER_V11.
+export function plannerStartEnabled(env) {
+  return env?.ENABLE_PLANNER_START === 'true' || env?.ENABLE_PLANNER_V11 === 'true';
+}
 import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
 import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardUpdate, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
 import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, handleTripPlanIcs, purgeTripPlans } from './tripPlans.js';
@@ -5439,7 +5444,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
           // G6: a click from the leave-by plan also records which rule it came from and the trip-length bucket (tokens only).
           const extra = {
             ...(await clickContext(env, { slug: affiliateSlug, tripId: url.searchParams.get('trip_id'), src: url.searchParams.get('src'), slot: url.searchParams.get('slot') })),
-            ...((env.ENABLE_LEAVE_BY_PLAN === 'true' || env.ENABLE_PLANNER_V11 === 'true') ? planClickMeta(url.searchParams) : {})
+            ...((env.ENABLE_LEAVE_BY_PLAN === 'true' || plannerStartEnabled(env)) ? planClickMeta(url.searchParams) : {})
           };
           const clickMeta = outboundClickMeta(request, url.searchParams.get('slot'), extra);
           const insertClick = () => env.DB.prepare(`
@@ -5553,7 +5558,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
 
       // T1.10: the planner's client-sent events, only while ENABLE_PLANNER_V11 is on (otherwise they are not logged and the caller learns
       // nothing). Each has a fixed shape (src/planEvents.js); a field outside it is dropped and an event that does not fit is not logged.
-      if (env.ENABLE_PLANNER_V11 === 'true' && PLANNER_CLIENT_EVENTS.includes(data.event_type)) {
+      if (plannerStartEnabled(env) && PLANNER_CLIENT_EVENTS.includes(data.event_type)) {
         const pm = planEventMeta(data.event_type, data.meta);
         if (pm) {
           ctx.waitUntil(logEvent(env, {
@@ -6590,7 +6595,7 @@ export default {
 
     // Addendum T (T0.2, ROADMAP step 198): v13 planner prototype split. Flag-gated behind ENABLE_PLANNER_V11 (default off: 404).
     if (url.pathname === '/start' || url.pathname === '/start.html') {
-      if (env.ENABLE_PLANNER_V11 !== 'true') {
+      if (!plannerStartEnabled(env)) {
         return new Response('Not found', { status: 404 });
       }
       const html = await loadHtmlAsset(env, 'start.html');
@@ -6602,7 +6607,7 @@ export default {
       });
     }
     if (url.pathname.startsWith('/planner/')) {
-      if (env.ENABLE_PLANNER_V11 !== 'true') {
+      if (!plannerStartEnabled(env)) {
         return new Response('Not found', { status: 404 });
       }
       if (!env?.ASSETS) return new Response('Not found', { status: 404 });
