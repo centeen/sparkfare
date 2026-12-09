@@ -107,6 +107,7 @@ export function validateTripPlan(body, todayIso) {
     answers: { ...answers },
     pet: { kinds: uniq(kinds), diet: bool(pet.diet) },
     extras: uniq(extras),
+    remind: bool(p.remind),
     renter: bool(p.renter),
     lawn: bool(p.lawn),
     done: uniq(done).slice(0, 80),
