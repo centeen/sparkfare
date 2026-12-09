@@ -1,5 +1,5 @@
 import {
-  S, sh, esc, cap1, getToday, trip, petN, wl, helperIds, wantsFlights, gsvg,
+  S, sh, esc, cap1, getToday, trip, petN, wl, helperIds, wantsFlights,
 } from './state.js';
 import { airName, knownCode } from './places.js';
 import { decisionsOpen } from './topics.js';
@@ -160,8 +160,7 @@ export function signSheet() {
   d.innerHTML = '<div class="rvs"><p class="kicker" style="margin:0 0 6px">Free account</p>'
     + '<h2 id="sgH" style="font-size:1.6rem">Save your plan</h2>'
     + '<p class="tiny" style="margin:4px 0 12px">Live helper pages and your calendar. One email address, no password. Sparkfare shows everyone the same fares, account or not.</p>'
-    + '<button class="gbtn big" data-action="signup-google">' + gsvg() + 'Continue with Google</button>'
-    + '<div class="ef" style="margin-top:8px"><input type="email" id="rvIn" aria-label="Your email" placeholder="or your email" autocomplete="email"><button class="b1" data-action="signup-email">Go</button></div>'
+    + '<div class="ef" style="margin-top:8px"><input type="email" id="rvIn" aria-label="Your email" placeholder="Your email" autocomplete="email"><button class="b1" data-action="signup-email">Go</button></div>'
     + '<p class="fine" style="font-size:max(var(--text-xs),.8rem);color:var(--ink2);margin:8px 0 0">Free. No password. We\'ll email you about your trip. Unsubscribe anytime.</p>'
     + '<button class="link quiet" style="margin-top:4px" data-action="close-rv">Not now</button></div>';
   showSheet(d);

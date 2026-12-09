@@ -679,14 +679,12 @@ function handleAction(el, e) {
       if (S.email) toast(el.dataset.msg);
       else signSheet();
       break;
-    case 'signup-google': signup('you@gmail.com'); closeRv(); break;
     case 'signup-email': {
       const inp = $('rvIn');
       signup(inp ? inp.value : '');
       if (S.email) closeRv();
       break;
     }
-    case 'google-save': if (k3pick('you@gmail.com')) signup('you@gmail.com'); break;
     case 'toggle-rem-sample': {
       const s = $('remS');
       if (!s) break;

@@ -1,5 +1,5 @@
 import {
-  S, fmt, getToday, esc, ic, gsvg, cap1,
+  S, fmt, getToday, esc, ic, cap1,
   trip, petN, wl, helperIds, wantsFlights, wantsWatch,
 } from './state.js';
 import { MONTHS, airName, knownCode, info } from './places.js';
@@ -39,8 +39,6 @@ export function saveBox() {
     + (fw ? '<label class="k2c"><input type="checkbox" id="kFw"><span>Watch round-trip fares from ' + esc(ap) + '<small>At most one email a day, only if the lowest fare to ' + esc(wl()) + ' drops</small></span></label>' : '')
     + '</fieldset><label class="k2l" for="kIn">Your email</label>'
     + '<div class="ef"><input type="email" id="kIn" autocomplete="email" required><button class="b1" type="submit">Save &amp; send</button></div>'
-    + '<div class="k2or"><span>or</span></div>'
-    + '<button class="gbtn" type="button" data-action="google-save">' + gsvg() + 'Continue with Google</button>'
     + '<p class="fine">Free. No password. Unsubscribe anytime. Sparkfare shows everyone the same fares, account or not.</p></form>';
 }
 
