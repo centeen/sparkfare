@@ -352,7 +352,7 @@ function signup(v) {
   if (!/\S+@\S+\.\S+/.test(v || '')) { toast('Add an email address'); return; }
   S.email = v;
   renderResume();
-  toast('Plan sent (prototype). Nothing is really emailed.');
+  toast('Saved in this browser. Nothing is emailed yet.');
   if (S.made) renderPlan();
 }
 
@@ -706,14 +706,7 @@ function handleAction(el, e) {
         if (ot) ot.scrollIntoView({ behavior: motionBehavior() });
         break;
       }
-      const m = {
-        wallet: 'Added to Wallet (prototype)',
-        delay: 'Opens a box for your flight number (prototype)',
-        next: 'Saved for your next trip (prototype)',
-        days: 'Opens your days-off tracker (prototype)',
-        share: 'Invite link copied (prototype)',
-      };
-      toast(m[id] || 'On (prototype)');
+      toast('Not available yet.');
       break;
     }
     case 'open-guide': window.open(el.dataset.url, '_blank', 'noopener'); break;

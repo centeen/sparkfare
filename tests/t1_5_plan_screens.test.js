@@ -194,7 +194,7 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     assert.match(s2Todo, /role="tabpanel"/);
     assert.match(s2Todo, /id="kRem"(?![^>]*\bchecked\b)/, '#kRem must be unticked by default');
     assert.doesNotMatch(s2Todo, /Apple Wallet|Google Wallet|Unlocks Apple and Google Wallet|Flight delay check|Plan it together|Your next trip, already started/i);
-    assert.match(s2Todo, /Add to calendar/);
+    assert.doesNotMatch(s2Todo, /Add to calendar/);
 
     S.tab = 'kit';
     const s2Kit = renderPass();

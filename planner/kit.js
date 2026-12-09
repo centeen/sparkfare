@@ -32,10 +32,10 @@ export function kit() {
 }
 
 export function tile(icn, t, why, btn, tg, url) {
-  const attrs = url
-    ? `data-action="open-guide" data-url="${esc(url)}"`
-    : 'data-action="toast" data-msg="Opens the site (prototype)"';
-  return `<div class="awt"><span class="aic">${ic(icn)}</span><p class="att">${esc(t)}</p><p class="awy">${esc(why)}${tg ? ` <span class="awtg">${tg}</span>` : ''}</p><button class="sv go3 abtn" ${attrs}>${esc(btn)} ↗</button></div>`;
+  const btnHtml = url
+    ? `<button class="sv go3 abtn" data-action="open-guide" data-url="${esc(url)}">${esc(btn)} ↗</button>`
+    : '';
+  return `<div class="awt"><span class="aic">${ic(icn)}</span><p class="att">${esc(t)}</p><p class="awy">${esc(why)}${tg ? ` <span class="awtg">${tg}</span>` : ''}</p>${btnHtml}</div>`;
 }
 
 export function destStrip() {

@@ -23,14 +23,12 @@ export function saveBox() {
   const ap = airName(S.home) || 'your airport';
   const wn = remPlan();
   const wj = wn.length > 1 ? wn.slice(0, -1).join(', ') + ' and ' + wn[wn.length - 1] : wn[0];
-  const wal = '<div class="k3w">'
-    + '<button class="sv cal" type="button" data-action="need-acct" data-msg="Your steps are in your calendar (prototype)">Add to calendar</button></div>';
 
   if (S.email) {
-    return '<div class="keep2 k3 ok" id="saveBox"><h2 class="k2h">✓ Plan sent to ' + esc(S.email) + '</h2><p>'
+    return '<div class="keep2 k3 ok" id="saveBox"><h2 class="k2h">✓ Saved for ' + esc(S.email) + '</h2><p>'
       + (S.remind ? 'Reminders on: ' + wj + ", with only what's still open. " : '')
       + (S.watch ? 'Fare watch on from ' + esc(ap) + '. ' : '')
-      + "Put your steps where you'll see them:</p>" + wal + '</div>';
+      + 'Nothing is emailed until saving is switched on.</p></div>';
   }
   return '<form class="keep2 k3" id="saveBox" aria-labelledby="k3H" data-submit="send-plan"><h2 class="k2h" id="k3H">Keep this plan</h2>'
     + '<fieldset class="k2o"><legend class="sr">What to email you</legend>'
@@ -43,7 +41,6 @@ export function saveBox() {
     + '<div class="ef"><input type="email" id="kIn" autocomplete="email" required><button class="b1" type="submit">Save &amp; send</button></div>'
     + '<div class="k2or"><span>or</span></div>'
     + '<button class="gbtn" type="button" data-action="google-save">' + gsvg() + 'Continue with Google</button>'
-    + wal
     + '<p class="fine">Free. No password. Unsubscribe anytime. Sparkfare shows everyone the same fares, account or not.</p></form>';
 }
 
@@ -84,7 +81,7 @@ export function renderPass() {
     + (to ? '' : '<!--noroute-->')
     + '<div class="bpr st' + (to ? '' : ' nort') + '" aria-hidden="true"><span class="bpc"><small>From</small>' + (from ? '<b>' + esc(from) + '</b>' : '<b class="bpn">Home</b>') + '</span><span class="bpa">' + ic('plane') + '</span><span class="bpc r"><small>To</small>' + (to ? '<b>' + esc(to) + '</b>' : '<b class="bpn">' + esc(w ? cap1(w) : 'Where to?') + '</b>') + '</span></div>'
     + '<h1 id="p2H" class="bph">' + esc(cap1(w || 'Your trip')) + '</h1><p class="bpd">' + (t.leave ? esc(fmt(t.leave, { weekday: 'short', month: 'short', day: 'numeric' }) + ' to ' + fmt(t.back, { weekday: 'short', month: 'short', day: 'numeric' })) : S.month != null ? 'Sometime in ' + MONTHS[S.month] + ', dates to pick' : 'Dates to pick') + '</p>'
-    + '<div class="bpf ro"><div class="bpx"><small>Countdown</small><b>' + (days != null ? days + ' days' : '—') + '</b></div><div class="bpx"><small>Nights</small><b>' + t.nights + '</b></div><div class="bpx"><small>Travelers</small><b>' + (S.trav || 1) + '</b></div><div class="bpx"><small>To decide</small><b>' + dec.length + '</b></div></div>'
+    + '<div class="bpf ro"><div class="bpx"><small>Days to go</small><b>' + (days != null ? days + ' days' : '—') + '</b></div><div class="bpx"><small>Nights</small><b>' + t.nights + '</b></div><div class="bpx"><small>Travelers</small><b>' + (S.trav || 1) + '</b></div><div class="bpx"><small>To decide</small><b>' + dec.length + '</b></div></div>'
     + '<div class="bpperf" aria-hidden="true"></div><div class="bps"><div class="pbar gold" role="progressbar" aria-label="Steps done" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + nDone + '"><i style="width:' + (N ? Math.round(nDone / N * 100) : 0) + '%"></i></div><p class="pbt"><b>' + nDone + ' of ' + N + ' steps done</b></p></div></section>';
 
   h += renderNextToDecide(dec);
@@ -143,10 +140,10 @@ export function renderPass() {
     kh += '<p class="gsub">Picked for ' + esc(w || 'this trip') + '. Some of these links earn us a small commission, at no cost to you.</p>'
       + ks.map((k) => '<div class="kg"><h3>' + esc(k) + '</h3><div class="kgrid">' + g[k].map((x) => {
         const tg = x.type === 'p' ? '' : x.type === 'o' ? '<em class="o">Official</em>' : '<em class="f">Free link</em>';
-        return '<div class="kc"><span class="ic">' + ic(x.ic) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.why) + '</span><button class="sv go3" data-action="toast" data-msg="Opens the site (prototype)">' + esc(x.btn) + ' ↗ ' + tg + '</button></div>';
+        return '<div class="kc"><span class="ic">' + ic(x.ic) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.why) + '</span>' + (tg ? '<em class="kt">' + tg + '</em>' : '') + '</div>';
       }).join('') + '</div></div>').join('');
   }
-  if (S.abroad) kh += '<p class="tiny">Entry rules change. Check the official page before you go. <button class="link" data-action="toast" data-msg="Opens the official entry rules page (prototype)">Entry rules ↗</button></p>';
+  if (S.abroad) kh += '<p class="tiny">Entry rules change. Check the official page before you go.</p>';
   h += '<div class="opanel" id="panel-kit" role="tabpanel" aria-labelledby="tab-kit" tabindex="0"' + (S.tab === 'kit' ? '' : ' hidden') + '>' + kh + '</div>';
 
   h += saveBox() + (S.email ? perksHTML() : '');
