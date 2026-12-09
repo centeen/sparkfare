@@ -5,6 +5,8 @@ import { airName, knownCode } from './places.js';
 import { decisionsOpen } from './topics.js';
 import { stepsOut } from './steps.js';
 import { parseBooking, SAMPLE } from './booking.js';
+import { looksLikeSecret } from './secret-check.js';
+import { SECRET_WARNING } from './ask.js';
 import { readWords, finishPlanState } from './reader.js';
 import { drawAsk } from './ask.js';
 
@@ -81,13 +83,13 @@ export function openPaste() {
   d.setAttribute('role', 'dialog');
   d.setAttribute('aria-modal', 'true');
   d.setAttribute('aria-labelledby', 'pbH');
-  d.innerHTML = '<div class="rvs pbs"><p class="kicker" style="margin:0 0 6px">Already booked?</p>'
+  d.innerHTML = '<div class="rvs pbs"><p class="kicker" style="margin:0 0 6px">Already have confirmations?</p>'
     + '<h2 id="pbH" style="font-size:1.5rem">Paste your confirmation</h2>'
     + '<p class="tiny" style="margin:4px 0 10px">Copy the email from the airline, hotel or booking site and paste it here. We read the dates, places and number of travelers, and drop the rest.</p>'
-    + '<label class="sr" for="pbIn">Your booking confirmation</label>'
+    + '<label class="sr" for="pbIn">Your confirmation email</label>'
     + '<textarea id="pbIn" class="pbin" placeholder="Paste the whole email here"></textarea>'
-    + '<div class="pbr"><button class="link" data-action="pb-sample">Try a sample</button><button class="b1" data-action="read-paste">Read my booking</button></div>'
-    + '<p class="fine">We never keep confirmation codes, card numbers or passport details. In this prototype nothing leaves the page.</p>'
+    + '<div class="pbr"><button class="link" data-action="pb-sample">Try a sample</button><button class="b1" data-action="read-paste">Read my confirmation</button></div>'
+    + '<p class="fine">We never keep confirmation codes, card numbers or passport details. What you paste is read on this page and goes nowhere.</p>'
     + '<button class="link quiet" data-action="close-rv">Cancel</button></div>';
   showSheet(d);
   setTimeout(() => { const e = document.getElementById('pbIn'); if (e) e.focus(); }, 50);
@@ -118,8 +120,8 @@ export function readPaste(toast) {
     + it(!!r.leave, 'Dates ', r.leave ? sh(r.leave) + ' to ' + sh(r.back) + (r.nights ? ' · ' + r.nights + ' nights' : '') : "not found, we'll ask")
     + it(!!r.home, 'Flying from ', r.home ? airName(r.home) + ' (' + r.home + ')' : 'not found')
     + it(!!r.trav, 'Travelers ', r.trav ? String(r.trav) : 'not found')
-    + (r.flights ? it(true, 'Flights ', 'booked') : '')
-    + (r.stay ? it(true, 'Place to stay ', 'booked') : '')
+    + (r.flights ? it(true, 'Flights ', 'in your email') : '')
+    + (r.stay ? it(true, 'Place to stay ', 'in your email') : '')
     + '</ul>'
     + '<p class="qq" style="margin:12px 0 6px">What do you need help with at home?</p>'
     + '<div class="row" id="pbChips">' + homeChips.map((c) => '<button class="chip" aria-pressed="false" data-action="pb-chip" data-id="' + c[0] + '">' + c[1] + '</button>').join('') + '</div>'
@@ -130,10 +132,11 @@ export function readPaste(toast) {
   if (box) box.innerHTML = h;
 }
 
-export function usePaste(onFinish) {
+export function usePaste(onFinish, toast) {
   const r = window.__pb;
   const noteEl = document.getElementById('pbNote');
   const note = (noteEl ? noteEl.value : '').trim();
+  if (looksLikeSecret(note)) { if (toast) toast(SECRET_WARNING); return; }
   Object.keys(window.__pbw || {}).forEach((k) => { if (window.__pbw[k]) S.w[k] = true; });
   if (note) readWords(note);
   if (r.where) { S.where = r.where; S.stops = [r.where]; S.abroad = r.abroad; }

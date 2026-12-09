@@ -233,7 +233,7 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
 
     askSheet('pet');
     const askHtml = fakeDoc.getElementById('rv').innerHTML;
-    assert.match(askHtml, /Written from a template using your plan\./);
+    assert.match(askHtml, /Written from your plan\. Check it before you send\./);
     assert.doesNotMatch(askHtml, /\bAI\b|Prototype: the wording/);
     closeRv();
 

@@ -12,7 +12,8 @@ import { readWords, finishPlanState } from './reader.js';
 import { W, counts, laterTopics } from './topics.js';
 import { isValidAnswerId } from './plan-answers.js';
 import { getPto, setPto, isOff, holName, windows, wname, optByKey, ppCheckForState } from './questions.js';
-import { drawAsk } from './ask.js';
+import { drawAsk, sendAsk, SECRET_WARNING } from './ask.js';
+import { looksLikeSecret } from './secret-check.js';
 import { planner } from './events.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
@@ -438,7 +439,8 @@ function handleAction(el, e) {
         renderQuick();
         renderDeals();
         go('plan');
-      });
+        planner.plan();
+      }, toast);
       break;
     case 'toggle-mic': toggleMic(toast); break;
     case 'make-plan': makePlan(); break;
@@ -640,6 +642,7 @@ function handleAction(el, e) {
     case 'ask-bk': S.askT.bk = !S.askT.bk; drawAsk(el.dataset.id); break;
     case 'copy-ask': {
       const v = $('akIn') ? $('akIn').value : '';
+      if (looksLikeSecret(v)) { toast(SECRET_WARNING); break; }
       try { navigator.clipboard.writeText(v); } catch (err) {}
       planner.ask(el.dataset.id, (S.askT && S.askT.tone) || 'short');
       S.asked = S.asked || {};
@@ -650,21 +653,19 @@ function handleAction(el, e) {
       break;
     }
     case 'send-ask': {
-      const v = $('akIn') ? $('akIn').value : '';
       const id = el.dataset.id;
-      const done = (msg) => {
+      sendAsk($('akIn') ? $('akIn').value : '', navigator).then((how) => {
+        if (how === 'blocked') { toast(SECRET_WARNING); return; }
+        if (how === 'empty') { toast('Write your message first'); return; }
+        if (how === 'cancelled') return;
+        if (how === 'failed') { toast('Select the message and copy it, then paste it into a text.'); return; }
         planner.ask(id, (S.askT && S.askT.tone) || 'short');
         S.asked = S.asked || {};
         S.asked[id] = true;
         closeRv();
-        toast(msg + ' It stays on your list until they say yes.');
+        toast((how === 'shared' ? 'Sent from your phone.' : 'Copied. Paste it into a text or WhatsApp.') + ' It stays on your list until they say yes.');
         renderPlan();
-      };
-      if (navigator.share) {
-        navigator.share({ text: v }).then(() => done('Sent from your phone.')).catch(() => {});
-      } else {
-        done('Opens your messages app with this text (prototype).');
-      }
+      });
       break;
     }
     case 'open-pass': openPass(); break;

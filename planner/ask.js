@@ -1,5 +1,28 @@
 import { S, sh, esc, cap1, trip, petN, wl } from './state.js';
 import { MONTHS } from './places.js';
+import { looksLikeSecret } from './secret-check.js';
+
+export const SECRET_WARNING = "This looks like it has a code or password in it. Take it out and tell them in person.";
+
+// Send the ask from the visitor's own phone: the share sheet when there is one, otherwise the clipboard. Sparkfare sends nothing.
+// Resolves to 'blocked' (looks like a code), 'empty', 'shared', 'cancelled' (they closed the share sheet), 'copied' or 'failed'.
+export async function sendAsk(text, nav) {
+  const v = String(text || '').trim();
+  if (!v) return 'empty';
+  if (looksLikeSecret(v)) return 'blocked';
+  const n = nav || {};
+  if (typeof n.share === 'function') {
+    try { await n.share({ text: v }); return 'shared'; } catch (e) { return e && e.name === 'AbortError' ? 'cancelled' : copyAsk(v, n); }
+  }
+  return copyAsk(v, n);
+}
+
+async function copyAsk(v, n) {
+  try {
+    if (n.clipboard && typeof n.clipboard.writeText === 'function') { await n.clipboard.writeText(v); return 'copied'; }
+  } catch (e) { /* fall through */ }
+  return 'failed';
+}
 
 export function askDraft(id, tone, bk) {
   const t = trip();
@@ -54,6 +77,6 @@ export function drawAsk(id) {
     + '<button class="link" data-action="copy-ask" data-id="' + id + '">Copy</button>'
     + '<button class="b1" data-action="send-ask" data-id="' + id + '">Send as a text</button>'
     + '</div>'
-    + '<p class="fine">Written from a template using your plan. Check it before you send. Sparkfare doesn\'t send it: it goes from your phone. Leave out door and alarm codes.</p>'
+    + '<p class="fine">Written from your plan. Check it before you send. Sparkfare doesn\'t send it: it goes from your phone. Leave out door and alarm codes.</p>'
     + '<button class="link quiet" data-action="close-rv">Not now</button>';
 }
