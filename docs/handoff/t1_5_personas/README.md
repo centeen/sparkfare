@@ -30,3 +30,8 @@ Each persona is captured on Screen 1 (`checklist`) and Screen 2 (`pass`) at `375
 | 2. 2 weeks in Japan in May with my wife and our 2 kids... | `2.82` first / `4.10` plan | `2.74` first / `4.28` plan | `firstQ` = `0.78` |
 | 3. Long weekend in Mexico City, flying from Chicago. | `1.66` first / `4.04` plan | `2.67` first / `3.83` plan | Prototype missed `flights` + `getting` in `said` (fixed in T1.1) |
 | **Average** | **`2.12` first / `0.82` firstQ / `4.04` plan** | **`2.40` first / `0.75` firstQ / `4.17` plan** | First screen on S1/S2 is shorter than prototype; `firstQ` is 8.5% shorter; `planPage` is +3.2% vs `4.04` (+3.7% vs `4.02`) |
+
+
+## Re-captured 2026-12-09 (Gate B)
+
+All 40 PNGs were re-captured from `/start.html` after T1.11 and the Gate B copy cleanup (PR #556), in a real browser (Chromium, served locally, flag-independent static load). Persona 1 was typed as a sentence (`Renting in Seattle. Lisbon in April for 8 nights...`), not pasted, so it no longer shows the `Confirmed, from your paste` line. No "(prototype)" or "Countdown" text on any page (checked in the page text). The audit tables above (axe, viewport) date from T1.5 and were not re-run here. Screen lengths at 390 x 844 are now `2.43` first / `0.75` firstQ / `4.17` plan (average).
