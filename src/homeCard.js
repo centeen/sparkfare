@@ -8,6 +8,9 @@
 //  - only a count of opens is logged (no token, no address); only a size bucket of the task list is logged at creation.
 import { planEventMeta, PLAN_SOURCE } from './planEvents.js';
 import { verifyPlanToken } from './planReminders.js';
+import { looksLikeSecret } from './data/secretCheck.js';
+
+export { looksLikeSecret };
 
 export const HOME_CARD = {
   EXPIRES_AFTER_DAYS: 7, // after the back date
@@ -23,17 +26,6 @@ export const HOME_CARD = {
 
 export const CODE_REFUSAL = "Please don't put codes or passwords here. Share those in person.";
 export const INACTIVE_MESSAGE = 'This card is no longer active.';
-
-// The patterns in Addendum G, with tolerance for punctuation: "alarm code", "alarm-code", "garage PIN", "key box pin", "wifi password", "Wi-Fi pw".
-const CODE_PATTERNS = [
-  /(alarm|door|gate|garage|lock|key[\s_-]*box)[\s:_-]*(code|pin)/i,
-  /wi[\s_-]?fi[\s:_-]*(password|pw)/i,
-  /(alarm|door|gate|garage|lock|key[\s_-]*box)[\s:_-]*(passcode|combination)/i,
-];
-export function looksLikeSecret(text) {
-  const t = String(text || '');
-  return CODE_PATTERNS.some((re) => re.test(t));
-}
 
 export function homeCardEnabled(env) {
   return env?.ENABLE_HOME_CARD === 'true' && env?.ENABLE_LEAVE_BY_PLAN === 'true';
