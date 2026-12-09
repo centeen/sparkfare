@@ -3,7 +3,10 @@ import {
   setState, resetState, trip, wl, wantsFlights,
   save, loadSaved, snapshot, restoreSnap, keepUser,
 } from './state.js';
-import { MONTHS, airName, airOpts, guessAbroad, faresFor, badge, fareArt } from './places.js';
+import { MONTHS, airName, airOpts, guessAbroad, badge, fareArt } from './places.js';
+import {
+  ensureFares, faresState, stripFor, onFaresChange, searchLink, dataRetrievedNote, faresData, fareNow, FARE_DISCLAIMER,
+} from './fares.js';
 import { partyCount } from './people.js';
 import { readWords, finishPlanState } from './reader.js';
 import { W, counts, laterTopics } from './topics.js';
@@ -122,22 +125,25 @@ function renderDeals() {
   const fg = $('fgrid');
   if (!df || !hd || !fg) return;
   df.innerHTML = airOpts(S.home);
-  if (S.made && wantsFlights() && S.where) hd.textContent = 'More fares from ' + (airName(S.home) || 'your city');
+  const origin = S.home || 'JFK';
+  const city = airName(origin) || 'your city';
+  if (S.made && wantsFlights() && S.where) hd.textContent = 'More fares from ' + city;
   else hd.textContent = 'Going abroad? Fares worth a look';
-  if (!S.home) {
-    hd.textContent = 'Going abroad? Sample fares from big US airports';
-    const pool = [];
-    ['JFK', 'ORD', 'LAX', 'ATL', 'SEA', 'DFW'].forEach((a) => {
-      const f = faresFor(a).filter((x) => !pool.some((p) => p.d.c === x.c))[0];
-      if (f) pool.push({ d: f, a });
-    });
-    fg.innerHTML = pool.slice(0, 4).map((x) => {
-      const d = x.d;
-      return '<button class="fc" data-action="deal-pick" data-city="' + esc(d.c) + '"><div class="th">' + fareArt(d) + '</div><div class="in"><div class="pr"><span class="num">' + (d.p ? '$' + Math.round(d.p).toLocaleString('en-US') : '') + '</span>' + badge(d) + '</div><div class="tiny">round trip from ' + esc(airName(x.a)) + '</div></div></button>';
-    }).join('');
+  const sub = $('dealsSub');
+  if (sub) sub.textContent = (S.home ? '' : 'Showing ' + city + '. Pick your airport to change it. ') + "Lowest round-trip fares in our search data. Not quotes.";
+  const foot = $('dealsFoot');
+  ensureFares(origin);
+  const st = faresState(origin);
+  if (st !== 'ready') {
+    fg.innerHTML = '<p class="tiny">' + (st === 'error' ? 'Fares are not available right now.' : 'Looking up fares…') + '</p>';
+    if (foot) foot.textContent = '';
     return;
   }
-  fg.innerHTML = faresFor(S.home).slice(0, 4).map((d) => '<button class="fc" data-action="deal-pick" data-city="' + esc(d.c) + '"><div class="th">' + fareArt(d) + '</div><div class="in"><div class="pr"><span class="num">$' + Math.round(d.p).toLocaleString('en-US') + '</span>' + badge(d) + '</div><div class="tiny">round trip, per person</div></div></button>').join('');
+  const strip = stripFor(origin, 4);
+  fg.innerHTML = strip.length
+    ? strip.map((d) => '<button class="fc" data-action="deal-pick" data-city="' + esc(d.city) + '"><div class="th">' + fareArt(d.city) + '</div><div class="in"><div class="pr"><span class="num">$' + d.price.toLocaleString('en-US') + '</span>' + badge(d.verdict) + '</div><div class="tiny">' + esc(d.city) + ', round trip from ' + esc(city) + '</div>' + (d.verdict && d.verdict.basis ? '<div class="tiny">' + esc(d.verdict.basis) + '</div>' : '') + '<div class="tiny">' + esc(d.note) + '</div></div></button>').join('')
+    : '<p class="tiny">No current fares from ' + esc(city) + ' in our search data.</p>';
+  if (foot) foot.textContent = [dataRetrievedNote(faresData(origin), fareNow()), FARE_DISCLAIMER].filter(Boolean).join(' ');
 }
 
 function renderResume() {
@@ -572,7 +578,9 @@ function handleAction(el, e) {
     case 'search-flights': {
       if (!S.home) { toast("Pick the airport you're flying from"); break; }
       const t = trip();
-      toast('Opens a flight search: ' + S.home + ' to ' + (S.where || 'your destination') + (t.leave ? ', ' + sh(t.leave) + ' to ' + sh(t.back) : '') + ', ' + (S.trav || 2) + ' travelers (prototype)');
+      const url = searchLink({ home: S.home, where: S.where, leave: t.leave ? iso(t.leave) : '', back: t.back ? iso(t.back) : '', travelers: S.trav || 2 });
+      if (!url) { toast('Add your dates and a destination to search flights'); break; }
+      window.open(url, '_blank', 'noopener,noreferrer');
       S.ch.flights = 'search';
       (S.userCh = S.userCh || {}).flights = 1;
       renderPlan();
@@ -805,6 +813,7 @@ function handleChange(el) {
 export function initPlanner() {
   if (typeof document === 'undefined') return;
   window.S = S;
+  onFaresChange(() => { renderDeals(); if (S.made) renderPlan(); });
 
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-action]');

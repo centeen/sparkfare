@@ -4,12 +4,13 @@ import {
 } from './state.js';
 import {
   MONTHS, POL,
-  airName, airOpts, overWater, polFind, fareEstimateFor, badge, resolveCountry, PLACES,
+  airName, airOpts, overWater, polFind, badge, resolveCountry, PLACES,
 } from './places.js';
 import { checkPassport, LEAVE_BY_RULES, stateDeptCountryUrl } from '../leave-by-rules.js';
 import { wById } from './topics.js';
 import { askBtn } from './ask.js';
 import { linkBtn } from './steps.js';
+import { routeFare, FARE_DISCLAIMER, LINK_DISCLOSURE } from './fares.js';
 import { holidayMap, suggestBreaks, breaksIn, breakName } from './pto.js';
 
 let _pto = 10;
@@ -605,6 +606,21 @@ export function polHTML() {
   return `<div class="pol"><b>Which city do you live in?</b><div class="prow"><label class="sr" for="polIn">Your city</label><input id="polIn" value="${esc(S.polCity || '')}" placeholder="e.g. Salem or Scottsdale" data-keydown="pol"><button class="b1" data-action="find-pol">Find my city</button></div>${res}</div>`;
 }
 
+// The one line about the fare on the flights card. Real search data or an honest "none"; never an estimate.
+export function fareLine(rf) {
+  const open = '<p class="tiny" style="margin:6px 0 0">';
+  if (rf.kind === 'domestic') return open + 'Sparkfare shows fares for trips abroad only, so there is no fare here. Search to see current prices.</p>';
+  if (rf.kind === 'loading') return open + 'Looking up fares…</p>';
+  if (rf.kind === 'error') return open + 'Fares are not available right now. You can still search.</p>';
+  if (rf.kind === 'unknown') return open + 'We do not have fares for this place in our search data. You can still search.</p>';
+  if (rf.kind === 'none') return open + 'No current fare from ' + esc(airName(S.home)) + ' to ' + esc(rf.dest.city) + ' in our search data. You can still search.</p>';
+  const f = rf.fare;
+  const when = f.departureDay ? ' Seen for ' + esc(f.departureDay) + (f.returnDay ? ' to ' + esc(f.returnDay) : '') + (f.monthMatch ? '' : ' (not the month you picked)') + '.' : '';
+  return open + 'Lowest in our search data from ' + esc(airName(S.home)) + ': <b class="num">' + money(f.price) + '</b> round trip ' + badge(f.verdict) + '</p>'
+    + (f.verdict && f.verdict.basis ? '<p class="tiny" style="margin:2px 0 0">' + esc(f.verdict.basis) + '</p>' : '')
+    + '<p class="tiny" style="margin:2px 0 0">' + esc(f.note) + when + ' ' + esc(FARE_DISCLAIMER) + '</p>';
+}
+
 export function flightsCard() {
   const t = trip();
   const done = S.ch.flights;
@@ -616,9 +632,7 @@ export function flightsCard() {
   }
   const back = t.back ? iso(t.back) : '';
   const lv = t.leave ? iso(t.leave) : '';
-  const est = fareEstimateFor(S.where, S.home, t.leave || null);
-  const f = est ? est.fare : null;
-  const nr = est ? est.nearby : null;
+  const rf = routeFare({ where: S.where, home: S.home, abroad: S.abroad, leave: t.leave || null });
   h += '<div class="fform">'
     + '<label class="ff"><span>From</span><select data-change="home">' + airOpts(S.home) + '</select></label>'
     + '<label class="ff"><span>To</span><input value="' + esc(S.where) + '" placeholder="City" data-change="flight-where"></label>'
@@ -626,9 +640,9 @@ export function flightsCard() {
     + '<label class="ff"><span>Back</span><input type="date" value="' + back + '" data-change="flight-back"></label>'
     + '<label class="ff"><span>Travelers</span><select data-change="flight-trav">' + [1, 2, 3, 4, 5, 6].map((n) => '<option' + ((S.trav || 2) === n ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label>'
     + '</div>'
-    + (f ? '<p class="tiny" style="margin:6px 0 0">Lowest seen ' + (nr ? 'to nearby ' + esc(nr) : '') + ' from ' + esc(airName(S.home)) + ': <b class="num">' + money(f.p) + '</b> round trip ' + badge(f) + '</p>' : '')
+    + fareLine(rf)
     + '<div class="flrow"><button class="b1 flgo" data-action="search-flights">' + ic('plane') + 'Search flights</button><button class="flhave" data-action="choose" data-id="flights" data-key="have">I have flights</button></div>'
-    + '<p class="tiny" style="margin:6px 2px 0">Opens a flight search with this filled in.</p>';
+    + '<p class="tiny" style="margin:6px 2px 0">Opens Aviasales with this filled in. ' + esc(LINK_DISCLOSURE) + '</p>';
   return h + '</div></div>';
 }
 

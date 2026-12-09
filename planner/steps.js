@@ -2,7 +2,8 @@ import {
   S, add, iso, fmt, getToday, esc, cap1, rel,
   trip, petN, wl, hasX, coldHome, hotHome, mailPage, wantsFlights,
 } from './state.js';
-import { COLD, HOT, MONTHS, polFind, airName, fareEstimateFor, resolveCountry } from './places.js';
+import { routeFare } from './fares.js';
+import { COLD, HOT, MONTHS, polFind, airName, resolveCountry } from './places.js';
 import { buildPlanSteps } from './plan-steps.js';
 
 export function linkBtn(x) {
@@ -39,7 +40,8 @@ export function stepsOut() {
   const primaryStop = (S.stops && S.stops[0]) || S.where || '';
   const country = ab ? (S.country || resolveCountry(S.where, S.abroad) || resolveCountry(primaryStop, S.abroad)) : 'US';
   const pr = c.house === 'police' ? polFind(S.polCity) : null;
-  const est = wantsFlights() && c.flights !== 'have' ? fareEstimateFor(S.where, S.home, t.leave) : null;
+  const rf = wantsFlights() && c.flights !== 'have' ? routeFare({ where: S.where, home: S.home, abroad: S.abroad, leave: t.leave }) : null;
+  const est = rf && rf.kind === 'fare' ? { fare: rf.fare } : null;
 
   const worries = Object.assign({}, S.w || {});
   if (S.said) Object.keys(S.said).forEach((k) => { if (S.said[k]) worries[k] = true; });
