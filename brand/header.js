@@ -47,3 +47,36 @@
     if (e.key === 'Escape' && nav.classList.contains('sf-open')) { setOpen(false); btn.focus(); }
   });
 })();
+
+// T4.4: the planner's entry points. "My plan" in the header (only when this browser has a saved plan) and any block marked data-planner-entry
+// are shown only when GET /api/planner/status says the planner is on; off, that route is 404 and the page is unchanged. A visitor with no saved
+// plan on a page with no such block makes no request at all. The answer is remembered for ten minutes per tab. No data is sent.
+(function () {
+  if (typeof document.querySelectorAll !== 'function') return;
+  var blocks = document.querySelectorAll('[data-planner-entry]');
+  var hasPlan = false;
+  try { var o = JSON.parse(localStorage.getItem('sparkfare_v13_plan') || 'null'); hasPlan = !!(o && o.made); } catch (e) { hasPlan = false; }
+  if (!blocks.length && !hasPlan) return;
+  var KEY = 'sparkfare_planner_status';
+  function reveal() {
+    for (var i = 0; i < blocks.length; i++) blocks[i].hidden = false;
+    var nav = document.querySelector('nav.sf-nav');
+    if (hasPlan && nav && !nav.querySelector('a[data-my-plan]')) {
+      var a = document.createElement('a');
+      a.href = '/start'; a.textContent = 'My plan'; a.setAttribute('data-my-plan', '1');
+      var after = nav.querySelector('a[href="/check"]');
+      if (after && after.parentNode) after.parentNode.insertBefore(a, after.nextSibling);
+    }
+  }
+  var cached = null;
+  try { cached = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { cached = null; }
+  if (cached && typeof cached.t === 'number' && Date.now() - cached.t < 600000) { if (cached.enabled) reveal(); return; }
+  fetch('/api/planner/status', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : { enabled: false }; })
+    .then(function (d) {
+      var enabled = Boolean(d && d.enabled);
+      try { sessionStorage.setItem(KEY, JSON.stringify({ enabled: enabled, t: Date.now() })); } catch (e) { /* storage can be blocked */ }
+      if (enabled) reveal();
+    })
+    .catch(function () { /* offline or blocked: leave the page as it is */ });
+})();

@@ -236,6 +236,7 @@ function renderRoutePage(deal, origin, destination, partnersHtml, isThin, env = 
       <div class="col">
         <h2>Everything else, handled.</h2>
         ${env.ENABLE_LEAVE_BY_PLAN === 'true' ? '<p style="font-size: 0.9rem; margin: -4px 0 12px;">Leaving the country? <a href="/plan?src=route">Make your leave-by plan</a>.</p>' : ''}
+        <p class="planner-entry" data-planner-entry hidden style="font-size: 0.9rem; margin: -4px 0 12px;">Planning the rest of the trip? <a href="/start">Make a plan for the house, pets, mail and paperwork</a>.</p>
         ${env.ENABLE_LEAVE_READY === 'true' ? '<p style="font-size: 0.9rem; margin: -4px 0 12px;">Leaving soon? <a href="/leave?src=route">Run the leave-ready checklist</a>.</p>' : ''}
         <p class="affiliate-disclosure" style="font-size: 0.85rem; color: var(--ink-2); margin: -8px 0 16px;">Sparkfare may earn a commission if you buy through these partner links, at no extra cost to you. <a href="/disclosure" style="color: inherit;">Read our disclosure</a>.</p>
         <ul class="partners-list">
@@ -5095,14 +5096,17 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
   // Carries only which features are switched on; no user data, no dates, nothing per visitor, so it can be cached for a minute.
   // fareWatch follows ENABLE_TRIP_FARE_WATCH (T2.5), which also needs the planner flag.
   if (url.pathname === '/api/planner/status' && request.method === 'GET') {
-    if (env.ENABLE_PLANNER_V11 !== 'true') return jsonResponse(404, { ok: false, error: 'Not found' });
+    // T4.4: the /start-only flag also answers here (the header's "My plan" and the entry blocks ask this), but then only `enabled` is true:
+    // reminders, the Home card and fare watch need the full planner flag.
+    if (!plannerStartEnabled(env)) return jsonResponse(404, { ok: false, error: 'Not found' });
+    const full = env.ENABLE_PLANNER_V11 === 'true';
     return new Response(JSON.stringify({
       ok: true,
       enabled: true,
       passportCheck: env.ENABLE_PASSPORT_CHECK === 'true',
-      reminders: planRemindersEnabled(env),
-      homeCard: homeCardEnabled(env),
-      fareWatch: tripFareWatchEnabled(env),
+      reminders: full && planRemindersEnabled(env),
+      homeCard: full && homeCardEnabled(env),
+      fareWatch: full && tripFareWatchEnabled(env),
     }), {
       status: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' },
