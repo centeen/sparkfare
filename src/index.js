@@ -5099,7 +5099,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
     const all = ruleWatcherEnabled(env) ? await getRuleOverrides(env) : {};
     const overrides = {};
     for (const [id, ov] of Object.entries(all)) {
-      if (id.startsWith('passport-')) overrides[id] = { status: ov.status, asOf: ov.asOf || null };
+      if (id.startsWith('passport-') || id.startsWith('police-')) overrides[id] = { status: ov.status, asOf: ov.asOf || null };
     }
     return new Response(JSON.stringify({ ok: true, enabled: true, overrides }), {
       status: 200,
@@ -5211,7 +5211,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
       if (body?.action === 'run') {
         return jsonResponse(200, { ok: true, summary: await runRuleWatcher(env) });
       }
-      const { ALL_WATCHED_RULES } = await import('./data/leaveByRules.js');
+      const { WATCHED_RULES: ALL_WATCHED_RULES } = await import('./ruleWatcher.js');
       if (!ALL_WATCHED_RULES.some((r) => r.id === body?.ruleId)) return jsonResponse(400, { ok: false, error: 'Unknown rule' });
       if (body.action === 'confirm') {
         await confirmRule(env, body.ruleId, new Date().toISOString().slice(0, 10));

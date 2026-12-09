@@ -15,7 +15,7 @@ import { getPto, setPto, isOff, holName, windows, wname, optByKey, ppCheckForSta
 import { drawAsk, sendAsk, SECRET_WARNING } from './ask.js';
 import { looksLikeSecret } from './secret-check.js';
 import { planner } from './events.js';
-import { loadLivePartners } from './partners.js';
+import { loadLivePartners, loadPoliceHolds } from './partners.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
 import { renderPass, renderPrint } from './render-pass.js';
@@ -814,6 +814,7 @@ export function initPlanner() {
   window.S = S;
   planner.start();
   loadLivePartners(() => { if (S.made) renderPlan(); });
+  loadPoliceHolds(() => { if (S.made) renderPlan(); });
   onFaresChange(() => { renderDeals(); if (S.made) renderPlan(); });
 
   document.addEventListener('click', (e) => {
