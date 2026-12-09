@@ -25,3 +25,8 @@ test('unbuilt buttons are gone: calendar, notes link, perks toasts', () => {
 test('official https links stay real anchors', () => {
   assert.match(src('planner/steps.js'), /<a class="sv" href=/);
 });
+
+test('C1: no fake Google sign-in (no Continue with Google button, no you@gmail.com)', () => {
+  const all = own.map(src).join('\n') + src('start.html');
+  assert.doesNotMatch(all, /Continue with Google|you@gmail\.com|signup-google|google-save/);
+});
