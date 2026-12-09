@@ -771,8 +771,24 @@ export function buildLeaveByPlan({
   };
 }
 
-// Generates an iCalendar (.ics) string entirely in memory
-export function buildLeaveByIcs(items = [], { title = 'Sparkfare Leave-By Plan' } = {}) {
+// Generates an iCalendar (.ics) string entirely in memory.
+// Default (the leave-by plan): UID is <item id>-<date>@sparkfare.com. With { uidPrefix } (a saved plan, T2.6): UID is <prefix>-<item id>@sparkfare.com,
+// stable across downloads and across a date change, so a calendar updates the event instead of adding a second one. { stamp } (YYYY-MM-DD) is the
+// DTSTAMP day; without it the item's own date is used. Text is escaped and long lines folded (RFC 5545); nothing but the title and the why line is written.
+const icsText = (t) => String(t == null ? '' : t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+function icsFold(line) {
+  const enc = new TextEncoder();
+  if (enc.encode(line).length <= 75) return line;
+  const parts = []; let cur = ''; let size = 0; let limit = 75;
+  for (const ch of line) {
+    const n = enc.encode(ch).length;
+    if (size + n > limit) { parts.push(cur); cur = ''; size = 0; limit = 74; }
+    cur += ch; size += n;
+  }
+  parts.push(cur);
+  return parts.join('\r\n ');
+}
+export function buildLeaveByIcs(items = [], { title = 'Sparkfare Leave-By Plan', uidPrefix = null, stamp = null } = {}) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -784,18 +800,19 @@ export function buildLeaveByIcs(items = [], { title = 'Sparkfare Leave-By Plan' 
   for (const item of items) {
     if (!item.actByDate) continue;
     const cleanDate = item.actByDate.replace(/-/g, '');
+    const stampDay = typeof stamp === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(stamp) ? stamp.replace(/-/g, '') : cleanDate;
     lines.push('BEGIN:VEVENT');
-    lines.push(`UID:${item.id}-${cleanDate}@sparkfare.com`);
-    lines.push(`DTSTAMP:${cleanDate}T000000Z`);
+    lines.push(uidPrefix ? `UID:${uidPrefix}-${item.id}@sparkfare.com` : `UID:${item.id}-${cleanDate}@sparkfare.com`);
+    lines.push(`DTSTAMP:${stampDay}T000000Z`);
     lines.push(`DTSTART;VALUE=DATE:${cleanDate}`);
-    lines.push(`SUMMARY:${item.title}`);
-    lines.push(`DESCRIPTION:${item.why}`);
+    lines.push(`SUMMARY:${icsText(item.title)}`);
+    lines.push(`DESCRIPTION:${icsText(item.why)}`);
     lines.push('STATUS:CONFIRMED');
     lines.push('END:VEVENT');
   }
 
   lines.push('END:VCALENDAR');
-  return lines.join('\r\n') + '\r\n';
+  return lines.map(icsFold).join('\r\n') + '\r\n';
 }
 
 // ---- Passport check (Addendum G, task G5; flag ENABLE_PASSPORT_CHECK) ----

@@ -7,7 +7,7 @@
 //
 // Never stored: the raw trip text, a booking paste, pet or helper names, passport expiry, the police-check city. Those fields are
 // dropped if sent. Every id (topic, answer, step, extra, pet kind) is checked against the single tables; an unknown id is a 400.
-import { COUNTRY_NAMES, LEAVE_BY_RULES, addDaysIso, daysBetweenIso } from './data/leaveByRules.js';
+import { COUNTRY_NAMES, LEAVE_BY_RULES, addDaysIso, daysBetweenIso, buildLeaveByIcs } from './data/leaveByRules.js';
 import { PLAN_STEPS, buildPlanSteps } from './data/planSteps.js';
 import { getRuleOverrides, ruleWatcherEnabled } from './ruleWatcher.js';
 import { validateAnswers, isValidTopicId, CANONICAL_TOPIC_IDS } from './data/planAnswers.js';
@@ -301,6 +301,7 @@ a{color:var(--sage)}button{font:inherit;min-height:44px;padding:var(--space-2) v
 <h1>${t.where ? esc(t.where) : 'Your trip'}</h1>
 <p class="sub">${dates}</p>
 ${lists.join('\n') || '<p>Nothing is due yet.</p>'}
+${lists.length ? `<p class="sub"><a href="/api/plan/ics?token=${esc(token)}">Add the dated steps to your calendar</a></p>` : ''}
 <p class="sub">This page is private: anyone with the link can see it. Sparkfare shows everyone the same fares, account or not.</p>
 </div></div></main></body></html>`;
 }
@@ -311,6 +312,26 @@ export async function handleTripPlanView(request, env, token, { now = new Date()
   try { row = await activePlanByToken(env, token, now); } catch (error) { console.error('Trip plan view failed:', error); return inactive(); }
   if (!row) return inactive();
   try { return new Response(await renderTripPlanHtml(row, env, token, now), { status: 200, headers: PRIVATE_HEADERS }); } catch (error) { console.error('Trip plan render failed:', error); return inactive(); }
+}
+
+// ---- GET /api/plan/ics?token=<view token>: the plan's dated steps as a calendar file, T2.6 ----------------------------------------------------
+// One all-day event per open step that has a date, UID <plan id>-<step id>@sparkfare.com (stable, so re-adding updates rather than duplicates).
+// Event text is the step title and its why line only: no names, no email, no plan link. Same 404 as the page for unknown, unconfirmed, stopped or expired.
+export async function handleTripPlanIcs(request, env, { now = new Date() } = {}) {
+  if (!tripPlansEnabled(env)) return NOT_FOUND();
+  const token = new URL(request.url).searchParams.get('token') || '';
+  let row;
+  try { row = await activePlanByToken(env, token, now); } catch (error) { console.error('Trip plan ics failed:', error); return inactive(); }
+  if (!row) return inactive();
+  try {
+    const state = JSON.parse(row.state_json);
+    const todayIso = now.toISOString().slice(0, 10);
+    const overrides = ruleWatcherEnabled(env) ? await getRuleOverrides(env) : null;
+    const done = new Set(state.done || []);
+    const items = stepsForPlan(state, { todayIso, overrides }).steps.filter((s) => s.status === 'active' && s.actByDate && !done.has(s.id));
+    const ics = buildLeaveByIcs(items, { uidPrefix: row.id, stamp: String(row.confirmed_at).slice(0, 10) });
+    return new Response(ics, { status: 200, headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'attachment; filename="sparkfare-plan.ics"', 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
+  } catch (error) { console.error('Trip plan ics render failed:', error); return inactive(); }
 }
 
 // ---- POST /api/plan/done: a tick on the saved page, written back to the plan (G8 pattern: a signed link; opening it changes nothing) -----

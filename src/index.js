@@ -301,7 +301,7 @@ import { skipUnchangedEnabled, classifyDeals, shouldSkipUser, loadPreviousSnapsh
 import { archiveEditions, archiveWeeklyEditions, weekEndingSunday, handleDigestRequest, renderDigestSitemap, archiveEnabled, archiveWriteEnabled } from './digestArchive.js';
 import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
 import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardUpdate, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
-import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, purgeTripPlans } from './tripPlans.js';
+import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, handleTripPlanIcs, purgeTripPlans } from './tripPlans.js';
 import { handleFareWatchCreate, handleFareWatchConfirm, handleFareWatchCancel, runTripFareWatches, tripFareWatchEnabled } from './tripFareWatch.js';
 import { runTripReminders, tripPlanCoversTrip } from './tripReminders.js';
 import { DESTINATION_COUNTRY_MAP as TRIP_COUNTRY_MAP } from './data/leaveByRules.js';
@@ -5052,6 +5052,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
   if (url.pathname === '/api/plan' && request.method === 'POST') return handleTripPlanSave(request, env);
   if (url.pathname === '/api/plan/confirm' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanConfirm(request, env);
   if (url.pathname === '/api/plan/stop' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanStop(request, env);
+  if (url.pathname === '/api/plan/ics' && request.method === 'GET') return handleTripPlanIcs(request, env);
   if (url.pathname === '/api/plan/done' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanDone(request, env);
   if (url.pathname === '/api/trip-fare-watch' && request.method === 'POST') return handleFareWatchCreate(request, env);
   if (url.pathname === '/api/trip-fare-watch/confirm' && (request.method === 'GET' || request.method === 'POST')) return handleFareWatchConfirm(request, env);
