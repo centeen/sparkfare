@@ -11,7 +11,7 @@ export function linkBtn(x) {
   if (x[1] === 'o' && x[2] && /^https:\/\//i.test(x[2])) {
     return '<a class="sv" href="' + esc(x[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(x[0]) + ' ↗ ' + t + '</a>';
   }
-  return '<button class="sv" data-action="toast" data-stop="1" data-msg="Opens ' + esc(x[0]) + ' (prototype)">' + esc(x[0]) + ' ↗ ' + t + '</button>';
+  return '<span class="sv" data-stop="1">' + esc(x[0]) + ' ' + t + '</span>';
 }
 
 export function linkHTML(l) {
@@ -19,7 +19,7 @@ export function linkHTML(l) {
   if (l[1] === 'o' && l[2] && /^https:\/\//i.test(l[2])) {
     return '<a class="sv go3" href="' + esc(l[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + ' ↗ ' + t + '</a>';
   }
-  return '<button class="sv go3" data-action="toast" data-msg="Opens the site (prototype)">' + esc(l[0]) + ' ↗ ' + t + '</button>';
+  return '<span class="sv go3">' + esc(l[0]) + ' ' + t + '</span>';
 }
 
 export function whoN(w) {

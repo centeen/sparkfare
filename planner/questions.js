@@ -599,7 +599,7 @@ export function polHTML() {
     else if (r.nolong && N >= 14) w = `<p class="warn">This program isn't for long-term absences. Check with the city before counting on it for ${N} nights.</p>`;
   }
   const res = r
-    ? `<div class="polr"><b>${esc(r.c)}</b>${esc(r.d)}<ul>${r.lim.map((x) => '<li>' + esc(x) + '</li>').join('')}</ul>${w}<div class="svc"><button class="sv" data-action="toast" data-msg="Opens the city police page (prototype)">${esc(r.c.split(',')[0])} police page ↗ <em class="o">Official</em></button></div><p class="pend">Sample entry from the city's own page. In the real version each line shows the date we checked it. Sparkfare never stores your address or dates.</p></div>`
+    ? `<div class="polr"><b>${esc(r.c)}</b>${esc(r.d)}<ul>${r.lim.map((x) => '<li>' + esc(x) + '</li>').join('')}</ul>${w}<p class="pend">Check the city's own page for the current rules. Sparkfare never stores your address or dates.</p></div>`
     : r === false
       ? `<div class="polr"><b>Not in our list yet</b>Ask your city's police non-emergency line, or search your city's website for 'vacation house check'.</div>`
       : '';

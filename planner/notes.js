@@ -43,8 +43,5 @@ export function noteCard(id) {
     + '</b><span>' + (t.leave ? sh(t.leave) + ' to ' + sh(t.back) : 'Dates to come') + '</span></div>'
     + noteSecs(id).map((s) => '<div class="ncs"><b>' + s[0] + '</b><span>' + s[1] + '</span></div>').join('')
     + '<div class="ncs em2"><b>If you can\'t reach us</b><span>A backup contact nearby</span></div></div>'
-    + '<div class="row" style="margin-top:10px">'
-    + '<button class="b1" data-action="toast" data-msg="Opens the notes to fill in (prototype)">Fill it in</button>'
-    + '<button class="sv" data-action="need-acct" data-msg="Private link copied (prototype)">Copy private link</button>'
-    + '</div><p class="tiny" style="margin:6px 0 0">Leave out door and alarm codes. Tell them in person.</p></div>';
+    + '<p class="tiny" style="margin:10px 0 0">Leave out door and alarm codes. Tell them in person.</p></div>';
 }

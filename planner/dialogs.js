@@ -207,7 +207,7 @@ export function openPass() {
     + (toCode ? '<span>' + esc(toCode) + '</span>' : '<span class="bpn">' + esc(cap1(w)) + '</span>')
     + '</h2>'
     + '<p class="apw">' + esc(cap1(w)) + (t.leave ? ' · ' + esc(sh(t.leave) + ' to ' + sh(t.back)) : ' · dates to pick') + '</p>'
-    + '<div class="apg"><div><small>Countdown</small><b>' + (days != null ? days + ' days' : '—') + '</b></div><div><small>Steps</small><b>' + st.length + '</b></div><div><small>To decide</small><b>' + dec + '</b></div><div><small>Travelers</small><b>' + (S.trav || 1) + '</b></div></div>'
+    + '<div class="apg"><div><small>Days to go</small><b>' + (days != null ? days + ' days' : '—') + '</b></div><div><small>Steps</small><b>' + st.length + '</b></div><div><small>To decide</small><b>' + dec + '</b></div><div><small>Travelers</small><b>' + (S.trav || 1) + '</b></div></div>'
     + (hl.length ? '<div class="aph"><small>Helpers</small>' + hl.map((x) => '<span><b>' + esc(x[0]) + '</b> · ' + esc(x[1]) + '</span>').join('') + '</div>' : '')
     + '<div class="apperf" aria-hidden="true"></div><div class="apbar" aria-hidden="true"></div><p class="apn">Summary of your plan on this device.</p></div>'
     + '<div class="apac"><button class="sv" data-action="print-from-pass">Print</button></div></div>';
