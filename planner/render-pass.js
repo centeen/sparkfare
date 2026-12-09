@@ -10,12 +10,12 @@ import {
 } from './steps.js';
 import { askBtn } from './ask.js';
 import { noteSecs, noteCard } from './notes.js';
-import { kit, destStrip, perksHTML } from './kit.js';
+import { kit, destStrip, perksHTML, kitLink, GROUP_DISCLOSURE } from './kit.js';
 import { renderNextToDecide, renderAnythingElse } from './render-next.js';
 
 export function stepAct(x) {
   return (x.ask ? askBtn(x.ask) : '')
-    + (x.link ? linkHTML(x.link) : x.share ? '<button class="sv" data-action="set-tab" data-tab="helpers">Open care notes</button>' : '');
+    + (x.link ? linkHTML(x.link, x) : x.share ? '<button class="sv" data-action="set-tab" data-tab="helpers">Open care notes</button>' : '');
 }
 
 export function saveBox() {
@@ -136,10 +136,15 @@ export function renderPass() {
   const ks = Object.keys(g);
   if (ks.length) {
     kh += '<p class="gsub">Picked for ' + esc(w || 'this trip') + '. Some of these links earn us a small commission, at no cost to you.</p>'
-      + ks.map((k) => '<div class="kg"><h3>' + esc(k) + '</h3><div class="kgrid">' + g[k].map((x) => {
-        const tg = x.type === 'p' ? '' : x.type === 'o' ? '<em class="o">Official</em>' : '<em class="f">Free link</em>';
-        return '<div class="kc"><span class="ic">' + ic(x.ic) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.why) + '</span>' + (tg ? '<em class="kt">' + tg + '</em>' : '') + '</div>';
-      }).join('') + '</div></div>').join('');
+      + ks.map((k) => {
+        const tiles = g[k].map((x) => ({ x, r: kitLink(x) }));
+        const firstSponsored = tiles.findIndex((t) => t.r && t.r.sponsored);
+        return '<div class="kg"><h3>' + esc(k) + '</h3>' + (firstSponsored >= 0 ? '<p class="tiny">' + esc(GROUP_DISCLOSURE) + '</p>' : '') + '<div class="kgrid">' + tiles.map(({ x, r }) => {
+          const tg = r && r.sponsored ? '' : r && r.kind === 'free' ? '<em class="f">Free link</em>' : r && r.kind === 'official' ? '<em class="o">Official</em>' : '';
+          const btn = r && r.href ? '<a class="sv go3" href="' + esc(r.href) + '" target="_blank" rel="' + r.rel + '">' + esc(x.btn) + ' ↗</a>' : '';
+          return '<div class="kc"><span class="ic">' + ic(x.ic) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.why) + '</span>' + (tg ? '<em class="kt">' + tg + '</em>' : '') + btn + '</div>';
+        }).join('') + '</div></div>';
+      }).join('');
   }
   if (S.abroad) kh += '<p class="tiny">Entry rules change. Check the official page before you go.</p>';
   h += '<div class="opanel" id="panel-kit" role="tabpanel" aria-labelledby="tab-kit" tabindex="0"' + (S.tab === 'kit' ? '' : ' hidden') + '>' + kh + '</div>';

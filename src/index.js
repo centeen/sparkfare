@@ -5439,7 +5439,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
           // G6: a click from the leave-by plan also records which rule it came from and the trip-length bucket (tokens only).
           const extra = {
             ...(await clickContext(env, { slug: affiliateSlug, tripId: url.searchParams.get('trip_id'), src: url.searchParams.get('src'), slot: url.searchParams.get('slot') })),
-            ...(env.ENABLE_LEAVE_BY_PLAN === 'true' ? planClickMeta(url.searchParams) : {})
+            ...((env.ENABLE_LEAVE_BY_PLAN === 'true' || env.ENABLE_PLANNER_V11 === 'true') ? planClickMeta(url.searchParams) : {})
           };
           const clickMeta = outboundClickMeta(request, url.searchParams.get('slot'), extra);
           const insertClick = () => env.DB.prepare(`
