@@ -1,0 +1,25 @@
+{
+  "model": "claude-sonnet-5-5",
+  "permissions": {
+    "deny": [
+      "Bash(npm run deploy*)",
+      "Bash(npm run migrate*)",
+      "Bash(npx wrangler deploy*)",
+      "Bash(wrangler deploy*)",
+      "Bash(npx wrangler secret*)",
+      "Bash(wrangler secret*)",
+      "Bash(npx wrangler d1 * --remote*)",
+      "Bash(wrangler d1 * --remote*)",
+      "Bash(git push origin main*)",
+      "Bash(git push * main)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(gh pr merge * --admin*)",
+      "Bash(npm install *)",
+      "Bash(npm i *)",
+      "Bash(npm update*)",
+      "Bash(git reset --hard origin*)"
+    ]
+  }
+}
