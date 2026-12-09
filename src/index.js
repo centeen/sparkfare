@@ -302,6 +302,8 @@ import { archiveEditions, archiveWeeklyEditions, weekEndingSunday, handleDigestR
 import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
 import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardUpdate, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
 import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, purgeTripPlans } from './tripPlans.js';
+import { runTripReminders, tripPlanCoversTrip } from './tripReminders.js';
+import { DESTINATION_COUNTRY_MAP as TRIP_COUNTRY_MAP } from './data/leaveByRules.js';
 import { planRemindersEnabled, handlePlanOptin, handlePlanConfirm, handlePlanStop, handlePlanDone, runPlanReminders, runYoureSetEmails, planCoversTrip } from './planReminders.js';
 import { computeSignupSource, confirmPendingReferral, computeGrowth, growthAdminPageHtml } from './growth.js';
 import { ensureClickSchema, recordDelivered, handleClick, markClickedByEmail, purgeDeliveryTimes, PAUSE_RULE } from './clickSignal.js';
@@ -5709,7 +5711,7 @@ export async function sendPreDepartureSequenceAlerts(env, { days = null } = {}) 
     if (Array.isArray(days) && !days.includes(stage)) { skipped += 1; continue; }
 
     // G7: a traveler with confirmed plan reminders for this same trip (address, country, leaving day) gets those instead.
-    if (await planCoversTrip(env, trip.email, trip.destination, depDateStr)) {
+    if ((await planCoversTrip(env, trip.email, trip.destination, depDateStr)) || (await tripPlanCoversTrip(env, trip.email, TRIP_COUNTRY_MAP[trip.destination], depDateStr))) {
       skipped += 1;
       continue;
     }
@@ -6190,6 +6192,12 @@ async function runGeneralJobs(env, phase = 'all') {
       await runPlanReminders(env);
     } catch (error) {
       console.error('Scheduled plan reminders failed:', error);
+    }
+    if (recipients) try {
+      // T2.4: planner v11 reminder cadence (1 to 3 emails by trip length) from saved plans; dark unless both planner and reminder flags are on.
+      await runTripReminders(env);
+    } catch (error) {
+      console.error('Scheduled trip plan reminders failed:', error);
     }
     try {
       // G9: delete Home cards the day after they expire, and any the traveler removed.

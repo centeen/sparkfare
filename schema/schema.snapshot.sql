@@ -401,6 +401,15 @@ CREATE TABLE "trip_fare_watches" (
   "plan_id" TEXT
 );
 
+CREATE TABLE "trip_plan_reminders" (
+  "attempts" INTEGER NOT NULL DEFAULT 0,
+  "plan_id" TEXT PRIMARY KEY(1) NOT NULL,
+  "send_on" TEXT NOT NULL,
+  "sent_at" TEXT,
+  "slot" INTEGER PRIMARY KEY(2) NOT NULL,
+  "status" TEXT NOT NULL DEFAULT 'scheduled'
+);
+
 CREATE TABLE "trip_plans" (
   "back_date" TEXT,
   "confirmed_at" TEXT,
