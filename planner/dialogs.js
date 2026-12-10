@@ -117,7 +117,7 @@ export function readPaste(toast) {
     + '<h2 id="pbH" style="font-size:1.5rem">' + esc(cap1(r.where || 'Your trip')) + '</h2>'
     + '<ul class="pbf">'
     + it(!!r.where, 'Going to ', r.where || "not found, we'll ask")
-    + it(!!r.leave, 'Dates ', r.leave ? sh(r.leave) + ' to ' + sh(r.back) + (r.nights ? ' · ' + r.nights + ' nights' : '') : "not found, we'll ask")
+    + it(!!r.leave, 'Dates ', r.leave ? (r.back ? sh(r.leave) + ' to ' + sh(r.back) + (r.nights ? ' · ' + r.nights + ' nights' : '') : sh(r.leave) + " · return not found, we'll ask") : "not found, we'll ask")
     + it(!!r.home, 'Flying from ', r.home ? airName(r.home) + ' (' + r.home + ')' : 'not found')
     + it(!!r.trav, 'Travelers ', r.trav ? String(r.trav) : 'not found')
     + (r.flights ? it(true, 'Flights ', 'in your email') : '')
