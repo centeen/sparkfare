@@ -7,6 +7,12 @@ let email = '';
 export const signedInEmail = () => email;
 export function setSignedInEmail(v) { email = typeof v === 'string' ? v : ''; }
 
+// A fresh token for the one request that needs it; null means the save takes the confirmation path.
+let session = null;
+export async function sessionToken() {
+  try { return (session && (await session.getToken())) || null; } catch { return null; }
+}
+
 // Clerk is only downloaded when its cookies say a session may exist.
 export async function loadSession(afterSignIn, win = typeof window === 'undefined' ? null : window) {
   if (!win || !win.hasClerkSessionHint || !win.hasClerkSessionHint()) return;
@@ -14,6 +20,7 @@ export async function loadSession(afterSignIn, win = typeof window === 'undefine
     const clerk = await win.loadClerkLight();
     const found = clerk && clerk.session && clerk.user && clerk.user.primaryEmailAddress;
     if (!found || !found.emailAddress) return;
+    session = clerk.session;
     setSignedInEmail(found.emailAddress);
     if (typeof afterSignIn === 'function') afterSignIn();
   } catch { /* blocked or offline: stay signed out */ }

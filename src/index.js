@@ -318,7 +318,7 @@ import { homePageEnabled, renderHomePage } from './homePage.js';
 export { plannerStartEnabled, dealsPageEnabled };
 import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
 import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardUpdate, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
-import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, handleTripPlanIcs, purgeTripPlans } from './tripPlans.js';
+import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, handleTripPlanIcs, purgeTripPlans, verifiedAddress } from './tripPlans.js';
 import { handleFareWatchCreate, handleFareWatchConfirm, handleFareWatchCancel, runTripFareWatches, tripFareWatchEnabled } from './tripFareWatch.js';
 import { runTripReminders, tripPlanCoversTrip } from './tripReminders.js';
 import { DESTINATION_COUNTRY_MAP as TRIP_COUNTRY_MAP } from './data/leaveByRules.js';
@@ -5066,7 +5066,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
   if (url.pathname === '/api/home-card/update' && request.method === 'POST') return handleCardUpdate(request, env);
   if (url.pathname === '/api/home-card/remove' && (request.method === 'GET' || request.method === 'POST')) return handleCardRemove(request, env);
   // Planner v11 saved plans (T2.1). Flag ENABLE_PLANNER_V11 off: 404.
-  if (url.pathname === '/api/plan' && request.method === 'POST') return handleTripPlanSave(request, env);
+  if (url.pathname === '/api/plan' && request.method === 'POST') return handleTripPlanSave(request, env, { ownAddress: () => verifiedAddress(request, env, { getSession: getClerkSession }) });
   if (url.pathname === '/api/plan/confirm' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanConfirm(request, env);
   if (url.pathname === '/api/plan/stop' && (request.method === 'GET' || request.method === 'POST')) return handleTripPlanStop(request, env);
   if (url.pathname === '/api/plan/ics' && request.method === 'GET') return handleTripPlanIcs(request, env);
@@ -5107,6 +5107,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
       reminders: full && planRemindersEnabled(env),
       homeCard: full && homeCardEnabled(env),
       fareWatch: full && tripFareWatchEnabled(env),
+      saving: full,
     }), {
       status: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' },

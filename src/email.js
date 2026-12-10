@@ -1705,6 +1705,29 @@ export async function sendTripPlanConfirmEmail({ email, confirmUrl, stopUrl, vie
   return { ok: true, mocked: false, response };
 }
 
+// D-194: the one email for a plan saved by a signed-in, verified address. It carries the private link and the stop link; no click is needed.
+export async function sendTripPlanSavedEmail({ email, viewUrl, stopUrl }, env = {}) {
+  const resend = getResendClient(env);
+  if (!resend) return { ok: true, mocked: true, message: 'RESEND_API_KEY not set; saved plan email mocked' };
+  const line = 'Your plan is saved. Open it any time with this private link. Anyone with the link can see it.';
+  const response = await sendEmailWithGuard(resend, env, {
+    stream: 'transactional',
+    from: env.EMAIL_FROM || process.env.EMAIL_FROM || 'Sparkfare <hello@sparkfare.com>',
+    to: email,
+    subject: 'Your plan',
+    headers: planEmailHeaders(stopUrl),
+    html: emailShell(`
+      ${paragraphHtml(line)}
+      <p style="margin:0 0 16px;">${linkHtml(escapeHtml(viewUrl), 'Open my plan')}</p>
+      ${unsubscribeHtml(stopUrl, 'Stop and delete this plan')}
+    `),
+    text: line + '\n\n' + viewUrl + '\n\nStop and delete this plan: ' + stopUrl + '\n',
+  });
+  if (response.deferred) return deferredResult(response);
+  if (response.error) return { ok: false, mocked: false, error: response.error };
+  return { ok: true, mocked: false, response };
+}
+
 // Addendum T, T2.5: the one email before a fare watch starts. A confirmation link only (the button on the page it opens POSTs); no fares, no partner links.
 export async function sendTripFareWatchConfirmEmail({ email, destination, confirmUrl, cancelUrl }, env = {}) {
   const resend = getResendClient(env);

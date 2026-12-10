@@ -17,6 +17,7 @@ import { looksLikeSecret } from './secret-check.js';
 import { planner } from './events.js';
 import { loadLivePartners, loadPoliceHolds } from './partners.js';
 import { loadSession, signedInEmail } from './auth.js';
+import { loadSaveStatus, savePlan, deleteSaved } from './save.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
 import { renderPass, renderPrint } from './render-pass.js';
@@ -762,6 +763,20 @@ export function initPlanner() {
   loadLivePartners(() => { if (S.made) renderPlan(); });
   loadPoliceHolds(() => { if (S.made) renderPlan(); });
   loadSession(() => { renderResume(); if (S.made) renderPlan(); });
+  loadSaveStatus(() => { if (S.made) renderPlan(); });
+  const wanted = () => ({ remind: !!$('kRem')?.checked, watch: !!$('kFw')?.checked });
+  const redraw = () => { if (S.made) renderPlan(); };
+  document.addEventListener('submit', (e) => {
+    if (!e.target.closest('[data-submit="save-plan"]')) return;
+    e.preventDefault();
+    const v = ($('kIn').value || '').trim();
+    if (!/\S+@\S+\.\S+/.test(v)) { toast('Add an email address'); $('kIn').focus(); return; }
+    savePlan(v, wanted(), redraw);
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-action="save-own"]')) savePlan(signedInEmail(), wanted(), redraw);
+    else if (e.target.closest('[data-action="delete-saved"]')) deleteSaved(redraw);
+  });
   onFaresChange(() => { renderDeals(); if (S.made) renderPlan(); });
 
   document.addEventListener('click', (e) => {

@@ -2,6 +2,7 @@ import {
   S, sh, esc, cap1, getToday, trip, petN, wl, helperIds, wantsFlights,
 } from './state.js';
 import { SIGN_IN_URL } from './auth.js';
+import { savingOn } from './save.js';
 import { airName, knownCode } from './places.js';
 import { decisionsOpen } from './topics.js';
 import { stepsOut } from './steps.js';
@@ -159,7 +160,7 @@ export function signSheet() {
   d.setAttribute('aria-modal', 'true');
   d.setAttribute('aria-labelledby', 'sgH');
   d.innerHTML = '<div class="rvs"><h2 id="sgH" style="font-size:1.6rem">Sign in to Sparkfare</h2>'
-    + '<p class="tiny" style="margin:4px 0 12px">Saving a plan by email isn\'t on yet. Your plan stays in this browser.</p>'
+    + '<p class="tiny" style="margin:4px 0 12px">' + (savingOn() ? 'Sign in to save your plan without a confirmation email.' : 'Saving a plan by email isn\'t on yet. Your plan stays in this browser.') + '</p>'
     + '<div class="pbr"><a class="b1 sgo" href="' + SIGN_IN_URL + '">Continue with Google</a>'
     + '<a class="b1 sgo" href="' + SIGN_IN_URL + '">Continue with email</a></div>'
     + '<button class="link quiet" style="margin-top:8px" data-action="close-rv">Not now</button></div>';
