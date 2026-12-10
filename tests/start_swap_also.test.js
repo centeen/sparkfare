@@ -58,3 +58,7 @@ test('with every service picked the block is not shown', () => {
   readWords('Lisbon in April.'); S.text = 'x'; S.home = 'SEA'; W.forEach((w) => { S.w[w.id] = true; }); finishPlanState(true);
   assert.doesNotMatch(renderChecklist(), /Also needs sorting/);
 });
+
+test('the flights fields stack on phones so "Chicago (ORD)" and a full date fit', () => {
+  assert.match(css, /@media\(max-width:520px\)\{\.fform\{grid-template-columns:minmax\(0,1fr\)\}\}\s*$/);
+});

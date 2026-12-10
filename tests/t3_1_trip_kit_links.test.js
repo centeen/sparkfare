@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { chooseOpensUrl, resolveLink, partnerHref, SITE_LINKS, KIT_LINKS, FREE_SEARCH, PLANNER_PARTNERS, NEVER_LINKED, withGroupDisclosure, GROUP_DISCLOSURE, SPONSORED_REL } from '../src/data/planLinks.js';
+import { resolveLink, partnerHref, SITE_LINKS, KIT_LINKS, FREE_SEARCH, PLANNER_PARTNERS, NEVER_LINKED, withGroupDisclosure, GROUP_DISCLOSURE, SPONSORED_REL } from '../src/data/planLinks.js';
 import { planClickMeta } from '../src/planEvents.js';
 
 // Addendum T, T3.1 (ROADMAP step 218): every planner link is a live partner, an official https page, or a plain free search (Q6 (b)).
@@ -81,10 +81,9 @@ test('the pet-sitter and house-sitter links go straight to Rover and TrustedHous
   assert.match(resolveLink({ type: 'free', target: 'search:smart-plugs' }).href, /^https:\/\/www\.google\.com\//);
 });
 
-test('choosing "A new sitter" or "A house-sitter stays" opens the matching site; no other answer opens anything', () => {
-  assert.equal(chooseOpensUrl('pet', 'paid'), 'https://www.rover.com');
-  assert.equal(chooseOpensUrl('house', 'paid'), 'https://www.trustedhousesitters.com');
-  for (const [id, k] of [['pet', 'known'], ['pet', 'usual'], ['pet', 'board'], ['house', 'known'], ['house', 'find'], ['house', 'check'], ['mail', 'paid'], ['x', 'y']]) assert.equal(chooseOpensUrl(id, k), null, id + '.' + k);
+test('choosing the sitter answers opens nothing: the sites are reached only from the "Find a sitter" and "Find a house-sitter" buttons', () => {
   const main = fs.readFileSync('planner/main.js', 'utf8');
-  assert.match(main, /const site = chooseOpensUrl\(el\.dataset\.id, el\.dataset\.key\);\n\s+if \(site && was !== el\.dataset\.key && S\.ch\[el\.dataset\.id\] === el\.dataset\.key\) window\.open\(site, '_blank', 'noopener,noreferrer'\)/);
+  assert.match(main, /case 'choose': choose\(el\.dataset\.id, el\.dataset\.key\); break;/);
+  assert.doesNotMatch(main, /chooseOpensUrl|CHOOSE_OPENS/);
+  assert.doesNotMatch(fs.readFileSync('src/data/planLinks.js', 'utf8'), /chooseOpensUrl|CHOOSE_OPENS/);
 });
