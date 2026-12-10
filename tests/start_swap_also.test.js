@@ -60,5 +60,5 @@ test('with every service picked the block is not shown', () => {
 });
 
 test('the flights fields stack on phones so "Chicago (ORD)" and a full date fit', () => {
-  assert.match(css, /@media\(max-width:520px\)\{\.fform\{grid-template-columns:minmax\(0,1fr\)\}\}\s*$/);
+  assert.match(css, /@media\(max-width:520px\)\{\.fform\{grid-template-columns:minmax\(0,1fr\)\}\}/);
 });

@@ -92,7 +92,7 @@ function renderEx() {
       if (k < n) { done(items[k]); k++; set(k); }
       else clearInterval(t);
     }, 700);
-  }, { threshold: 0.6 });
+  }, { threshold: 0.3 }); // 0.3, not 0.6: the example plan now sits further down the page, and a quick scroll past it should still start it
   io.observe(exl);
 }
 
