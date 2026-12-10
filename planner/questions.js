@@ -53,6 +53,17 @@ export function windowsIn(m, N, want) {
   return breaksIn(iso(getToday()), m, N, want).map(toBreak);
 }
 
+// S2: what to say under the break cards after the days-off stepper moves. The cards are the best breaks for "up to N days off", so a
+// change of one day often leaves them the same; say so plainly instead of leaving a number that moved and cards that did not.
+export function breaksSig(list) {
+  return (list || []).map((x) => iso(x.b) + ':' + x.len).join('|');
+}
+export function winsNote(prevSig, nextSig, pto) {
+  if (!nextSig) return 'No breaks fit ' + pto + ' days off yet. Add a day or two.';
+  if (prevSig != null && prevSig === nextSig) return 'Nothing better fits ' + pto + ' days off than the breaks above, so they are the same.';
+  return 'Showing the best breaks for up to ' + pto + ' days off.';
+}
+
 export function wname(w) {
   return breakName({ holidays: w.hol, start: iso(w.b), end: iso(w.e) });
 }

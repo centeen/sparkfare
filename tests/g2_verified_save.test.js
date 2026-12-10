@@ -149,3 +149,17 @@ test('the browser never sends a signed-in flag or email with the verified path',
   assert.doesNotMatch(src, /body\.(signedIn|verified)|JSON\.stringify\(\{[^}]*(signedIn|verified)/);
   assert.doesNotMatch(src, /localStorage/); // nothing about the session is kept by this file
 });
+
+// ---- S2: the days-off stepper ----
+import { breaksSig, winsNote } from '../planner/questions.js';
+test('S2: the stepper note says when the breaks did not change, and never starts a plan', () => {
+  const a = breaksSig([{ b: new Date(Date.UTC(2027, 4, 29)), len: 5 }]);
+  const b = breaksSig([{ b: new Date(Date.UTC(2027, 4, 29)), len: 9 }]);
+  assert.match(winsNote(a, a, 11), /Nothing better fits 11 days off/);
+  assert.match(winsNote(a, b, 14), /Showing the best breaks for up to 14 days off/);
+  assert.match(winsNote(null, a, 10), /Showing the best breaks/);
+  assert.match(winsNote(a, '', 2), /No breaks fit 2 days off/);
+  const main = fs.readFileSync('planner/main.js', 'utf8');
+  const bump = main.match(/case 'bump':[^\n]*\n/)[0];
+  assert.doesNotMatch(bump, /S\.leave|use-break|go\(|made/);
+});

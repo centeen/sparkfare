@@ -12,7 +12,7 @@ import { partyCount } from './people.js';
 import { readWords, finishPlanState } from './reader.js';
 import { W, counts, laterTopics } from './topics.js';
 import { isValidAnswerId } from './plan-answers.js';
-import { getPto, setPto, isOff, holName, windows, wname, optByKey, ppCheckForState } from './questions.js';
+import { getPto, setPto, isOff, holName, windows, wname, breaksSig, winsNote, optByKey, ppCheckForState } from './questions.js';
 import { drawAsk, sendAsk, SECRET_WARNING } from './ask.js';
 import { looksLikeSecret } from './secret-check.js';
 import { planner } from './events.js';
@@ -104,7 +104,8 @@ function renderQuick() {
     + (L.length < W.length ? '<button class="chip" data-action="q-more">More…</button>' : '');
 }
 
-function renderWins() {
+let winsSig = null;
+function renderWins(bumped) {
   const ptoEl = $('pto');
   const winsEl = $('wins');
   if (!ptoEl || !winsEl) return;
@@ -112,6 +113,10 @@ function renderWins() {
   ptoEl.textContent = pto;
   const w = windows(pto);
   window.__wins = w;
+  const sig = breaksSig(w);
+  const note = $('winsNote');
+  if (note) note.textContent = bumped ? winsNote(winsSig, sig, pto) : '';
+  winsSig = sig;
   winsEl.innerHTML = w.length
     ? w.map((x, i) => {
       let strip = '';
@@ -128,8 +133,8 @@ function renderDeals() {
   const hd = $('dealsH');
   const fg = $('fgrid');
   if (!df || !hd || !fg) return;
-  df.innerHTML = airOpts(S.home);
   const origin = S.home || 'JFK';
+  df.innerHTML = airOpts(origin); // S1: the select shows the airport the copy names, not "Choose your airport"
   const city = airName(origin) || 'your city';
   if (S.made && wantsFlights() && S.where) hd.textContent = 'More fares from ' + city;
   else hd.textContent = 'Going abroad? Fares worth a look';
@@ -452,7 +457,7 @@ function handleAction(el, e) {
       break;
     }
     case 'q-more': S.qmore = true; renderQuick(); break;
-    case 'bump': setPto(getPto() + (+el.dataset.delta)); renderWins(); break;
+    case 'bump': setPto(getPto() + (+el.dataset.delta)); renderWins(true); break;
     case 'bump-plan': setPto(getPto() + (+el.dataset.delta)); renderPlan(); break;
     case 'use-break': {
       const x = (window.__wins || [])[+el.dataset.idx];
