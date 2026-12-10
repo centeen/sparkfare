@@ -33,6 +33,14 @@ export const SITE_LINKS = {
   'search:house-sitters': 'https://www.trustedhousesitters.com',
 };
 
+// Choosing one of these answers also opens the matching site in a new tab (owner request 2026-12-10): "A new sitter" for the pet,
+// "A house-sitter stays" for the house. The answer is saved as usual; the tab is a convenience, not a requirement.
+export const CHOOSE_OPENS = { 'pet.paid': 'search:pet-sitters', 'house.paid': 'search:house-sitters' };
+export function chooseOpensUrl(id, key) {
+  const t = CHOOSE_OPENS[String(id) + '.' + String(key)];
+  return t ? SITE_LINKS[t] : null;
+}
+
 // The partner slugs the planner may link, and what each tile falls back to when the slug is not live.
 export const PLANNER_PARTNERS = ['us-global-mail', 'parking-access', 'welcome-pickups', 'wise', 'yesim', 'nordvpn', 'tiqets', 'gocity', 'bounce', 'rocket-languages', 'timekettle', 'airhelp'];
 // Slugs that are never linked from the planner: insurance is blocked until the legal review; flights have their own card.
