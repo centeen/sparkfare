@@ -9,6 +9,7 @@ import {
   whoN, whoChip, introLine, remPlan, remSample, packList, linkHTML,
 } from './steps.js';
 import { askBtn } from './ask.js';
+import { calendarItems } from './calendar.js';
 import { account, signInHref } from './account.js';
 import { noteSecs, noteCard } from './notes.js';
 import { kit, destStrip, perksHTML, kitLink, GROUP_DISCLOSURE, PLAIN_LANE_LINE, destGuide, destTipsHTML } from './kit.js';
@@ -73,7 +74,7 @@ export function renderPass() {
   if (!S.tab || S.tab === 'know') S.tab = 'todo';
   if (S.tab === 'helpers' && !helperIds().length) S.tab = 'todo';
 
-  let h = '<div class="v13 p2"><div class="obar"><button class="link" data-action="go" data-view="plan">← Edit details</button><span class="obr"><button class="link" data-action="go" data-view="print">Print</button><button class="link" data-action="start-over">↺ Start over</button></span></div>';
+  let h = '<div class="v13 p2"><div class="obar"><button class="link" data-action="go" data-view="plan">← Edit details</button><span class="obr"><button class="link" data-action="go" data-view="print">Print</button>' + (calendarItems(st, { done: S.done2 || {} }).length ? '<button class="link" data-action="download-ics">Add dated steps to your calendar</button>' : '') + '<button class="link" data-action="start-over">↺ Start over</button></span></div>';
   h += '<section class="bp" aria-labelledby="p2H"><div class="bpt"><span class="bpk">Sparkfare · Getaway plan</span><button class="bpw" data-action="open-pass">Away Pass ↗</button></div>'
     + (to ? '' : '<!--noroute-->')
     + '<div class="bpr st' + (to ? '' : ' nort') + '" aria-hidden="true"><span class="bpc"><small>From</small>' + (from ? '<b>' + esc(from) + '</b>' : '<b class="bpn">Home</b>') + '</span><span class="bpa">' + ic('plane') + '</span><span class="bpc r"><small>To</small>' + (to ? '<b>' + esc(to) + '</b>' : '<b class="bpn">' + esc(w ? cap1(w) : 'Where to?') + '</b>') + '</span></div>'

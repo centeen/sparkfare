@@ -163,3 +163,22 @@ test('S2: the stepper note says when the breaks did not change, and never starts
   const bump = main.match(/case 'bump':[^\n]*\n/)[0];
   assert.doesNotMatch(bump, /S\.leave|use-break|go\(|made/);
 });
+
+// ---- S4: the calendar file ----
+import { calendarFile, calendarItems, scrubText } from '../planner/calendar.js';
+test('S4: calendar file holds only dated, open step titles, no links and no helper or pet names', () => {
+  const steps = [
+    { id: 'usps-hold-mail', t: 'Hold your mail', why: 'Free on the USPS site: https://www.usps.com/manage/hold-mail.htm', actByDate: '2027-03-20', status: 'active' },
+    { id: 'pet-brief', t: 'Brief Maya about Biscuit', why: "Maya's number goes on the fridge.", actByDate: '2027-03-30', status: 'active' },
+    { id: 'done-one', t: 'Already done', why: '', actByDate: '2027-03-10', status: 'active' },
+    { id: 'undated', t: 'No date', why: '', actByDate: null, status: 'active' },
+    { id: 'held-one', t: 'Held', why: '', actByDate: '2027-03-11', status: 'held' },
+    { id: 'code', t: 'Alarm code 4821', why: '', actByDate: '2027-03-12', status: 'active' },
+  ];
+  const ics = calendarFile(steps, { done: { 'done-one': true }, names: ['Maya', 'Biscuit'] });
+  assert.match(ics, /^BEGIN:VCALENDAR/);
+  assert.equal((ics.match(/BEGIN:VEVENT/g) || []).length, 2);
+  assert.match(ics, /SUMMARY:Hold your mail/);
+  assert.doesNotMatch(ics, /http|Maya|Biscuit|Already done|No date|Held|4821/);
+  assert.equal(calendarFile([], {}), null);
+});

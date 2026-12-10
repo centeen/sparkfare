@@ -4,6 +4,8 @@ import {
   save, loadSaved, snapshot, restoreSnap, keepUser,
 } from './state.js';
 import { initAccount, savePlan, account } from './account.js';
+import { calendarFile } from './calendar.js';
+import { stepsOut } from './steps.js';
 import { MONTHS, airName, airOpts, guessAbroad, badge, fareArt } from './places.js';
 import {
   ensureFares, faresState, stripFor, onFaresChange, searchLink, dataRetrievedNote, faresData, fareNow, FARE_DISCLAIMER,
@@ -409,6 +411,17 @@ function handleAction(el, e) {
         setTimeout(() => { const ti = $('tellIn'); if (ti) ti.focus(); }, 300);
       }
       break;
+    case 'download-ics': {
+      const names = [S.pet && S.pet.name, S.pet && S.pet.helper, S.house && S.house.helper].concat(Object.values(S.helper || {})).filter((x) => typeof x === 'string');
+      const ics = calendarFile(stepsOut(), { done: S.done2 || {}, names });
+      if (!ics) { toast('Pick your dates first. Then the dated steps can go in your calendar.'); break; }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = 'sparkfare-plan.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      break;
+    }
     case 'open-paste': openPaste(); break;
     case 'pb-sample': fillPasteSample(); break;
     case 'read-paste': readPaste(toast); break;
