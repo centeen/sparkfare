@@ -1,5 +1,5 @@
 import { test } from 'node:test';
-import { BRAND_LINKS } from ../src/data/planLinks.js;
+import { BRAND_LINKS } from '../src/data/planLinks.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
