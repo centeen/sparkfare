@@ -17,7 +17,7 @@ test('a live partner resolves to /out with src=planner, the step id and the buck
 test('a partner that is not live shows no partner link; its free fallback is used when given', () => {
   const slug = PLANNER_PARTNERS[0];
   assert.equal(resolveLink({ type: 'partner', target: slug }, { livePartners: [] }), null);
-  const fb = resolveLink({ type: 'partner', target: slug, fallback: { type: 'free', target: 'search:pet-sitters' } }, { livePartners: [] });
+  const fb = resolveLink({ type: 'partner', target: slug, fallback: { type: 'free', target: 'search:pet-boarding' } }, { livePartners: [] });
   assert.equal(fb.kind, 'free'); assert.equal(fb.sponsored, false);
 });
 test('SafetyWing, Aviasales and any unlisted slug are never linked, even when live', () => {

@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { BRAND_LINKS } from ../src/data/planLinks.js;
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -249,7 +250,9 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
 
     // No banned copy anywhere across planner screens
     for (const html of [s1, s2Todo, s2Kit, s2Helpers, pr, askHtml, remSample()]) {
-      assert.doesNotMatch(html, /\b(Rover|TrustedHousesitters|Miso)\b/i);
+      // D-088: Rover and TrustedHousesitters appear only as the approved link titles, buttons and /out/ addresses.
+      const rest = Object.values(BRAND_LINKS).reduce((h, b) => h.replaceAll(b.title, "").replaceAll(b.btn, ""), html).replace(/\/out\/(rover|trustedhousesitters)/g, "");
+      assert.doesNotMatch(rest, /\b(Rover|TrustedHousesitters|Miso)\b/i);
       assert.doesNotMatch(html, /\bAI\b/);
     }
     await new Promise((r) => setTimeout(r, 80));

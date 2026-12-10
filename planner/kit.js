@@ -1,7 +1,7 @@
 import { S, esc, ic, cap1, petN, wl, helperIds } from './state.js';
 import { SPANISH, airName, guideFor, countryFor, resolveCountry } from './places.js';
 import { PLAN_TIPS, tipsFor } from './plan-tips.js';
-import { resolveLink, KIT_LINKS, GROUP_DISCLOSURE } from './plan-links.js';
+import { resolveLink, KIT_LINKS, GROUP_DISCLOSURE, BRAND_LINKS } from './plan-links.js';
 import { livePartners } from './partners.js';
 import { bucketForDays } from '../leave-by-rules.js';
 
@@ -35,8 +35,9 @@ export function kit() {
   if (ab && !S.family && SPANISH.indexOf((S.where || '').toLowerCase()) >= 0) A("While you're there", 'sim', 'Learn some Spanish before you go', 'Short lessons you can do on your commute.', 'Start learning', 'p', 'spanish');
   if (ab && !S.family) A("While you're there", 'sim', 'A pocket translator', 'Talk to anyone, even with spotty signal.', 'See translators', 'p', 'translator');
   if (ab && !S.family && !(S.booked && S.booked.stay === false)) A("While you're there", 'home', 'Somewhere to leave your bags', 'Drop your luggage for a few hours on check-out day.', 'Find storage', 'p', 'storage');
-  if (S.w.pet && c.pet !== 'known' && c.pet !== 'with') A('At home', 'paw', S.w.pet ? 'A sitter for ' + petN() : "Pet care while you're away", "Read reviews and meet them first. Sparkfare doesn't vet sitters.", 'Find a sitter', 'f', 'sitter');
-  if (c.house !== 'known' && c.house !== 'paid') A('At home', 'home', 'A house-sitter', "Sitters who stay at your home while you're away. Check what the site charges and meet them first.", 'Find a house-sitter', 'f', 'housesitter');
+  const B = (t, key) => A('At home', key === 'housesitter' ? 'home' : 'paw', BRAND_LINKS[t].title, BRAND_LINKS[t].sub, BRAND_LINKS[t].btn, 'f', key);
+  if (S.w.pet && c.pet !== 'known' && c.pet !== 'with') { B('search:pet-sitters', 'sitter'); B('search:pet-swap', 'sitterswap'); }
+  if (c.house !== 'known' && c.house !== 'paid') B('search:house-sitters', 'housesitter');
   if (c.house !== 'check' && c.house !== 'known') A('At home', 'home', 'A house-check service', "Someone local looks in on a schedule. Meet or call them first. Sparkfare doesn't vet them.", 'Find one near you', 'f', 'housecheck');
   if (S.home !== 'TLV' && c.mail !== 'grab' && c.mail !== 'scan') A('At home', 'mail', 'Hold your mail', 'Free on the USPS site, for up to 30 days.', 'Hold mail', 'o', 'holdmail');
   if ((S.nights || 7) > 21) A('At home', 'mail', 'Your mail, online', 'A virtual mailbox scans your letters so you can read them anywhere. Check how they handle your mail before you sign up.', 'Get a mailbox', 'p', 'mailbox');
