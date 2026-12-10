@@ -127,7 +127,7 @@ function renderDeals() {
   const hd = $('dealsH');
   const fg = $('fgrid');
   if (!df || !hd || !fg) return;
-  df.innerHTML = airOpts(S.home);
+  df.innerHTML = airOpts(S.home || 'JFK'); // the list shows the airport the fares below are for
   const origin = S.home || 'JFK';
   const city = airName(origin) || 'your city';
   if (S.made && wantsFlights() && S.where) hd.textContent = 'More fares from ' + city;

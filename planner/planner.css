@@ -427,12 +427,12 @@ body.inplan #plan{padding-top:4px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.78rem;color:var(--ink2);margin-top:12px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 /* deals */
-.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:12px}
 @media(max-width:340px){.fgrid{grid-template-columns:1fr}}
 @media(min-width:760px){.fgrid{grid-template-columns:repeat(4,1fr)}}
-.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;width:100%}
-.fc .th{aspect-ratio:3/2}.fc .th svg{width:100%;height:100%;display:block}
-.fc .in{padding:9px 12px 12px}.fc .cy{font-weight:700}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;width:100%;display:flex;flex-direction:column}
+.fc .th{aspect-ratio:3/2;flex:none;width:100%}.fc .th svg{width:100%;height:100%;display:block}
+.fc .in{padding:9px 12px 12px;flex:1;width:100%;box-sizing:border-box}.fc .in .tiny{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}.fc .cy{font-weight:700}
 .fc .pr{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:2px}
 .badge{display:inline-block;border-radius:99px;font-size:max(var(--text-xs),.75rem);font-weight:700;padding:2px 8px;white-space:nowrap}
 .badge.deal{background:var(--tp-gold-soft);color:var(--tp-gold-ink)}.badge.typ{background:var(--tp-surface-tint);color:var(--ink2)}
