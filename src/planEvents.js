@@ -17,7 +17,7 @@ export const SERVER_PLAN_EVENTS = ['reminder_optin', 'homecard_created', 'homeca
 // The planner (Addendum T, T1.10). What the browser may send to POST /api/events while ENABLE_PLANNER_V11 is on. Same rules as above:
 // a fixed shape, tokens and small numbers only, never a date, a name, a place the visitor typed, a message or an address.
 export const PLANNER_SOURCE = 'planner';
-export const PLANNER_CLIENT_EVENTS = ['planner_start', 'planner_question', 'planner_plan', 'planner_ask', 'planner_print'];
+export const PLANNER_CLIENT_EVENTS = ['planner_start', 'planner_question', 'planner_plan', 'planner_ask', 'planner_print', 'planner_return'];
 export const PLANNER_ENTRY_SOURCES = ['direct', 'home', 'away-mode', 'route', 'check', 'time-off', 'other'];
 export const ASK_TONES = ['short', 'warm'];
 
@@ -65,6 +65,8 @@ export function planEventMeta(type, m) {
     }
     case 'planner_print': // a count only
       return {};
+    case 'planner_return': // the return sheet was shown, used or dismissed; no link, place, date or address
+      return ['shown', 'email', 'dismiss'].includes(x.action) ? { action: x.action } : null;
     case 'away_mode_view': // a visit to /away-mode, counted so partner clicks can be compared per 100 views
       return {};
     case 'reminder_optin':

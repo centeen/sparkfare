@@ -201,6 +201,8 @@
     "ENABLE_PLANNER_HOME": "false",
     // D-190: the "Continue your {destination} plan" bar on the planner home. Same browser only. Off: the older resume block.
     "ENABLE_PLAN_RESUME_BAR": "false",
+    // D-190: "Want a link to this plan?" on returning from a partner or fare link. Needs saving on (ENABLE_PLANNER_V11) too.
+    "ENABLE_PLAN_RETURN_SHEET": "false",
     // Addendum T, T2.5: the no-account per-trip fare watch. Needs ENABLE_PLANNER_V11 too. Off: its routes 404 and nothing is checked or sent.
     "ENABLE_TRIP_FARE_WATCH": "false"
   },

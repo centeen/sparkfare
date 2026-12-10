@@ -1,7 +1,7 @@
 // Saving a plan by email (G2, D-194). Off unless /api/planner/status says saving is on; off, nothing here sends anything.
 // The server decides whether a save needs a confirmation email. This file only sends the session token when the person is saving to their
 // own signed-in address; no flag or field it sends can choose the path.
-import { S, iso, esc, trip } from './state.js';
+import { S, iso, esc, trip, planId, save as persist } from './state.js';
 import { airName, resolveCountry } from './places.js';
 import { CANONICAL_TOPIC_IDS, isValidAnswerId } from './plan-answers.js';
 import { PLAN_STEPS } from './plan-steps.js';
@@ -14,14 +14,15 @@ export const EXTRAS = ['bags', 'sump', 'pipes', 'rx', 'pool', 'mow', 'pkg', 'hoa
 const MODES = ['plane', 'car', 'bus', 'boat'];
 const STEP_IDS = new Set([...PLAN_STEPS.map((s) => s.id), ...LEAVE_BY_RULES.map((r) => r.id)]);
 
-const OFF = { saving: false, reminders: false, fareWatch: false, resumeBar: false };
+const OFF = { saving: false, reminders: false, fareWatch: false, resumeBar: false, returnSheet: false };
 let status = OFF;
 let result = null; // what happened to the last save, for the plan it was made from
 let busy = false;
 
 export const savingOn = () => status.saving;
 export const resumeBarOn = () => status.resumeBar;
-export function setSaveStatus(s) { status = { saving: s?.saving === true, reminders: s?.reminders === true, fareWatch: s?.fareWatch === true, resumeBar: s?.resumeBar === true }; result = null; busy = false; }
+export const returnSheetOn = () => status.returnSheet;
+export function setSaveStatus(s) { status = { saving: s?.saving === true, reminders: s?.reminders === true, fareWatch: s?.fareWatch === true, resumeBar: s?.resumeBar === true, returnSheet: s?.returnSheet === true }; result = null; busy = false; }
 
 export async function loadSaveStatus(afterLoad) {
   if (typeof fetch === 'undefined') return;
@@ -134,6 +135,8 @@ export async function savePlan(email, want = {}, changed = () => {}) {
     else {
       result = { key, kind: r.data.saved ? 'saved' : 'pending', emailed: r.data.emailed === true, viewUrl: r.data.viewUrl, stopUrl: r.data.stopUrl };
       result.extra = await optIns(to, plan, want);
+      S.savedFor = planId(); // the return sheet does not ask about a plan that was just saved
+      persist();
     }
   } catch {
     result = { key, kind: 'error', message: "Saving didn't work. Your plan stays in this browser." };

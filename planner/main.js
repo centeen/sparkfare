@@ -18,6 +18,7 @@ import { planner } from './events.js';
 import { loadLivePartners, loadPoliceHolds } from './partners.js';
 import { loadSession, signedInEmail } from './auth.js';
 import { loadSaveStatus, savePlan, deleteSaved, resumeBarOn } from './save.js';
+import { initReturnSheet } from './return.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
 import { renderPass, renderPrint } from './render-pass.js';
@@ -771,6 +772,7 @@ export function initPlanner() {
   loadSaveStatus(() => { renderResume(); if (S.made) renderPlan(); });
   const wanted = () => ({ remind: !!$('kRem')?.checked, watch: !!$('kFw')?.checked });
   const redraw = () => { if (S.made) renderPlan(); };
+  initReturnSheet(redraw);
   document.addEventListener('submit', (e) => {
     if (!e.target.closest('[data-submit="save-plan"]')) return;
     e.preventDefault();

@@ -29,8 +29,8 @@ async function post(env, body, headers = HUMAN) {
 const rows = (d, type) => d.raw.prepare('SELECT * FROM events WHERE event_type = ?').all(type).map((r) => ({ ...r, meta: JSON.parse(r.meta || '{}') }));
 const count = (d) => { try { return d.raw.prepare('SELECT COUNT(*) AS n FROM events').get().n; } catch { return 0; } };
 
-test('five planner events are registered and listed as the only ones a browser may send to the planner', () => {
-  assert.deepEqual(PLANNER_CLIENT_EVENTS, ['planner_start', 'planner_question', 'planner_plan', 'planner_ask', 'planner_print']);
+test('six planner events are registered and listed as the only ones a browser may send to the planner', () => {
+  assert.deepEqual(PLANNER_CLIENT_EVENTS, ['planner_start', 'planner_question', 'planner_plan', 'planner_ask', 'planner_print', 'planner_return']);
   PLANNER_CLIENT_EVENTS.forEach((n) => assert.ok(isRegistered(n), n));
   assert.equal(PLANNER_SOURCE, 'planner');
   PLANNER_CLIENT_EVENTS.forEach((n) => assert.ok(!CLIENT_PLAN_EVENTS.includes(n)));
@@ -139,7 +139,7 @@ test('the browser: entry source is a token, the plan shape holds no text, and a 
   globalThis.fetch = (url, opts) => { sent.push([String(url), JSON.parse(opts.body)]); return Promise.reject(new Error('offline')); };
   try {
     S.abroad = true;
-    planner.start(); planner.question('pet', ANSWER_TABLE.pet[0]); planner.plan(); planner.ask('pet', 'warm'); planner.print();
+    planner.start(); planner.question('pet', ANSWER_TABLE.pet[0]); planner.plan(); planner.ask('pet', 'warm'); planner.print(); planner.returned('shown');
     await new Promise((r) => setTimeout(r, 10));
   } finally { globalThis.fetch = realFetch; }
   assert.deepEqual(sent.map((s) => s[1].event_type), PLANNER_CLIENT_EVENTS);

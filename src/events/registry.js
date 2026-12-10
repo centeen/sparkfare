@@ -42,6 +42,7 @@ export const EVENT_REGISTRY = {
   planner_plan: E('Made a planner plan; trip-length bucket, country code, worry count and abroad only'),
   planner_ask: E('Used the ask-someone draft in the planner; meta.worry and meta.tone only'),
   planner_print: E('Printed the planner plan; a count only'),
+  planner_return: E('The return sheet was shown, used or dismissed; the action only'),
   reminder_optin: E('Confirmed plan reminder emails'),
   homecard_created: E('A Home card was made; counts only'),
   homecard_open: E('A Home card was opened; counts only'),
