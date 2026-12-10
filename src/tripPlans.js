@@ -2,8 +2,10 @@
 //
 // A visitor presses Save in the planner; the browser sends the plan's "stored" fields (Addendum T section 5.3) and an email address.
 // Nothing is kept as a live plan until they confirm: the confirmation email links to a page whose button POSTs (a scanner that only
-// opens the link changes nothing). Every answer to a save is the same whether or not the address could be mailed, so the form cannot be
-// used to learn who has been mailed or suppressed. 10-minute cooldown per address, at most 5 open plans per address.
+// opens the link changes nothing). Every answer to such a save is the same whether or not the address could be mailed, so the form
+// cannot be used to learn who has been mailed or suppressed.
+// The one exception (D-194): when this Worker itself verifies a Clerk session and Clerk says the primary address is verified, a plan
+// saved to that same address is kept at once. The browser cannot ask for that path: no flag or email field switches it on. 10-minute cooldown per address, at most 5 open plans per address.
 //
 // Never stored: the raw trip text, a booking paste, pet or helper names, passport expiry, the police-check city. Those fields are
 // dropped if sent. Every id (topic, answer, step, extra, pet kind) is checked against the single tables; an unknown id is a 400.
@@ -14,7 +16,7 @@ import { validateAnswers, isValidTopicId, CANONICAL_TOPIC_IDS } from './data/pla
 import { looksLikeSecret } from './data/secretCheck.js';
 import { ORIGIN_TIME_ZONES } from './originZones.js';
 import { signPlanToken, verifyPlanToken } from './planReminders.js';
-import { sendTripPlanConfirmEmail } from './email.js';
+import { sendTripPlanConfirmEmail, sendTripPlanSavedEmail } from './email.js';
 
 export const TRIP_PLANS = {
   STATE_VERSION: 1,
@@ -144,6 +146,26 @@ export async function hashViewToken(token) {
 const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 // ---- responses -----------------------------------------------------------------------------------------------------------------------
+// The signed-in person's own verified address, or null. The session is checked here and the address is read from Clerk, never from the request.
+// Any failure means null, which sends the save down the confirmation path.
+export async function verifiedAddress(request, env, { getSession, getUser = clerkUser }) {
+  try {
+    const session = await getSession(request, env);
+    if (!session?.authenticated || !session.user?.id) return null;
+    const user = await getUser(env, session.user.id);
+    const primary = user?.emailAddresses?.find((e) => e.id === user.primaryEmailAddressId);
+    if (primary?.verification?.status !== 'verified') return null;
+    return String(primary.emailAddress || '').trim().toLowerCase() || null;
+  } catch (error) {
+    console.error('Trip plan address check failed:', error?.message || error);
+    return null;
+  }
+}
+async function clerkUser(env, userId) {
+  const { createClerkClient } = await import('@clerk/backend');
+  return createClerkClient({ secretKey: env.CLERK_SECRET_KEY }).users.getUser(userId);
+}
+
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 const NOT_FOUND = () => new Response('Not found', { status: 404 });
 function page(title, bodyHtml) {
@@ -155,22 +177,28 @@ function page(title, bodyHtml) {
 const appUrlOf = (env) => env?.APP_URL || 'https://sparkfare.com';
 
 // ---- POST /api/plan ------------------------------------------------------------------------------------------------------------------
-export async function handleTripPlanSave(request, env, { now = new Date() } = {}) {
+export async function handleTripPlanSave(request, env, { now = new Date(), ownAddress = null } = {}) {
   if (!tripPlansEnabled(env)) return json(404, { ok: false, error: 'Not found' });
   if (!env?.DB || !env.UNSUBSCRIBE_SECRET) return json(503, { ok: false, error: 'Saving is not available right now.' });
   let body;
   try { body = await request.json(); } catch { return json(400, { ok: false, error: 'Request body must be valid JSON' }); }
   const todayIso = now.toISOString().slice(0, 10);
-  const v = validateTripPlan(body, todayIso);
+  const own = ownAddress ? await ownAddress() : null;
+  // A signed-in save may leave the address out. A different one typed in takes the confirmation path like anyone else's.
+  const typed = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
+  const v = validateTripPlan(own && !typed ? { ...body, email: own } : body, todayIso);
   if (!v.ok) return json(400, { ok: false, error: v.error });
+  // The person owns this address, so real answers are safe here: there is nothing for them to enumerate.
+  const verified = !!own && v.email === own;
+  const refuse = (status, error) => (verified ? json(status, { ok: false, error }) : null);
   const same = { ok: true, message: "If that address can receive email, we've sent a confirmation. Your plan is kept only after you confirm." };
 
   try {
     await ensureTripPlanTables(env);
     const since = new Date(now.getTime() - TRIP_PLANS.COOLDOWN_MINUTES * 60000).toISOString();
-    if (await env.DB.prepare('SELECT 1 AS x FROM trip_plans WHERE email = ? AND created_at > ? LIMIT 1').bind(v.email, since).first()) return json(200, same);
+    if (await env.DB.prepare('SELECT 1 AS x FROM trip_plans WHERE email = ? AND created_at > ? LIMIT 1').bind(v.email, since).first()) return refuse(429, 'cooldown') || json(200, same);
     const open = await env.DB.prepare('SELECT COUNT(*) AS n FROM trip_plans WHERE email = ? AND stopped_at IS NULL AND (confirmed_at IS NOT NULL OR pending_until >= ?)').bind(v.email, todayIso).first();
-    if ((open?.n || 0) >= TRIP_PLANS.MAX_OPEN_PER_EMAIL) return json(200, same);
+    if ((open?.n || 0) >= TRIP_PLANS.MAX_OPEN_PER_EMAIL) return refuse(409, 'limit') || json(200, same);
 
     const id = newId();
     const viewToken = newViewToken();
@@ -182,6 +210,19 @@ export async function handleTripPlanSave(request, env, { now = new Date() } = {}
     ).bind(id, v.email, JSON.stringify(v.state), TRIP_PLANS.STATE_VERSION, t.where, t.country, t.leave, v.back, t.home, await hashViewToken(viewToken), now.toISOString(), addDaysIso(todayIso, TRIP_PLANS.PENDING_TTL_DAYS), deleteAfter).run();
 
     const appUrl = appUrlOf(env);
+    if (verified) {
+      await env.DB.prepare('UPDATE trip_plans SET confirmed_at = ? WHERE id = ?').bind(now.toISOString(), id).run();
+      const viewUrl = `${appUrl}/p/${viewToken}`;
+      const stopUrl = `${appUrl}/api/plan/stop?token=${await signPlanToken(env.UNSUBSCRIBE_SECRET, 'tripstop', id)}`;
+      let emailed = false;
+      try {
+        const sent = await sendTripPlanSavedEmail({ email: v.email, viewUrl, stopUrl }, env);
+        emailed = !!sent?.ok && !sent.mocked && !sent.deferred;
+      } catch (error) {
+        console.error('Trip plan saved email failed:', error);
+      }
+      return json(200, { ok: true, saved: true, emailed, viewUrl, stopUrl });
+    }
     const confirmUrl = `${appUrl}/api/plan/confirm?token=${await signPlanToken(env.UNSUBSCRIBE_SECRET, 'tripconfirm', id)}`;
     const stopUrl = `${appUrl}/api/plan/stop?token=${await signPlanToken(env.UNSUBSCRIBE_SECRET, 'tripstop', id)}`;
     try {
@@ -191,6 +232,7 @@ export async function handleTripPlanSave(request, env, { now = new Date() } = {}
     }
   } catch (error) {
     console.error('Trip plan save failed:', error);
+    if (verified) return json(503, { ok: false, error: 'unavailable' }); // never say "saved" when it was not
   }
   return json(200, same);
 }
