@@ -121,11 +121,12 @@ export function renderPass() {
       + ks.map((k) => {
         const tiles = g[k].map((x) => ({ x, r: kitLink(x) }));
         const firstSponsored = tiles.findIndex((t) => t.r && t.r.sponsored);
-        return '<div class="kg"><h3>' + esc(k) + '</h3>' + (firstSponsored >= 0 ? '<p class="tiny">' + esc(GROUP_DISCLOSURE) + '</p>' : '') + '<div class="kgrid">' + tiles.map(({ x, r }) => {
+        const lastBrand = tiles.map((t) => t.r && t.r.kind).lastIndexOf('brand'); // the two lines go directly under the sitter links
+        return '<div class="kg"><h3>' + esc(k) + '</h3>' + (firstSponsored >= 0 ? '<p class="tiny">' + esc(GROUP_DISCLOSURE) + '</p>' : '') + '<div class="kgrid">' + tiles.map(({ x, r }, i) => {
           const tg = r && r.sponsored ? '' : r && r.kind === 'free' ? '<em class="f">Free link</em>' : r && r.kind === 'official' ? '<em class="o">Official</em>' : '';
           const btn = r && r.href ? '<a class="sv go3" href="' + esc(r.href) + '" target="_blank" rel="' + r.rel + '">' + esc(x.btn) + ' ↗</a>' : '';
-          return '<div class="kc"><span class="ic">' + ic(x.ic) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.why) + '</span>' + (tg ? '<em class="kt">' + tg + '</em>' : '') + btn + '</div>';
-        }).join('') + '</div>' + (tiles.some(({ r }) => r && r.kind === 'brand') ? '<p class="tiny brandn">' + esc(SITTER_NOTE) + ' ' + esc(LANE_NOTE) + '</p>' : '') + '</div>';
+          return '<div class="kc"><span class="ic">' + ic(x.ic) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.why) + '</span>' + (tg ? '<em class="kt">' + tg + '</em>' : '') + btn + '</div>' + (i === lastBrand ? '<p class="tiny brandn" style="grid-column:1/-1;margin:0">' + esc(SITTER_NOTE) + ' ' + esc(LANE_NOTE) + '</p>' : '');
+        }).join('') + '</div></div>';
       }).join('');
   }
   if (S.abroad) kh += '<p class="tiny">Entry rules change. Check the official page before you go.</p>';
