@@ -5,15 +5,18 @@ import {
 import { routeFare } from './fares.js';
 import { COLD, HOT, MONTHS, polFind, airName, resolveCountry } from './places.js';
 import { buildPlanSteps } from './plan-steps.js';
-import { resolveLink } from './plan-links.js';
+import { resolveLink, SITTER_NOTE, LANE_NOTE } from './plan-links.js';
 import { livePartners } from './partners.js';
 import { bucketForDays } from '../leave-by-rules.js';
+
+// The vetting line and the lane line sit directly under a named sitter link (D-088c).
+const brandNote = (r) => (r.kind === 'brand' ? '<p class="tiny brandn">' + esc(SITTER_NOTE) + ' ' + esc(LANE_NOTE) + '</p>' : '');
 
 export function linkBtn(x, ruleId) {
   const r = resolveStepLink(x, { id: ruleId || 'question' });
   if (!r || !r.href) return '';
   const t = r.tag ? '<em class="' + (r.kind === 'official' ? 'o' : 'f') + '">' + (r.kind === 'free' ? 'Free link' : r.tag) + '</em>' : '';
-  return '<a class="sv" href="' + esc(r.href) + '" target="_blank" rel="' + r.rel + '">' + esc(x[0]) + ' ↗ ' + t + '</a>';
+  return '<a class="sv" href="' + esc(r.href) + '" target="_blank" rel="' + r.rel + '">' + esc(r.label || x[0]) + ' ↗ ' + t + '</a>' + brandNote(r);
 }
 
 // A step's link, resolved (T3.1): official pages and free searches get a real link; a partner only when it is live, through /out with the step id and
@@ -27,7 +30,7 @@ export function linkHTML(l, x) {
   const r = resolveStepLink(l, x);
   if (!r || !r.href) return '';
   const t = r.tag ? '<em class="' + (r.kind === 'official' ? 'o' : 'f') + '">' + r.tag + '</em>' : '';
-  return '<a class="sv go3" href="' + esc(r.href) + '" target="_blank" rel="' + r.rel + '">' + esc(l[0]) + ' ↗ ' + t + '</a>';
+  return '<a class="sv go3" href="' + esc(r.href) + '" target="_blank" rel="' + r.rel + '">' + esc(r.label || l[0]) + ' ↗ ' + t + '</a>' + brandNote(r);
 }
 
 export function whoN(w) {

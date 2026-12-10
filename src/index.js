@@ -255,6 +255,7 @@ function renderRoutePage(deal, origin, destination, partnersHtml, isThin, env = 
 
 
 import 'dotenv/config';
+import { UNPAID_LINKS } from './data/planLinks.js';
 import { SITE_NAV_HTML, siteNavHtml } from './siteHeader.js';
 import { checkBackupState } from './backupHealth.js';
 import { readShadowDiff } from './shadowDiff.js';
@@ -5428,6 +5429,10 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
       }
     }
     
+    // D-088: unpaid brand links need no partner row, so they never appear in partner lists or emails.
+    const unpaid = Object.hasOwn(UNPAID_LINKS, affiliateSlug) ? UNPAID_LINKS[affiliateSlug] : null;
+    if (unpaid && partner?.status !== 'live') partner = { slug: affiliateSlug, status: 'live', url_template: unpaid };
+
     if (!partner) return new Response('Not found', { status: 404 });
     if (partner.status !== 'live') return new Response('Forbidden', { status: 403 });
 

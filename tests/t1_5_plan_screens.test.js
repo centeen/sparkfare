@@ -1,4 +1,5 @@
 import { test } from 'node:test';
+import { BRAND_LINKS } from '../src/data/planLinks.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -249,7 +250,9 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
 
     // No banned copy anywhere across planner screens
     for (const html of [s1, s2Todo, s2Kit, s2Helpers, pr, askHtml, remSample()]) {
-      assert.doesNotMatch(html, /\b(Rover|TrustedHousesitters|Miso)\b/i);
+      // D-088: Rover and TrustedHousesitters appear only as the approved link titles, buttons and /out/ addresses.
+      const rest = Object.values(BRAND_LINKS).reduce((h, b) => h.replaceAll(b.title, "").replaceAll(b.btn, ""), html).replace(/\/out\/(rover|trustedhousesitters)/g, "");
+      assert.doesNotMatch(rest, /\b(Rover|TrustedHousesitters|Miso)\b/i);
       assert.doesNotMatch(html, /\bAI\b/);
     }
     await new Promise((r) => setTimeout(r, 80));
@@ -481,6 +484,18 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
       return r.result.value;
     };
 
+    // A fixed wait after a reload raced the module graph: on a slow runner the click landed before the planner had loaded, and the audit then
+    // measured the home page. Wait for the new page and for something initPlanner draws after it has added its listeners.
+    const reloadReady = async () => {
+      await evalJs('window.__before = 1');
+      await send('Page.reload');
+      for (let i = 0; i < 200; i++) {
+        try { if (await evalJs("!window.__before && !!document.querySelector('#exl .exi')")) return; } catch { /* between pages */ }
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      throw new Error('the planner did not become ready after a reload');
+    };
+
     const contrastSrc = read('scripts/contrast-audit.js');
     const brandPageSrc = read('scripts/lib/brand-page-checks.js');
 
@@ -508,8 +523,7 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
       await send('Page.navigate', { url: `${origin}/start` });
       await new Promise((r) => setTimeout(r, 200));
       await evalJs('localStorage.clear()');
-      await send('Page.reload');
-      await new Promise((r) => setTimeout(r, 250));
+      await reloadReady();
       await evalJs(`document.getElementById('tellIn').value = ${JSON.stringify(sents[1])}; document.querySelector('[data-action="make-plan"]').click();`);
       await new Promise((r) => setTimeout(r, 120));
 
@@ -565,8 +579,7 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
     await send('Page.navigate', { url: `${origin}/start` });
     await new Promise((r) => setTimeout(r, 200));
     await evalJs('localStorage.clear()');
-    await send('Page.reload');
-    await new Promise((r) => setTimeout(r, 250));
+    await reloadReady();
     await evalJs(`document.getElementById('tellIn').value = 'Lisbon in April for 8 nights. The dog stays with my sister.'; document.querySelector('[data-action="make-plan"]').click();`);
     await new Promise((r) => setTimeout(r, 100));
     await evalJs(`document.querySelector('[data-action="to-top"]').click(); document.getElementById('tellIn').value = 'Tokyo in May for 10 nights.'; document.querySelector('[data-action="make-plan"]').click();`);
@@ -601,8 +614,7 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
       await send('Page.navigate', { url: `${origin}/start` });
       await new Promise((r) => setTimeout(r, 200));
       await evalJs('localStorage.clear()');
-      await send('Page.reload');
-      await new Promise((r) => setTimeout(r, 250));
+      await reloadReady();
       await evalJs(`document.getElementById('tellIn').value = ${JSON.stringify(s)}; document.querySelector('[data-action="make-plan"]').click();`);
       await new Promise((r) => setTimeout(r, 120));
       const m1 = await evalJs(`(() => { const q = document.querySelector('#planIn .tk'); return { firstScreen: +(document.documentElement.scrollHeight / 844).toFixed(2), firstQ: +(q.getBoundingClientRect().top / 844).toFixed(2) }; })()`);
