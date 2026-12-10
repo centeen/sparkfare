@@ -4,7 +4,7 @@
 // page changes. A city not in the table shows "Not in our list yet" and how to ask the non-emergency line.
 //
 // THE TABLE IS EMPTY ON PURPOSE. The rows come from T3.4 owner-verified research (the metros around the 22 US hubs, about 40 to 80
-// cities); nothing here may be filled in from memory. Until then the planner keeps its older built-in cities (planner/places.js POL).
+// cities); nothing here may be filled in from memory. Until then every city shows "Not in our list yet".
 // A row looks like:
 //   { id: 'san-diego-ca', city: 'San Diego', state: 'CA', keywords: ['san diego'], summary: 'Periodic checks of the outside of your home.',
 //     limits: ['City residents only', 'Up to 30 days'], quote: 'the program page's own words', lead: 14, min: 3, max: 30,

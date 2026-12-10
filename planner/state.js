@@ -214,6 +214,10 @@ export function loadSaved() {
     if (!o || !o.made) return null;
     if (o.leave) o.leave = new Date(o.leave);
     o.editing = false;
+    // Older versions kept a typed address as if it had been saved by email; it never was (P0), so drop it.
+    delete o.email;
+    delete o.remind;
+    delete o.watch;
     return o;
   } catch (e) {
     return null;

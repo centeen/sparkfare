@@ -55,10 +55,10 @@ test('a city not in the table is not matched, and a held row is not matched', ()
   assert.equal(findPoliceCheck('Testville', [ROW], ['police-testville-xx']), null);
   assert.equal(findPoliceCheck('Testville', [{ ...ROW, asOf: '' }]), null);
 });
-test('a sourced row reaches the plan with its official page and source; the older cities still answer until T3.4', () => {
+test('a sourced row reaches the plan with its official page and source; no unsourced city answers (K9)', () => {
   const p = toPlannerProgram(ROW);
   assert.equal(p.url, ROW.officialUrl); assert.equal(p.source.quote, ROW.quote); assert.equal(p.max, 30); assert.equal(p.sourced, true);
-  assert.equal(polFind('San Diego').c, 'San Diego, CA'); // legacy row, unchanged
+  assert.equal(polFind('San Diego'), false); // the unsourced built-in cities were removed: "Not in our list yet"
   assert.equal(polFind('Nowhereville'), false); // "Not in our list yet" path
 });
 test('the browser copy matches the source and the status route passes police holds through', () => {

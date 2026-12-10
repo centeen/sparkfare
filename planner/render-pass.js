@@ -1,16 +1,16 @@
 import {
   S, fmt, getToday, esc, ic, cap1,
-  trip, petN, wl, helperIds, wantsFlights, wantsWatch,
+  trip, petN, wl, helperIds, wantsFlights,
 } from './state.js';
 import { MONTHS, airName, knownCode } from './places.js';
 import { decisionsOpen, laterTopics } from './topics.js';
 import {
   stepsOut, phase, dLabel, railDate, railGroup,
-  whoN, whoChip, introLine, remPlan, remSample, packList, linkHTML,
+  whoN, whoChip, introLine, packList, linkHTML,
 } from './steps.js';
 import { askBtn } from './ask.js';
 import { noteSecs, noteCard } from './notes.js';
-import { kit, destStrip, perksHTML, kitLink, GROUP_DISCLOSURE, destGuide, destTipsHTML } from './kit.js';
+import { kit, destStrip, kitLink, GROUP_DISCLOSURE, destGuide, destTipsHTML } from './kit.js';
 import { renderNextToDecide, renderAnythingElse } from './render-next.js';
 
 export function stepAct(x) {
@@ -18,28 +18,9 @@ export function stepAct(x) {
     + (x.link ? linkHTML(x.link, x) : x.share ? '<button class="sv" data-action="set-tab" data-tab="helpers">Open care notes</button>' : '');
 }
 
+// Saving by email is not wired yet (G2), so this box makes no offer and claims nothing was saved or switched on.
 export function saveBox() {
-  const fw = wantsWatch();
-  const ap = airName(S.home) || 'your airport';
-  const wn = remPlan();
-  const wj = wn.length > 1 ? wn.slice(0, -1).join(', ') + ' and ' + wn[wn.length - 1] : wn[0];
-
-  if (S.email) {
-    return '<div class="keep2 k3 ok" id="saveBox"><h2 class="k2h">✓ Saved for ' + esc(S.email) + '</h2><p>'
-      + (S.remind ? 'Reminders on: ' + wj + ", with only what's still open. " : '')
-      + (S.watch ? 'Fare watch on from ' + esc(ap) + '. ' : '')
-      + 'Nothing is emailed until saving is switched on.</p></div>';
-  }
-  return '<form class="keep2 k3" id="saveBox" aria-labelledby="k3H" data-submit="send-plan"><h2 class="k2h" id="k3H">Keep this plan</h2>'
-    + '<fieldset class="k2o"><legend class="sr">What to email you</legend>'
-    + '<label class="k2c"><input type="checkbox" id="kLink" checked><span>Email me a link to this plan<small>Open it on any device, plus a calendar file for your dated steps</small></span></label>'
-    + '<label class="k2c"><input type="checkbox" id="kRem"><span>Email me reminders before I leave<small>' + esc(cap1(wj)) + ", with only what's still open</small></span></label>"
-    + '<button class="link k2s" type="button" aria-expanded="false" aria-controls="remS" data-action="toggle-rem-sample">See a sample reminder</button>'
-    + '<div id="remS" hidden>' + remSample() + '</div>'
-    + (fw ? '<label class="k2c"><input type="checkbox" id="kFw"><span>Watch round-trip fares from ' + esc(ap) + '<small>At most one email a day, only if the lowest fare to ' + esc(wl()) + ' drops</small></span></label>' : '')
-    + '</fieldset><label class="k2l" for="kIn">Your email</label>'
-    + '<div class="ef"><input type="email" id="kIn" autocomplete="email" required><button class="b1" type="submit">Save &amp; send</button></div>'
-    + '<p class="fine">Free. No password. Unsubscribe anytime. Sparkfare shows everyone the same fares, account or not.</p></form>';
+  return '<div class="keep2 k3" id="saveBox"><h2 class="k2h">Keep this plan</h2><p>Your plan stays in this browser.</p></div>';
 }
 
 export function renderPass() {
@@ -149,7 +130,7 @@ export function renderPass() {
   if (S.abroad) kh += '<p class="tiny">Entry rules change. Check the official page before you go.</p>';
   h += '<div class="opanel" id="panel-kit" role="tabpanel" aria-labelledby="tab-kit" tabindex="0"' + (S.tab === 'kit' ? '' : ' hidden') + '>' + kh + '</div>';
 
-  h += saveBox() + (S.email ? perksHTML() : '');
+  h += saveBox();
   h += '<p class="disc" style="margin-top:14px">Some links here earn Sparkfare a small commission, at no cost to you. We never book or take payment. Your travel dates are never made public.</p></div>';
   return h;
 }
