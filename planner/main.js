@@ -103,6 +103,7 @@ function renderQuick() {
     + (L.length < W.length ? '<button class="chip" data-action="q-more">More…</button>' : '');
 }
 
+let shownWins = null; // the suggestions on screen and the days-off count they were worked out for
 function renderWins() {
   const ptoEl = $('pto');
   const winsEl = $('wins');
@@ -111,13 +112,18 @@ function renderWins() {
   ptoEl.textContent = pto;
   const w = windows(pto);
   window.__wins = w;
+  // Say so when a different count gives the same suggestions, so the tap visibly did something.
+  const key = w.map((x) => x.b.getTime() + ':' + x.e.getTime()).join();
+  const note = $('winsNote');
+  if (note && (!shownWins || shownWins.pto !== pto)) note.textContent = shownWins && w.length && shownWins.key === key ? 'Same suggestions at ' + pto + ' days off.' : '';
+  shownWins = { pto, key };
   winsEl.innerHTML = w.length
     ? w.map((x, i) => {
       let strip = '';
       for (let q = new Date(x.b); q <= x.e; q = new Date(q.getTime() + 864e5)) {
         strip += '<i class="' + (holName(q) ? 'h' : isOff(q) ? 'o' : 'p') + '"></i>';
       }
-      return '<button class="wc2" data-action="use-break" data-idx="' + i + '"><span class="big">' + x.len + '</span><span class="lbl">days away</span><span class="for">for ' + x.pto + ' day' + (x.pto > 1 ? 's' : '') + ' off</span><span class="strip">' + strip + '</span><span class="nm2">' + esc(wname(x)) + '</span><span class="dd2">' + fmt(x.b, { month: 'short', day: 'numeric' }) + ' to ' + fmt(x.e, { month: 'short', day: 'numeric' }) + '</span><span class="go4">Plan this trip →</span></button>';
+      return '<div class="wc2"><span class="big">' + x.len + '</span><span class="lbl">days away</span><span class="for">for ' + x.pto + ' day' + (x.pto > 1 ? 's' : '') + ' off</span><span class="strip">' + strip + '</span><span class="nm2">' + esc(wname(x)) + '</span><span class="dd2">' + fmt(x.b, { month: 'short', day: 'numeric' }) + ' to ' + fmt(x.e, { month: 'short', day: 'numeric' }) + '</span><button type="button" class="go4" data-action="use-break" data-idx="' + i + '">Plan this trip →</button></div>';
     }).join('')
     : '<p class="tiny">Add a day or two to see options.</p>';
 }
