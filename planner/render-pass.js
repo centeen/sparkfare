@@ -2,6 +2,7 @@ import {
   S, fmt, getToday, esc, ic, cap1,
   trip, petN, wl, helperIds, wantsFlights,
 } from './state.js';
+import { signedInEmail } from './auth.js';
 import { MONTHS, airName, knownCode } from './places.js';
 import { decisionsOpen, laterTopics } from './topics.js';
 import {
@@ -20,7 +21,10 @@ export function stepAct(x) {
 
 // Saving by email is not wired yet (G2), so this box makes no offer and claims nothing was saved or switched on.
 export function saveBox() {
-  return '<div class="keep2 k3" id="saveBox"><h2 class="k2h">Keep this plan</h2><p>Your plan stays in this browser.</p></div>';
+  const who = signedInEmail();
+  return '<div class="keep2 k3" id="saveBox"><h2 class="k2h">Keep this plan</h2><p>Your plan stays in this browser.</p>'
+    + (who ? '<p class="tiny">Signed in as ' + esc(who) + '.</p>' : '<button class="link" type="button" data-action="need-acct">Sign in</button>')
+    + '</div>';
 }
 
 export function renderPass() {

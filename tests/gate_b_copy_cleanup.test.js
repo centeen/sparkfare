@@ -25,15 +25,15 @@ test('official https links stay real anchors', () => {
   assert.match(src('planner/steps.js'), /<a class="sv" href=/);
 });
 
-test('C1: no fake Google sign-in (no Continue with Google button, no you@gmail.com)', () => {
+test('C1: no fake Google sign-in (the Google control is a link to Clerk, no placeholder address)', () => {
   const all = own.map(src).join('\n') + src('start.html');
-  assert.doesNotMatch(all, /Continue with Google|you@gmail\.com|signup-google|google-save/);
+  assert.doesNotMatch(all, /you@gmail\.com|signup-google|google-save|<button[^>]*>Continue with Google/);
 });
 
 // P0 (Guard C2 to C6, P4): while saving by email is off, the planner claims nothing was saved, switched on or promised.
 test('P0: no saved, reminder, fare-watch, account or helper-link promise while saving is off', () => {
   const all = own.map(src).join('\n') + src('start.html');
-  assert.doesNotMatch(all, /Saved for|Reminders on|Fare watch on|Nothing is emailed|Watching fares|add a fare watch|Free account|free account|Live helper pages|a private link|Confirmed, from your paste|You're in|Signed in as/);
+  assert.doesNotMatch(all, /Saved for|Reminders on|Fare watch on|Nothing is emailed|Watching fares|add a fare watch|Free account|free account|Live helper pages|a private link|Confirmed, from your paste|You're in/);
   const box = src('planner/render-pass.js').match(/export function saveBox\(\) \{[\s\S]*?\n\}/)[0];
   assert.match(box, /Your plan stays in this browser\./);
   assert.doesNotMatch(box, /<input|<form|type="submit"/);

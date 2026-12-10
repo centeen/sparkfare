@@ -16,6 +16,7 @@ import { drawAsk, sendAsk, SECRET_WARNING } from './ask.js';
 import { looksLikeSecret } from './secret-check.js';
 import { planner } from './events.js';
 import { loadLivePartners, loadPoliceHolds } from './partners.js';
+import { loadSession, signedInEmail } from './auth.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
 import { renderPass, renderPrint } from './render-pass.js';
@@ -156,7 +157,8 @@ function renderResume() {
   const lb = $('startLbl');
   if (lb) lb.textContent = S.made ? (S.editing ? 'Update my plan' : 'Start a new plan') : 'Start my plan';
   if (!r) return;
-  if (!S.made) { r.innerHTML = ''; return; }
+  const who = signedInEmail() ? '<p class="tiny">Signed in as ' + esc(signedInEmail()) + '.</p>' : '';
+  if (!S.made) { r.innerHTML = who; return; }
   const t = trip();
   const w = wl() || 'your trip';
   const when = t.leave ? sh(t.leave) + ' to ' + sh(t.back) : (S.month != null ? MONTHS[S.month] : 'Dates to pick');
@@ -164,7 +166,7 @@ function renderResume() {
     + (S.editing
       ? '<button class="link" data-action="cancel-edit">Cancel</button>'
       : '<button class="b1" data-action="go" data-view="' + (S.lastView || 'plan') + '">Open my plan</button><button class="link quiet" data-action="start-over">Start a new one</button>')
-    + '</div>';
+    + '</div>' + who;
 }
 
 export function renderPlan() {
@@ -759,6 +761,7 @@ export function initPlanner() {
   planner.start();
   loadLivePartners(() => { if (S.made) renderPlan(); });
   loadPoliceHolds(() => { if (S.made) renderPlan(); });
+  loadSession(() => { renderResume(); if (S.made) renderPlan(); });
   onFaresChange(() => { renderDeals(); if (S.made) renderPlan(); });
 
   document.addEventListener('click', (e) => {
