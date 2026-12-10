@@ -34,14 +34,14 @@ test('status: 404 with no body to learn from while the flag is off, however the 
   }
 });
 
-test('status: exactly the six switches, nothing per visitor, cached for a minute', async () => {
+test('status: exactly the seven switches, nothing per visitor, cached for a minute', async () => {
   const r = await get('/api/planner/status', { DB: noDb, ASSETS: assets, ENABLE_PLANNER_V11: 'true' });
   assert.equal(r.status, 200);
   assert.equal(r.headers.get('content-type'), 'application/json');
   assert.equal(r.headers.get('cache-control'), 'public, max-age=60');
   const body = await r.json();
-  assert.deepEqual(Object.keys(body).sort(), ['enabled', 'fareWatch', 'homeCard', 'ok', 'passportCheck', 'reminders', 'saving']);
-  assert.deepEqual(body, { ok: true, enabled: true, passportCheck: false, reminders: false, homeCard: false, fareWatch: false, saving: true });
+  assert.deepEqual(Object.keys(body).sort(), ['enabled', 'fareWatch', 'homeCard', 'ok', 'passportCheck', 'reminders', 'resumeBar', 'saving']);
+  assert.deepEqual(body, { ok: true, enabled: true, passportCheck: false, reminders: false, homeCard: false, fareWatch: false, saving: true, resumeBar: false });
 });
 
 test('status: each switch follows its own flag; reminders and the Home card also need the leave-by plan', async () => {

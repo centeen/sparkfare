@@ -14,13 +14,14 @@ export const EXTRAS = ['bags', 'sump', 'pipes', 'rx', 'pool', 'mow', 'pkg', 'hoa
 const MODES = ['plane', 'car', 'bus', 'boat'];
 const STEP_IDS = new Set([...PLAN_STEPS.map((s) => s.id), ...LEAVE_BY_RULES.map((r) => r.id)]);
 
-const OFF = { saving: false, reminders: false, fareWatch: false };
+const OFF = { saving: false, reminders: false, fareWatch: false, resumeBar: false };
 let status = OFF;
 let result = null; // what happened to the last save, for the plan it was made from
 let busy = false;
 
 export const savingOn = () => status.saving;
-export function setSaveStatus(s) { status = { saving: s?.saving === true, reminders: s?.reminders === true, fareWatch: s?.fareWatch === true }; result = null; busy = false; }
+export const resumeBarOn = () => status.resumeBar;
+export function setSaveStatus(s) { status = { saving: s?.saving === true, reminders: s?.reminders === true, fareWatch: s?.fareWatch === true, resumeBar: s?.resumeBar === true }; result = null; busy = false; }
 
 export async function loadSaveStatus(afterLoad) {
   if (typeof fetch === 'undefined') return;
@@ -28,7 +29,7 @@ export async function loadSaveStatus(afterLoad) {
     const r = await fetch('/api/planner/status', { headers: { Accept: 'application/json' } });
     if (!r.ok) return;
     setSaveStatus(await r.json());
-    if (status.saving && typeof afterLoad === 'function') afterLoad();
+    if ((status.saving || status.resumeBar) && typeof afterLoad === 'function') afterLoad();
   } catch { /* offline or blocked: saving stays off */ }
 }
 
