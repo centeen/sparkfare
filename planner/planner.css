@@ -1028,3 +1028,8 @@ a.sv {
 
 /* The flights fields stack on phones: "Chicago (ORD)" and "12/23/2026" do not fit two to a row (the Flights card and the Next to decide box). */
 @media(max-width:520px){.fform{grid-template-columns:minmax(0,1fr)}}
+
+/* The example plan's steps tick off one by one: the ring fills smoothly and each tick pops (both off under reduced motion, which also stops the ticking order from moving anything). */
+#exRing{transition:stroke-dasharray .6s ease}
+.exi.ok .ic{animation:tickpop .5s ease}
+@keyframes tickpop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
