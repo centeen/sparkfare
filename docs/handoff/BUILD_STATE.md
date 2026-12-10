@@ -465,3 +465,6 @@ The deal board is live at `/deals` (same page as `/`; noindex; canonical and og:
 
 ### 2026-12-09 — /start shadow metrics query (Tool: Claude Code (Sonnet 5.5))
 `docs/planner_shadow_metrics.sql`: read-only readout of the Section 12.1 numbers from the events (starts by source, plans, plans per 100 starts, questions, asks, prints, partner clicks with `src=planner`, reminder opt-ins; ratios per 100 plans; bots left out). Run it with `:from` = 2026-12-09 after two weeks (about 2026-12-23). Limits stated in the file: events have no visitor or session id so there is no per-person funnel; "typed versus tapped" is not recorded; saves, helper pages and reminder opt-ins read zero while only the start flag is on. 4 tests on synthetic events (3 planted bugs fail), full suite 2475/2475. A live `/start` visit logs one expected 404 (`/api/leave-by-plan/status`, the dark leave-by plan switch).
+
+## 2026-12-10 R0: D-189 to D-194 recorded (docs only)
+Tool: Claude Code (Sonnet 5.5). Hub files (handoff, staged decisions, three Guard reads) committed to `claude/`; D-189 to D-194 appended to `state_DECISION_LOG.md`; D-188 note added. Nothing built or switched on by this entry. Migration 0048: owner to apply (handoff, "Owner steps"), after the G5 replay; not recorded as applied. Open: P0, G1 to G3, G5, G6, S1 to S7.
