@@ -515,6 +515,14 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
       await send('Page.reload');
       await new Promise((r) => setTimeout(r, 250));
       await evalJs(`document.getElementById('tellIn').value = ${JSON.stringify(sents[1])}; document.querySelector('[data-action="make-plan"]').click();`);
+      // The page's module script may not be attached yet on a busy CI runner (a click sent too early is lost and the
+      // start hero, with its own small links, stays on screen). Click until the plan has replaced the hero.
+      const heroGone = `(() => { const h = document.querySelector('.hero'); return !h || h.offsetParent === null; })()`;
+      for (let k = 0; k < 100 && !(await evalJs(heroGone)); k++) {
+        await evalJs(`document.getElementById('tellIn').value = ${JSON.stringify(sents[1])}; document.querySelector('[data-action="make-plan"]').click();`);
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      assert.equal(await evalJs(heroGone), true, `${vp.w}: the start hero is still showing after making a plan`);
       await new Promise((r) => setTimeout(r, 120));
 
       for (const viewName of ['checklist', 'pass']) {
