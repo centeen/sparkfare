@@ -253,7 +253,8 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
 
     // No banned copy anywhere across planner screens
     for (const html of [s1, s2Todo, s2Kit, s2Helpers, pr, askHtml, remSample()]) {
-      assert.doesNotMatch(html, /\b(Rover|TrustedHousesitters|Miso)\b/i);
+      // Visible text never names a brand (the two sitter buttons link to their sites, so the address itself is allowed).
+      assert.doesNotMatch(html.replace(/href="[^"]*"/g, ''), /\b(Rover|TrustedHousesitters|Miso)\b/i);
       assert.doesNotMatch(html, /\bAI\b/);
     }
     await new Promise((r) => setTimeout(r, 80));
