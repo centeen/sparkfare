@@ -17,7 +17,7 @@ import { looksLikeSecret } from './secret-check.js';
 import { planner } from './events.js';
 import { loadLivePartners, loadPoliceHolds } from './partners.js';
 import { loadSession, signedInEmail } from './auth.js';
-import { loadSaveStatus, savePlan, deleteSaved } from './save.js';
+import { loadSaveStatus, savePlan, deleteSaved, resumeBarOn } from './save.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
 import { renderPass, renderPrint } from './render-pass.js';
@@ -163,6 +163,11 @@ function renderResume() {
   const t = trip();
   const w = wl() || 'your trip';
   const when = t.leave ? sh(t.leave) + ' to ' + sh(t.back) : (S.month != null ? MONTHS[S.month] : 'Dates to pick');
+  if (resumeBarOn() && !S.editing) { // D-190: same browser only, so nothing here mentions any other device
+    r.innerHTML = '<div class="resume rbar"><div class="rt"><b>' + (wl() ? 'Continue your ' + esc(cap1(wl())) + ' plan' : 'Continue your plan') + '</b><span>' + esc(when) + '</span></div>'
+      + '<button class="b1" data-action="go" data-view="' + (S.lastView || 'plan') + '">Continue</button><button class="link quiet" data-action="start-over">Not you? Clear</button></div>' + who;
+    return;
+  }
   r.innerHTML = '<div class="resume"><div class="rt"><b>' + (S.editing ? 'Editing your plan: ' : 'Your plan: ') + esc(cap1(w)) + '</b><span>' + esc(when) + ' · kept on this device only</span></div>'
     + (S.editing
       ? '<button class="link" data-action="cancel-edit">Cancel</button>'
@@ -763,7 +768,7 @@ export function initPlanner() {
   loadLivePartners(() => { if (S.made) renderPlan(); });
   loadPoliceHolds(() => { if (S.made) renderPlan(); });
   loadSession(() => { renderResume(); if (S.made) renderPlan(); });
-  loadSaveStatus(() => { if (S.made) renderPlan(); });
+  loadSaveStatus(() => { renderResume(); if (S.made) renderPlan(); });
   const wanted = () => ({ remind: !!$('kRem')?.checked, watch: !!$('kFw')?.checked });
   const redraw = () => { if (S.made) renderPlan(); };
   document.addEventListener('submit', (e) => {
