@@ -10,6 +10,7 @@ import {
 import { partyCount } from './people.js';
 import { readWords, finishPlanState } from './reader.js';
 import { W, counts, laterTopics } from './topics.js';
+import { downloadPlanIcs } from './calendar.js';
 import { isValidAnswerId } from './plan-answers.js';
 import { getPto, setPto, isOff, holName, windows, wname, optByKey, ppCheckForState } from './questions.js';
 import { drawAsk, sendAsk, SECRET_WARNING } from './ask.js';
@@ -488,6 +489,7 @@ function handleAction(el, e) {
     }
     case 'cancel-edit': S.editing = false; go(S.lastView || 'plan'); break;
     case 'go': go(el.dataset.view); break;
+    case 'save-ics': downloadPlanIcs(); break;
     case 'to-pass': S.tab = S.tab || 'todo'; go('pass'); break;
     case 'start-over':
       if (!S.made) resetPlan();

@@ -40,7 +40,7 @@ export function whoChip(w) {
 }
 
 // Thin browser adapter over the unified step library (src/data/planSteps.js -> planner/plan-steps.js).
-export function stepsOut() {
+export function stepsOut(over = {}) {
   const t = trip();
   const c = S.ch || {};
   const ab = S.abroad !== false;
@@ -67,8 +67,8 @@ export function stepsOut() {
     homeCity: airName(S.home),
     worries,
     answers: c,
-    pet: S.pet || {},
-    helpers: S.helper || {},
+    pet: over.pet || S.pet || {},
+    helpers: over.helpers || S.helper || {},
     extras: S.extras || [],
     renter: !!S.renter,
     lawn: !!S.lawn,

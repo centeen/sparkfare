@@ -10,6 +10,7 @@ import {
 } from './steps.js';
 import { askBtn } from './ask.js';
 import { noteSecs, noteCard } from './notes.js';
+import { calendarButtonHTML } from './calendar.js';
 import { kit, destStrip, kitLink, GROUP_DISCLOSURE, destGuide, destTipsHTML } from './kit.js';
 import { renderNextToDecide, renderAnythingElse } from './render-next.js';
 
@@ -98,6 +99,7 @@ export function renderPass() {
     td += '<div class="tr' + (dn ? ' dn' : '') + (rd[0] === 'Flex' ? ' nod' : '') + '"><div class="trd" aria-hidden="true"><b>' + esc(rd[0]) + '</b><small>' + esc(rd[1]) + '</small></div><div class="trc"><button class="ck2" aria-label="Done: ' + esc(x.t) + '" aria-pressed="' + dn + '" data-action="mark-done" data-key="' + esc(x.key) + '">' + ic('check') + '</button><div class="tlt"><b>' + esc(x.t) + '</b>' + (x.why ? '<span>' + esc(x.why) + '</span>' : '') + (t.leave ? (showF ? '<span class="trm"><span class="sr">' + esc(dLabel(x.off)) + '. </span>' + whoChip(x.who) + '</span>' : '<span class="sr">' + esc(dLabel(x.off)) + '</span>') : '<span class="trm">' + esc(dLabel(x.off)) + (showF ? ' ' + whoChip(x.who) : '') + '</span>') + '</div>' + (stepAct(x) ? '<div class="tra">' + stepAct(x) + '</div>' : '') + '</div></div>';
   });
   if (!vis.length) td += '<p class="gsub">No steps for ' + esc(f || 'this filter') + ' yet.</p>';
+  td += calendarButtonHTML();
 
   const lat = laterTopics();
   const more = renderAnythingElse(lat);

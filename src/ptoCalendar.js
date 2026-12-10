@@ -337,12 +337,12 @@ export function destinationsForWindow(daysOff, origin = null, fit = DESTINATION_
 
 // ---- iCalendar (RFC 5545) ----------------------------------------------------------------------------
 
-function icsEscape(text) {
+export function icsEscape(text) {
   return String(text).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
 }
 const encoder = new TextEncoder();
 // Fold at 75 octets with CRLF + space, never inside a multi-byte character.
-function foldLine(line) {
+export function foldLine(line) {
   if (encoder.encode(line).length <= 75) return line;
   const parts = [];
   let current = '';
