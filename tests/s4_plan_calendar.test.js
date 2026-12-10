@@ -8,7 +8,7 @@ import { resetState, S, D, setToday } from '../planner/state.js';
 function plan(over = {}) {
   setToday(D(2026, 11, 10));
   resetState();
-  Object.assign(S, { where: 'Lisbon', abroad: true, leave: D(2027, 3, 3), nights: 8, mode: 'plane', home: 'SEA', w: { pet: true, house: true, mail: true, papers: true }, ch: { pet: 'known', house: 'known', mail: 'hold' }, helper: { pet: { label: 'sister Maya' }, house: { label: 'neighbor Joe' } } }, over);
+  Object.assign(S, { where: 'Lisbon', abroad: true, leave: D(2027, 3, 3), nights: 8, mode: 'plane', home: 'SEA', w: { pet: true, house: true, mail: true, papers: true }, ch: { pet: 'known', house: 'known', mail: 'hold' }, helper: { pet: 'your sister Maya', house: 'your neighbor Joe' } }, over);
   S.pet = { kinds: ['dog'], kind: 'dog', name: 'Biscuit' };
 }
 
