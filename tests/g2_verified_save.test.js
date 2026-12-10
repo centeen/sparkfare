@@ -1,0 +1,151 @@
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { makeSqliteD1 } from './helpers/sqliteD1.js';
+import { handleTripPlanSave } from '../src/tripPlans.js';
+import { _resetSendingGuardForTests } from '../src/email.js';
+
+// G2 / D-194: a signed-in person whose address Clerk reports as verified saves with no confirmation click. Only the server chooses that path.
+const NOW = new Date('2026-12-10T09:00:00Z');
+let sent; let realFetch;
+beforeEach(() => {
+  _resetSendingGuardForTests(); sent = [];
+  if (!realFetch) realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, o = {}) => {
+    if (String(url).includes('resend.com')) { sent.push(JSON.parse(o.body)); return new Response(JSON.stringify({ id: 'e' + sent.length }), { status: 200 }); }
+    return new Response('{}', { status: 200 });
+  };
+});
+const mkEnv = () => ({ DB: makeSqliteD1(['migrations/0048_trip_plans.sql']), UNSUBSCRIBE_SECRET: 's', RESEND_API_KEY: 'k', ENABLE_PLANNER_V11: 'true' });
+const PLAN = () => ({ v: 1, trip: { where: 'Lisbon', country: 'PT', abroad: true, leave: '2027-04-03', nights: 8, mode: 'plane', home: 'SEA', trav: 2 }, worries: ['pet'], answers: { pet: 'known' }, pet: { kinds: ['dog'] } });
+const authFor = ({ email = 'Maya@Example.com', verified = true, authed = true, throwVerified = false } = {}) => ({
+  getSession: async () => (authed ? { authenticated: true, user: { id: 'user_1', email: null } } : { authenticated: false, user: null }),
+  lookupEmail: async () => email,
+  lookupVerified: async () => { if (throwVerified) throw new Error('clerk down'); return verified; },
+});
+const mkReq = (b, bearer = true) => new Request('https://sparkfare.com/api/plan', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(bearer ? { Authorization: 'Bearer tok' } : {}) }, body: JSON.stringify(b) });
+const run = (e, b, auth, { bearer = true, now = NOW } = {}) => handleTripPlanSave(mkReq(b, bearer), e, { now, auth }).then(async (r) => ({ status: r.status, j: await r.json() }));
+const rows = (e) => e.DB.prepare('SELECT * FROM trip_plans').all().then((r) => r.results);
+
+test('verified signed-in save: confirmed at once, email is the Clerk address, one "Your plan" email, no confirm link', async () => {
+  const e = mkEnv();
+  const { j } = await run(e, { plan: PLAN() }, authFor());
+  assert.equal(j.saved, true);
+  const [r] = await rows(e);
+  assert.equal(r.email, 'maya@example.com');
+  assert.ok(r.confirmed_at);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, 'maya@example.com');
+  assert.equal(sent[0].subject, 'Your trip plan');
+  assert.doesNotMatch(sent[0].html, /api\/plan\/confirm/);
+  assert.match(sent[0].html, /\/p\/[0-9a-f]{48}/);
+  assert.match(sent[0].html, /api\/plan\/stop\?token=/);
+});
+
+test('the same address typed in another case still takes the verified path', async () => {
+  const e = mkEnv();
+  const { j } = await run(e, { email: 'MAYA@example.com', plan: PLAN() }, authFor());
+  assert.equal(j.saved, true);
+});
+
+test('a forged signedIn flag with no session takes the confirmation path', async () => {
+  const e = mkEnv();
+  const { j } = await run(e, { email: 'x@example.com', signedIn: true, verified: true, plan: PLAN() }, authFor({ authed: false }));
+  assert.equal(j.saved, undefined);
+  assert.match(j.message, /confirmation/);
+  assert.equal((await rows(e))[0].confirmed_at, null);
+  assert.match(sent[0].subject, /Keep your trip plan/);
+});
+
+test('no Authorization header: the session is never consulted', async () => {
+  const e = mkEnv();
+  const auth = authFor(); auth.getSession = async () => { throw new Error('should not be called'); };
+  const { j } = await run(e, { email: 'maya@example.com', plan: PLAN() }, auth, { bearer: false });
+  assert.match(j.message, /confirmation/);
+  assert.equal((await rows(e))[0].confirmed_at, null);
+});
+
+test('a session for A with a typed address B takes the confirmation path for B', async () => {
+  const e = mkEnv();
+  const { j } = await run(e, { email: 'other@example.com', plan: PLAN() }, authFor());
+  assert.match(j.message, /confirmation/);
+  const [r] = await rows(e);
+  assert.equal(r.email, 'other@example.com');
+  assert.equal(r.confirmed_at, null);
+  assert.equal(sent[0].to, 'other@example.com');
+});
+
+test('unverified address, or a Clerk error, falls back to the confirmation path', async () => {
+  for (const a of [authFor({ verified: false }), authFor({ throwVerified: true })]) {
+    const e = mkEnv(); sent.length = 0;
+    const { j } = await run(e, { email: 'maya@example.com', plan: PLAN() }, a);
+    assert.match(j.message, /confirmation/);
+    assert.equal((await rows(e))[0].confirmed_at, null);
+  }
+});
+
+test('verified path reports the real cooldown and the five-plan limit', async () => {
+  const e = mkEnv();
+  assert.equal((await run(e, { plan: PLAN() }, authFor())).j.saved, true);
+  assert.equal((await run(e, { plan: PLAN() }, authFor(), { now: new Date(NOW.getTime() + 60000) })).j.reason, 'cooldown');
+  for (let i = 1; i < 5; i++) assert.equal((await run(e, { plan: PLAN() }, authFor(), { now: new Date(NOW.getTime() + i * 3600000) })).j.saved, true);
+  assert.equal((await run(e, { plan: PLAN() }, authFor(), { now: new Date(NOW.getTime() + 9 * 3600000) })).j.reason, 'limit');
+});
+
+test('a planner sign-in and save leaves no users, consent or subscription table behind', async () => {
+  const e = mkEnv();
+  await run(e, { plan: PLAN() }, authFor());
+  const t = (await e.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()).results.map((x) => x.name);
+  for (const n of ['users', 'consent_log', 'subscriptions', 'daily_alert_deliveries']) assert.ok(!t.includes(n), n);
+});
+
+// ---- client side (G1/G2) ----
+import { storedPlan } from '../planner/stored-plan.js';
+import { createEmptyState, D, saving } from '../planner/state.js';
+import { validateTripPlan, PET_KINDS, EXTRAS } from '../src/tripPlans.js';
+import { saveBox } from '../planner/render-pass.js';
+import { account } from '../planner/account.js';
+import fs from 'node:fs';
+
+test('the stored plan built from page state passes the server validator and carries no private fields', () => {
+  const st = createEmptyState({ where: 'Lisbon', stops: ['Lisbon', 'Porto'], abroad: true, leave: D(2027, 4, 3), nights: 8, home: 'SEA', trav: 2,
+    w: { pet: true, house: true }, ch: { pet: 'known', house: 'police', papers: 'ok' }, pet: { kind: 'dog', name: 'Biscuit', helper: 'sister Maya' },
+    extras: ['pkg', 'nope'], done: ['usps-hold-mail', 'not-a-step'], email: 'x@example.com', text: 'my trip sentence', pp: { m: 5, y: 2029 }, polCity: 'salem' });
+  const p = storedPlan(st);
+  const v = validateTripPlan({ email: 'a@example.com', plan: p }, '2026-12-10');
+  assert.equal(v.ok, true, JSON.stringify(v));
+  assert.doesNotMatch(JSON.stringify(p), /Biscuit|Maya|my trip sentence|2029|salem|x@example|Porto|nope|not-a-step/);
+});
+
+test('the client tables match the server tables (pet kinds, extras)', async () => {
+  const src = fs.readFileSync('planner/stored-plan.js', 'utf8');
+  const grab = (n) => JSON.parse(src.match(new RegExp(`export const ${n} = (\\[.*?\\]);`))[1].replace(/'/g, '"'));
+  assert.deepEqual(grab('PET_KINDS'), PET_KINDS);
+  assert.deepEqual(grab('EXTRAS'), EXTRAS);
+});
+
+test('save box states: signed in offers one button to the Clerk address; signed out says it will email first', () => {
+  saving.on = true; saving.result = null; saving.other = false;
+  account.signedIn = true; account.email = 'maya@example.com';
+  let h = saveBox();
+  assert.match(h, /Save this plan to maya@example\.com/);
+  assert.doesNotMatch(h, /type="email"/);
+  saving.other = true;
+  h = saveBox();
+  assert.match(h, /We'll email that address first to confirm\./);
+  account.signedIn = false; account.email = ''; saving.other = false;
+  h = saveBox();
+  assert.match(h, /type="email"/);
+  assert.match(h, /We'll email you first to confirm\. Nothing is saved until you do\./);
+  assert.match(h, /href="\/sign-in\?redirect_to=%2Fstart"/);
+  saving.result = { kind: 'confirm', message: 'Check your email to confirm this plan. Nothing is saved until you do.' };
+  assert.doesNotMatch(saveBox(), /✓|<form/);
+  saving.result = { kind: 'saved', message: "Saved. We've emailed you the link to this plan." };
+  assert.match(saveBox(), /✓ Saved\./);
+  saving.on = false; saving.result = null;
+});
+
+test('the browser never sends a signed-in flag or email with the verified path', () => {
+  const src = fs.readFileSync('planner/account.js', 'utf8');
+  assert.doesNotMatch(src, /body\.(signedIn|verified)|JSON\.stringify\(\{[^}]*(signedIn|verified)/);
+  assert.doesNotMatch(src, /localStorage/); // nothing about the session is kept by this file
+});

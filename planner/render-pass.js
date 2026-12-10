@@ -9,6 +9,7 @@ import {
   whoN, whoChip, introLine, remPlan, remSample, packList, linkHTML,
 } from './steps.js';
 import { askBtn } from './ask.js';
+import { account, signInHref } from './account.js';
 import { noteSecs, noteCard } from './notes.js';
 import { kit, destStrip, perksHTML, kitLink, GROUP_DISCLOSURE, destGuide, destTipsHTML } from './kit.js';
 import { renderNextToDecide, renderAnythingElse } from './render-next.js';
@@ -22,27 +23,23 @@ export function saveBox() {
   if (!saving.on) {
     return '<div class="keep2 k3" id="saveBox"><h2 class="k2h">Your plan stays in this browser.</h2></div>';
   }
-  const fw = wantsWatch();
-  const ap = airName(S.home) || 'your airport';
-  const wn = remPlan();
-  const wj = wn.length > 1 ? wn.slice(0, -1).join(', ') + ' and ' + wn[wn.length - 1] : wn[0];
-
-  if (S.email) {
-    return '<div class="keep2 k3 ok" id="saveBox"><h2 class="k2h">✓ Saved for ' + esc(S.email) + '</h2><p>'
-      + (S.remind ? 'Reminders on: ' + wj + ", with only what's still open. " : '')
-      + (S.watch ? 'Fare watch on from ' + esc(ap) + '.' : '')
-      + '</p></div>';
+  const r = saving.result;
+  if (r && (r.kind === 'saved' || r.kind === 'confirm')) {
+    return '<div class="keep2 k3 ok" id="saveBox" role="status"><h2 class="k2h">' + (r.kind === 'saved' ? '✓ ' : '') + esc(r.message) + '</h2></div>';
+  }
+  const note = r ? '<p class="fine" role="status">' + esc(r.message) + '</p>' : '';
+  if (account.signedIn && !saving.other) {
+    return '<form class="keep2 k3" id="saveBox" aria-labelledby="k3H" data-submit="send-plan"><h2 class="k2h" id="k3H">Keep this plan</h2>'
+      + '<button class="b1" type="submit"' + (saving.busy ? ' disabled' : '') + '>Save this plan to ' + esc(account.email) + '</button>' + note
+      + '<p class="fine"><button class="link" type="button" data-action="save-other">Use a different address</button></p>'
+      + '<p class="fine">Free. Anyone with the plan link can open it. Delete it any time.</p></form>';
   }
   return '<form class="keep2 k3" id="saveBox" aria-labelledby="k3H" data-submit="send-plan"><h2 class="k2h" id="k3H">Keep this plan</h2>'
-    + '<fieldset class="k2o"><legend class="sr">What to email you</legend>'
-    + '<label class="k2c"><input type="checkbox" id="kLink" checked><span>Email me a link to this plan<small>Open it on any device, plus a calendar file for your dated steps</small></span></label>'
-    + '<label class="k2c"><input type="checkbox" id="kRem"><span>Email me reminders before I leave<small>' + esc(cap1(wj)) + ", with only what's still open</small></span></label>"
-    + '<button class="link k2s" type="button" aria-expanded="false" aria-controls="remS" data-action="toggle-rem-sample">See a sample reminder</button>'
-    + '<div id="remS" hidden>' + remSample() + '</div>'
-    + (fw ? '<label class="k2c"><input type="checkbox" id="kFw"><span>Watch round-trip fares from ' + esc(ap) + '<small>At most one email a day, only if the lowest fare to ' + esc(wl()) + ' drops</small></span></label>' : '')
-    + '</fieldset><label class="k2l" for="kIn">Your email</label>'
-    + '<div class="ef"><input type="email" id="kIn" autocomplete="email" required><button class="b1" type="submit">Save &amp; send</button></div>'
-    + '<p class="fine">Free. No password. Unsubscribe anytime. Sparkfare shows everyone the same fares, account or not.</p></form>';
+    + '<label class="k2l" for="kIn">Your email</label>'
+    + '<div class="ef"><input type="email" id="kIn" autocomplete="email" required><button class="b1" type="submit"' + (saving.busy ? ' disabled' : '') + '>Save &amp; send</button></div>' + note
+    + '<p class="fine">' + (account.signedIn ? "We'll email that address first to confirm." : "We'll email you first to confirm. Nothing is saved until you do.")
+    + (account.signedIn ? ' <button class="link" type="button" data-action="save-self">Use ' + esc(account.email) + '</button>' : ' <a class="link" href="' + esc(signInHref()) + '">Sign in to Sparkfare</a>')
+    + '</p><p class="fine">Free. No password. Anyone with the plan link can open it. Delete it any time.</p></form>';
 }
 
 export function renderPass() {

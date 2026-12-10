@@ -1,7 +1,8 @@
 import {
-  S, sh, esc, cap1, getToday, trip, petN, wl, helperIds, wantsFlights,
+  S, saving, sh, esc, cap1, getToday, trip, petN, wl, helperIds, wantsFlights,
 } from './state.js';
 import { airName, knownCode } from './places.js';
+import { signInHref } from './account.js';
 import { decisionsOpen } from './topics.js';
 import { stepsOut } from './steps.js';
 import { parseBooking, SAMPLE } from './booking.js';
@@ -157,9 +158,15 @@ export function signSheet() {
   d.setAttribute('role', 'dialog');
   d.setAttribute('aria-modal', 'true');
   d.setAttribute('aria-labelledby', 'sgH');
-  d.innerHTML = '<div class="rvs"><h2 id="sgH" style="font-size:1.6rem">Your plan stays in this browser</h2>'
-    + '<p class="tiny" style="margin:4px 0 12px">Saving a plan by email is not switched on yet. Nothing you type here is sent anywhere.</p>'
-    + '<button class="link quiet" style="margin-top:4px" data-action="close-rv">Close</button></div>';
+  d.innerHTML = saving.on
+    ? '<div class="rvs"><h2 id="sgH" style="font-size:1.6rem">Sign in to Sparkfare</h2>'
+      + '<p class="tiny" style="margin:4px 0 12px">Your plan stays in this browser until you save it.</p>'
+      + '<p><a class="b1" href="' + esc(signInHref()) + '">Continue with Google</a></p>'
+      + '<p><a class="link" href="' + esc(signInHref()) + '">Continue with email</a></p>'
+      + '<button class="link quiet" style="margin-top:4px" data-action="close-rv">Not now</button></div>'
+    : '<div class="rvs"><h2 id="sgH" style="font-size:1.6rem">Your plan stays in this browser</h2>'
+      + '<p class="tiny" style="margin:4px 0 12px">Saving a plan by email is not switched on yet. Nothing you type here is sent anywhere.</p>'
+      + '<button class="link quiet" style="margin-top:4px" data-action="close-rv">Close</button></div>';
   showSheet(d);
 }
 

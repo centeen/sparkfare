@@ -194,7 +194,7 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     assert.match(s2Todo, /role="tablist"/);
     assert.match(s2Todo, /role="tab"/);
     assert.match(s2Todo, /role="tabpanel"/);
-    assert.match(s2Todo, /id="kRem"(?![^>]*\bchecked\b)/, '#kRem must be unticked by default');
+    assert.doesNotMatch(s2Todo, /id="kRem"/, 'the reminder option is hidden until reminders are switched on and wired');
     assert.doesNotMatch(s2Todo, /Apple Wallet|Google Wallet|Unlocks Apple and Google Wallet|Flight delay check|Plan it together|Your next trip, already started/i);
     assert.doesNotMatch(s2Todo, /Add to calendar/);
 
@@ -219,7 +219,8 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     saving.on = true; // the form is only offered when saving is on (P0); the dark build (G2) will set this from the status route
     const sbHtml = saveBox();
     saving.on = false;
-    assert.match(sbHtml, /<input type="checkbox" id="kRem">/);
+    assert.match(sbHtml, /type="email"/);
+    assert.doesNotMatch(sbHtml, /type="checkbox"/); // no reminder or fare-watch option while those are off
     assert.doesNotMatch(sbHtml, /Apple Wallet|Google Wallet/i);
 
     // Dialogs: Away Pass, Ask, Sign, Paste, Start over

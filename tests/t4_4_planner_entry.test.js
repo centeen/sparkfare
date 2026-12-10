@@ -51,12 +51,12 @@ test('the answer is remembered for ten minutes, and an expired one is asked agai
   const old = run({ plan: { made: true }, blocks: 1, enabled: false, cache: { enabled: true, t: Date.now() - 11 * 60000 } }); await old.settle();
   assert.equal(old.calls.length, 1);
 });
-test('the status route is 404 with the planner off; the start-only flag turns on `enabled` and nothing else (no reminders, Home card or fare watch)', async () => {
+test('the status route is 404 with the planner off; the start-only flag turns on `enabled` and nothing else (no saving, reminders, Home card or fare watch)', async () => {
   const get = (env) => worker.fetch(new Request('https://sparkfare.com/api/planner/status'), env, { waitUntil() {} });
   assert.equal((await get({})).status, 404);
   assert.equal((await get({ ENABLE_PLANNER_START: 'false' })).status, 404);
   const only = await (await get({ ENABLE_PLANNER_START: 'true', ENABLE_PLAN_REMINDERS: 'true', ENABLE_LEAVE_BY_PLAN: 'true', ENABLE_HOME_CARD: 'true', ENABLE_TRIP_FARE_WATCH: 'true' })).json();
-  assert.deepEqual(only, { ok: true, enabled: true, passportCheck: false, reminders: false, homeCard: false, fareWatch: false });
+  assert.deepEqual(only, { ok: true, enabled: true, passportCheck: false, saving: false, reminders: false, homeCard: false, fareWatch: false });
   const full = await (await get({ ENABLE_PLANNER_V11: 'true', ENABLE_PLAN_REMINDERS: 'true', ENABLE_LEAVE_BY_PLAN: 'true' })).json();
   assert.equal(full.reminders, true);
 });

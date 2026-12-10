@@ -14,7 +14,7 @@ import { validateAnswers, isValidTopicId, CANONICAL_TOPIC_IDS } from './data/pla
 import { looksLikeSecret } from './data/secretCheck.js';
 import { ORIGIN_TIME_ZONES } from './originZones.js';
 import { signPlanToken, verifyPlanToken } from './planReminders.js';
-import { sendTripPlanConfirmEmail } from './email.js';
+import { sendTripPlanConfirmEmail, sendTripPlanSavedEmail } from './email.js';
 
 export const TRIP_PLANS = {
   STATE_VERSION: 1,
@@ -155,12 +155,36 @@ function page(title, bodyHtml) {
 const appUrlOf = (env) => env?.APP_URL || 'https://sparkfare.com';
 
 // ---- POST /api/plan ------------------------------------------------------------------------------------------------------------------
-export async function handleTripPlanSave(request, env, { now = new Date() } = {}) {
+// `auth` is injected by the router so this file never imports the Clerk helpers: { getSession(request, env), lookupEmail(env, userId),
+// lookupVerified(env, userId) }. The verified path (D-194) is chosen ONLY by the server, from a session it verified itself and an address Clerk
+// reports as verified. Nothing in the body (an "email" field, a "signedIn" flag) can select it: a body email that differs from Clerk's takes the
+// confirmation path, and any failure to prove the above falls back to the confirmation path too.
+async function verifiedClerkEmail(request, env, auth) {
+  if (!auth || !(request.headers.get('Authorization') || '').startsWith('Bearer ')) return null;
+  try {
+    const session = await auth.getSession(request, env);
+    if (!session?.authenticated || !session.user?.id) return null;
+    const email = ((session.user.email || (await auth.lookupEmail(env, session.user.id)) || '') + '').trim().toLowerCase();
+    if (!email) return null;
+    if (!(await auth.lookupVerified(env, session.user.id))) return null;
+    return email;
+  } catch (error) {
+    console.error('Planner save: could not confirm the signed-in address:', error?.message || error);
+    return null;
+  }
+}
+
+export async function handleTripPlanSave(request, env, { now = new Date(), auth = null } = {}) {
   if (!tripPlansEnabled(env)) return json(404, { ok: false, error: 'Not found' });
   if (!env?.DB || !env.UNSUBSCRIBE_SECRET) return json(503, { ok: false, error: 'Saving is not available right now.' });
   let body;
   try { body = await request.json(); } catch { return json(400, { ok: false, error: 'Request body must be valid JSON' }); }
   const todayIso = now.toISOString().slice(0, 10);
+  const clerkEmail = await verifiedClerkEmail(request, env, auth);
+  const typed = isObj(body) && typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+  // Verified only when the plan is going to the verified address itself (typed address absent or the same).
+  const verifiedPath = !!clerkEmail && (typed === '' || typed === clerkEmail);
+  if (verifiedPath) body = { ...body, email: clerkEmail };
   const v = validateTripPlan(body, todayIso);
   if (!v.ok) return json(400, { ok: false, error: v.error });
   const same = { ok: true, message: "If that address can receive email, we've sent a confirmation. Your plan is kept only after you confirm." };
@@ -168,29 +192,40 @@ export async function handleTripPlanSave(request, env, { now = new Date() } = {}
   try {
     await ensureTripPlanTables(env);
     const since = new Date(now.getTime() - TRIP_PLANS.COOLDOWN_MINUTES * 60000).toISOString();
-    if (await env.DB.prepare('SELECT 1 AS x FROM trip_plans WHERE email = ? AND created_at > ? LIMIT 1').bind(v.email, since).first()) return json(200, same);
+    if (await env.DB.prepare('SELECT 1 AS x FROM trip_plans WHERE email = ? AND created_at > ? LIMIT 1').bind(v.email, since).first()) {
+      return verifiedPath ? json(200, { ok: true, saved: false, reason: 'cooldown', message: 'You saved a plan a moment ago. Try again in a few minutes.' }) : json(200, same);
+    }
     const open = await env.DB.prepare('SELECT COUNT(*) AS n FROM trip_plans WHERE email = ? AND stopped_at IS NULL AND (confirmed_at IS NOT NULL OR pending_until >= ?)').bind(v.email, todayIso).first();
-    if ((open?.n || 0) >= TRIP_PLANS.MAX_OPEN_PER_EMAIL) return json(200, same);
+    if ((open?.n || 0) >= TRIP_PLANS.MAX_OPEN_PER_EMAIL) {
+      return verifiedPath ? json(200, { ok: true, saved: false, reason: 'limit', message: 'You already have 5 saved plans. Delete one to save another.' }) : json(200, same);
+    }
 
     const id = newId();
     const viewToken = newViewToken();
     const t = v.state.trip;
     const deleteAfter = v.back ? addDaysIso(v.back, TRIP_PLANS.RETENTION_AFTER_BACK_DAYS) : addDaysIso(todayIso, TRIP_PLANS.RETENTION_NO_DATES_DAYS);
     await env.DB.prepare(
-      `INSERT INTO trip_plans (id, email, state_json, state_version, destination, destination_country, leave_date, back_date, origin, view_token_hash, created_at, pending_until, delete_after)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    ).bind(id, v.email, JSON.stringify(v.state), TRIP_PLANS.STATE_VERSION, t.where, t.country, t.leave, v.back, t.home, await hashViewToken(viewToken), now.toISOString(), addDaysIso(todayIso, TRIP_PLANS.PENDING_TTL_DAYS), deleteAfter).run();
+      `INSERT INTO trip_plans (id, email, state_json, state_version, destination, destination_country, leave_date, back_date, origin, view_token_hash, created_at, pending_until, confirmed_at, delete_after)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    ).bind(id, v.email, JSON.stringify(v.state), TRIP_PLANS.STATE_VERSION, t.where, t.country, t.leave, v.back, t.home, await hashViewToken(viewToken), now.toISOString(), addDaysIso(todayIso, TRIP_PLANS.PENDING_TTL_DAYS), verifiedPath ? now.toISOString() : null, deleteAfter).run();
 
     const appUrl = appUrlOf(env);
-    const confirmUrl = `${appUrl}/api/plan/confirm?token=${await signPlanToken(env.UNSUBSCRIBE_SECRET, 'tripconfirm', id)}`;
     const stopUrl = `${appUrl}/api/plan/stop?token=${await signPlanToken(env.UNSUBSCRIBE_SECRET, 'tripstop', id)}`;
+    const viewUrl = `${appUrl}/p/${viewToken}`;
+    if (verifiedPath) {
+      let emailed = true;
+      try { const r = await sendTripPlanSavedEmail({ email: v.email, stopUrl, viewUrl }, env); emailed = r.ok !== false; } catch (error) { emailed = false; console.error('Trip plan saved email failed:', error); }
+      return json(200, { ok: true, saved: true, emailed, message: emailed ? "Saved. We've emailed you the link to this plan." : "Saved, but we couldn't email you the link. Try again in a few minutes." });
+    }
+    const confirmUrl = `${appUrl}/api/plan/confirm?token=${await signPlanToken(env.UNSUBSCRIBE_SECRET, 'tripconfirm', id)}`;
     try {
-      await sendTripPlanConfirmEmail({ email: v.email, confirmUrl, stopUrl, viewUrl: `${appUrl}/p/${viewToken}` }, env);
+      await sendTripPlanConfirmEmail({ email: v.email, confirmUrl, stopUrl, viewUrl }, env);
     } catch (error) {
       console.error('Trip plan confirmation email failed:', error);
     }
   } catch (error) {
     console.error('Trip plan save failed:', error);
+    if (verifiedPath) return json(500, { ok: false, error: 'Saving is not available right now.' });
   }
   return json(200, same);
 }

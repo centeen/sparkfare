@@ -3,6 +3,7 @@ import {
   setState, resetState, trip, wl, wantsFlights,
   save, loadSaved, snapshot, restoreSnap, keepUser,
 } from './state.js';
+import { initAccount, savePlan, account } from './account.js';
 import { MONTHS, airName, airOpts, guessAbroad, badge, fareArt } from './places.js';
 import {
   ensureFares, faresState, stripFor, onFaresChange, searchLink, dataRetrievedNote, faresData, fareNow, FARE_DISCLAIMER,
@@ -349,27 +350,6 @@ function saveFact(k) {
   renderDeals();
 }
 
-function signup(v) {
-  if (!/\S+@\S+\.\S+/.test(v || '')) { toast('Add an email address'); return; }
-  S.email = v;
-  renderResume();
-  toast('Saved in this browser. Nothing is emailed yet.');
-  if (S.made) renderPlan();
-}
-
-function k3pick(v) {
-  const l = $('kLink');
-  const r = $('kRem');
-  const f = $('kFw');
-  if (l && !l.checked && !(r && r.checked) && !(f && f.checked)) {
-    toast('Tick at least one thing to email you');
-    return false;
-  }
-  if (r && r.checked) S.remind = v;
-  if (f && f.checked) S.watch = v;
-  return true;
-}
-
 function handleAction(el, e) {
   const act = el.dataset.action;
   if (el.dataset.stop) e.stopPropagation();
@@ -680,12 +660,8 @@ function handleAction(el, e) {
       if (S.email) toast(el.dataset.msg);
       else signSheet();
       break;
-    case 'signup-email': {
-      const inp = $('rvIn');
-      signup(inp ? inp.value : '');
-      if (S.email) closeRv();
-      break;
-    }
+    case 'save-other': saving.other = true; saving.result = null; renderPlan(); break;
+    case 'save-self': saving.other = false; saving.result = null; renderPlan(); break;
     case 'toggle-rem-sample': {
       const s = $('remS');
       if (!s) break;
@@ -872,9 +848,13 @@ export function initPlanner() {
     if (!form) return;
     if (form.dataset.submit === 'send-plan') {
       e.preventDefault();
-      const v = ($('kIn').value || '').trim();
-      if (!/\S+@\S+\.\S+/.test(v)) { toast('Add an email address'); $('kIn').focus(); return; }
-      if (k3pick(v)) signup(v);
+      if (!saving.on) return;
+      const useSelf = account.signedIn && !saving.other;
+      const v = useSelf ? '' : (($('kIn') || {}).value || '').trim();
+      if (!useSelf && !/\S+@\S+\.\S+/.test(v)) { toast('Add an email address'); if ($('kIn')) $('kIn').focus(); return; }
+      const done = savePlan(useSelf ? {} : { email: v });
+      renderPlan(); // shows the button disabled while the request is out
+      done.then(() => { renderPlan(); });
     }
   });
 
@@ -896,6 +876,7 @@ export function initPlanner() {
   } else {
     renderResume();
   }
+  if (typeof fetch === 'function') initAccount(() => { renderResume(); if (S.made) renderPlan(); });
 }
 
 if (typeof document !== 'undefined') {

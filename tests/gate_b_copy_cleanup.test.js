@@ -19,17 +19,24 @@ test('no fake toast buttons: every data-action="toast" carries real text, none s
 test('unbuilt buttons are gone: calendar, notes link, perks toasts', () => {
   const all = own.map(src).join('\n');
   assert.doesNotMatch(all, /Add to calendar|Copy private link|Fill it in|Added to Wallet|Invite link copied/);
-  assert.match(src('planner/main.js'), /Saved in this browser\. Nothing is emailed yet\./);
+  assert.doesNotMatch(src('planner/main.js'), /Saved in this browser|function signup\(/); // the local-only "signup" is gone (P0/G1)
 });
 
 test('official https links stay real anchors', () => {
   assert.match(src('planner/steps.js'), /<a class="sv" href=/);
 });
 
-test('C1: no fake Google sign-in (no Continue with Google button, no you@gmail.com)', () => {
+test('C1/G1: no fake Google sign-in; "Continue with Google" exists only as a real link to the Clerk sign-in page', () => {
   const all = own.map(src).join('\n') + src('start.html');
-  assert.doesNotMatch(all, /Continue with Google|you@gmail\.com|signup-google|google-save/);
+  assert.doesNotMatch(all, /you@gmail\.com|signup-google|google-save/);
+  for (const f of own) {
+    for (const m of src(f).matchAll(/Continue with Google/g)) {
+      const before = src(f).slice(Math.max(0, m.index - 160), m.index);
+      assert.match(before, /<a class="b1" href="' \+ esc\(signInHref\(\)\) \+ '">$/, f);
+    }
+  }
 });
+
 
 // P0 (handoff 2026-12-10): while saving by email is off, /start must say only what is true.
 test('P0: no promise of a save, email, reminder, calendar or fare watch that the page cannot honour', () => {
