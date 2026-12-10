@@ -432,7 +432,7 @@ body.inplan #plan{padding-top:4px}
 @media(min-width:760px){.fgrid{grid-template-columns:repeat(4,1fr)}}
 .fc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left;padding:0;width:100%}
 .fc .th{aspect-ratio:3/2;position:relative}.fc .th svg{width:100%;height:100%;display:block}.fc .th .fph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.fcw{display:flex;flex-direction:column;gap:4px}.fcr{margin:0;font-size:.8rem;color:var(--ink2);line-height:1.3}.fcr a{color:var(--ink2);display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.fgrid{align-items:stretch}.fcw{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:4px}.fcw .fc{display:flex;flex-direction:column}.fcw .fc .in{flex:1;min-height:11rem}@media(min-width:341px) and (max-width:759px){.fcw .fc .in{min-height:15.5rem}}.fcr{margin:0;font-size:.8rem;color:var(--ink2);line-height:1.3}.fcr a{color:var(--ink2);display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 .fc .in{padding:9px 12px 12px}.fc .cy{font-weight:700}
 .fc .pr{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:2px}
 .badge{display:inline-block;border-radius:99px;font-size:max(var(--text-xs),.75rem);font-weight:700;padding:2px 8px;white-space:nowrap}

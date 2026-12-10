@@ -146,7 +146,7 @@ function renderDeals() {
   }
   const strip = stripFor(origin, 4);
   fg.innerHTML = strip.length
-    ? strip.map((d) => '<div class="fcw"><button class="fc" data-action="deal-pick" data-city="' + esc(d.city) + '"><div class="th">' + fareArt(d.city) + photoImgHTML(d.display) + '</div><div class="in"><div class="pr"><span class="num">$' + d.price.toLocaleString('en-US') + '</span>' + badge(d.verdict) + '</div><div class="tiny">' + esc(d.city) + ', round trip from ' + esc(city) + '</div>' + (d.verdict && d.verdict.basis ? '<div class="tiny">' + esc(d.verdict.basis) + '</div>' : '') + '<div class="tiny">' + esc(d.note) + '</div></div></button>' + creditHTML(d.display) + '</div>').join('')
+    ? strip.map((d) => '<div class="fcw"><button class="fc" data-action="deal-pick" data-city="' + esc(d.city) + '" data-from="' + esc(city) + '"><div class="th">' + fareArt(d.city) + photoImgHTML(d.display) + '</div><div class="in"><div class="pr"><span class="num">$' + d.price.toLocaleString('en-US') + '</span>' + badge(d.verdict) + '</div><div class="tiny">' + esc(d.city) + ', round trip from ' + esc(city) + '</div>' + (d.verdict && d.verdict.basis ? '<div class="tiny">' + esc(d.verdict.basis) + '</div>' : '') + '<div class="tiny">' + esc(d.note) + '</div></div></button>' + creditHTML(d.display) + '</div>').join('')
     : '<p class="tiny">No current fares from ' + esc(city) + ' in our search data.</p>';
   if (foot) foot.textContent = [dataRetrievedNote(faresData(origin), fareNow()), FARE_DISCLAIMER].filter(Boolean).join(' ');
 }
@@ -499,18 +499,79 @@ function handleAction(el, e) {
     }
     case 'deal-pick': {
       const c = el.dataset.city;
+      const from = el.dataset.from;
+      // The pick becomes one plain sentence in the box ("Flying from Boston to Bogota."), replacing an earlier pick's sentence.
+      const sentence = from ? 'Flying from ' + from + ' to ' + c + '. ' : 'Thinking about ' + c + '. ';
       window.scrollTo({ top: 0, behavior: motionBehavior() });
       const ta = $('tellIn');
       if (ta) {
-        if (ta.value.toLowerCase().indexOf(c.toLowerCase()) < 0) {
-          ta.value = (ta.value ? ta.value.replace(/\s*$/, ' ') : '') + 'Thinking about ' + c + '. ';
+        const prior = ta.value.replace(/(?:Flying from [^.]+? to [^.]+?|Thinking about [^.]+?)\.\s*/g, '').replace(/\s+$/, '');
+        ta.value = (prior ? prior + ' ' : '') + sentence;
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+        ta.focus();
+      }
+      break;
+    }
+    case 'tap-q': {
+      const id = el.dataset.id;
+      S.w[id] = !S.w[id];
+      (S.tapW = S.tapW || {})[id] = S.w[id];
+      S.late = (S.late || []).filter((x) => x !== id);
+      if (S.w[id] && S.made) {
+        S.late.push(id);
+        S.open = S.open || {};
+        S.open[id] = true;
+      }
+      renderQuick();
+      if (S.made && !S.editing) {
+        if (!document.body.classList.contains('inplan')) go('plan');
+        else renderPlan();
+      }
+      break;
+    }
+    case 'q-more': S.qmore = true; renderQuick(); break;
+    case 'bump': setPto(getPto() + (+el.dataset.delta)); renderWins(); break;
+    case 'bump-plan': setPto(getPto() + (+el.dataset.delta)); renderPlan(); break;
+    case 'use-break': {
+      const x = (window.__wins || [])[+el.dataset.idx];
+      if (!x) break;
+      S.leave = x.b;
+      S.userDates = 1;
+      S.nights = x.len - 1;
+      S.month = null;
+      if (S.made) {
+        go('plan');
+        toast('Dates set. Every step now has its day.');
+      } else {
+        window.scrollTo({ top: 0, behavior: motionBehavior() });
+        const ta = $('tellIn');
+        if (ta) {
+          ta.value = 'Leaving ' + fmt(x.b, { month: 'long', day: 'numeric' }) + ' for ' + (x.len - 1) + ' nights. ';
+          setTimeout(() => { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 400);
         }
+        toast("Dates added. Now tell us what's on your mind.");
+      }
+      break;
+    }
+    case 'deal-pick': {
+      const c = el.dataset.city;
+      const from = el.dataset.from;
+      // The pick becomes one plain sentence in the box ("Flying from Boston to Bogota."), replacing an earlier pick's sentence.
+      const sentence = from ? 'Flying from ' + from + ' to ' + c + '. ' : 'Thinking about ' + c + '. ';
+      window.scrollTo({ top: 0, behavior: motionBehavior() });
+      const ta = $('tellIn');
+      if (ta) {
+        const prior = ta.value.replace(/(?:Flying from [^.]+? to [^.]+?|Thinking about [^.]+?)\.\s*/g, '').replace(/\s+$/, '');
+        if (prior.toLowerCase().indexOf(c.toLowerCase()) < 0) ta.value = (prior ? prior + ' ' : '') + sentence;
+        else ta.value = prior ? prior + ' ' : '';
+        if (prior.toLowerCase().indexOf(c.toLowerCase()) >= 0) ta.value += sentence;
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
         setTimeout(() => ta.focus(), 400);
       }
       if (S.made) S.dealPending = 1;
       else { S.w.flights = true; S.fromDeal = true; S.mode = 'plane'; }
       renderQuick();
-      toast(c + ' added. Tell us what else is on your mind.');
+      toast((from ? from + ' to ' + c : c) + ' added. Tell us what else is on your mind.');
       break;
     }
     case 'cancel-edit': S.editing = false; go(S.lastView || 'plan'); break;
