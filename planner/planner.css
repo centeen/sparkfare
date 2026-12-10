@@ -455,6 +455,7 @@ details.perks3{margin-top:16px;background:var(--card);border:1px solid var(--lin
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pbs{max-height:92vh;overflow:auto}.pbin{width:100%;min-height:150px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--tp-card);font-size:16px}
 .pbr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pbr .sgo{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;flex:1 1 180px}
 .pbf{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}.pbf li{display:flex;gap:8px;align-items:center;background:var(--tp-card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:.95rem}.pbf li span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none}.pbf li.ok span{background:var(--sage);color:var(--tp-card)}.pbf li.no span{background:var(--tp-surface-tint);color:var(--ink2)}.pbf b{font-weight:700}
 .pbnote{width:100%;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:0 12px;background:var(--tp-card);font-size:16px}
 .echo{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.86rem}.echo>span{font-weight:700;color:var(--ink2);margin-right:2px}.echo em{font-style:normal;background:var(--sage2);color:var(--sage);border-radius:99px;padding:2px 10px;font-weight:600}.echo .link{min-height:32px;font-size:.84rem;text-decoration:underline}
