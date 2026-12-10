@@ -194,6 +194,9 @@ export function destLabel() {
   return S.where || 'your destination';
 }
 
+// Which plan this is: the place and when. Used by the return sheet's "once per plan".
+export const planId = () => (S.where || '') + '|' + (S.leave ? iso(S.leave) : S.month != null ? S.month : '');
+
 export function save() {
   try {
     if (typeof localStorage === 'undefined') return;

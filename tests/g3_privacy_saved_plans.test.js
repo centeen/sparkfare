@@ -12,7 +12,7 @@ test('P1: both planner sentences carry the complete list, and neither stops at t
   assert.equal(page.split(list).length - 1, 2);
   assert.doesNotMatch(page, /only an entry page|which pre-trip worries you chose/);
   // a new planner event type means this page needs reading again
-  assert.deepEqual(PLANNER_CLIENT_EVENTS, ['planner_start', 'planner_question', 'planner_plan', 'planner_ask', 'planner_print']);
+  assert.deepEqual(PLANNER_CLIENT_EVENTS, ['planner_start', 'planner_question', 'planner_plan', 'planner_ask', 'planner_print', 'planner_return']);
   assert.deepEqual(Object.keys(planEventMeta('planner_plan', { abroad: true })).sort(), ['abroad', 'country', 'trip_length_bucket', 'worries_count']);
 });
 

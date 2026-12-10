@@ -49,4 +49,5 @@ export const planner = {
   plan() { send('planner_plan', planEventShape()); },
   ask(worry, tone) { send('planner_ask', { worry, tone }); },
   print() { send('planner_print', {}); },
+  returned(action) { send('planner_return', { action }); },
 };

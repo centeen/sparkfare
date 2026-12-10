@@ -5109,6 +5109,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
       fareWatch: full && tripFareWatchEnabled(env),
       saving: full,
       resumeBar: env.ENABLE_PLAN_RESUME_BAR === 'true',
+      returnSheet: full && env.ENABLE_PLAN_RETURN_SHEET === 'true',
     }), {
       status: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' },
