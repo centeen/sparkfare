@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { unsplashVariant as ref } from '../scripts/apply-image-pipeline.mjs';
+import { unsplashVariant, setPhotos, photoFor, photoImgHTML, creditHTML } from '../planner/photos.js';
+
+const images = JSON.parse(fs.readFileSync('sparkfare_images.json', 'utf8'));
+const dests = Object.keys(JSON.parse(fs.readFileSync('sparkfare_destinations.json', 'utf8')));
+const main = fs.readFileSync('planner/main.js', 'utf8');
+setPhotos(images);
+
+test('photo URLs are edited exactly like the site pipeline does', () => {
+  for (const p of Object.values(images)) for (const w of [480, 720]) assert.equal(unsplashVariant(p.image_url, w), ref(p.image_url, w));
+  assert.equal(unsplashVariant('https://example.com/x.jpg?w=5', 480), 'https://example.com/x.jpg?w=5');
+});
+test('every destination has a photo, and the card markup carries it and its credit', () => {
+  for (const d of dests) assert.ok(photoFor(d), 'no photo for ' + d);
+  const img = photoImgHTML('Tulum, Mexico');
+  assert.match(img, /^<img class="fph" src="https:\/\/images\.unsplash\.com\/[^"]*fm=webp[^"]*w=480/);
+  assert.match(img, /alt="" loading="lazy"/);
+  const c = creditHTML('Tulum, Mexico');
+  assert.match(c, /Photo by <a href="[^"]+" target="_blank" rel="noopener noreferrer">[^<]+<\/a> on <a href="[^"]+"[^>]*>Unsplash<\/a>/);
+});
+test('an unknown place or a non-Unsplash URL gets no photo and no credit', () => {
+  assert.equal(photoImgHTML('Nowhere, Atlantis'), ''); assert.equal(creditHTML('Nowhere, Atlantis'), '');
+  setPhotos({ X: { image_url: 'https://evil.example/x.jpg', photographer_name: 'a', photographer_link: 'b', unsplash_link: 'c' } });
+  assert.equal(photoFor('X'), null);
+  setPhotos(images);
+});
+test('the card keeps its drawn art under the photo, the credit sits outside the button, and a failed photo is dropped', () => {
+  assert.match(main, /<div class="th">' \+ fareArt\(d\.city\) \+ photoImgHTML\(d\.display\)/);
+  assert.match(main, /<\/button>' \+ creditHTML\(d\.display\)/);
+  assert.match(main, /classList\.contains\('fph'\)\) e\.target\.remove\(\)/);
+  assert.match(main, /onPhotosReady\(\(\) => renderDeals\(\)\)/);
+  assert.doesNotMatch(fs.readFileSync('planner/photos.js', 'utf8'), /onerror|onload/);
+});
