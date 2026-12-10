@@ -182,3 +182,23 @@ test('S4: calendar file holds only dated, open step titles, no links and no help
   assert.doesNotMatch(ics, /http|Maya|Biscuit|Already done|No date|Held|4821/);
   assert.equal(calendarFile([], {}), null);
 });
+
+// ---- S5 / S6 ----
+import { shouldOfferReturn, MIN_AWAY_MS } from '../planner/return-sheet.js';
+const base = { out: { t: 1000, s: 'kit' }, now: 1000 + MIN_AWAY_MS, shown: false, made: true, saveOn: true, flagOn: true, alreadySaved: false };
+test('S6: the return sheet is offered only after a click, at least 10 s away, once, with the plan made, saving on, flag on and nothing saved', () => {
+  assert.equal(shouldOfferReturn(base), true);
+  assert.equal(shouldOfferReturn({ ...base, now: 1000 + MIN_AWAY_MS - 1 }), false);
+  assert.equal(shouldOfferReturn({ ...base, out: null }), false); // never before a click
+  for (const k of ['shown', 'alreadySaved']) assert.equal(shouldOfferReturn({ ...base, [k]: true }), false, k);
+  for (const k of ['made', 'saveOn', 'flagOn']) assert.equal(shouldOfferReturn({ ...base, [k]: false }), false, k);
+});
+test('S5/S6 flags: both default off in wrangler, the status route reads them, and the sheet never blocks the click', () => {
+  const w = fs.readFileSync('wrangler.jsonc', 'utf8');
+  assert.match(w, /"ENABLE_PLAN_RESUME_BAR": "false"/);
+  assert.match(w, /"ENABLE_PLAN_RETURN_SHEET": "false"/);
+  const src = fs.readFileSync('planner/return-sheet.js', 'utf8');
+  assert.match(src, /addEventListener\('click'[\s\S]*?true\);/); // capture phase, records only: no preventDefault
+  assert.doesNotMatch(src, /preventDefault|stopPropagation/);
+  assert.doesNotMatch(src, /fetch\(|sendBeacon/); // nothing leaves the page
+});

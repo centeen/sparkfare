@@ -2,7 +2,7 @@ import {
   S, saving, sh, esc, cap1, getToday, trip, petN, wl, helperIds, wantsFlights,
 } from './state.js';
 import { airName, knownCode } from './places.js';
-import { signInHref } from './account.js';
+import { signInHref, account } from './account.js';
 import { decisionsOpen } from './topics.js';
 import { stepsOut } from './steps.js';
 import { parseBooking, SAMPLE } from './booking.js';
@@ -167,6 +167,24 @@ export function signSheet() {
     : '<div class="rvs"><h2 id="sgH" style="font-size:1.6rem">Your plan stays in this browser</h2>'
       + '<p class="tiny" style="margin:4px 0 12px">Saving a plan by email is not switched on yet. Nothing you type here is sent anywhere.</p>'
       + '<button class="link quiet" style="margin-top:4px" data-action="close-rv">Close</button></div>';
+  showSheet(d);
+}
+
+// S6: offered once after the person comes back from a partner or fare link (see return-sheet.js).
+export function returnSheet() {
+  const d = document.createElement('dialog');
+  d.className = 'rv';
+  d.id = 'rv';
+  d.setAttribute('role', 'dialog');
+  d.setAttribute('aria-modal', 'true');
+  d.setAttribute('aria-labelledby', 'rtH');
+  const self = account.signedIn;
+  d.innerHTML = '<div class="rvs"><h2 id="rtH" style="font-size:1.6rem">Welcome back. Want a link to this plan?</h2>'
+    + (self
+      ? '<p><button class="b1" data-action="return-save">Save this plan to ' + esc(account.email) + '</button></p>'
+      : '<label class="k2l" for="rtIn">Your email</label><div class="ef" style="margin-top:8px"><input type="email" id="rtIn" autocomplete="email"><button class="b1" data-action="return-save">Email me the link</button></div>'
+        + '<p class="fine" style="margin:8px 0 0">We\'ll email you first to confirm. Nothing is saved until you do.</p>')
+    + '<button class="link quiet" style="margin-top:4px" data-action="close-rv">Not now</button></div>';
   showSheet(d);
 }
 

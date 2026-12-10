@@ -38,7 +38,7 @@ export function signInHref() {
 export async function initAccount(refresh) {
   try {
     const r = await fetch('/api/planner/status', { cache: 'no-store' });
-    if (r.ok) { const j = await r.json(); saving.on = j.saving === true; flags.plainLinks = j.plainLinks === true; }
+    if (r.ok) { const j = await r.json(); saving.on = j.saving === true; flags.plainLinks = j.plainLinks === true; flags.resumeBar = j.resumeBar === true; flags.returnSheet = j.returnSheet === true; }
   } catch { /* leave saving off */ }
   if (saving.on && sessionHint()) {
     const clerk = await loadClerk();

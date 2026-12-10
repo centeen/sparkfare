@@ -313,7 +313,7 @@ export function renderDealsPage(html, indexable) {
 
 // T4.1: ENABLE_PLANNER_START turns on only the /start page, its /planner/ files and the planner's own event logging and click tags
 // (the two-week shadow). Everything else in the planner (saved plans, emails, fare watches, reminders) still needs ENABLE_PLANNER_V11.
-import { plannerStartEnabled, dealsPageEnabled, plannerPlainLinksEnabled } from './plannerFlags.js';
+import { plannerStartEnabled, dealsPageEnabled, plannerPlainLinksEnabled, planResumeBarEnabled, planReturnSheetEnabled } from './plannerFlags.js';
 import { PLAIN_LINKS, PLAIN_UTM } from './data/planLinks.js';
 import { homePageEnabled, renderHomePage } from './homePage.js';
 export { plannerStartEnabled, dealsPageEnabled };
@@ -5107,6 +5107,8 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
       passportCheck: env.ENABLE_PASSPORT_CHECK === 'true',
       saving: full && tripPlansEnabled(env),
       plainLinks: plannerPlainLinksEnabled(env),
+      resumeBar: planResumeBarEnabled(env),
+      returnSheet: planReturnSheetEnabled(env),
       reminders: full && planRemindersEnabled(env),
       homeCard: full && homeCardEnabled(env),
       fareWatch: full && tripFareWatchEnabled(env),

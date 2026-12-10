@@ -1,10 +1,11 @@
 import {
-  S, saving, P, iso, fmt, sh, esc, ic, cap1,
+  S, saving, flags, P, iso, fmt, sh, esc, ic, cap1,
   setState, resetState, trip, wl, wantsFlights,
   save, loadSaved, snapshot, restoreSnap, keepUser,
 } from './state.js';
 import { initAccount, savePlan, account } from './account.js';
 import { calendarFile } from './calendar.js';
+import { initReturnSheet } from './return-sheet.js';
 import { stepsOut } from './steps.js';
 import { MONTHS, airName, airOpts, guessAbroad, badge, fareArt } from './places.js';
 import {
@@ -24,7 +25,7 @@ import { decLater, addTopic } from './render-next.js';
 import { renderPass, renderPrint } from './render-pass.js';
 import {
   closeRv, openPaste, fillPasteSample, readPaste, usePaste,
-  signSheet, askSheet, openPass, confirmStartOver, runConfirmStartOver,
+  signSheet, returnSheet, askSheet, openPass, confirmStartOver, runConfirmStartOver,
 } from './dialogs.js';
 import { initMic, toggleMic, stopMic } from './speech.js';
 
@@ -165,6 +166,11 @@ function renderResume() {
   if (lb) lb.textContent = S.made ? (S.editing ? 'Update my plan' : 'Start a new plan') : 'Start my plan';
   if (!r) return;
   if (!S.made) { r.innerHTML = ''; return; }
+  if (flags.resumeBar && !S.editing) {
+    r.innerHTML = '<div class="resume"><div class="rt"><b>Continue your ' + esc(cap1(wl() || 'trip')) + ' plan</b></div>'
+      + '<button class="b1" data-action="go" data-view="' + (S.lastView || 'plan') + '">Continue</button><button class="link quiet" data-action="start-over">Not you? Clear</button></div>';
+    return;
+  }
   const t = trip();
   const w = wl() || 'your trip';
   const when = t.leave ? sh(t.leave) + ' to ' + sh(t.back) : (S.month != null ? MONTHS[S.month] : 'Dates to pick');
@@ -523,6 +529,14 @@ function handleAction(el, e) {
       break;
     case 'confirm-start-over': runConfirmStartOver(); break;
     case 'close-rv': closeRv(); break;
+    case 'return-save': {
+      const typed = ($('rtIn') || {}).value ? $('rtIn').value.trim() : '';
+      if (!account.signedIn && !/\S+@\S+\.\S+/.test(typed)) { toast('Add an email address'); break; }
+      const p = savePlan(account.signedIn ? {} : { email: typed });
+      closeRv();
+      p.then(() => { renderPlan(); if (saving.result) toast(saving.result.message); });
+      break;
+    }
     case 'edit-fact': editFact(el.dataset.key); break;
     case 'edit-done': S.edit = null; renderPlan(); break;
     case 'save-fact': saveFact(el.dataset.key); break;
@@ -894,6 +908,7 @@ export function initPlanner() {
   } else {
     renderResume();
   }
+  initReturnSheet(returnSheet);
   if (typeof fetch === 'function') initAccount(() => { renderResume(); if (S.made) renderPlan(); });
 }
 
