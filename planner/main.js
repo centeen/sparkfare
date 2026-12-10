@@ -7,6 +7,7 @@ import { MONTHS, airName, airOpts, guessAbroad, badge, fareArt } from './places.
 import {
   ensureFares, faresState, stripFor, onFaresChange, searchLink, dataRetrievedNote, faresData, fareNow, FARE_DISCLAIMER,
 } from './fares.js';
+import { ensurePhotos, onPhotosReady, photoImgHTML, creditHTML } from './photos.js';
 import { partyCount } from './people.js';
 import { readWords, finishPlanState } from './reader.js';
 import { W, counts, laterTopics } from './topics.js';
@@ -136,6 +137,7 @@ function renderDeals() {
   if (sub) sub.textContent = (S.home ? '' : 'Showing ' + city + '. Pick your airport to change it. ') + "Lowest round-trip fares in our search data. Not quotes.";
   const foot = $('dealsFoot');
   ensureFares(origin);
+  ensurePhotos();
   const st = faresState(origin);
   if (st !== 'ready') {
     fg.innerHTML = '<p class="tiny">' + (st === 'error' ? 'Fares are not available right now.' : 'Looking up fares…') + '</p>';
@@ -144,7 +146,7 @@ function renderDeals() {
   }
   const strip = stripFor(origin, 4);
   fg.innerHTML = strip.length
-    ? strip.map((d) => '<button class="fc" data-action="deal-pick" data-city="' + esc(d.city) + '"><div class="th">' + fareArt(d.city) + '</div><div class="in"><div class="pr"><span class="num">$' + d.price.toLocaleString('en-US') + '</span>' + badge(d.verdict) + '</div><div class="tiny">' + esc(d.city) + ', round trip from ' + esc(city) + '</div>' + (d.verdict && d.verdict.basis ? '<div class="tiny">' + esc(d.verdict.basis) + '</div>' : '') + '<div class="tiny">' + esc(d.note) + '</div></div></button>').join('')
+    ? strip.map((d) => '<div class="fcw"><button class="fc" data-action="deal-pick" data-city="' + esc(d.city) + '"><div class="th">' + fareArt(d.city) + photoImgHTML(d.display) + '</div><div class="in"><div class="pr"><span class="num">$' + d.price.toLocaleString('en-US') + '</span>' + badge(d.verdict) + '</div><div class="tiny">' + esc(d.city) + ', round trip from ' + esc(city) + '</div>' + (d.verdict && d.verdict.basis ? '<div class="tiny">' + esc(d.verdict.basis) + '</div>' : '') + '<div class="tiny">' + esc(d.note) + '</div></div></button>' + creditHTML(d.display) + '</div>').join('')
     : '<p class="tiny">No current fares from ' + esc(city) + ' in our search data.</p>';
   if (foot) foot.textContent = [dataRetrievedNote(faresData(origin), fareNow()), FARE_DISCLAIMER].filter(Boolean).join(' ');
 }
@@ -816,6 +818,9 @@ export function initPlanner() {
   loadLivePartners(() => { if (S.made) renderPlan(); });
   loadPoliceHolds(() => { if (S.made) renderPlan(); });
   onFaresChange(() => { renderDeals(); if (S.made) renderPlan(); });
+  onPhotosReady(() => renderDeals());
+  // A photo that fails to load is dropped, which leaves the drawn card art underneath it (error events do not bubble, so capture).
+  document.addEventListener('error', (e) => { if (e.target && e.target.classList && e.target.classList.contains('fph')) e.target.remove(); }, true);
 
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-action]');
