@@ -12,6 +12,7 @@ import { askBtn } from './ask.js';
 import { noteSecs, noteCard } from './notes.js';
 import { kit, destStrip, perksHTML, kitLink, GROUP_DISCLOSURE, destGuide, destTipsHTML } from './kit.js';
 import { renderNextToDecide, renderAnythingElse } from './render-next.js';
+import { walletButtonsHTML } from './wallet.js';
 
 export function stepAct(x) {
   return (x.ask ? askBtn(x.ask) : '')
@@ -28,7 +29,7 @@ export function saveBox() {
     return '<div class="keep2 k3 ok" id="saveBox"><h2 class="k2h">✓ Saved for ' + esc(S.email) + '</h2><p>'
       + (S.remind ? 'Reminders on: ' + wj + ", with only what's still open. " : '')
       + (S.watch ? 'Fare watch on from ' + esc(ap) + '. ' : '')
-      + 'Nothing is emailed until saving is switched on.</p></div>';
+      + 'Nothing is emailed until saving is switched on.</p>' + walletButtonsHTML() + '</div>';
   }
   return '<form class="keep2 k3" id="saveBox" aria-labelledby="k3H" data-submit="send-plan"><h2 class="k2h" id="k3H">Keep this plan</h2>'
     + '<fieldset class="k2o"><legend class="sr">What to email you</legend>'
@@ -39,6 +40,7 @@ export function saveBox() {
     + (fw ? '<label class="k2c"><input type="checkbox" id="kFw"><span>Watch round-trip fares from ' + esc(ap) + '<small>At most one email a day, only if the lowest fare to ' + esc(wl()) + ' drops</small></span></label>' : '')
     + '</fieldset><label class="k2l" for="kIn">Your email</label>'
     + '<div class="ef"><input type="email" id="kIn" autocomplete="email" required><button class="b1" type="submit">Save &amp; send</button></div>'
+    + walletButtonsHTML()
     + '<p class="fine">Free. No password. Unsubscribe anytime. Sparkfare shows everyone the same fares, account or not.</p></form>';
 }
 

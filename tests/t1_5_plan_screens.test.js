@@ -197,7 +197,7 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     assert.match(s2Todo, /role="tab"/);
     assert.match(s2Todo, /role="tabpanel"/);
     assert.match(s2Todo, /id="kRem"(?![^>]*\bchecked\b)/, '#kRem must be unticked by default');
-    assert.doesNotMatch(s2Todo, /Apple Wallet|Google Wallet|Unlocks Apple and Google Wallet|Flight delay check|Plan it together|Your next trip, already started/i);
+    assert.doesNotMatch(s2Todo, /Unlocks Apple and Google Wallet|Flight delay check|Plan it together|Your next trip, already started/i);
     assert.doesNotMatch(s2Todo, /Add to calendar/);
 
     S.tab = 'kit';
@@ -217,10 +217,10 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     const perkIds = perks().map((p) => p.id);
     assert.deepEqual(perkIds, ['pages', 'days']);
 
-    // Save box unticked & Wallet-free
+    // Save box unticked; the wallet buttons are there but say "Coming soon" (owner request 2026-12-10, tests/planner_wallet_soon.test.js)
     const sbHtml = saveBox();
     assert.match(sbHtml, /<input type="checkbox" id="kRem">/);
-    assert.doesNotMatch(sbHtml, /Apple Wallet|Google Wallet/i);
+    assert.match(sbHtml, /Coming soon<\/span>Apple Wallet/);
 
     // Dialogs: Away Pass, Ask, Sign, Paste, Start over
     openPass();
@@ -228,7 +228,7 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     assert.ok(passDlg && passDlg.open);
     assert.equal(fakeDoc._headerEl.inert, true);
     assert.equal(fakeDoc._mainEl.inert, true);
-    assert.doesNotMatch(passDlg.innerHTML, /Apple Wallet|Google Wallet/i);
+    assert.match(passDlg.innerHTML, /Coming soon<\/span>Google Wallet/);
     assert.doesNotMatch(passDlg.innerHTML, /\bHOME\b|\bJAP\b/);
     assert.match(passDlg.innerHTML, /Print/);
     closeRv();

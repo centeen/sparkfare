@@ -9,6 +9,7 @@ import { looksLikeSecret } from './secret-check.js';
 import { SECRET_WARNING } from './ask.js';
 import { readWords, finishPlanState } from './reader.js';
 import { drawAsk } from './ask.js';
+import { walletButtonsHTML } from './wallet.js';
 
 let _activeCleanup = null;
 let _confirmCb = null;
@@ -209,7 +210,7 @@ export function openPass() {
     + '<div class="apg"><div><small>Days to go</small><b>' + (days != null ? days + ' days' : '—') + '</b></div><div><small>Steps</small><b>' + st.length + '</b></div><div><small>To decide</small><b>' + dec + '</b></div><div><small>Travelers</small><b>' + (S.trav || 1) + '</b></div></div>'
     + (hl.length ? '<div class="aph"><small>Helpers</small>' + hl.map((x) => '<span><b>' + esc(x[0]) + '</b> · ' + esc(x[1]) + '</span>').join('') + '</div>' : '')
     + '<div class="apperf" aria-hidden="true"></div><div class="apbar" aria-hidden="true"></div><p class="apn">Summary of your plan on this device.</p></div>'
-    + '<div class="apac"><button class="sv" data-action="print-from-pass">Print</button></div></div>';
+    + '<div class="apac">' + walletButtonsHTML('apw2') + '<button class="sv" data-action="print-from-pass">Print</button></div></div>';
   showSheet(d);
   setTimeout(() => { const x = d.querySelector('.apx'); if (x) x.focus(); }, 30);
 }

@@ -1023,6 +1023,8 @@ a.sv {
 .howcol .hw-l{display:none!important}.howcol .hw-p{display:block!important;max-width:420px;margin:0 auto}.howcol .hwcaps{display:none}
 #example .ex{max-width:760px;margin:0 auto}
 .also{margin:18px 0 4px}.also h2{font-size:1.15rem;margin:0 0 8px}.also .row{display:flex;flex-wrap:wrap;gap:8px}.also .chip{min-height:44px}
+.apw2{display:contents}.k3w .wbtn,.apac .wbtn{min-width:140px}
+.wbtn .wl{font-size:13px;opacity:.9}
 
 /* The flights fields stack on phones: "Chicago (ORD)" and "12/23/2026" do not fit two to a row (the Flights card and the Next to decide box). */
 @media(max-width:520px){.fform{grid-template-columns:minmax(0,1fr)}}

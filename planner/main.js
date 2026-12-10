@@ -25,6 +25,7 @@ import {
   signSheet, askSheet, openPass, confirmStartOver, runConfirmStartOver,
 } from './dialogs.js';
 import { initMic, toggleMic, stopMic } from './speech.js';
+import { WALLET_SOON } from './wallet.js';
 
 const $ = (id) => document.getElementById(id);
 const motionBehavior = () => (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
@@ -734,6 +735,7 @@ function handleAction(el, e) {
     }
     case 'open-pass': openPass(); break;
     case 'print-from-pass': closeRv(); go('print'); break;
+    case 'wallet-soon': toast(WALLET_SOON[el.dataset.wallet] || WALLET_SOON.apple); break;
     case 'do-print':
       planner.print();
       try { window.print(); } catch (err) {}
