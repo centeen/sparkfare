@@ -321,7 +321,7 @@ section{scroll-margin-top:64px}
 .bub{background:var(--tp-surface-tint);border-radius:12px 12px 2px 12px;padding:8px 10px;font-size:.84rem;margin-left:auto;max-width:90%}.bub u{color:var(--tp-blue)}
 .em{background:var(--tp-card);border-radius:10px;padding:10px;width:100%;font-size:.84rem;border-top:4px solid var(--tp-gold)}.em b{display:block}
 .wbtn.sm{min-height:46px;flex:1;font-size:.85rem;border-radius:10px}
-body.inplan .hero,body.inplan #how,body.inplan #days,body.inplan #deals,body.inplan .foot{display:none}
+body.inplan .hero,body.inplan #how,body.inplan #example,body.inplan #days,body.inplan #deals,body.inplan .foot{display:none}
 body.inplan #plan{padding-top:4px}
 .obar{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
 .ohero{position:relative;border-radius:28px;overflow:hidden;min-height:190px;display:flex;align-items:flex-end;padding:22px;color:var(--tp-card)}
@@ -1018,3 +1018,8 @@ dialog.cfm[open] {
 a.sv {
   text-decoration: none;
 }
+
+/* The hero's right-hand column is "How it works" (phone-shaped art, no wide caption row); the example plan is its own section below. */
+.howcol .hw-l{display:none!important}.howcol .hw-p{display:block!important;max-width:420px;margin:0 auto}.howcol .hwcaps{display:none}
+#example .ex{max-width:760px;margin:0 auto}
+.also{margin:18px 0 4px}.also h2{font-size:1.15rem;margin:0 0 8px}.also .row{display:flex;flex-wrap:wrap;gap:8px}.also .chip{min-height:44px}

@@ -474,7 +474,7 @@ function handleAction(el, e) {
       }
       break;
     }
-    case 'q-more': S.qmore = true; renderQuick(); break;
+    case 'q-more': S.qmore = true; renderQuick(); if (S.made && document.body.classList.contains('inplan')) renderPlan(); break;
     case 'bump': setPto(getPto() + (+el.dataset.delta)); renderWins(); break;
     case 'bump-plan': setPto(getPto() + (+el.dataset.delta)); renderPlan(); break;
     case 'use-break': {

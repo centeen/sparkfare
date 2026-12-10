@@ -177,7 +177,11 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     const startHtml = read('start.html');
     const startMain = startHtml.slice(startHtml.indexOf('<main'), startHtml.indexOf('</main>'));
     assertHeadingOrder(startMain, 'start.html <main>');
-    assert.match(startHtml, /<aside class="ex" aria-label="Example plan">/);
+    // The hero's right-hand column is "How it works"; the example plan is its own section after the plan, where "How it works" used to be.
+    assert.match(startHtml, /<aside id="how" class="howcol" aria-labelledby="howH">/);
+    assert.match(startHtml, /<section id="example" class="wrap sec" aria-label="Example plan">\s*<div class="ex glance" role="group" aria-label="Example plan">/);
+    assert.ok(startHtml.indexOf('id="how"') < startHtml.indexOf('<section id="plan">') && startHtml.indexOf('<section id="plan">') < startHtml.indexOf('<section id="example"'), 'how it works in the hero, then the plan, then the example plan');
+    assert.doesNotMatch(startHtml, /<aside class="ex"/);
     assert.match(startHtml, /id="exRingWrap" role="img" aria-label="/);
     assert.match(startHtml, /<footer class="wrap"><div class="foot">/);
 
@@ -626,8 +630,9 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
     }
     const avgFirstQ = lens.reduce((a, x) => a + x.firstQ, 0) / 3;
     const avgPlan = lens.reduce((a, x) => a + x.planPage, 0) / 3;
-    assert.ok(lens[0].firstScreen <= 1.87, `Sentence 1 firstScreen ${lens[0].firstScreen} > prototype 1.87`);
-    assert.ok(lens[1].firstScreen <= 2.82, `Sentence 2 firstScreen ${lens[1].firstScreen} > prototype 2.82`);
+    // 1.87 was the prototype's length. The "Also needs sorting" chips (owner request 2026-12-10) add about a quarter of a screen on a phone, so the budget is 2.2.
+    assert.ok(lens[0].firstScreen <= 2.2, `Sentence 1 firstScreen ${lens[0].firstScreen} > 2.2 (prototype 1.87 plus the Also needs sorting chips)`);
+    assert.ok(lens[1].firstScreen <= 3.15, `Sentence 2 firstScreen ${lens[1].firstScreen} > 3.15 (prototype 2.82 plus the Also needs sorting chips)`);
     assert.ok(avgFirstQ <= 0.85, `Average firstQ ${avgFirstQ.toFixed(2)} exceeded threshold`);
     assert.ok(avgPlan <= 4.02 * 1.10, `Average planPage ${avgPlan.toFixed(2)} exceeded 4.02 + 10%`);
   } finally {
