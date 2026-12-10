@@ -7,7 +7,6 @@ import { MONTHS, airName, airOpts, guessAbroad, badge, fareArt } from './places.
 import {
   ensureFares, faresState, stripFor, onFaresChange, searchLink, dataRetrievedNote, faresData, fareNow, FARE_DISCLAIMER,
 } from './fares.js';
-import { chooseOpensUrl } from './plan-links.js';
 import { ensurePhotos, onPhotosReady, photoImgHTML, creditHTML } from './photos.js';
 import { partyCount } from './people.js';
 import { readWords, finishPlanState } from './reader.js';
@@ -620,14 +619,7 @@ function handleAction(el, e) {
       break;
     }
     case 'change': change(el.dataset.id); break;
-    case 'choose': {
-      const was = S.ch[el.dataset.id];
-      choose(el.dataset.id, el.dataset.key);
-      // Picking "A new sitter" or "A house-sitter stays" also opens Rover or TrustedHousesitters in a new tab (only on a new pick).
-      const site = chooseOpensUrl(el.dataset.id, el.dataset.key);
-      if (site && was !== el.dataset.key && S.ch[el.dataset.id] === el.dataset.key) window.open(site, '_blank', 'noopener,noreferrer');
-      break;
-    }
+    case 'choose': choose(el.dataset.id, el.dataset.key); break;
     case 'more-opts': S.more = S.more || {}; S.more[el.dataset.id] = 1; renderPlan(); break;
     case 'dmode': S.dmode = el.dataset.mode; renderPlan(); break;
     case 'dmode-clear': S.dmode = null; S.edit = null; renderPlan(); break;
