@@ -122,6 +122,13 @@ export function renderChecklist() {
     });
     h += (cards.length ? '<div class="tkg">' + cards.join('') + '</div>' : '') + (list.length ? '<div class="rwl">' + list.join('') + '</div>' : '');
   }
+  // D-189 / S7: one tap adds a topic the person did not mention. It becomes an open item, so "n still open" goes up by one.
+  if (lat.length) {
+    // Collapsed by default: the open row added about 0.4 of a screen at 390 x 844, past the D-187 length. Measured before and after (see BUILD_STATE).
+    h += '<details class="alsq"><summary>Add something</summary><p class="gsub" id="alsH">Also need to sort any of these?</p><div class="alsr" role="group" aria-labelledby="alsH">'
+      + lat.map((i) => '<button class="chip" data-action="add-topic" data-id="' + i + '">' + (i === 'flights' ? 'Flights' : esc(wById(i).l)) + '<span aria-hidden="true"> +</span></button>').join('')
+      + '</div></details>';
+  }
   if (lat.length) {
     h += '<p class="later">' + ic('check') + '<span>' + (() => {
       const n = lat.map((i) => (i === 'flights' ? 'Flights' : wById(i).l));

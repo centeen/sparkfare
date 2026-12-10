@@ -202,3 +202,22 @@ test('S5/S6 flags: both default off in wrangler, the status route reads them, an
   assert.doesNotMatch(src, /preventDefault|stopPropagation/);
   assert.doesNotMatch(src, /fetch\(|sendBeacon/); // nothing leaves the page
 });
+
+// ---- S7 (D-189) ----
+import { addTopic } from '../planner/render-next.js';
+import { laterTopics, inPlan } from '../planner/topics.js';
+import { resetState as reset2 } from '../planner/state.js';
+test('S7: the "Add something" row lists the topics not yet in the plan, and a tap adds one as an open item', () => {
+  const src = fs.readFileSync('planner/render-checklist.js', 'utf8');
+  assert.match(src, /<summary>Add something<\/summary>/);
+  assert.match(src, /Also need to sort any of these\?/);
+  assert.match(src, /data-action="add-topic" data-id="' \+ i \+ '"/);
+  assert.match(src, /come later, on your plan/); // the existing line stays
+  reset2({ w: { pet: true }, ch: {}, abroad: true, where: 'Lisbon' });
+  const before = laterTopics();
+  assert.ok(before.includes('mail'));
+  assert.equal(inPlan('mail'), false);
+  addTopic('mail');
+  assert.equal(inPlan('mail'), true);
+  assert.equal(laterTopics().length, before.length - 1);
+});
