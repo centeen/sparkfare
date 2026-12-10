@@ -3,5 +3,7 @@
 export function plannerStartEnabled(env) {
   return env?.ENABLE_PLANNER_START === 'true' || env?.ENABLE_PLANNER_V11 === 'true';
 }
+// ENABLE_PLANNER_PLAIN_LINKS (S3, D-088): plain unpaid Rover / TrustedHousesitters links in the planner kit.
+export function plannerPlainLinksEnabled(env) { return plannerStartEnabled(env) && env?.ENABLE_PLANNER_PLAIN_LINKS === 'true'; }
 // ENABLE_DEALS_PAGE (T4.2): the deal board at /deals.
 export function dealsPageEnabled(env) { return env?.ENABLE_DEALS_PAGE === 'true'; }

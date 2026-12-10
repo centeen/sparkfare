@@ -1,7 +1,7 @@
-import { S, esc, ic, cap1, petN, wl, helperIds } from './state.js';
+import { S, flags, esc, ic, cap1, petN, wl, helperIds } from './state.js';
 import { SPANISH, airName, guideFor, countryFor, resolveCountry } from './places.js';
 import { PLAN_TIPS, tipsFor } from './plan-tips.js';
-import { resolveLink, KIT_LINKS, GROUP_DISCLOSURE } from './plan-links.js';
+import { resolveLink, KIT_LINKS, GROUP_DISCLOSURE, PLAIN_LANE_LINE, PLAIN_VET_LINE } from './plan-links.js';
 import { livePartners } from './partners.js';
 import { bucketForDays } from '../leave-by-rules.js';
 
@@ -9,10 +9,10 @@ import { bucketForDays } from '../leave-by-rules.js';
 export function kitLink(x) {
   const def = KIT_LINKS[x.key];
   if (!def) return null;
-  const r = resolveLink(def, { livePartners, ruleId: 'kit-' + x.key, bucket: bucketForDays(S.nights) });
+  const r = resolveLink(def, { livePartners, plainLinks: flags.plainLinks, ruleId: 'kit-' + x.key, bucket: bucketForDays(S.nights) });
   return r && r.href ? r : null;
 }
-export { GROUP_DISCLOSURE };
+export { GROUP_DISCLOSURE, PLAIN_LANE_LINE };
 
 export function kit() {
   const c = S.ch;
@@ -37,6 +37,12 @@ export function kit() {
   if (ab && !S.family && !(S.booked && S.booked.stay === false)) A("While you're there", 'home', 'Somewhere to leave your bags', 'Drop your luggage for a few hours on check-out day.', 'Find storage', 'p', 'storage');
   if (S.w.pet && c.pet !== 'known' && c.pet !== 'with') A('At home', 'paw', S.w.pet ? 'A sitter for ' + petN() : "Pet care while you're away", "Read reviews and meet them first. Sparkfare doesn't vet sitters.", 'Find a sitter', 'f', 'sitter');
   if (c.house !== 'known' && c.house !== 'paid') A('At home', 'home', 'A house-sitter', "Sitters who stay at your home while you're away. Check what the site charges and meet them first.", 'Find a house-sitter', 'f', 'housesitter');
+  // D-088 / S3: plain, unpaid links, only when the status route says the Guard-read strings are on.
+  if (flags.plainLinks && S.w.pet && c.pet !== 'known' && c.pet !== 'with') {
+    A('At home', 'paw', 'Hire a local pet sitter on Rover', 'Paid visits, overnight stays or boarding. ' + PLAIN_VET_LINE, 'Open Rover', 'f', 'rover');
+    A('At home', 'paw', 'Swap a free stay for pet care on TrustedHousesitters', 'A sitter lives in for free and cares for your pet. You pay a membership fee. ' + PLAIN_VET_LINE, 'Open TrustedHousesitters', 'f', 'thspet');
+  }
+  if (flags.plainLinks && c.house !== 'known' && c.house !== 'paid') A('At home', 'home', 'Swap a free stay for a house sitter on TrustedHousesitters', 'A sitter lives in for free and looks after your home. You pay a membership fee. ' + PLAIN_VET_LINE, 'Open TrustedHousesitters', 'f', 'thshouse');
   if (c.house !== 'check' && c.house !== 'known') A('At home', 'home', 'A house-check service', "Someone local looks in on a schedule. Meet or call them first. Sparkfare doesn't vet them.", 'Find one near you', 'f', 'housecheck');
   if (S.home !== 'TLV' && c.mail !== 'grab' && c.mail !== 'scan') A('At home', 'mail', 'Hold your mail', 'Free on the USPS site, for up to 30 days.', 'Hold mail', 'o', 'holdmail');
   if ((S.nights || 7) > 21) A('At home', 'mail', 'Your mail, online', 'A virtual mailbox scans your letters so you can read them anywhere. Check how they handle your mail before you sign up.', 'Get a mailbox', 'p', 'mailbox');

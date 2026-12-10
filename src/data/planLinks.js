@@ -7,12 +7,22 @@
 //   partner   a Sparkfare partner, only when that slug is LIVE (the caller passes the live set from GET /api/partners), through
 //             /out/<slug>?src=planner&rule=<step id>&bucket=<bucket>, marked sponsored, with the commission line before the first one in a group;
 //   none      nothing to link (a partner that is not live, a city page not built yet): the step still shows, without a button.
-// Brands with no affiliate relationship (Rover, TrustedHousesitters, kennels, house-check services) are never named and never linked directly.
+// Brands with no affiliate relationship (kennels, house-check services) are never named. Rover and TrustedHousesitters (D-088, S3) are the one exception:
+//   plain     a named brand with NO commission and no tracking id of ours, only for these two, only when the caller says the Guard-read strings are on
+//             (ENABLE_PLANNER_PLAIN_LINKS), through /out/<slug> for a cookieless click count; marked nofollow, never sponsored.
 
 export const PLANNER_SRC = 'planner';
 export const SPONSORED_REL = 'sponsored nofollow noopener noreferrer';
 export const FREE_REL = 'nofollow noopener noreferrer';
 export const OFFICIAL_REL = 'noopener noreferrer';
+export const PLAIN_REL = 'nofollow noopener noreferrer';
+export const PLAIN_LINKS = {
+  rover: { name: 'Rover', url: 'https://www.rover.com/' },
+  trustedhousesitters: { name: 'TrustedHousesitters', url: 'https://www.trustedhousesitters.com/' },
+};
+export const PLAIN_UTM = 'utm_source=sparkfare';
+export const PLAIN_LANE_LINE = 'Some links go to partners. Sparkfare may earn a commission, at no extra cost to you.';
+export const PLAIN_VET_LINE = "Sparkfare doesn't vet sitters. Choose someone you trust.";
 export const GROUP_DISCLOSURE = 'Sponsored links here: Sparkfare may earn a commission if you buy through them, at no extra cost to you.';
 
 const q = (s) => encodeURIComponent(s);
@@ -47,14 +57,17 @@ export const KIT_LINKS = {
   storage: { type: 'partner', target: 'bounce' },
   sitter: { type: 'free', target: 'search:pet-sitters' },
   housesitter: { type: 'free', target: 'search:house-sitters' },
+  rover: { type: 'plain', target: 'rover' },
+  thspet: { type: 'plain', target: 'trustedhousesitters' },
+  thshouse: { type: 'plain', target: 'trustedhousesitters' },
   housecheck: { type: 'free', target: 'search:house-check-services' },
   holdmail: { type: 'official', target: 'https://www.usps.com/manage/hold-mail.htm' },
   mailbox: { type: 'partner', target: 'us-global-mail' },
   delay: { type: 'partner', target: 'airhelp' },
 };
 
-export function partnerHref(slug, ruleId, bucket) {
-  if (!PLANNER_PARTNERS.includes(slug)) return null;
+export function partnerHref(slug, ruleId, bucket, plain = false) {
+  if (!(plain ? Object.prototype.hasOwnProperty.call(PLAIN_LINKS, slug) : PLANNER_PARTNERS.includes(slug))) return null;
   const rule = String(ruleId || '').replace(/[^a-z0-9-]/gi, '').slice(0, 60);
   const b = String(bucket || '').replace(/[^a-z0-9+-]/gi, '').slice(0, 16);
   return '/out/' + slug + '?src=' + PLANNER_SRC + '&rule=' + q(rule) + '&bucket=' + q(b);
@@ -79,6 +92,10 @@ export function resolveLink(link, ctx = {}) {
       if (NEVER_LINKED.includes(t) || !PLANNER_PARTNERS.includes(t)) return null;
       if (!live.has(t)) return link.fallback ? resolveLink(link.fallback, ctx) : null;
       return { kind: 'partner', href: partnerHref(t, ctx.ruleId, ctx.bucket), rel: SPONSORED_REL, sponsored: true, tag: '' , slug: t };
+    }
+    case 'plain': {
+      if (!ctx.plainLinks || !Object.prototype.hasOwnProperty.call(PLAIN_LINKS, t)) return null;
+      return { kind: 'plain', href: partnerHref(t, ctx.ruleId, ctx.bucket, true), rel: PLAIN_REL, sponsored: false, tag: '', slug: t };
     }
     case 'flights': return { kind: 'flights', href: null, rel: '', sponsored: false, tag: '' }; // the flights card carries the search link
     default: return null;

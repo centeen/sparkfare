@@ -1,7 +1,7 @@
 // Saving a plan by email and the planner's sign-in (G1, G2; D-194). Nothing here runs until /api/planner/status says saving is on.
 // The server decides who is signed in and whether their address is verified: this file only reads Clerk for a label and sends the
 // session token. It never sends a "signed in" flag, and a typed address is always treated as unconfirmed.
-import { S, saving } from './state.js';
+import { S, saving, flags } from './state.js';
 import { storedPlan } from './stored-plan.js';
 
 export const account = { signedIn: false, email: '' };
@@ -38,7 +38,7 @@ export function signInHref() {
 export async function initAccount(refresh) {
   try {
     const r = await fetch('/api/planner/status', { cache: 'no-store' });
-    if (r.ok) { const j = await r.json(); saving.on = j.saving === true; }
+    if (r.ok) { const j = await r.json(); saving.on = j.saving === true; flags.plainLinks = j.plainLinks === true; }
   } catch { /* leave saving off */ }
   if (saving.on && sessionHint()) {
     const clerk = await loadClerk();

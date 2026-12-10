@@ -2,6 +2,8 @@ export const SKEY = 'sparkfare_v13_plan';
 
 // Whether saving a plan by email is really switched on. Never persisted. Stays false until the page is wired to /api/plan (G2);
 // while false the page must not offer, imply or show any email save, reminder or fare watch.
+// Switches the page learns from /api/planner/status. False until it says otherwise.
+export const flags = { plainLinks: false };
 export const saving = { on: false, result: null, other: false, busy: false };
 
 export function D(y, m, d) {

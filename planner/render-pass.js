@@ -11,7 +11,7 @@ import {
 import { askBtn } from './ask.js';
 import { account, signInHref } from './account.js';
 import { noteSecs, noteCard } from './notes.js';
-import { kit, destStrip, perksHTML, kitLink, GROUP_DISCLOSURE, destGuide, destTipsHTML } from './kit.js';
+import { kit, destStrip, perksHTML, kitLink, GROUP_DISCLOSURE, PLAIN_LANE_LINE, destGuide, destTipsHTML } from './kit.js';
 import { renderNextToDecide, renderAnythingElse } from './render-next.js';
 
 export function stepAct(x) {
@@ -139,7 +139,8 @@ export function renderPass() {
       + ks.map((k) => {
         const tiles = g[k].map((x) => ({ x, r: kitLink(x) }));
         const firstSponsored = tiles.findIndex((t) => t.r && t.r.sponsored);
-        return '<div class="kg"><h3>' + esc(k) + '</h3>' + (firstSponsored >= 0 ? '<p class="tiny">' + esc(GROUP_DISCLOSURE) + '</p>' : '') + '<div class="kgrid">' + tiles.map(({ x, r }) => {
+        const hasPlain = tiles.some((t) => t.r && t.r.kind === 'plain');
+        return '<div class="kg"><h3>' + esc(k) + '</h3>' + (firstSponsored >= 0 ? '<p class="tiny">' + esc(GROUP_DISCLOSURE) + '</p>' : '') + (hasPlain ? '<p class="tiny">' + esc(PLAIN_LANE_LINE) + '</p>' : '') + '<div class="kgrid">' + tiles.map(({ x, r }) => {
           const tg = r && r.sponsored ? '' : r && r.kind === 'free' ? '<em class="f">Free link</em>' : r && r.kind === 'official' ? '<em class="o">Official</em>' : '';
           const btn = r && r.href ? '<a class="sv go3" href="' + esc(r.href) + '" target="_blank" rel="' + r.rel + '">' + esc(x.btn) + ' ↗</a>' : '';
           return '<div class="kc"><span class="ic">' + ic(x.ic) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.why) + '</span>' + (tg ? '<em class="kt">' + tg + '</em>' : '') + btn + '</div>';

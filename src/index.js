@@ -313,7 +313,8 @@ export function renderDealsPage(html, indexable) {
 
 // T4.1: ENABLE_PLANNER_START turns on only the /start page, its /planner/ files and the planner's own event logging and click tags
 // (the two-week shadow). Everything else in the planner (saved plans, emails, fare watches, reminders) still needs ENABLE_PLANNER_V11.
-import { plannerStartEnabled, dealsPageEnabled } from './plannerFlags.js';
+import { plannerStartEnabled, dealsPageEnabled, plannerPlainLinksEnabled } from './plannerFlags.js';
+import { PLAIN_LINKS, PLAIN_UTM } from './data/planLinks.js';
 import { homePageEnabled, renderHomePage } from './homePage.js';
 export { plannerStartEnabled, dealsPageEnabled };
 import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
@@ -5105,6 +5106,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
       enabled: true,
       passportCheck: env.ENABLE_PASSPORT_CHECK === 'true',
       saving: full && tripPlansEnabled(env),
+      plainLinks: plannerPlainLinksEnabled(env),
       reminders: full && planRemindersEnabled(env),
       homeCard: full && homeCardEnabled(env),
       fareWatch: full && tripFareWatchEnabled(env),
@@ -5413,8 +5415,13 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
     // Send them to /away-mode, log nothing, and never reach the partner (no DB lookup, no outbound click).
     if (RETIRED_PARTNER_SLUGS.has(affiliateSlug)) return Response.redirect(new URL('/away-mode', url.origin).toString(), 302);
 
-    let partner = null;
-    if (env?.DB) {
+    // S3 (D-088): Rover and TrustedHousesitters are plain, unpaid destinations (no partner row, no commission, no id of ours). The click is
+    // still counted the same way; only the exact utm_source below is added to the address. Off: 404, as if the route did not exist.
+    const plain = Object.prototype.hasOwnProperty.call(PLAIN_LINKS, affiliateSlug) ? PLAIN_LINKS[affiliateSlug] : null;
+    if (plain && !plannerPlainLinksEnabled(env)) return new Response('Not found', { status: 404 });
+
+    let partner = plain ? { slug: affiliateSlug, status: 'live', url_template: plain.url + '?' + PLAIN_UTM } : null;
+    if (!partner && env?.DB) {
       try {
         partner = await env.DB.prepare(`SELECT * FROM partners WHERE slug = ?`).bind(affiliateSlug).first();
       } catch (err) { console.error('DB fetch partner failed:', err); }

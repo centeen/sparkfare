@@ -50,8 +50,10 @@ test('the commission line goes on the first sponsored item in a group only', () 
 });
 test('every kit tile definition resolves to a known kind and no tile names a brand without a relationship', () => {
   for (const [k, d] of Object.entries(KIT_LINKS)) {
-    assert.ok(['official', 'free', 'partner', 'flights'].includes(d.type), k);
+    assert.ok(['official', 'free', 'partner', 'flights', 'plain'].includes(d.type), k);
     if (d.type === 'partner') assert.ok(PLANNER_PARTNERS.includes(d.target), k);
+    // S3 (D-088): the only brands named without a partner relationship are the two plain links, and they are never sponsored.
+    if (d.type === 'plain') { assert.ok(['rover', 'trustedhousesitters'].includes(d.target), k); continue; }
     assert.doesNotMatch(JSON.stringify(d), /rover|trustedhouse|safetywing|aviasales/i, k);
   }
 });
