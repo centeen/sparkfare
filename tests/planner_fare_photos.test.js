@@ -34,3 +34,17 @@ test('the card keeps its drawn art under the photo, the credit sits outside the 
   assert.match(main, /onPhotosReady\(\(\) => renderDeals\(\)\)/);
   assert.doesNotMatch(fs.readFileSync('planner/photos.js', 'utf8'), /onerror|onload/);
 });
+
+test('picking a fare card writes "Flying from <origin> to <city>." in the ask box and replaces an earlier pick', () => {
+  assert.match(main, /data-action="deal-pick" data-city="' \+ esc\(d\.city\) \+ '" data-from="' \+ esc\(city\) \+ '"/);
+  assert.match(main, /'Flying from ' \+ from \+ ' to ' \+ c \+ '\. '/);
+  assert.match(main, /Flying from \[\^\.\]\+\? to \[\^\.\]\+\?\|Thinking about/);
+  const rx = /(?:Flying from [^.]+? to [^.]+?|Thinking about [^.]+?)\.\s*/g;
+  assert.equal('Flying from Boston to Bogota. '.replace(rx, ''), '');
+  assert.equal('Lisbon in April. Flying from Boston to Bogota. '.replace(rx, '').trim(), 'Lisbon in April.');
+});
+test('fare cards in a row share one height: subgrid rows and a minimum text block', () => {
+  const css = fs.readFileSync('planner/planner.css', 'utf8');
+  assert.match(css, /\.fcw\{display:grid;grid-row:span 2;grid-template-rows:subgrid/);
+  assert.match(css, /\.fcw \.fc \.in\{flex:1;min-height:11rem\}/);
+});
