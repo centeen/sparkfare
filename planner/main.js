@@ -1,5 +1,5 @@
 import {
-  S, P, iso, fmt, sh, esc, ic, cap1,
+  S, saving, P, iso, fmt, sh, esc, ic, cap1,
   setState, resetState, trip, wl, wantsFlights,
   save, loadSaved, snapshot, restoreSnap, keepUser,
 } from './state.js';
@@ -887,6 +887,8 @@ export function initPlanner() {
   const sv = loadSaved();
   if (sv) {
     setState(sv);
+    // A plan stored by an older version may carry an email, reminder or watch the page cannot honour. Saving is not on: drop them.
+    if (!saving.on) { S.email = ''; S.remind = ''; S.watch = ''; }
     document.body.classList.add('made');
     renderQuick();
     renderDeals();

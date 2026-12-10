@@ -1,5 +1,9 @@
 export const SKEY = 'sparkfare_v13_plan';
 
+// Whether saving a plan by email is really switched on. Never persisted. Stays false until the page is wired to /api/plan (G2);
+// while false the page must not offer, imply or show any email save, reminder or fare watch.
+export const saving = { on: false };
+
 export function D(y, m, d) {
   return new Date(Date.UTC(y, m, d));
 }

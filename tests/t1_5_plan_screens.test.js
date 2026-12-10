@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 
 import worker from '../src/index.js';
 import { makeSqliteD1 } from './helpers/sqliteD1.js';
-import { S, D, setToday, resetState } from '../planner/state.js';
+import { S, saving, D, setToday, resetState } from '../planner/state.js';
 import { parseBooking, SAMPLE as BOOKING_SAMPLE } from '../planner/booking.js';
 import { readWords, finishPlanState } from '../planner/reader.js';
 import { Q, ppHTML, polHTML } from '../planner/questions.js';
@@ -187,7 +187,9 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     assert.match(s1, /role="progressbar"/);
     assert.doesNotMatch(s1, /aria-label="Change where/);
 
+    saving.on = true; // the save form (and its unticked #kRem) only renders when saving is on
     const s2Todo = renderPass();
+    saving.on = false;
     assertHeadingOrder(s2Todo, 'renderPass(todo)');
     assert.match(s2Todo, /role="tablist"/);
     assert.match(s2Todo, /role="tab"/);
@@ -214,7 +216,9 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     assert.deepEqual(perkIds, ['pages', 'days']);
 
     // Save box unticked & Wallet-free
+    saving.on = true; // the form is only offered when saving is on (P0); the dark build (G2) will set this from the status route
     const sbHtml = saveBox();
+    saving.on = false;
     assert.match(sbHtml, /<input type="checkbox" id="kRem">/);
     assert.doesNotMatch(sbHtml, /Apple Wallet|Google Wallet/i);
 
@@ -289,7 +293,7 @@ test('T1.5 five Addendum T §11 persona flows & screenshot artifacts', () => {
     const p1Pass = renderPass();
     assert.match(p1Checklist, /SEA/);
     assert.match(p1Checklist, /LIS/);
-    assert.match(p1Checklist, /Confirmed, from your paste/);
+    assert.match(p1Checklist, /From your confirmation/);
     assert.match(p1Pass, /Home notes|Maya/);
 
     // Persona 2: Family in Chicago with dog and kids, Christmas abroad, no dates yet

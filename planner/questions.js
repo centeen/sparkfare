@@ -177,7 +177,7 @@ export function Q(id, stateArg) {
         ['known', 'Someone I know', 'A neighbor, friend or family', "We'll write up house notes for " + (helperOfState('house', state) || 'them') + '.', null, 'page'],
         ['find', 'Not sure yet', 'We\'ll put "find someone" on your list', "Ask a neighbor, friend or family first. If nobody can, look for a local house-sitter. Sparkfare doesn't vet them.", ['House-sitters near you', 'f', 'search:house-sitters']],
         ['check', 'Pay someone to check in', 'A local house-check service', "Meet or call them first. Sparkfare doesn't vet them.", ['House-check services near you', 'f', 'search:house-check-services']],
-        ['paid', 'A house-sitter stays', 'Free sitters who stay over', "Sparkfare doesn't vet sitters.", ['House-sitters near you', 'f', 'search:house-sitters']],
+        ['paid', 'A house-sitter stays', 'Sitters who stay at your home', "Sparkfare doesn't vet sitters.", ['House-sitters near you', 'f', 'search:house-sitters']],
         ['nobody', state.renter ? "Nobody needed, it's an apartment" : 'Nobody, just lock up', N >= 14 ? 'For ' + N + ' nights, think about someone looking in' : "We'll give you a quick checklist for the day you leave", (N >= 14 ? 'The house will be empty for ' + N + ' nights. ' : '') + 'On the day: lock up, a lamp on a timer, heat or AC on low.'],
       ];
       return {
@@ -253,7 +253,7 @@ export function Q(id, stateArg) {
           q: 'Train or bus tickets?',
           o: [
             ['ok', 'Got them', '', ''],
-            ['need', 'Still need them', 'Earlier is usually cheaper', 'It goes on your list for three weeks before.'],
+            ['need', 'Still need them', 'Compare options ahead of time', 'It goes on your list for three weeks before.'],
           ],
         };
       }
@@ -269,7 +269,7 @@ export function Q(id, stateArg) {
       return {
         q: 'How are you getting to the airport?',
         o: [
-          ['park', 'Park at the airport', 'Compare lots and prices', hol ? 'Lots fill up on holiday weeks. Line it up early.' : 'Lining it up ahead is usually cheaper.', ['Airport parking', 'p', 'parking-access']],
+          ['park', 'Park at the airport', 'Compare lots and prices', hol ? 'Lots fill up on holiday weeks. Line it up early.' : 'Compare options ahead of time.', ['Airport parking', 'p', 'parking-access']],
           ['ride', 'Taxi or rideshare', '', "We'll add a step to line up your ride."],
           ['drop', 'Someone drops me off', '', ''],
         ].concat(ab ? [['pick', 'And a ride waiting when I land', 'A driver meets you at arrivals', '', ['Welcome Pickups', 'p', 'welcome-pickups']]] : []),
@@ -599,7 +599,7 @@ export function polHTML() {
     else if (r.nolong && N >= 14) w = `<p class="warn">This program isn't for long-term absences. Check with the city before counting on it for ${N} nights.</p>`;
   }
   const res = r
-    ? `<div class="polr"><b>${esc(r.c)}</b>${esc(r.d)}<ul>${r.lim.map((x) => '<li>' + esc(x) + '</li>').join('')}</ul>${w}<p class="pend">Check the city's own page for the current rules. Sparkfare never stores your address or dates.</p></div>`
+    ? `<div class="polr"><b>${esc(r.c)}</b>${esc(r.d)}<ul>${r.lim.map((x) => '<li>' + esc(x) + '</li>').join('')}</ul>${w}<p class="pend">Check the city's own page for the current rules. Sparkfare does not store the city you pick for this check.</p></div>`
     : r === false
       ? `<div class="polr"><b>Not in our list yet</b>Ask your city's police non-emergency line, or search your city's website for 'vacation house check'.</div>`
       : '';
@@ -627,7 +627,6 @@ export function flightsCard() {
   let h = '<div class="wk fl' + (done ? ' ok' : '') + '" id="card-flights"><div class="wkh"><span class="ic">' + ic(done ? 'check' : 'plane') + '</span><h3>Flights</h3>' + (done ? '<button class="chg" data-action="change" data-id="flights">Change</button>' : '') + '</div><div class="wkb">';
   if (done) {
     return h + '<p class="done1">' + (done === 'have' ? 'Already have flights' : 'Searched flights to ' + esc(destLabel())) + '</p>'
-      + (done === 'search' ? '<p class="then">' + (S.watch ? "Watching fares. We'll email " + esc(S.watch) + ' if they drop.' : 'Want to know if fares drop? You can add a fare watch on your plan.') + '</p>' : '')
       + '</div></div>';
   }
   const back = t.back ? iso(t.back) : '';

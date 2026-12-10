@@ -1,5 +1,5 @@
 import {
-  S, fmt, getToday, esc, ic, cap1,
+  S, saving, fmt, getToday, esc, ic, cap1,
   trip, petN, wl, helperIds, wantsFlights, wantsWatch,
 } from './state.js';
 import { MONTHS, airName, knownCode } from './places.js';
@@ -19,6 +19,9 @@ export function stepAct(x) {
 }
 
 export function saveBox() {
+  if (!saving.on) {
+    return '<div class="keep2 k3" id="saveBox"><h2 class="k2h">Your plan stays in this browser.</h2></div>';
+  }
   const fw = wantsWatch();
   const ap = airName(S.home) || 'your airport';
   const wn = remPlan();
@@ -27,8 +30,8 @@ export function saveBox() {
   if (S.email) {
     return '<div class="keep2 k3 ok" id="saveBox"><h2 class="k2h">✓ Saved for ' + esc(S.email) + '</h2><p>'
       + (S.remind ? 'Reminders on: ' + wj + ", with only what's still open. " : '')
-      + (S.watch ? 'Fare watch on from ' + esc(ap) + '. ' : '')
-      + 'Nothing is emailed until saving is switched on.</p></div>';
+      + (S.watch ? 'Fare watch on from ' + esc(ap) + '.' : '')
+      + '</p></div>';
   }
   return '<form class="keep2 k3" id="saveBox" aria-labelledby="k3H" data-submit="send-plan"><h2 class="k2h" id="k3H">Keep this plan</h2>'
     + '<fieldset class="k2o"><legend class="sr">What to email you</legend>'
@@ -149,7 +152,7 @@ export function renderPass() {
   if (S.abroad) kh += '<p class="tiny">Entry rules change. Check the official page before you go.</p>';
   h += '<div class="opanel" id="panel-kit" role="tabpanel" aria-labelledby="tab-kit" tabindex="0"' + (S.tab === 'kit' ? '' : ' hidden') + '>' + kh + '</div>';
 
-  h += saveBox() + (S.email ? perksHTML() : '');
+  h += saveBox() + (saving.on && S.email ? perksHTML() : '');
   h += '<p class="disc" style="margin-top:14px">Some links here earn Sparkfare a small commission, at no cost to you. We never book or take payment. Your travel dates are never made public.</p></div>';
   return h;
 }

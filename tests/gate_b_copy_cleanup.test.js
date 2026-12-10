@@ -30,3 +30,29 @@ test('C1: no fake Google sign-in (no Continue with Google button, no you@gmail.c
   const all = own.map(src).join('\n') + src('start.html');
   assert.doesNotMatch(all, /Continue with Google|you@gmail\.com|signup-google|google-save/);
 });
+
+// P0 (handoff 2026-12-10): while saving by email is off, /start must say only what is true.
+test('P0: no promise of a save, email, reminder, calendar or fare watch that the page cannot honour', () => {
+  const all = own.map(src).join('\n') + src('start.html');
+  for (const bad of [
+    /Nothing is emailed until saving is switched on/, /Free account/, /Live helper pages and your calendar/,
+    /We'll email .* if they drop/, /Confirmed, from your paste/, /never stores your address/,
+    /usually cheaper/, /(?:A card|travel card) with no foreign fees/, /Free sitters/, /with your name on a sign/, /skip the roaming bill/,
+  ]) assert.doesNotMatch(all, bad, String(bad));
+});
+
+test('P0: saveBox is a plain browser-only line while saving is off, and no form or email field is rendered', async () => {
+  const { saving, S } = await import('../planner/state.js');
+  const { saveBox } = await import('../planner/render-pass.js');
+  assert.equal(saving.on, false);
+  S.email = 'x@example.com'; S.remind = 'x@example.com'; S.watch = 'x@example.com';
+  const h = saveBox();
+  assert.match(h, /Your plan stays in this browser\./);
+  assert.doesNotMatch(h, /<form|type="email"|Saved for|Reminders on|Fare watch on|x@example\.com/);
+  S.email = ''; S.remind = ''; S.watch = '';
+});
+
+test('K9: legacy unsourced police rows are not returned; a city is shown only from the sourced table', async () => {
+  const { polFind } = await import('../planner/places.js');
+  for (const c of ['San Diego', 'Salem', 'Scottsdale', 'Takoma Park', 'Deer Park', 'Fullerton', 'Palm Desert', 'Hermosa Beach', 'Weare']) assert.equal(polFind(c), false, c);
+});

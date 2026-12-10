@@ -27,6 +27,7 @@ export const COLD = ['BOS', 'JFK', 'EWR', 'PHL', 'BWI', 'IAD', 'ORD', 'DTW', 'MS
 export const HOT = ['PHX', 'LAS', 'AUS', 'IAH', 'DFW', 'MIA', 'FLL'];
 export const STORM = ['EWR', 'JFK', 'PHL', 'BWI', 'IAD', 'BOS', 'MIA', 'FLL', 'IAH', 'CLT', 'ATL'];
 
+// Legacy, unsourced (no official page, no checked date). Kept only until T3.4 research replaces them; polFind no longer returns them.
 export const POL = [
   { k: ['san diego'], c: 'San Diego, CA', d: 'Periodic checks of the outside of your home: windows, doors and damage.', lim: ['Runs as available', 'Not for vacant homes, homes for sale or long-term absences', "Send the city's form about 2 weeks before you go"], lead: 14, nolong: 1 },
   { k: ['salem'], c: 'Salem, OR', d: 'Free visual checks of your home by trained police volunteers.', lim: ['City residents only', 'Up to 4 weeks, twice a year', 'Send the enrollment form to the volunteer coordinator'], max: 28 },
@@ -347,9 +348,8 @@ export function polFind(v) {
   // T3.3: a sourced row (official page, quote, as-of date) comes first; the older built-in cities below are used until T3.4 research replaces them.
   const sourced = findPoliceCheck(v, POLICE_CHECKS, heldPolice);
   if (sourced) return toPlannerProgram(sourced);
-  for (let i = 0; i < POL.length; i++) {
-    if (POL[i].k.some((k) => v.indexOf(k) >= 0)) return POL[i];
-  }
+  // K9: the built-in POL rows have no official page or checked date, so they are not returned. A city is shown only from the
+  // sourced table above; anything else is "Not in our list yet" (false).
   return false;
 }
 
