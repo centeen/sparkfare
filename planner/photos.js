@@ -48,10 +48,18 @@ export function photoImgHTML(display) {
     + esc(unsplashVariant(p.image_url, 720)) + ' 720w" sizes="' + CARD_SIZES + '" width="480" height="360" alt="" loading="lazy" decoding="async">';
 }
 
-// The credit sits under the card, not inside it: a card is one button, and a link cannot live inside a button.
-export function creditHTML(display) {
-  const p = photoFor(display);
-  if (!p || !p.photographer_name || !p.photographer_link || !p.unsplash_link) return '';
-  return '<p class="fcr">Photo by <a href="' + esc(p.photographer_link) + '" target="_blank" rel="noopener noreferrer">' + esc(p.photographer_name)
-    + '</a> on <a href="' + esc(p.unsplash_link) + '" target="_blank" rel="noopener noreferrer">Unsplash</a></p>';
+// One credit line under the whole grid (the Unsplash rules require the credit): each photographer once, with their own link, for the
+// photos shown. It sits outside the cards: a card is one button, and a link cannot live inside a button.
+export function creditsHTML(displays) {
+  const link = (href, text) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(text) + '</a>';
+  const seen = new Map();
+  let site = '';
+  displays.forEach((d) => {
+    const p = photoFor(d);
+    if (!p || !p.photographer_name || !p.photographer_link || !p.unsplash_link) return;
+    site = site || p.unsplash_link;
+    if (!seen.has(p.photographer_link)) seen.set(p.photographer_link, link(p.photographer_link, p.photographer_name));
+  });
+  if (!seen.size) return '';
+  return (seen.size > 1 ? 'Photos: ' : 'Photo: ') + [...seen.values()].join(', ') + ' on ' + link(site, 'Unsplash');
 }

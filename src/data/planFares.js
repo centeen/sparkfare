@@ -5,7 +5,7 @@
 // Honest by construction: a fare is the cheapest cached price the data holds for that origin and destination,
 // with its own freshness. Nothing is estimated. No match, a flight that has gone or a price last seen too long ago
 // means no fare, and the card says so. Domestic trips have no fare (the data is for the 40 Sparkfare destinations).
-import { freshnessState, fareNote } from '../priceFreshness.js';
+import { freshnessState, fareNote, relativeAge } from '../priceFreshness.js';
 
 export const FARE_FILE_JFK = 'sparkfare_ranked_deals.json';
 export const FARE_FILE_OTHER = 'sparkfare_ranked_deals_other_origins.json';
@@ -53,7 +53,7 @@ function shape(r, nowMs) {
     price: Math.round(r.price), airline: r.airline || '', verdict: verdictOf(r),
     departureDay: r.departure_at ? String(r.departure_at).slice(0, 10) : '', returnDay: r.return_at ? String(r.return_at).slice(0, 10) : '',
     departureMonth: Number.isNaN(dep) ? null : new Date(String(r.departure_at).slice(0, 10) + 'T00:00:00Z').getUTCMonth(),
-    state, note: fareNote(r, nowMs, 'UTC', false), bookingLink: r.booking_link || '',
+    state, note: fareNote(r, nowMs, 'UTC', false), age: state === 'current' ? relativeAge(Date.parse(r.found_at), nowMs) : '', bookingLink: r.booking_link || '',
   };
 }
 

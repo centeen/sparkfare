@@ -43,7 +43,7 @@ export function renderHomePage(startHtml) {
   let h = String(startHtml);
   h = h.replace('<meta name="robots" content="noindex">\n', '').replace('<meta name="robots" content="noindex">', '');
   h = h.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(HOME_TITLE)}</title>\n${homeHead()}`);
-  h = h.replace('<p class="tiny" id="dealsFoot"></p>', () => '<p class="tiny" id="dealsFoot"></p>\n <p class="tiny"><a href="/deals">See every deal on the board</a></p>');
+  h = h.replace('<p class="tiny" id="dealsFoot"></p>', () => '<p class="tiny" id="dealsFoot"></p>\n <p class="tiny allboard"><a href="/deals">See every deal on the board</a></p>');
   h = h.replace('<a href="/disclosure">Disclosure</a>', () => '<a href="/deals">Deals</a><a href="/check">Check a price</a><a href="/time-off">Time off</a><a href="/away-mode">Away Mode</a><a href="/disclosure">Disclosure</a>');
   return h;
 }

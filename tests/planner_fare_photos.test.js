@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { unsplashVariant as ref } from '../scripts/apply-image-pipeline.mjs';
-import { unsplashVariant, setPhotos, photoFor, photoImgHTML, creditHTML } from '../planner/photos.js';
+import { unsplashVariant, setPhotos, photoFor, photoImgHTML, creditsHTML } from '../planner/photos.js';
 
 const images = JSON.parse(fs.readFileSync('sparkfare_images.json', 'utf8'));
 const dests = Object.keys(JSON.parse(fs.readFileSync('sparkfare_destinations.json', 'utf8')));
@@ -18,19 +18,29 @@ test('every destination has a photo, and the card markup carries it and its cred
   const img = photoImgHTML('Tulum, Mexico');
   assert.match(img, /^<img class="fph" src="https:\/\/images\.unsplash\.com\/[^"]*fm=webp[^"]*w=480/);
   assert.match(img, /alt="" loading="lazy"/);
-  const c = creditHTML('Tulum, Mexico');
-  assert.match(c, /Photo by <a href="[^"]+" target="_blank" rel="noopener noreferrer">[^<]+<\/a> on <a href="[^"]+"[^>]*>Unsplash<\/a>/);
+  const c = creditsHTML(['Tulum, Mexico']);
+  assert.match(c, /^Photo: <a href="[^"]+" target="_blank" rel="noopener noreferrer">[^<]+<\/a> on <a href="[^"]+"[^>]*>Unsplash<\/a>$/);
+});
+test('the one credit line names each photographer once, each with their own link, and Unsplash once', () => {
+  const one = (name) => ({ image_url: 'https://images.unsplash.com/' + name, photographer_name: name, photographer_link: 'https://unsplash.com/@' + name, unsplash_link: 'https://unsplash.com/' });
+  setPhotos({ A: one('ann'), B: one('bo'), C: one('ann') });
+  const line = creditsHTML(['A', 'B', 'C', 'Nowhere']);
+  assert.equal(line.replace(/<[^>]+>/g, ''), 'Photos: ann, bo on Unsplash');
+  assert.equal((line.match(/<a /g) || []).length, 3);
+  setPhotos(images);
 });
 test('an unknown place or a non-Unsplash URL gets no photo and no credit', () => {
-  assert.equal(photoImgHTML('Nowhere, Atlantis'), ''); assert.equal(creditHTML('Nowhere, Atlantis'), '');
+  assert.equal(photoImgHTML('Nowhere, Atlantis'), ''); assert.equal(creditsHTML(['Nowhere, Atlantis']), '');
   setPhotos({ X: { image_url: 'https://evil.example/x.jpg', photographer_name: 'a', photographer_link: 'b', unsplash_link: 'c' } });
   assert.equal(photoFor('X'), null);
   setPhotos(images);
 });
 test('the card keeps its drawn art under the photo, the credit sits outside the button, and a failed photo is dropped', () => {
   assert.match(main, /<div class="th">' \+ fareArt\(d\.city\) \+ photoImgHTML\(d\.display\)/);
-  assert.match(main, /<\/button>' \+ creditHTML\(d\.display\)/);
-  assert.match(main, /classList\.contains\('fph'\)\) e\.target\.remove\(\)/);
+  assert.doesNotMatch(main, /<\/button>' \+ credit/);
+  assert.match(main, /renderCredits\(\);/);
+  assert.match(fs.readFileSync('start.html', 'utf8'), /id="fgrid"><\/div>\s*<p class="fcr" id="dealsCredits">/);
+  assert.match(main, /classList\.contains\('fph'\)\) \{ e\.target\.remove\(\); renderCredits\(\); \}/);
   assert.match(main, /onPhotosReady\(\(\) => renderDeals\(\)\)/);
   assert.doesNotMatch(fs.readFileSync('planner/photos.js', 'utf8'), /onerror|onload/);
 });
@@ -43,8 +53,9 @@ test('picking a fare card writes "Flying from <origin> to <city>." in the ask bo
   assert.equal('Flying from Boston to Bogota. '.replace(rx, ''), '');
   assert.equal('Lisbon in April. Flying from Boston to Bogota. '.replace(rx, '').trim(), 'Lisbon in April.');
 });
-test('fare cards in a row share one height: subgrid rows and a minimum text block', () => {
+test('fare cards share one height at every width: equal grid rows, no reserved empty space', () => {
   const css = fs.readFileSync('planner/planner.css', 'utf8');
-  assert.match(css, /\.fcw\{display:grid;grid-row:span 2;grid-template-rows:subgrid/);
-  assert.match(css, /\.fcw \.fc \.in\{flex:1;min-height:11rem\}/);
+  assert.match(css, /\.fgrid\{align-items:stretch;grid-auto-rows:1fr\}/);
+  assert.match(css, /\.fcw \.fc \.in\{flex:1\}/);
+  assert.doesNotMatch(css, /subgrid|\.fcr a\{[^}]*min-height/);
 });

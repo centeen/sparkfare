@@ -515,3 +515,6 @@ PR #581 (merge commit 4acdcb5b) and PR #604 (ce5060ec) merged with the owner's a
 
 ### 2026-12-11 — Header "Deals" link goes to the board (Tool: Claude Code (Sonnet 5.5))
 The shared header's "Deals" link went to `/#deals`, which after the flip is the planner's four-fare strip. It is now `/deals#deals` on every page that carries the header. The planner's own "Deals" item still scrolls to its fare strip. Status PR OPEN.
+
+### 2026-12-11 — Phones: less space between the fares and the days-off panel (Tool: Claude Code (Sonnet 5.5))
+One photo credit line under the fare grid, no reserved card height, card shows only the age while data is current, foot line drops the retrieval time then, tighter section padding up to 620 px. At 412 px the gap from the cards to the panel went from 534 to 339 px. No flag or migration. Status PR OPEN.
