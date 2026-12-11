@@ -18,6 +18,16 @@
   (document.head || document.documentElement).appendChild(s);
 })();
 
+// Ybug feedback button. ybug.js decides which pages it runs on.
+(function () {
+  if (window.__sfYbug || document.querySelector('script[data-sf-ybug]')) return;
+  var s = document.createElement('script');
+  s.src = '/ybug.js';
+  s.async = true;
+  s.setAttribute('data-sf-ybug', '1');
+  (document.head || document.documentElement).appendChild(s);
+})();
+
 // "Sign up" opens the Clerk sign-up page (accounts.sparkfare.com/sign-up). The static href returns to /account; here it is changed to
 // return to the page the visitor is on. Hidden for signed-in visitors by nav-auth.js and the homepage session check.
 (function () {
