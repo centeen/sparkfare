@@ -16,11 +16,9 @@ test('the wallet buttons say "Coming soon" and never claim a pass was added', ()
   assert.match(h, /data-wallet="google"[^>]*aria-label="Google Wallet, coming soon"><span class="wl">Coming soon<\/span>Google Wallet/);
   for (const m of Object.values(WALLET_SOON)) { assert.match(m, /coming soon/i); assert.match(m, /Nothing was added/); assert.doesNotMatch(m, /\b(added to|saved to)\b/i); }
 });
-test('the buttons are on the save card (both states) and in the Away Pass, and the click only shows the message', () => {
+test('the buttons are on the save card and in the Away Pass, and the click only shows the message', () => {
   resetState(); readWords('Long weekend in Mexico City, flying from Chicago.'); S.text = 'x'; S.home = 'ORD'; finishPlanState(true);
   assert.match(saveBox(), /data-action="wallet-soon" data-wallet="apple"[\s\S]*data-action="wallet-soon" data-wallet="google"/);
-  S.email = 'a@example.com';
-  assert.match(saveBox(), /data-action="wallet-soon" data-wallet="apple"/);
   assert.match(dialogs, /walletButtonsHTML\('apw2'\) \+ '<button class="sv" data-action="print-from-pass">/);
   assert.match(main, /case 'wallet-soon': toast\(WALLET_SOON\[el\.dataset\.wallet\] \|\| WALLET_SOON\.apple\); break;/);
   assert.doesNotMatch(fs.readFileSync('planner/wallet.js', 'utf8'), /fetch\(|localStorage|window\.open|\.pkpass|pay\.google/);

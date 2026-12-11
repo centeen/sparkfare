@@ -1,4 +1,4 @@
-import { S, esc, ic, cap1, petN, wl, helperIds } from './state.js';
+import { S, esc, ic, petN, wl } from './state.js';
 import { SPANISH, airName, guideFor, countryFor, resolveCountry } from './places.js';
 import { PLAN_TIPS, tipsFor } from './plan-tips.js';
 import { resolveLink, KIT_LINKS, GROUP_DISCLOSURE } from './plan-links.js';
@@ -25,10 +25,10 @@ export function kit() {
     (g[grp] = g[grp] || []).push({ ic: ic2, t, why, btn, type, key });
   }
   if (m === 'plane' && ab && c.flights !== 'have') A('Getting there', 'plane', 'Flights to ' + S.where, 'Search with your dates and airport filled in.', 'Search flights', 'p', 'flights');
-  if (m === 'plane' && (!c.getting || c.getting === 'park')) A('Getting there', 'car', 'Parking at ' + home, 'Lining it up ahead is usually cheaper than driving up.', 'Compare parking', 'p', 'parking');
-  if (ab && m === 'plane' && (!c.getting || c.getting === 'pick')) A('Getting there', 'car', 'A driver waiting when you land', 'Meets you at arrivals with your name on a sign.', 'See rides', 'p', 'ride');
-  if (ab) A('Money and phone', 'card', 'Spend like a local', 'A card with no foreign fees and the real exchange rate.', 'Get the card', 'p', 'money');
-  if (ab) A('Money and phone', 'sim', 'Phone data from the moment you land', 'An eSIM: keep your number, skip the roaming bill.', 'Get an eSIM', 'p', 'esim');
+  if (m === 'plane' && (!c.getting || c.getting === 'park')) A('Getting there', 'car', 'Parking at ' + home, 'Compare options ahead of time.', 'Compare parking', 'p', 'parking');
+  if (ab && m === 'plane' && (!c.getting || c.getting === 'pick')) A('Getting there', 'car', 'A driver waiting when you land', 'Some drivers meet you at arrivals. Check the details before you pay.', 'See rides', 'p', 'ride');
+  if (ab) A('Money and phone', 'card', 'Spend like a local', 'A card built for spending abroad. Check the fees and exchange rate before you pick.', 'Get the card', 'p', 'money');
+  if (ab) A('Money and phone', 'sim', 'Phone data from the moment you land', 'Some plans let you keep your number. Check before you buy.', 'Get an eSIM', 'p', 'esim');
   if (ab) A('Money and phone', 'lock', "A VPN for airport and hotel Wi-Fi", "Handy if you'll be on public Wi-Fi a lot.", 'Get a VPN', 'p', 'vpn');
   if (ab && !S.family) A("While you're there", 'pass', 'Things to do in ' + wh, 'Skip-the-line tickets for tours, museums and parks.', 'See tickets', 'p', 'tickets');
   if (ab && !S.family) A("While you're there", 'pass', 'A city pass', "One pass for the big attractions, if you're doing several.", 'See passes', 'p', 'citypass');
@@ -36,7 +36,7 @@ export function kit() {
   if (ab && !S.family) A("While you're there", 'sim', 'A pocket translator', 'Talk to anyone, even with spotty signal.', 'See translators', 'p', 'translator');
   if (ab && !S.family && !(S.booked && S.booked.stay === false)) A("While you're there", 'home', 'Somewhere to leave your bags', 'Drop your luggage for a few hours on check-out day.', 'Find storage', 'p', 'storage');
   if (S.w.pet && c.pet !== 'known' && c.pet !== 'with') A('At home', 'paw', S.w.pet ? 'A sitter for ' + petN() : "Pet care while you're away", "Read reviews and meet them first. Sparkfare doesn't vet sitters.", 'Find a sitter', 'f', 'sitter');
-  if (c.house !== 'known' && c.house !== 'paid') A('At home', 'home', 'A house-sitter', "Free sitters who stay over while you're away.", 'Find a house-sitter', 'f', 'housesitter');
+  if (c.house !== 'known' && c.house !== 'paid') A('At home', 'home', 'A house-sitter', "Sitters who stay at your home while you're away. Check what the site charges and meet them first. Sparkfare doesn't vet sitters. Choose someone you trust.", 'Find a house-sitter', 'f', 'housesitter');
   if (c.house !== 'check' && c.house !== 'known') A('At home', 'home', 'A house-check service', "Someone local looks in on a schedule. Meet or call them first. Sparkfare doesn't vet them.", 'Find one near you', 'f', 'housecheck');
   if (S.home !== 'TLV' && c.mail !== 'grab' && c.mail !== 'scan') A('At home', 'mail', 'Hold your mail', 'Free on the USPS site, for up to 30 days.', 'Hold mail', 'o', 'holdmail');
   if ((S.nights || 7) > 21) A('At home', 'mail', 'Your mail, online', 'A virtual mailbox scans your letters so you can read them anywhere. Check how they handle your mail before you sign up.', 'Get a mailbox', 'p', 'mailbox');
@@ -81,21 +81,3 @@ export function destStrip() {
   return `<section class="dest" aria-labelledby="dsH"><h3 id="dsH">Once you're in ${esc(w)}</h3><p>Our guides, and things to see and do when you get there.</p><div class="awl">${T.join('')}</div></section>`;
 }
 
-export function perks() {
-  const helperName = S.helper.pet || S.helper.house || '';
-  const L = [];
-  if (helperIds().length) L.push({ id: 'pages', ic: 'paw', t: 'Live pages for your helpers', d: (helperName ? cap1(helperName.replace(/^your /, '')) + ' gets' : 'Your helpers get') + ' a private link. Change a detail and their page updates.', on: 'Open helper pages' });
-  L.push({ id: 'days', ic: 'check', t: 'Days-off tracker', d: 'See how many vacation days you have left and the best breaks ahead.', on: 'Open tracker' });
-  return L;
-}
-
-export function perksHTML() {
-  const L = perks();
-  const in_ = !!S.email;
-  return '<details class="perks3"' + (in_ ? ' open' : '') + '><summary><span><b>'
-    + (in_ ? 'Your plan, working for you' : 'More with a free account') + '</b><small>'
-    + esc(L.map((x) => x.t).slice(0, 4).join(' · ')) + '</small></span><em>'
-    + (in_ ? 'Show' : "See what's included") + '</em></summary><div class="pkg">'
-    + L.map((x) => '<button class="pk' + (in_ ? ' on' : '') + '" data-action="perk" data-id="' + x.id + '"><span class="ic">' + ic(x.ic) + '</span>' + (in_ ? '' : '<span class="lk">' + ic('lock') + '</span>') + '<b>' + esc(x.t) + '</b><span class="pd">' + esc(x.d) + '</span><span class="pa">' + (in_ ? esc(x.on) : 'Free with an account →') + '</span></button>').join('')
-    + '</div></details>';
-}

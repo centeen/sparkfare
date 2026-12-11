@@ -27,42 +27,6 @@ export const COLD = ['BOS', 'JFK', 'EWR', 'PHL', 'BWI', 'IAD', 'ORD', 'DTW', 'MS
 export const HOT = ['PHX', 'LAS', 'AUS', 'IAH', 'DFW', 'MIA', 'FLL'];
 export const STORM = ['EWR', 'JFK', 'PHL', 'BWI', 'IAD', 'BOS', 'MIA', 'FLL', 'IAH', 'CLT', 'ATL'];
 
-export const POL = [
-  { k: ['san diego'], c: 'San Diego, CA', d: 'Periodic checks of the outside of your home: windows, doors and damage.', lim: ['Runs as available', 'Not for vacant homes, homes for sale or long-term absences', "Send the city's form about 2 weeks before you go"], lead: 14, nolong: 1 },
-  { k: ['salem'], c: 'Salem, OR', d: 'Free visual checks of your home by trained police volunteers.', lim: ['City residents only', 'Up to 4 weeks, twice a year', 'Send the enrollment form to the volunteer coordinator'], max: 28 },
-  { k: ['scottsdale'], c: 'Scottsdale, AZ', d: "Officers drive by to check your home while you're away.", lim: ['Ask 48 to 72 hours ahead', 'The city says some details may be released under Arizona public records law'], lead: 3 },
-  { k: ['takoma park'], c: 'Takoma Park, MD', d: "An officer looks in once a day while you're away.", lim: ['City residents', 'Away 4 to 30 days', 'Call the police dispatcher or apply online'], min: 4, max: 30 },
-  { k: ['deer park'], c: 'Deer Park, TX', d: 'A police employee checks your home.', lim: ['Away at least 3 days', 'Apply in person with photo ID'], min: 3 },
-  { k: ['fullerton'], c: 'Fullerton, CA', d: 'Vacation checks for homes inside city limits.', lim: ['City residents only', 'Covers only the days nobody is home'] },
-  { k: ['palm desert'], c: 'Palm Desert, CA', d: 'Home checks by Citizens on Patrol volunteers.', lim: ['City residents'] },
-  { k: ['hermosa beach'], c: 'Hermosa Beach, CA', d: 'Outside checks by police or police volunteers.', lim: ['Sign up on the police house-check page'] },
-  { k: ['weare'], c: 'Weare, NH', d: "Officers make random checks until you're back.", lim: ['Fill out the vacant property check form'] },
-];
-
-export const INFO = {
-  'costa rica': ['Costa Rican colón; US dollars are widely taken', 'Same plugs as the US (A/B)', 'Spanish', 'Hot and humid; rainy season runs roughly May to November', 'beach'],
-  cancun: ['Mexican peso; many places take US dollars', 'Same plugs as the US (A/B)', 'Spanish', 'Hot and sunny most of the year', 'beach'],
-  'cancún': 0, tulum: 0, 'playa del carmen': 0,
-  oaxaca: ['Mexican peso', 'Same plugs as the US (A/B)', 'Spanish', 'Warm days, cool nights', 'city'],
-  'mexico city': 0, 'puerto vallarta': 0, cabo: 0,
-  bahamas: ['Bahamian dollar, worth the same as the US dollar; both are used', 'Same plugs as the US (A/B)', 'English', 'Warm year-round', 'beach'],
-  toronto: ['Canadian dollar', 'Same plugs as the US (A/B)', 'English', 'Cold and snowy in winter', 'cold'],
-  montreal: ['Canadian dollar', 'Same plugs as the US (A/B)', 'French and English', 'Cold and snowy in winter', 'cold'],
-  vancouver: ['Canadian dollar', 'Same plugs as the US (A/B)', 'English', 'Mild and rainy in winter', 'city'],
-  lisbon: ['Euro', 'You need an adapter (type F, 230V)', 'Portuguese', 'Mild, sunny spring and fall', 'city'],
-  porto: 0,
-  athens: ['Euro', 'You need an adapter (type C/F, 230V)', 'Greek', 'Hot summers, mild winters', 'city'],
-  tokyo: ['Japanese yen; carry some cash', 'Same plug shape as the US (A/B), 100V', 'Japanese', 'Hot, humid summers; cool winters', 'city'],
-  'kraków': ['Polish złoty', 'You need an adapter (type C/E, 230V)', 'Polish', 'Cold winters', 'city'],
-  krakow: 0,
-  marrakech: ['Moroccan dirham; carry cash', 'You need an adapter (type C/E, 230V)', 'Arabic and French', 'Hot days, cool nights', 'city'],
-  cusco: ['Peruvian sol', 'Adapter may be needed (type A/C, 220V)', 'Spanish', 'High altitude; take it easy the first day', 'city'],
-  taipei: ['New Taiwan dollar', 'Same plugs as the US (A/B)', 'Mandarin', 'Hot, humid summers', 'city'],
-  'bogotá': ['Colombian peso', 'Same plugs as the US (A/B)', 'Spanish', 'Mild days and cool nights; it sits high up, so pack layers', 'city'],
-  bogota: 0,
-  'cape town': ['South African rand', 'You need an adapter (type M/N, 230V)', 'English and others', 'Seasons are flipped: summer is Dec to Feb', 'city'],
-};
-
 export const SPANISH = [
   'bogotá', 'bogota', 'costa rica', 'cancun', 'cancún', 'tulum', 'playa del carmen', 'oaxaca',
   'mexico city', 'cusco', 'puerto vallarta', 'cabo', 'madrid', 'barcelona', 'lima', 'bogota',
@@ -344,27 +308,10 @@ export function setHeldPolice(ids) { heldPolice = Array.isArray(ids) ? ids.filte
 export function polFind(v) {
   v = norm(v || '').toLowerCase().trim();
   if (!v) return null;
-  // T3.3: a sourced row (official page, quote, as-of date) comes first; the older built-in cities below are used until T3.4 research replaces them.
+  // T3.3: a sourced row (official page, quote, as-of date) is used; there are no other rows.
   const sourced = findPoliceCheck(v, POLICE_CHECKS, heldPolice);
   if (sourced) return toPlannerProgram(sourced);
-  for (let i = 0; i < POL.length; i++) {
-    if (POL[i].k.some((k) => v.indexOf(k) >= 0)) return POL[i];
-  }
   return false;
-}
-
-export function info(where) {
-  const k = (where || '').toLowerCase();
-  let v = INFO[k];
-  if (v === 0) {
-    const map = {
-      'cancún': 'cancun', tulum: 'cancun', 'playa del carmen': 'cancun',
-      'mexico city': 'oaxaca', 'puerto vallarta': 'cancun', cabo: 'cancun',
-      porto: 'lisbon', krakow: 'kraków', bogota: 'bogotá',
-    };
-    v = INFO[map[k]];
-  }
-  return v || null;
 }
 
 export function guideFor(w) {

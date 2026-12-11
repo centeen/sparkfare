@@ -13,7 +13,6 @@ import { parseBooking, SAMPLE as BOOKING_SAMPLE } from '../planner/booking.js';
 import { readWords, finishPlanState } from '../planner/reader.js';
 import { Q, ppHTML, polHTML } from '../planner/questions.js';
 import { remSample } from '../planner/steps.js';
-import { perks } from '../planner/kit.js';
 import { renderChecklist } from '../planner/render-checklist.js';
 import { saveBox, renderPass, renderPrint } from '../planner/render-pass.js';
 import {
@@ -196,7 +195,6 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     assert.match(s2Todo, /role="tablist"/);
     assert.match(s2Todo, /role="tab"/);
     assert.match(s2Todo, /role="tabpanel"/);
-    assert.match(s2Todo, /id="kRem"(?![^>]*\bchecked\b)/, '#kRem must be unticked by default');
     assert.doesNotMatch(s2Todo, /Unlocks Apple and Google Wallet|Flight delay check|Plan it together|Your next trip, already started/i);
     assert.doesNotMatch(s2Todo, /Add to calendar/);
 
@@ -213,14 +211,13 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     assertHeadingOrder(pr, 'renderPrint()');
     assert.doesNotMatch(pr, /aria-label="Not done"/);
 
-    // V1 perks list excludes Wave 2 perks
-    const perkIds = perks().map((p) => p.id);
-    assert.deepEqual(perkIds, ['pages', 'days']);
 
     // Save box unticked; the wallet buttons are there but say "Coming soon" (owner request 2026-12-10, tests/planner_wallet_soon.test.js)
     const sbHtml = saveBox();
-    assert.match(sbHtml, /<input type="checkbox" id="kRem">/);
+    assert.match(sbHtml, /Your plan stays in this browser\./);
+    assert.doesNotMatch(sbHtml, /<input/);
     assert.match(sbHtml, /Coming soon<\/span>Apple Wallet/);
+    assert.match(sbHtml, /Coming soon<\/span>Google Wallet/);
 
     // Dialogs: Away Pass, Ask, Sign, Paste, Start over
     openPass();
@@ -294,7 +291,7 @@ test('T1.5 five Addendum T §11 persona flows & screenshot artifacts', () => {
     const p1Pass = renderPass();
     assert.match(p1Checklist, /SEA/);
     assert.match(p1Checklist, /LIS/);
-    assert.match(p1Checklist, /Confirmed, from your paste/);
+    assert.match(p1Checklist, /From your confirmation/);
     assert.match(p1Pass, /Home notes|Maya/);
 
     // Persona 2: Family in Chicago with dog and kids, Christmas abroad, no dates yet

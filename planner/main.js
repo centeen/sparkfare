@@ -56,7 +56,7 @@ const EX = [
   ['pass', 'Passports checked', 'Good past next summer', 'Oct 20'],
   ['paw', 'Dog stays with the neighbor', 'Care notes sent', 'Nov 20'],
   ['home', 'Neighbor looks in on the house', 'House notes sent', 'Nov 29'],
-  ['card', 'Travel card ordered', 'No foreign fees', 'Dec 1'],
+  ['card', 'Travel card ordered', 'In your wallet before you go', 'Dec 1'],
   ['car', 'Airport parking lined up', "O'Hare, long-term lot", 'Dec 5'],
   ['mail', 'Mail on hold at USPS', 'Free, up to 30 days', 'Dec 12'],
 ];
@@ -154,7 +154,7 @@ function renderDeals() {
 
 function renderResume() {
   const ns = $('navSign');
-  if (ns) ns.textContent = S.email ? "You're in" : S.made ? 'Save plan' : 'Start a plan';
+  if (ns) ns.textContent = S.made ? 'Save plan' : 'Start a plan';
   const r = $('resume');
   const lb = $('startLbl');
   if (lb) lb.textContent = S.made ? (S.editing ? 'Update my plan' : 'Start a new plan') : 'Start my plan';
@@ -210,9 +210,8 @@ export function go(v, o = {}) {
 function resetPlan(quiet) {
   document.body.classList.remove('inplan');
   document.body.classList.remove('made');
-  const keep = S.email;
   const home = S.home;
-  resetState({ view: 'plan', home, email: keep });
+  resetState({ view: 'plan', home });
   $('plan').classList.remove('on');
   $('planIn').innerHTML = '';
   const tb = $('tellIn');
@@ -352,27 +351,6 @@ function saveFact(k) {
   renderDeals();
 }
 
-function signup(v) {
-  if (!/\S+@\S+\.\S+/.test(v || '')) { toast('Add an email address'); return; }
-  S.email = v;
-  renderResume();
-  toast('Saved in this browser. Nothing is emailed yet.');
-  if (S.made) renderPlan();
-}
-
-function k3pick(v) {
-  const l = $('kLink');
-  const r = $('kRem');
-  const f = $('kFw');
-  if (l && !l.checked && !(r && r.checked) && !(f && f.checked)) {
-    toast('Tick at least one thing to email you');
-    return false;
-  }
-  if (r && r.checked) S.remind = v;
-  if (f && f.checked) S.watch = v;
-  return true;
-}
-
 function handleAction(el, e) {
   const act = el.dataset.action;
   if (el.dataset.stop) e.stopPropagation();
@@ -410,7 +388,6 @@ function handleAction(el, e) {
       break;
     }
     case 'sign-nav':
-      if (S.email) { toast('Signed in as ' + S.email); break; }
       if (S.made) {
         S.tab = S.tab || 'todo';
         go('pass');
@@ -418,8 +395,6 @@ function handleAction(el, e) {
           const b = $('saveBox');
           if (b) {
             b.scrollIntoView({ behavior: motionBehavior(), block: 'center' });
-            const i = $('kIn');
-            if (i) i.focus({ preventScroll: true });
           }
         }, 60);
       } else {
@@ -741,38 +716,7 @@ function handleAction(el, e) {
       try { window.print(); } catch (err) {}
       toast("If no print window opened, use your browser's Print or Share menu.");
       break;
-    case 'need-acct':
-      if (S.email) toast(el.dataset.msg);
-      else signSheet();
-      break;
-    case 'signup-email': {
-      const inp = $('rvIn');
-      signup(inp ? inp.value : '');
-      if (S.email) closeRv();
-      break;
-    }
-    case 'toggle-rem-sample': {
-      const s = $('remS');
-      if (!s) break;
-      const o = s.hidden;
-      s.hidden = !o;
-      el.setAttribute('aria-expanded', o);
-      el.textContent = o ? 'Hide the sample reminder' : 'See a sample reminder';
-      break;
-    }
-    case 'perk': {
-      const id = el.dataset.id;
-      if (!S.email) { signSheet(); break; }
-      if (id === 'pages') {
-        S.tab = 'helpers';
-        renderPlan();
-        const ot = document.querySelector('.otabs');
-        if (ot) ot.scrollIntoView({ behavior: motionBehavior() });
-        break;
-      }
-      toast('Not available yet.');
-      break;
-    }
+    case 'need-acct': signSheet(); break;
     case 'open-guide': window.open(el.dataset.url, '_blank', 'noopener'); break;
     case 'undo-restore': {
       const u = $('undo');
@@ -932,17 +876,6 @@ export function initPlanner() {
         const b = $('tab-' + n);
         if (b) b.focus();
       }
-    }
-  });
-
-  document.addEventListener('submit', (e) => {
-    const form = e.target.closest('[data-submit]');
-    if (!form) return;
-    if (form.dataset.submit === 'send-plan') {
-      e.preventDefault();
-      const v = ($('kIn').value || '').trim();
-      if (!/\S+@\S+\.\S+/.test(v)) { toast('Add an email address'); $('kIn').focus(); return; }
-      if (k3pick(v)) signup(v);
     }
   });
 

@@ -289,7 +289,7 @@ test('T1.4 copy rules, inline script parsing, and dark-mode SQLite D1 gating', a
   }
   const checklistSrc = read('planner/render-checklist.js');
   assert.doesNotMatch(checklistSrc, /Booked, from your confirmation/);
-  assert.match(checklistSrc, /Confirmed, from your paste/);
+  assert.match(checklistSrc, /From your confirmation/);
   assert.doesNotMatch(checklistSrc, /\b(reserve|reserved|reserving|rover|trustedhousesitters|miso)\b/i);
   assert.doesNotMatch(checklistSrc, bannedAi);
 
