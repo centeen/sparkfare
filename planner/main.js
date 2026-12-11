@@ -834,6 +834,9 @@ export function initPlanner() {
     }
   });
 
+  // Route pages and emails link here as /?origin=JFK. A saved plan, loaded below, keeps its own airport.
+  const asked = String(new URLSearchParams(window.location?.search || '').get('origin') || '').toUpperCase();
+  if (/^[A-Z]{3}$/.test(asked) && airName(asked)) S.home = asked;
   renderEx();
   renderQuick();
   renderWins();

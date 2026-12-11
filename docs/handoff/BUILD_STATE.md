@@ -500,3 +500,6 @@ Merged `main` into #581 (two conflicts): the save card keeps "Your plan stays in
 
 ### 2026-12-11 — /start "Also needs sorting" chips add the topic (D-189) (Tool: Claude Code (Sonnet 5.5))
 The chips ran the home-page `tap-q` action, which marks a worry only, so no card appeared. New `also-add` action; no chip for a topic already in the plan or one that does not fit the trip. Removed a stale duplicate block in `handleAction` (pasted back by #600; it never ran). Click-handler tests in `tests/start_also_chips_click.test.js`, three planted bugs fail. Status PR OPEN.
+
+### 2026-12-11 — Planner page: Sign up link and alert form (D-196) (Tool: Claude Code (Sonnet 5.5))
+Header "Sign up" (same link as the deal board) and the email alert form after the fares (`planner-signup.js`, same `/api/signup` path and wording; `/alert-via-signup.js` swaps it to account sign-up while D-081 is on). `/?origin=XXX` now sets the fares airport, and `?ref=` is passed on. On phones the header hides "Sign up" inside the plan view and "My plan" on the front page. Status PR OPEN.
