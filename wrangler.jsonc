@@ -198,7 +198,7 @@
     "ENABLE_DEALS_PAGE": "true",
     // Addendum T, T4.3 (and the T4.5 flip): the planner as the homepage. Needs ENABLE_PLANNER_START (or V11) and ENABLE_DEALS_PAGE too, so the board is
     // already at /deals. Off: "/" is the deal board. Rollback: set to "false" and merge.
-    "ENABLE_PLANNER_HOME": "false",
+    "ENABLE_PLANNER_HOME": "true",
     // Addendum T, T2.5: the no-account per-trip fare watch. Needs ENABLE_PLANNER_V11 too. Off: its routes 404 and nothing is checked or sent.
     "ENABLE_TRIP_FARE_WATCH": "false"
   },

@@ -47,5 +47,5 @@ test('wrangler.jsonc ships the flag and routes /deals through the Worker', () =>
   const raw = fs.readFileSync('wrangler.jsonc', 'utf8');
   assert.match(raw, /"ENABLE_DEALS_PAGE":\s*"(true|false)"/); // "true" since the 2026-12-09 flip
   assert.match(raw, /"run_worker_first"\s*:\s*\[[^\]]*"\/deals"/);
-  assert.match(raw, /"ENABLE_PLANNER_HOME":\s*"false"/); // added by T4.3, still off
+  assert.match(raw, /"ENABLE_PLANNER_HOME":\s*"true"/); // flipped 2026-12-11 (D-195)
 });

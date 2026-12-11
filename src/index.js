@@ -6612,6 +6612,8 @@ export default {
     // Otherwise "/" is the deal board, served from assets exactly as before.
     if (url.pathname === '/' && (request.method === 'GET' || request.method === 'HEAD')) {
       if (homePageEnabled(env)) {
+        // Shared-trip links (/?join=<id>) are handled by the deal board only, which now lives at /deals.
+        if (url.searchParams.has('join')) return Response.redirect(url.origin + '/deals' + url.search, 302);
         const html = renderHomePage(await loadHtmlAsset(env, 'start.html'));
         return new Response(request.method === 'HEAD' ? null : html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
       }
