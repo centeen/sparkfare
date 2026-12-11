@@ -15,7 +15,7 @@
 ## 0. Read first
 
 1. Rev 24d makes the pre-trip planner the front door and fares a section of it. It is a **front-end rebuild on an existing backend**, not a rewrite. Reuse the Addendum G (Wave 1) modules before writing anything new (section 5.1).
-2. Everything is built **dark** behind one new flag, `ENABLE_PLANNER_V11` (default `"false"`; only the exact string `"true"` turns it on). The live deal board must be unchanged until Gate E.
+2. Everything is built **dark** behind one new flag, `ENABLE_PLANNER_V11` (default `"false"`; only the exact string `"true"` turns it on). The live deal board must be unchanged until the T4.5 flip.
 3. The prototype's **sample data must never ship**: `faresFor()` invents fares from a hash, `POL` is 9 sample cities, `INFO` is about 20 typed-in places, `CODES` and `FOREIGN`/`DOMS` are hard-coded lists. Each is replaced by a sourced or pipeline-backed equivalent (section 8).
 4. v1 uses **no language model**. The trip reader, booking reader, one-question rule and ask writer are rules and templates that run in the browser (D-096; the Nov 26 trip-box conditions). Copy must not say "AI" (section 9). A model reader (AI-01) is Wave 2.
 5. Stop at every gate (section 7). Each gate is the owner's decision: the agent opens an `owner-decision` issue and waits (section 4a). Merging, testing and paperwork are the agent's.
@@ -67,7 +67,7 @@ Until Wave 2 ships, the account perks card lists only what exists. The Wallet, d
 | # | Question | Options | Recommendation |
 |---|---|---|---|
 | Q1 | Owner hours past Jan 31 (the launch-sprint exception lapses, D-052/D-064) | Renew to cover the build, or accept a slower pace | Renew to Mar 31 at about 4 to 6 h/week |
-| Q2 | Homepage | (a) rev 24d replaces it, deal board moves to `/deals`; (b) planner at `/start`, deal board stays the front door | (a), switched only at Gate E |
+| Q2 | Homepage | (a) rev 24d replaces it, deal board moves to `/deals`; (b) planner at `/start`, deal board stays the front door | (a), switched by the T4.5 flip (D-195) |
 | Q3 | Per-trip fare watch without an account | (a) no-account, signed tokens like `ptoWatch.js` (new decision against D-081's direction); (b) Clerk sign-up like alerts | (a), one email a day max, double opt-in |
 | Q4 | Reminder cadence | (a) rev 24d: 1 to 3 emails by trip length; (b) built G7: per-item, up to 6; (c) both | (a) as default, keep G7 code for long trips (30+ nights) |
 | Q5 | Police vacation-check scope | (a) sourced table for metros around the 22 hubs, "not listed yet" elsewhere; (b) drop until wider | (a) |
@@ -377,9 +377,7 @@ One-question rule: priority `pet, house, papers, dates, mail, getting, plants, m
 
 **T4.4 Nav and entry points.** "My plan" nav item when a plan exists in the tab; link from route pages, `/away-mode`, `/leave` and `/time-off` to the planner. *0.5 day.*
 
-**T4.5 Flip PR.** One-line `ENABLE_PLANNER_V11` homepage switch, separate from code, owner-approved, with the rollback (section 12.3). *0.25 day.*
-
-**Gate E** (section 7).
+**T4.5 Flip PR.** One-line `ENABLE_PLANNER_HOME` homepage switch, separate from code, owner-approved, with the rollback (section 12.3). *0.25 day.*
 
 ---
 
@@ -391,7 +389,7 @@ One-question rule: priority `pet, house, papers, dates, mail, getting, plants, m
 | B | T1 | Reader accuracy at or above the agreed thresholds on the corpus; Hub Guard read of all plan copy (section 9 fixes applied); five persona flows screenshotted at 375 and 1,440 px | Owner + Hub |
 | C | T2 | Privacy page additions approved; migration `0048` applied by the owner and recorded in `d1_migrations`; one real end-to-end run on staging: save, confirm, view, helper page, reminder, cancel (emails to the owner's own address only) | Owner |
 | D | T3 | Hub Guard read of partner naming, disclosures and free links; every factual why-line has a source; police table rows each have a checked date | Owner + Hub |
-| E | T4.1 to T4.4 | Two weeks at `/start` with the metrics in 12.1 recorded; no open P0 bugs; real-phone test by the owner; then the flip PR | Owner |
+| E | T4.1 to T4.4 | Removed Dec 11 (D-195). The flip needs only the owner-approved PR (and, per D-196, the Sign up link and alert form on the planner page). | Owner |
 
 A failed gate cuts scope, not quality: the failing piece stays dark and the rest proceeds.
 
@@ -477,7 +475,7 @@ Standing banned words still apply (no "book", "secured", "instantly", countdowns
   5. Tel Aviv origin (passport and police hidden, no US-only claims).
 - **Accessibility:** axe-core with no serious issues; keyboard-only run of each persona; screen-reader labels on chips and rings.
 - **Brand:** `brand-checks.yml` passes.
-- **Real devices:** owner on iPhone Safari and Android Chrome before Gate E.
+- **Real devices:** owner on iPhone Safari and Android Chrome soon after the flip.
 - **Never** click partner or fare links on production; never send real emails while testing.
 
 ---
@@ -492,7 +490,7 @@ Standing banned words still apply (no "book", "secured", "instantly", countdowns
 There is no baseline; record the two-week numbers, do not set a pass threshold before seeing them unless the owner sets one.
 
 ### 12.2 Flip order
-1. `/start` on (T4.1). 2. Two weeks. 3. Deal board at `/deals` (T4.2, live, homepage unchanged). 4. Homepage flip (T4.5). Each a separate owner-approved PR; no flips on a Friday or before a trip of the owner's.
+1. `/start` on (T4.1). 2. Deal board at `/deals` (T4.2). 3. Homepage flip (T4.5). Each a separate owner-approved PR.
 
 ### 12.3 Rollback
 Revert the T4.5 one-liner; `/deals` stays. Saved plans, helper pages and watches keep working because their routes depend on `ENABLE_PLANNER_V11`, not on the homepage switch. If the whole planner must go dark, turning the flag off makes every planner route 404; stored rows are purged by the existing jobs on schedule.
@@ -530,7 +528,7 @@ Optional. Claude Code can do the whole build; this section applies when Antigrav
 | T1 Planner core | 14 to 18 | 6 to 10 (Gate B, Guard read) | Gate B |
 | T2 Keep and come back | 7 to 9 | 4 to 6 (privacy, staging run, migration) | Gate C |
 | T3 Services and facts | 4 to 5 | 10 to 14 (research checks, Guard read) | Gate D |
-| T4 Front door | 5 to 7 | 7 to 10 (testers, devices, flips) | Gate E |
+| T4 Front door | 5 to 7 | 7 to 10 (testers, devices, flips) | T4.5 flip |
 | **Total** | **32 to 42** | **30 to 45** | |
 
 At about three build days a week: 11 to 14 weeks (late February to mid-March 2027 if T0 starts the week of Dec 7). With Orchestrator in auto mode: about 7 to 10 weeks; the two-week shadow and the Guard reads are fixed.
@@ -567,7 +565,7 @@ At about three build days a week: 11 to 14 weeks (late February to mid-March 202
 | 220 | T3.3 police table | same, `ENABLE_RULE_WATCHER` | Gate C, T3.4 |
 | 221 | T4.1 `/start` shadow | same | Gate D |
 | 222 | T4.2 to T4.4 deal board move, homepage, nav | same | 221 |
-| 223 | T4.5 homepage flip | same | Gate E |
+| 223 | T4.5 homepage flip | same | T4.5 flip |
 
 ---
 
