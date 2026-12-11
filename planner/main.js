@@ -7,7 +7,7 @@ import { MONTHS, airName, airOpts, guessAbroad, badge, fareArt } from './places.
 import {
   ensureFares, faresState, stripFor, onFaresChange, searchLink, dataRetrievedNote, faresData, fareNow, FARE_DISCLAIMER,
 } from './fares.js';
-import { ensurePhotos, onPhotosReady, photoImgHTML, creditHTML } from './photos.js';
+import { ensurePhotos, onPhotosReady, photoImgHTML, creditsHTML } from './photos.js';
 import { partyCount } from './people.js';
 import { readWords, finishPlanState } from './reader.js';
 import { W, counts, laterTopics } from './topics.js';
@@ -124,6 +124,12 @@ function renderWins() {
     : '<p class="tiny">Add a day or two to see options.</p>';
 }
 
+// Credits only the photos on screen: a photo that failed to load has had its <img> removed.
+function renderCredits() {
+  const el = $('dealsCredits');
+  if (el) el.innerHTML = creditsHTML([...document.querySelectorAll('#fgrid img.fph')].map((img) => img.closest('.fcw').dataset.photo));
+}
+
 function renderDeals() {
   const df = $('dealFrom');
   const hd = $('dealsH');
@@ -143,13 +149,17 @@ function renderDeals() {
   if (st !== 'ready') {
     fg.innerHTML = '<p class="tiny">' + (st === 'error' ? 'Fares are not available right now.' : 'Looking up fares…') + '</p>';
     if (foot) foot.textContent = '';
+    renderCredits();
     return;
   }
   const strip = stripFor(origin, 4);
   fg.innerHTML = strip.length
-    ? strip.map((d) => '<div class="fcw"><button class="fc" data-action="deal-pick" data-city="' + esc(d.city) + '" data-from="' + esc(city) + '"><div class="th">' + fareArt(d.city) + photoImgHTML(d.display) + '</div><div class="in"><div class="pr"><span class="num">$' + d.price.toLocaleString('en-US') + '</span>' + badge(d.verdict) + '</div><div class="tiny">' + esc(d.city) + ', round trip from ' + esc(city) + '</div>' + (d.verdict && d.verdict.basis ? '<div class="tiny">' + esc(d.verdict.basis) + '</div>' : '') + '<div class="tiny">' + esc(d.note) + '</div></div></button>' + creditHTML(d.display) + '</div>').join('')
+    ? strip.map((d) => '<div class="fcw" data-photo="' + esc(d.display) + '"><button class="fc" data-action="deal-pick" data-city="' + esc(d.city) + '" data-from="' + esc(city) + '"><div class="th">' + fareArt(d.city) + photoImgHTML(d.display) + '</div><div class="in"><div class="pr"><span class="num">$' + d.price.toLocaleString('en-US') + '</span>' + badge(d.verdict) + '</div><div class="tiny">' + esc(d.city) + ', round trip from ' + esc(city) + '</div>' + (d.verdict && d.verdict.basis ? '<div class="tiny">' + esc(d.verdict.basis) + '</div>' : '') + '<div class="tiny">' + esc(d.age || d.note) + '</div></div></button></div>').join('')
     : '<p class="tiny">No current fares from ' + esc(city) + ' in our search data.</p>';
-  if (foot) foot.textContent = [dataRetrievedNote(faresData(origin), fareNow()), FARE_DISCLAIMER].filter(Boolean).join(' ');
+  renderCredits();
+  // While every card shows its own age, the foot line does not repeat when the data was retrieved.
+  const aged = strip.length > 0 && strip.every((d) => d.age);
+  if (foot) foot.textContent = [aged ? '' : dataRetrievedNote(faresData(origin), fareNow()), FARE_DISCLAIMER].filter(Boolean).join(' ');
 }
 
 function renderResume() {
@@ -782,7 +792,7 @@ export function initPlanner() {
   onFaresChange(() => { renderDeals(); if (S.made) renderPlan(); });
   onPhotosReady(() => renderDeals());
   // A photo that fails to load is dropped, which leaves the drawn card art underneath it (error events do not bubble, so capture).
-  document.addEventListener('error', (e) => { if (e.target && e.target.classList && e.target.classList.contains('fph')) e.target.remove(); }, true);
+  document.addEventListener('error', (e) => { if (e.target && e.target.classList && e.target.classList.contains('fph')) { e.target.remove(); renderCredits(); } }, true);
 
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-action]');
