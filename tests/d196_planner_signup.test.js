@@ -11,7 +11,8 @@ const src = fs.readFileSync('planner-signup.js', 'utf8');
 
 test('the header has the same Sign up link as the deal board, and the homepage keeps it', () => {
   const href = index.match(/id="sign-up-nav-link" href="([^"]+)"/)[1];
-  assert.ok(start.includes('<a id="sign-up-nav-link" href="' + href + '">Sign up</a>'));
+  assert.ok(start.includes('<a id="sign-up-nav-link" class="sf-signed-out-only" href="' + href + '">Sign up</a>'));
+  assert.ok(start.includes('<a id="sign-in-nav-link" href="/sign-in">Sign in</a>'));
   assert.ok(renderHomePage(start).includes('id="sign-up-nav-link"'));
 });
 
@@ -27,17 +28,18 @@ test('the alert form sits after the fares, with the board\'s wording, and is hid
 
 function load({ search = '', cookie = '', session = false, response = { ok: true, user: { id: 'u1' } } } = {}) {
   const posts = [];
+  const synced = [];
   const make = () => ({ value: '', textContent: '', className: '', hidden: false, href: '', handlers: {}, addEventListener(t, fn) { this.handlers[t] = fn; }, append() {}, reset() {}, scrollIntoView() {} });
   const els = {};
   const document = { cookie, getElementById: (id) => (els[id] = els[id] || make()), createElement: make };
   const window = { location: { search, hash: '' }, addEventListener() {} };
   vm.runInNewContext(src, {
-    window, document, URLSearchParams, localStorage: { setItem() {} }, hasClerkSessionHint: () => session,
-    loadClerkLight: async () => null, MutationObserver: class { observe() {} },
+    window, document, URLSearchParams, localStorage: { setItem() {} }, hasClerkSessionHint: () => session, syncNavAuthState: (c) => synced.push(c),
+    loadClerkLight: async () => (session ? { session: null, marker: 'clerk' } : null), MutationObserver: class { observe() {} },
     FormData: class { get(k) { return k === 'email' ? 'qa@example.com' : els.origin_iata.value; } },
     fetch: async (url, init) => { posts.push([url, JSON.parse(init.body)]); return { ok: true, json: async () => response }; },
   });
-  return { els, window, posts };
+  return { els, window, posts, synced };
 }
 
 test('submitting posts to /api/signup with the airport above the fares, and a referral code when there is one', async () => {
@@ -53,9 +55,15 @@ test('submitting posts to /api/signup with the airport above the fares, and a re
   assert.match(els['signup-status'].textContent, /Alert created for BOS\. Check your email to verify/);
 });
 
-test('a refused signup shows the reason, and a signed-in visitor sees no Sign up link', async () => {
+test('the header link follows the session: Clerk is loaded only when there may be one', async () => {
+  assert.deepEqual(load().synced, [null]);
+  const s = load({ session: true });
+  await new Promise((r) => setImmediate(r));
+  assert.equal(s.synced[0].marker, 'clerk');
+});
+
+test('a refused signup shows the reason', async () => {
   const { els, window } = load({ session: true, response: { ok: false, error: 'Try again later' } });
   await window.sparkfareHomeSignup({ email: 'qa@example.com', origin: 'JFK', source: 'home', statusEl: els['signup-status'], form: els['signup-form'] });
   assert.equal(els['signup-status'].textContent, 'Try again later');
-  assert.equal(els['sign-up-nav-link'].hidden, true);
 });

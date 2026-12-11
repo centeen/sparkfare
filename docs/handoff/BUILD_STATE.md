@@ -496,13 +496,19 @@ PR #598 only repointed the "Find a sitter" link buttons. The owner's actual ask 
 The ticking "Christmas in Lapland" example only started when 60% of the card was on screen; with the card now lower on the page, a normal scroll often never reached that. Now it starts at 30% visible. Added a smooth ring fill and a small pop on each new tick. Reduced-motion still shows all six done at once (by design). Test: `tests/example_anim.test.js`. No flag, copy or migration.
 
 ### 2026-12-11 — P0 truth patch finished, PR #581 (Tool: Claude Code (Sonnet 5.5))
-Merged `main` into #581 (two conflicts): the save card keeps "Your plan stays in this browser." with the "Coming soon" wallet buttons under it. Added the D-088 vetting line to the house-sitter tile and removed the imports the patch left unused. Needs the Hub's read of the strings and the owner's merge approval. Status PR OPEN.
+Merged `main` into #581 (two conflicts): the save card keeps "Your plan stays in this browser." with the "Coming soon" wallet buttons under it. Added the D-088 vetting line to the house-sitter tile and removed the imports the patch left unused. Needs the Hub's read of the strings and the owner's merge approval. Status MERGED (PR #581).
 
 ### 2026-12-11 — /start "Also needs sorting" chips add the topic (D-189) (Tool: Claude Code (Sonnet 5.5))
 The chips ran the home-page `tap-q` action, which marks a worry only, so no card appeared. New `also-add` action; no chip for a topic already in the plan or one that does not fit the trip. Removed a stale duplicate block in `handleAction` (pasted back by #600; it never ran). Click-handler tests in `tests/start_also_chips_click.test.js`, three planted bugs fail. Status PR OPEN.
 
 ### 2026-12-11 — Planner page: Sign up link and alert form (D-196) (Tool: Claude Code (Sonnet 5.5))
 Header "Sign up" (same link as the deal board) and the email alert form after the fares (`planner-signup.js`, same `/api/signup` path and wording; `/alert-via-signup.js` swaps it to account sign-up while D-081 is on). `/?origin=XXX` now sets the fares airport, and `?ref=` is passed on. On phones the header hides "Sign up" inside the plan view and "My plan" on the front page. Status PR OPEN.
+"Sign in" added to the planner header on the owner's reply ("Yes, add and merge"); on phones the front page header shows Sign in, Sign up and A+ (the "Start a plan" pill is hidden there, the trip box is on screen), and the plan view shows My plan, A+ and Save plan.
+
+The chips ran the home-page `tap-q` action, which marks a worry only, so no card appeared. New `also-add` action; no chip for a topic already in the plan or one that does not fit the trip. Removed a stale duplicate block in `handleAction` (pasted back by #600; it never ran). Click-handler tests in `tests/start_also_chips_click.test.js`, three planted bugs fail. Status MERGED (PR #604).
+
+### 2026-12-11 — Gate E removed (D-195, D-196); docs only (Tool: Claude Code (Sonnet 5.5))
+PR #581 (merge commit 4acdcb5b) and PR #604 (ce5060ec) merged with the owner's approval and deployed; the two rows above are MERGED. `ADDENDUM_T.md` and ROADMAP step 223 updated for D-195. The homepage flip now waits only on the Sign up link and alert form (D-196) and the owner's merge.
 
 ### 2026-12-11 — Homepage flip: planner at / (D-195) (Tool: Claude Code (Sonnet 5.5))
-`ENABLE_PLANNER_HOME` "true"; the deal board is at `/deals` (indexable, in `sitemap-routes.xml`). Shared-trip links `/?join=` redirect to `/deals`. The brand checks' "home" surface now measures `/deals`. Rollback: set the flag "false" and merge. Status PR OPEN; merges only after the D-196 PR.
+`ENABLE_PLANNER_HOME` "true"; the deal board is at `/deals` (indexable, in `sitemap-routes.xml`). Shared-trip links `/?join=` redirect to `/deals`. The brand checks' "home" surface now measures `/deals`. #605 and #606 merged and deployed. Rollback: set the flag "false" and merge.
