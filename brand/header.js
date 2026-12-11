@@ -8,6 +8,16 @@
   (document.head || document.documentElement).appendChild(s);
 })();
 
+// Microsoft Clarity. clarity.js decides which pages it runs on.
+(function () {
+  if (window.__sfClarity || document.querySelector('script[data-sf-clarity]')) return;
+  var s = document.createElement('script');
+  s.src = '/clarity.js';
+  s.async = true;
+  s.setAttribute('data-sf-clarity', '1');
+  (document.head || document.documentElement).appendChild(s);
+})();
+
 // "Sign up" opens the Clerk sign-up page (accounts.sparkfare.com/sign-up). The static href returns to /account; here it is changed to
 // return to the page the visitor is on. Hidden for signed-in visitors by nav-auth.js and the homepage session check.
 (function () {
