@@ -34,7 +34,7 @@
 </defs></svg>
 
 <header class="top"><div class="in"><a class="logo" href="#main" data-action="to-top">Spark<span>fare</span></a>
- <nav class="nav"><button id="navPlan" data-action="back-to-my-plan">My plan</button><a class="hs" href="#how" data-action="go-sec" data-sec="how">How it works</a><a class="hs" href="#days" data-action="go-sec" data-sec="days">Vacation days</a><a class="hs" href="#deals" data-action="go-sec" data-sec="deals">Deals</a><button data-action="toggle-text" id="tsBtn" aria-pressed="false" title="Bigger text">A+</button><button class="pill" id="navSign" data-action="sign-nav">Start a plan</button></nav></div>
+ <nav class="nav"><button id="navPlan" data-action="back-to-my-plan">My plan</button><a class="hs" href="#how" data-action="go-sec" data-sec="how">How it works</a><a class="hs" href="#days" data-action="go-sec" data-sec="days">Vacation days</a><a class="hs" href="#deals" data-action="go-sec" data-sec="deals">Deals</a><a id="sign-in-nav-link" href="/sign-in">Sign in</a><a id="sign-up-nav-link" class="sf-signed-out-only" href="https://accounts.sparkfare.com/sign-up?redirect_url=https%3A%2F%2Fsparkfare.com%2Faccount">Sign up</a><button data-action="toggle-text" id="tsBtn" aria-pressed="false" title="Bigger text">A+</button><button class="pill" id="navSign" data-action="sign-nav">Start a plan</button></nav></div>
 </header>
 
 <main id="main" tabindex="-1">
@@ -144,6 +144,19 @@
  <p class="tiny" id="dealsFoot"></p>
 </section>
 
+<section id="alerts" class="wrap sec" aria-labelledby="signup-title">
+ <p id="signup-desc" class="sr">At most one fare email a day, with fares from your home airport.</p>
+ <form class="signup-form" id="signup-form" aria-describedby="signup-desc" novalidate>
+  <h2 id="signup-title">Get daily alerts for <span id="signup-origin-label">JFK</span></h2>
+  <input type="hidden" id="origin_iata" name="origin_iata" value="JFK">
+  <div class="field"><label for="email" class="sr">Email</label><input id="email" name="email" type="email" placeholder="Email address" autocomplete="email" required></div>
+  <div data-sf-frequency hidden></div>
+  <div class="field"><button type="submit" class="b1">Create alert</button></div>
+ </form>
+ <p class="tiny"><a href="/digest/JFK/latest" id="sample-digest-link">See a sample digest</a></p>
+ <div id="signup-status" class="status-message" aria-live="polite"></div>
+</section>
+
 <section id="days" class="wrap sec" aria-labelledby="daysH">
  <div class="vd2">
   <div class="vdh"><h2 id="daysH">More days away, fewer days off</h2><p>Line your time off up with weekends and holidays.</p>
@@ -158,5 +171,10 @@
 <div class="undo" id="undo" role="status" aria-live="polite" hidden><span id="undoMsg"></span><button id="undoBtn" type="button" data-action="undo-restore">Undo</button></div>
 
 <script type="module" src="/planner/main.js"></script>
+<script src="/utm.js"></script>
+<script src="/signup-frequency.js" defer></script>
+<script src="/nav-auth.js" defer></script>
+<script src="/planner-signup.js" defer></script>
+<script src="/alert-via-signup.js" defer></script>
 </body>
 </html>

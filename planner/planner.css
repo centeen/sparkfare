@@ -321,7 +321,7 @@ section{scroll-margin-top:64px}
 .bub{background:var(--tp-surface-tint);border-radius:12px 12px 2px 12px;padding:8px 10px;font-size:.84rem;margin-left:auto;max-width:90%}.bub u{color:var(--tp-blue)}
 .em{background:var(--tp-card);border-radius:10px;padding:10px;width:100%;font-size:.84rem;border-top:4px solid var(--tp-gold)}.em b{display:block}
 .wbtn.sm{min-height:46px;flex:1;font-size:.85rem;border-radius:10px}
-body.inplan .hero,body.inplan #how,body.inplan #example,body.inplan #days,body.inplan #deals,body.inplan .foot{display:none}
+body.inplan .hero,body.inplan #how,body.inplan #example,body.inplan #days,body.inplan #deals,body.inplan #alerts,body.inplan .foot{display:none}
 body.inplan #plan{padding-top:4px}
 .obar{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
 .ohero{position:relative;border-radius:28px;overflow:hidden;min-height:190px;display:flex;align-items:flex-end;padding:22px;color:var(--tp-card)}
@@ -443,7 +443,7 @@ body.inplan #plan{padding-top:4px}
 .foot a{color:var(--ink2);display:inline-flex;align-items:center;min-height:44px}
 .toast{position:fixed;left:50%;top:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(12px);background:var(--tp-navy);color:var(--tp-card);border-radius:14px;padding:11px 16px;font-size:.9rem;max-width:min(92vw,460px);opacity:0;pointer-events:none;transition:.25s;z-index:80;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%)}
-@media print{.top,.hero,#how,#days,#deals,.foot,.toast,.more,.pfoot,.svc,.saverow,.when{display:none!important}body{background:var(--tp-card)}.ph{background:var(--tp-card);color:black;border:1px solid gray}.ph h2{color:black}.wk{break-inside:avoid}}
+@media print{.top,.hero,#how,#days,#deals,#alerts,.foot,.toast,.more,.pfoot,.svc,.saverow,.when{display:none!important}body{background:var(--tp-card)}.ph{background:var(--tp-card);color:black;border:1px solid gray}.ph h2{color:black}.wk{break-inside:avoid}}
 .exi.todo .s{color:var(--tp-gold-ink)}.exi.warn{background:var(--tp-gold-soft);border-color:var(--tp-gold)}.exi.warn .ic{background:var(--tp-gold);color:var(--tp-navy-deep)}.exi.warn .s{color:var(--tp-gold-ink)}
 .saveg{display:grid;gap:12px;margin-top:18px}@media(min-width:860px){.saveg{grid-template-columns:1fr 1fr}}
 .snd2{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}.snd2>b{display:block;font-family:var(--font-display);font-size:1.15rem}.snd2>span{display:block;font-size:.9rem;color:var(--ink2);margin:2px 0 10px}.snd2.ok{background:var(--tp-surface-tint)}.snd2.ok>b{color:var(--sage)}.snd2 .fine{font-size:.76rem;color:var(--ink2);margin:8px 0 0}.snd2.fw{border:2px solid var(--sage)}
@@ -1033,3 +1033,17 @@ a.sv {
 #exRing{transition:stroke-dasharray .6s ease}
 .exi.ok .ic{animation:tickpop .5s ease}
 @keyframes tickpop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+/* D-196: the email alert form, after the fares. */
+#alerts .signup-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#alerts h2{flex-basis:100%;margin:0 0 4px}
+#alerts .field{flex:1 1 220px}
+#alerts .field:last-child{flex:0 0 auto}
+#alerts input[type=email]{width:100%;min-height:44px;box-sizing:border-box;padding:0 14px;border:1px solid var(--line);border-radius:12px;font:inherit}
+#alerts .status-message{margin-top:8px}
+#alerts .status-message.error{color:var(--tp-alert)}
+#alerts .tiny a{display:inline-flex;align-items:center;min-height:44px}
+/* D-196: a phone header has room for the account links or the plan buttons, not both. Front page: Sign in and Sign up (the trip box
+   and the resume bar already start or open a plan). Inside a plan: My plan and Save plan, as before. */
+@media(max-width:400px){body.made:not(.inplan) #navPlan{display:none}body:not(.inplan) #navSign{display:none}body.inplan #sign-in-nav-link,body.inplan #sign-up-nav-link{display:none}}
+.nav .sf-signed-out-only[hidden]{display:none}

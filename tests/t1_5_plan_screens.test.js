@@ -617,7 +617,11 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
       await evalJs('localStorage.clear()');
       await send('Page.reload');
       await new Promise((r) => setTimeout(r, 250));
-      await evalJs(`document.getElementById('tellIn').value = ${JSON.stringify(s)}; document.querySelector('[data-action="make-plan"]').click();`);
+      // A click sent before the module script is attached is lost: click until the plan is on screen (as in step 1).
+      for (let k = 0; k < 100 && !(await evalJs(`!!document.querySelector('#planIn .tk')`)); k++) {
+        await evalJs(`document.getElementById('tellIn').value = ${JSON.stringify(s)}; document.querySelector('[data-action="make-plan"]').click();`);
+        await new Promise((r) => setTimeout(r, 100));
+      }
       await new Promise((r) => setTimeout(r, 120));
       const m1 = await evalJs(`(() => { const q = document.querySelector('#planIn .tk'); return { firstScreen: +(document.documentElement.scrollHeight / 844).toFixed(2), firstQ: +(q.getBoundingClientRect().top / 844).toFixed(2) }; })()`);
       await evalJs(`document.querySelector('[data-action="to-pass"]').click();`);
