@@ -509,3 +509,6 @@ The chips ran the home-page `tap-q` action, which marks a worry only, so no card
 
 ### 2026-12-11 — Gate E removed (D-195, D-196); docs only (Tool: Claude Code (Sonnet 5.5))
 PR #581 (merge commit 4acdcb5b) and PR #604 (ce5060ec) merged with the owner's approval and deployed; the two rows above are MERGED. `ADDENDUM_T.md` and ROADMAP step 223 updated for D-195. The homepage flip now waits only on the Sign up link and alert form (D-196) and the owner's merge.
+
+### 2026-12-11 — Homepage flip: planner at / (D-195) (Tool: Claude Code (Sonnet 5.5))
+`ENABLE_PLANNER_HOME` "true"; the deal board is at `/deals` (indexable, in `sitemap-routes.xml`). Shared-trip links `/?join=` redirect to `/deals`. The brand checks' "home" surface now measures `/deals`. #605 and #606 merged and deployed. Rollback: set the flag "false" and merge.

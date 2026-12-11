@@ -21,7 +21,7 @@ const BASELINE = path.join(ROOT, 'scripts', 'brand-checks-baseline.json');
 // 17 server-rendered surfaces. /sign-in loads Clerk, which is blocked here, so it shows its static shell. /digest and the email
 // templates need a database or a mail client and are covered by their own tests; /plan and /passport are dark until Nov 9.
 export const SURFACES = [
-  { name: 'home', path: '/' },
+  { name: 'home', path: '/deals' }, // the deal board; "/" is the planner since D-195, audited by tests/t1_5_plan_screens.test.js
   { name: 'route', path: '/flight/JFK/Lisbon%2C%20Portugal' },
   { name: 'check', path: '/check' },
   { name: 'time-off', path: '/time-off/sea' },

@@ -57,8 +57,12 @@ test('renderHomePage changes only the head, the board link and the footer links;
   assert.equal(h.replace(homeHead(), '').includes('See every deal'), true);
   assert.equal(renderHomePage('<p>x</p>'), '<p>x</p>');
 });
-test('wrangler.jsonc ships ENABLE_PLANNER_HOME false and sends "/" through the Worker', () => {
+test('a shared-trip link to the homepage goes to the board, which handles it', async () => {
+  const r = await get(ALL, '/?join=t1'); assert.equal(r.status, 302); assert.equal(r.headers.get('Location'), 'https://sparkfare.com/deals?join=t1');
+  assert.equal((await get({}, '/?join=t1')).status, 200);
+});
+test('wrangler.jsonc ships ENABLE_PLANNER_HOME true (D-195) and sends "/" through the Worker', () => {
   const raw = fs.readFileSync('wrangler.jsonc', 'utf8');
-  assert.match(raw, /"ENABLE_PLANNER_HOME":\s*"false"/);
+  assert.match(raw, /"ENABLE_PLANNER_HOME":\s*"true"/);
   assert.match(raw, /"run_worker_first"\s*:\s*\[[^\]]*"\/",/);
 });

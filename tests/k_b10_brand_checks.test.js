@@ -19,9 +19,12 @@ test('the harness serves static pages and Worker pages, and a missing path gets 
   const srv = await createBrandServer();
   try {
     const get = async (p) => { const r = await fetch(`http://127.0.0.1:${srv.port}${p}`); return { status: r.status, text: await r.text() }; };
+    const board = await get('/deals');
+    assert.equal(board.status, 200);
+    assert.match(board.text, /class="site-nav/);
     const home = await get('/');
     assert.equal(home.status, 200);
-    assert.match(home.text, /class="site-nav/);
+    assert.match(home.text, /id="tellIn"/, '"/" is the planner (D-195)');
     assert.equal((await get('/about')).status, 200);
     const route = await get('/flight/JFK/Lisbon%2C%20Portugal');
     assert.equal(route.status, 200);
