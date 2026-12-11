@@ -117,8 +117,19 @@ export function mIdx(w) {
   return -1;
 }
 
+const MAXD = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+// A month and day that can exist in some year. Feb 30 or Apr 31 never do; they are dropped, not rolled into the next month.
+export function okDay(mi, d) {
+  return mi >= 0 && mi < 12 && d >= 1 && d <= MAXD[mi];
+}
+
 export function futureDate(mi, d, today = getToday()) {
   const y = today.getUTCFullYear();
+  // Feb 29 waits for the next leap year instead of rolling to Mar 1.
+  for (let k = 0; k < 9; k++) {
+    const L = D(y + k, mi, d);
+    if (L.getUTCMonth() === mi && L >= today) return L;
+  }
   let L = D(y, mi, d);
   if (L < today) L = D(y + 1, mi, d);
   return L;
@@ -414,6 +425,7 @@ function parseTripInternal(rawText, today = getToday()) {
   const rx = new RegExp('\\b' + MRX + '\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:-|\u2013|to|until|till|through|thru)\\s*(?:' + MRX + '\\.?\\s+)?(\\d{1,2})(?:st|nd|rd|th)?\\b');
   const rx2 = new RegExp('\\b(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:-|\u2013|to|until|through)\\s*(\\d{1,2})(?:st|nd|rd|th)?\\s+(?:of\\s+)?' + MRX + '\\b');
   let r = l.match(rx);
+  if (r && !(okDay(mIdx(r[1]), +r[2]) && okDay(r[3] ? mIdx(r[3]) : mIdx(r[1]), +r[4]))) r = null;
   let done = false;
   if (r) {
     const m1 = mIdx(r[1]);
@@ -427,7 +439,7 @@ function parseTripInternal(rawText, today = getToday()) {
     nights = Math.round((B - L) / 864e5);
     month = null;
     done = true;
-  } else if ((r = l.match(rx2))) {
+  } else if ((r = l.match(rx2)) && okDay(mIdx(r[3]), +r[1]) && okDay(mIdx(r[3]), +r[2])) {
     const mm2 = mIdx(r[3]);
     const L3 = futureDate(mm2, +r[1], today);
     const B3 = D(L3.getUTCFullYear(), mm2, +r[2]);
@@ -474,7 +486,7 @@ function parseTripInternal(rawText, today = getToday()) {
     if (mi >= 0 && !leave) {
       month = mi;
       const m3 = l.match(new RegExp('\\b(?:' + MONTHS[mi].toLowerCase() + '|' + MONTHS[mi].slice(0, 3).toLowerCase() + ')\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b'));
-      if (m3) leave = futureDate(mi, +m3[1], today);
+      if (m3 && okDay(mi, +m3[1])) leave = futureDate(mi, +m3[1], today);
     }
     const lForNights = l.replace(/\bin (?:\d+|a|one|two|three|four|five|six|seven|eight|nine|ten) (?:weeks?|days?)\b/g, ' ');
     const n2 = lForNights.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fourteen|a)(?:[\s-]+)(nights?|days?|weeks?)\b/);

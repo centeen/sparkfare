@@ -7,7 +7,7 @@
 //   partner   a Sparkfare partner, only when that slug is LIVE (the caller passes the live set from GET /api/partners), through
 //             /out/<slug>?src=planner&rule=<step id>&bucket=<bucket>, marked sponsored, with the commission line before the first one in a group;
 //   none      nothing to link (a partner that is not live, a city page not built yet): the step still shows, without a button.
-// Brands with no affiliate relationship (Rover, TrustedHousesitters, kennels, house-check services) are never named and never linked directly.
+// Brands with no affiliate relationship are not named or linked, with one owner-approved exception: SITE_LINKS (Rover, TrustedHousesitters), plain links.
 
 export const PLANNER_SRC = 'planner';
 export const SPONSORED_REL = 'sponsored nofollow noopener noreferrer';
@@ -18,13 +18,19 @@ export const GROUP_DISCLOSURE = 'Sponsored links here: Sparkfare may earn a comm
 const q = (s) => encodeURIComponent(s);
 // Free links: a search the visitor runs themselves. No brand, no tracking, no commission.
 export const FREE_SEARCH = {
-  'search:pet-sitters': 'https://www.google.com/search?q=' + q('pet sitters near me'),
   'search:pet-boarding': 'https://www.google.com/maps/search/' + q('pet boarding near me'),
-  'search:house-sitters': 'https://www.google.com/search?q=' + q('house sitters near me'),
   'search:house-check-services': 'https://www.google.com/maps/search/' + q('house check service near me'),
   'search:smart-plugs': 'https://www.google.com/search?q=' + q('smart plugs'),
   'search:airport-parking': 'https://www.google.com/search?q=' + q('airport parking'),
   'search:port-parking': 'https://www.google.com/search?q=' + q('cruise port parking'),
+};
+
+// Plain links to a company's own front page, no relationship behind them (owner decision 2026-12-10: the pet-sitter and house-sitter
+// steps go straight to Rover and TrustedHousesitters). No tracking, no tag, no commission; shown as "Their site", never as sponsored.
+// The target keys keep their old 'search:' names so every step and tile that pointed at the old search still resolves.
+export const SITE_LINKS = {
+  'search:pet-sitters': 'https://www.rover.com',
+  'search:house-sitters': 'https://www.trustedhousesitters.com',
 };
 
 // The partner slugs the planner may link, and what each tile falls back to when the slug is not live.
@@ -72,6 +78,7 @@ export function resolveLink(link, ctx = {}) {
       return href ? { kind: 'official', href, rel: OFFICIAL_REL, sponsored: false, tag: 'Official' } : null;
     }
     case 'free': {
+      if (SITE_LINKS[t]) return { kind: 'site', href: SITE_LINKS[t], rel: FREE_REL, sponsored: false, tag: 'Their site' };
       const href = FREE_SEARCH[t];
       return href ? { kind: 'free', href, rel: FREE_REL, sponsored: false, tag: 'Free link' } : null;
     }

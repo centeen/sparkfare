@@ -176,7 +176,11 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     const startHtml = read('start.html');
     const startMain = startHtml.slice(startHtml.indexOf('<main'), startHtml.indexOf('</main>'));
     assertHeadingOrder(startMain, 'start.html <main>');
-    assert.match(startHtml, /<aside class="ex" aria-label="Example plan">/);
+    // The hero's right-hand column is "How it works"; the example plan is its own section after the plan, where "How it works" used to be.
+    assert.match(startHtml, /<aside id="how" class="howcol" aria-labelledby="howH">/);
+    assert.match(startHtml, /<section id="example" class="wrap sec" aria-label="Example plan">\s*<div class="ex glance" role="group" aria-label="Example plan">/);
+    assert.ok(startHtml.indexOf('id="how"') < startHtml.indexOf('<section id="plan">') && startHtml.indexOf('<section id="plan">') < startHtml.indexOf('<section id="example"'), 'how it works in the hero, then the plan, then the example plan');
+    assert.doesNotMatch(startHtml, /<aside class="ex"/);
     assert.match(startHtml, /id="exRingWrap" role="img" aria-label="/);
     assert.match(startHtml, /<footer class="wrap"><div class="foot">/);
 
@@ -191,7 +195,7 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     assert.match(s2Todo, /role="tablist"/);
     assert.match(s2Todo, /role="tab"/);
     assert.match(s2Todo, /role="tabpanel"/);
-    assert.doesNotMatch(s2Todo, /Apple Wallet|Google Wallet|Unlocks Apple and Google Wallet|Flight delay check|Plan it together|Your next trip, already started/i);
+    assert.doesNotMatch(s2Todo, /Unlocks Apple and Google Wallet|Flight delay check|Plan it together|Your next trip, already started/i);
     assert.doesNotMatch(s2Todo, /Add to calendar/);
 
     S.tab = 'kit';
@@ -208,11 +212,12 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     assert.doesNotMatch(pr, /aria-label="Not done"/);
 
 
-    // Save box unticked & Wallet-free
+    // Save box unticked; the wallet buttons are there but say "Coming soon" (owner request 2026-12-10, tests/planner_wallet_soon.test.js)
     const sbHtml = saveBox();
     assert.match(sbHtml, /Your plan stays in this browser\./);
     assert.doesNotMatch(sbHtml, /<input/);
-    assert.doesNotMatch(sbHtml, /Apple Wallet|Google Wallet/i);
+    assert.match(sbHtml, /Coming soon<\/span>Apple Wallet/);
+    assert.match(sbHtml, /Coming soon<\/span>Google Wallet/);
 
     // Dialogs: Away Pass, Ask, Sign, Paste, Start over
     openPass();
@@ -220,7 +225,7 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
     assert.ok(passDlg && passDlg.open);
     assert.equal(fakeDoc._headerEl.inert, true);
     assert.equal(fakeDoc._mainEl.inert, true);
-    assert.doesNotMatch(passDlg.innerHTML, /Apple Wallet|Google Wallet/i);
+    assert.match(passDlg.innerHTML, /Coming soon<\/span>Google Wallet/);
     assert.doesNotMatch(passDlg.innerHTML, /\bHOME\b|\bJAP\b/);
     assert.match(passDlg.innerHTML, /Print/);
     closeRv();
@@ -249,7 +254,8 @@ test('T1.5 screens, ARIA, heading hierarchy, v1 scope/copy, and unticked #kRem d
 
     // No banned copy anywhere across planner screens
     for (const html of [s1, s2Todo, s2Kit, s2Helpers, pr, askHtml, remSample()]) {
-      assert.doesNotMatch(html, /\b(Rover|TrustedHousesitters|Miso)\b/i);
+      // Visible text never names a brand (the two sitter buttons link to their sites, so the address itself is allowed).
+      assert.doesNotMatch(html.replace(/href="[^"]*"/g, ''), /\b(Rover|TrustedHousesitters|Miso)\b/i);
       assert.doesNotMatch(html, /\bAI\b/);
     }
     await new Promise((r) => setTimeout(r, 80));
@@ -511,6 +517,14 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
       await send('Page.reload');
       await new Promise((r) => setTimeout(r, 250));
       await evalJs(`document.getElementById('tellIn').value = ${JSON.stringify(sents[1])}; document.querySelector('[data-action="make-plan"]').click();`);
+      // The page's module script may not be attached yet on a busy CI runner (a click sent too early is lost and the
+      // start hero, with its own small links, stays on screen). Click until the plan has replaced the hero.
+      const heroGone = `(() => { const h = document.querySelector('.hero'); return !h || h.offsetParent === null; })()`;
+      for (let k = 0; k < 100 && !(await evalJs(heroGone)); k++) {
+        await evalJs(`document.getElementById('tellIn').value = ${JSON.stringify(sents[1])}; document.querySelector('[data-action="make-plan"]').click();`);
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      assert.equal(await evalJs(heroGone), true, `${vp.w}: the start hero is still showing after making a plan`);
       await new Promise((r) => setTimeout(r, 120));
 
       for (const viewName of ['checklist', 'pass']) {
@@ -613,8 +627,9 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
     }
     const avgFirstQ = lens.reduce((a, x) => a + x.firstQ, 0) / 3;
     const avgPlan = lens.reduce((a, x) => a + x.planPage, 0) / 3;
-    assert.ok(lens[0].firstScreen <= 1.87, `Sentence 1 firstScreen ${lens[0].firstScreen} > prototype 1.87`);
-    assert.ok(lens[1].firstScreen <= 2.82, `Sentence 2 firstScreen ${lens[1].firstScreen} > prototype 2.82`);
+    // 1.87 was the prototype's length. The "Also needs sorting" chips (owner request 2026-12-10) add about a quarter of a screen on a phone, so the budget is 2.2.
+    assert.ok(lens[0].firstScreen <= 2.2, `Sentence 1 firstScreen ${lens[0].firstScreen} > 2.2 (prototype 1.87 plus the Also needs sorting chips)`);
+    assert.ok(lens[1].firstScreen <= 3.15, `Sentence 2 firstScreen ${lens[1].firstScreen} > 3.15 (prototype 2.82 plus the Also needs sorting chips)`);
     assert.ok(avgFirstQ <= 0.85, `Average firstQ ${avgFirstQ.toFixed(2)} exceeded threshold`);
     assert.ok(avgPlan <= 4.02 * 1.10, `Average planPage ${avgPlan.toFixed(2)} exceeded 4.02 + 10%`);
   } finally {

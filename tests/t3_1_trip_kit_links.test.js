@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { resolveLink, partnerHref, KIT_LINKS, FREE_SEARCH, PLANNER_PARTNERS, NEVER_LINKED, withGroupDisclosure, GROUP_DISCLOSURE, SPONSORED_REL } from '../src/data/planLinks.js';
+import { resolveLink, partnerHref, SITE_LINKS, KIT_LINKS, FREE_SEARCH, PLANNER_PARTNERS, NEVER_LINKED, withGroupDisclosure, GROUP_DISCLOSURE, SPONSORED_REL } from '../src/data/planLinks.js';
 import { planClickMeta } from '../src/planEvents.js';
 
 // Addendum T, T3.1 (ROADMAP step 218): every planner link is a live partner, an official https page, or a plain free search (Q6 (b)).
@@ -17,7 +17,7 @@ test('a live partner resolves to /out with src=planner, the step id and the buck
 test('a partner that is not live shows no partner link; its free fallback is used when given', () => {
   const slug = PLANNER_PARTNERS[0];
   assert.equal(resolveLink({ type: 'partner', target: slug }, { livePartners: [] }), null);
-  const fb = resolveLink({ type: 'partner', target: slug, fallback: { type: 'free', target: 'search:pet-sitters' } }, { livePartners: [] });
+  const fb = resolveLink({ type: 'partner', target: slug, fallback: { type: 'free', target: 'search:airport-parking' } }, { livePartners: [] });
   assert.equal(fb.kind, 'free'); assert.equal(fb.sponsored, false);
 });
 test('SafetyWing, Aviasales and any unlisted slug are never linked, even when live', () => {
@@ -67,4 +67,23 @@ test('the browser mirror matches the source and the planner never builds a partn
   for (const f of ['planner/steps.js', 'planner/render-pass.js', 'planner/kit.js', 'planner/questions.js']) {
     assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /\/out\/[a-z]/, f + ' must use partnerHref');
   }
+});
+
+test('the pet-sitter and house-sitter links go straight to Rover and TrustedHousesitters, as plain unsponsored links', () => {
+  assert.deepEqual(SITE_LINKS, { 'search:pet-sitters': 'https://www.rover.com', 'search:house-sitters': 'https://www.trustedhousesitters.com' });
+  for (const [t, href] of Object.entries(SITE_LINKS)) {
+    const r = resolveLink({ type: 'free', target: t });
+    assert.equal(r.href, href); assert.equal(r.kind, 'site'); assert.equal(r.sponsored, false); assert.equal(r.tag, 'Their site');
+    assert.doesNotMatch(r.rel, /sponsored/); assert.doesNotMatch(href, /[?#]/, 'no tracking or tag on the link');
+  }
+  assert.equal(resolveLink(KIT_LINKS.sitter).href, 'https://www.rover.com');
+  assert.equal(resolveLink(KIT_LINKS.housesitter).href, 'https://www.trustedhousesitters.com');
+  assert.match(resolveLink({ type: 'free', target: 'search:smart-plugs' }).href, /^https:\/\/www\.google\.com\//);
+});
+
+test('choosing the sitter answers opens nothing: the sites are reached only from the "Find a sitter" and "Find a house-sitter" buttons', () => {
+  const main = fs.readFileSync('planner/main.js', 'utf8');
+  assert.match(main, /case 'choose': choose\(el\.dataset\.id, el\.dataset\.key\); break;/);
+  assert.doesNotMatch(main, /chooseOpensUrl|CHOOSE_OPENS/);
+  assert.doesNotMatch(fs.readFileSync('src/data/planLinks.js', 'utf8'), /chooseOpensUrl|CHOOSE_OPENS/);
 });

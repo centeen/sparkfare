@@ -2,7 +2,7 @@ import {
   S, fmt, getToday, esc, ic, cap1,
   trip, petN, wl, helperIds, wantsFlights,
 } from './state.js';
-import { MONTHS, airName, knownCode } from './places.js';
+import { MONTHS, knownCode } from './places.js';
 import { decisionsOpen, laterTopics } from './topics.js';
 import {
   stepsOut, phase, dLabel, railDate, railGroup,
@@ -12,6 +12,7 @@ import { askBtn } from './ask.js';
 import { noteSecs, noteCard } from './notes.js';
 import { kit, destStrip, kitLink, GROUP_DISCLOSURE, destGuide, destTipsHTML } from './kit.js';
 import { renderNextToDecide, renderAnythingElse } from './render-next.js';
+import { walletButtonsHTML } from './wallet.js';
 
 export function stepAct(x) {
   return (x.ask ? askBtn(x.ask) : '')
@@ -20,7 +21,7 @@ export function stepAct(x) {
 
 // Saving by email is not wired yet (G2), so this box makes no offer and claims nothing was saved or switched on.
 export function saveBox() {
-  return '<div class="keep2 k3" id="saveBox"><h2 class="k2h">Keep this plan</h2><p>Your plan stays in this browser.</p></div>';
+  return '<div class="keep2 k3" id="saveBox"><h2 class="k2h">Keep this plan</h2><p>Your plan stays in this browser.</p>' + walletButtonsHTML() + '</div>';
 }
 
 export function renderPass() {
@@ -121,7 +122,7 @@ export function renderPass() {
         const tiles = g[k].map((x) => ({ x, r: kitLink(x) }));
         const firstSponsored = tiles.findIndex((t) => t.r && t.r.sponsored);
         return '<div class="kg"><h3>' + esc(k) + '</h3>' + (firstSponsored >= 0 ? '<p class="tiny">' + esc(GROUP_DISCLOSURE) + '</p>' : '') + '<div class="kgrid">' + tiles.map(({ x, r }) => {
-          const tg = r && r.sponsored ? '' : r && r.kind === 'free' ? '<em class="f">Free link</em>' : r && r.kind === 'official' ? '<em class="o">Official</em>' : '';
+          const tg = r && r.sponsored ? '' : r && r.kind === 'site' ? '<em class="f">Their site</em>' : r && r.kind === 'free' ? '<em class="f">Free link</em>' : r && r.kind === 'official' ? '<em class="o">Official</em>' : '';
           const btn = r && r.href ? '<a class="sv go3" href="' + esc(r.href) + '" target="_blank" rel="' + r.rel + '">' + esc(x.btn) + ' ↗</a>' : '';
           return '<div class="kc"><span class="ic">' + ic(x.ic) + '</span><b>' + esc(x.t) + '</b><span>' + esc(x.why) + '</span>' + (tg ? '<em class="kt">' + tg + '</em>' : '') + btn + '</div>';
         }).join('') + '</div></div>';

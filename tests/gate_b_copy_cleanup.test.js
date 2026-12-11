@@ -43,6 +43,7 @@ test('P0: no saved, reminder, fare-watch, account or helper-link promise while s
 test('P0: kit and police claims the Guard marked cannot return (K1 to K4, K9, P4)', () => {
   const all = files.filter((f) => !/plan-steps|plan-answers/.test(f)).map(src).join('\n');
   assert.doesNotMatch(all, /usually cheaper|no foreign fees|real exchange rate|Free sitters|your name on a sign|skip the roaming|never stores your address|We find your city program/i);
+  assert.match(src('planner/kit.js'), /Sparkfare doesn't vet sitters\. Choose someone you trust\./, 'D-088: the house-sitter tile carries the vetting line');
   assert.doesNotMatch(src('planner/places.js'), /export const (POL|INFO)\b/);
 });
 

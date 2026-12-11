@@ -1,7 +1,7 @@
 import { S, sh, esc, ic, cap1, getToday, trip, petN, wl, wantsFlights } from './state.js';
 import { MONTHS, airName, airOpts, knownCode } from './places.js';
 import { partyCount } from './people.js';
-import { wById, topicsAll, inPlan, laterTopics, mention, counts } from './topics.js';
+import { W, wById, topicsAll, inPlan, laterTopics, mention, counts } from './topics.js';
 import { optByKey, handled, status, cardHTML, whenRow } from './questions.js';
 
 export function needsMore(id) {
@@ -121,6 +121,14 @@ export function renderChecklist() {
       (/^<div class="tk fd"/.test(x) ? list : cards).push(x);
     });
     h += (cards.length ? '<div class="tkg">' + cards.join('') + '</div>' : '') + (list.length ? '<div class="rwl">' + list.join('') + '</div>' : '');
+  }
+  // The services not picked yet, as the same tap-to-add chips the home page shows under "Or tap what needs sorting": four, then "More…" (the same S.qmore switch the home page uses).
+  const rest = W.filter((w) => !S.w[w.id]);
+  if (rest.length) {
+    h += '<div class="also"><h2>Also needs sorting</h2><div class="row" id="alsoRow">'
+      + (S.qmore ? rest : rest.slice(0, 4)).map((w) => '<button class="chip" aria-pressed="false" data-action="tap-q" data-id="' + w.id + '">' + ic(w.ic) + w.l + '</button>').join('')
+      + (!S.qmore && rest.length > 4 ? '<button class="chip" data-action="q-more">More…</button>' : '')
+      + '</div></div>';
   }
   if (lat.length) {
     h += '<p class="later">' + ic('check') + '<span>' + (() => {
