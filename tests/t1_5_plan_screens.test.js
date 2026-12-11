@@ -487,6 +487,18 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
       return r.result.value;
     };
 
+    // Reload and wait for the new document to finish loading (module scripts have run by then). A fixed pause lost the race on a
+    // busy runner: a click went to a page that was not wired yet, or "no start hero" was read from a page with nothing on it.
+    const reload = async () => {
+      await evalJs('window.__stale = 1');
+      await send('Page.reload');
+      for (let k = 0; k < 300; k++) {
+        try { if (await evalJs("!window.__stale && document.readyState === 'complete'")) return; } catch { /* the old page is being torn down */ }
+        await new Promise((r) => setTimeout(r, 50));
+      }
+      throw new Error('the page did not finish loading');
+    };
+
     const contrastSrc = read('scripts/contrast-audit.js');
     const brandPageSrc = read('scripts/lib/brand-page-checks.js');
 
@@ -514,7 +526,7 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
       await send('Page.navigate', { url: `${origin}/start` });
       await new Promise((r) => setTimeout(r, 200));
       await evalJs('localStorage.clear()');
-      await send('Page.reload');
+      await reload();
       await new Promise((r) => setTimeout(r, 250));
       await evalJs(`document.getElementById('tellIn').value = ${JSON.stringify(sents[1])}; document.querySelector('[data-action="make-plan"]').click();`);
       // The page's module script may not be attached yet on a busy CI runner (a click sent too early is lost and the
@@ -579,7 +591,7 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
     await send('Page.navigate', { url: `${origin}/start` });
     await new Promise((r) => setTimeout(r, 200));
     await evalJs('localStorage.clear()');
-    await send('Page.reload');
+    await reload();
     await new Promise((r) => setTimeout(r, 250));
     await evalJs(`document.getElementById('tellIn').value = 'Lisbon in April for 8 nights. The dog stays with my sister.'; document.querySelector('[data-action="make-plan"]').click();`);
     await new Promise((r) => setTimeout(r, 100));
@@ -615,10 +627,10 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
       await send('Page.navigate', { url: `${origin}/start` });
       await new Promise((r) => setTimeout(r, 200));
       await evalJs('localStorage.clear()');
-      await send('Page.reload');
+      await reload();
       await new Promise((r) => setTimeout(r, 250));
       // A click sent before the module script is attached is lost: click until the plan is on screen (as in step 1).
-      for (let k = 0; k < 100 && !(await evalJs(`!!document.querySelector('#planIn .tk')`)); k++) {
+      for (let k = 0; k < 100 && !(await evalJs(`!!document.querySelector('#planIn #ucH')`)); k++) {
         await evalJs(`document.getElementById('tellIn').value = ${JSON.stringify(s)}; document.querySelector('[data-action="make-plan"]').click();`);
         await new Promise((r) => setTimeout(r, 100));
       }
