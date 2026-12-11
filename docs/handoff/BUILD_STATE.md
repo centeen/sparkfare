@@ -503,3 +503,4 @@ The chips ran the home-page `tap-q` action, which marks a worry only, so no card
 
 ### 2026-12-11 — Planner page: Sign up link and alert form (D-196) (Tool: Claude Code (Sonnet 5.5))
 Header "Sign up" (same link as the deal board) and the email alert form after the fares (`planner-signup.js`, same `/api/signup` path and wording; `/alert-via-signup.js` swaps it to account sign-up while D-081 is on). `/?origin=XXX` now sets the fares airport, and `?ref=` is passed on. On phones the header hides "Sign up" inside the plan view and "My plan" on the front page. Status PR OPEN.
+"Sign in" added to the planner header on the owner's reply ("Yes, add and merge"); on phones the front page header shows Sign in, Sign up and A+ (the "Start a plan" pill is hidden there, the trip box is on screen), and the plan view shows My plan, A+ and Save plan.

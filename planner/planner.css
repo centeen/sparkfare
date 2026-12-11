@@ -1043,6 +1043,7 @@ a.sv {
 #alerts .status-message{margin-top:8px}
 #alerts .status-message.error{color:var(--tp-alert)}
 #alerts .tiny a{display:inline-flex;align-items:center;min-height:44px}
-/* D-196: on phones the header has room for "Sign up" or "My plan", not both. Front page: Sign up (the resume bar already offers
-   "Open my plan"). Inside a plan: My plan, as before. */
-@media(max-width:400px){body.made:not(.inplan) #navPlan{display:none}body.inplan #sign-up-nav-link{display:none}}
+/* D-196: a phone header has room for the account links or the plan buttons, not both. Front page: Sign in and Sign up (the trip box
+   and the resume bar already start or open a plan). Inside a plan: My plan and Save plan, as before. */
+@media(max-width:400px){body.made:not(.inplan) #navPlan{display:none}body:not(.inplan) #navSign{display:none}body.inplan #sign-in-nav-link,body.inplan #sign-up-nav-link{display:none}}
+.nav .sf-signed-out-only[hidden]{display:none}

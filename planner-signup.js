@@ -13,10 +13,10 @@
   var clerk = null;
   window.loadClerk = function () { return clerk || (clerk = loadClerkLight()); };
 
-  if (hasClerkSessionHint()) {
-    var up = document.getElementById('sign-up-nav-link');
-    if (up) up.hidden = true;
-  }
+  // "Sign in" in the header, as on the board (nav-auth.js): Sign out for a signed-in visitor, whose Sign up link is hidden.
+  // Clerk is loaded only when its cookies say there may be a session.
+  if (hasClerkSessionHint()) window.loadClerk().then(syncNavAuthState);
+  else syncNavAuthState(null);
   if (!form) return;
 
   // The alert follows the airport chosen above the fares.
