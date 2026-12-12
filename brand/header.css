@@ -33,6 +33,7 @@ nav.site-nav.sf-nav::after {
 html, body { overflow-x: clip; }
 nav.site-nav.sf-nav a,
 nav.site-nav.sf-nav summary { color: var(--sf-ink-muted); text-decoration: none; font-weight: 500; }
+nav.site-nav.sf-nav .sf-menu > a { min-width: 44px; justify-content: center; }
 nav.site-nav.sf-nav .sf-menu > a:hover,
 nav.site-nav.sf-nav .sf-account a:hover,
 nav.site-nav.sf-nav summary:hover { color: var(--sf-primary); text-decoration: none; }

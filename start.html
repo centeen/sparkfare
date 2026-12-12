@@ -33,16 +33,44 @@
 <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></symbol>
 </defs></svg>
 
-<header class="top"><div class="in"><a class="logo" href="#main" data-action="to-top">Spark<span>fare</span></a>
- <nav class="nav"><button id="navPlan" data-action="back-to-my-plan">My plan</button><a class="hs" href="#how" data-action="go-sec" data-sec="how">How it works</a><a class="hs" href="#days" data-action="go-sec" data-sec="days">Vacation days</a><a class="hs" href="#deals" data-action="go-sec" data-sec="deals">Deals</a><a id="sign-in-nav-link" href="/sign-in">Sign in</a><a id="sign-up-nav-link" class="sf-signed-out-only" href="https://accounts.sparkfare.com/sign-up?redirect_url=https%3A%2F%2Fsparkfare.com%2Faccount">Sign up</a><button data-action="toggle-text" id="tsBtn" aria-pressed="false" title="Bigger text">A+</button><button class="pill" id="navSign" data-action="sign-nav">Start a plan</button></nav></div>
-</header>
+<nav class="site-nav sf-nav" aria-label="Main">
+      <a href="/" class="brand-link">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M8,8 L8,36 L30,36 L27,29 L30,22 L27,15 L30,8 Z" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="18" cy="22" r="3.5" fill="var(--sf-accent)"/>
+        </svg>
+        Sparkfare
+      </a>
+      <div class="sf-menu" id="sf-menu">
+        <a href="/deals#deals">Deals</a>
+        <a href="/time-off">Vacation days</a>
+        <a href="/away-mode">Away Mode</a>
+        <a href="/how-it-works" class="sf-menu-phone">How it works</a>
+        <div class="sf-account">
+          <details class="sf-account-menu sf-signed-in-only" hidden>
+            <summary>Account</summary>
+            <div class="sf-account-links"><a href="/watchlists">Watchlists</a><a href="/trips">Trips</a><a href="/account">Preferences</a></div>
+          </details>
+          <a class="sign-in-link" id="sign-in-nav-link" href="/sign-in">Sign in</a>
+          <a class="sign-up-link sf-signed-out-only sf-menu-phone" id="sign-up-nav-link" href="https://accounts.sparkfare.com/sign-up?redirect_url=https%3A%2F%2Fsparkfare.com%2Faccount">Sign up</a>
+        </div>
+      </div>
+      <a href="/" class="sf-cta" id="sf-nav-cta">Start a plan &rarr;</a>
+      <button type="button" class="sf-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="sf-menu">☰</button>
+    </nav>
+    <link rel="stylesheet" href="/brand/header.css">
+    <script src="/brand/header.js"></script>
 
 <main id="main" tabindex="-1">
 <div class="wrap">
  <div class="hero">
-  <div>
+  <div class="cc-hero">
    <p class="kicker">Going away? Breathe.</p>
    <h1>Pack the bag. <em>We'll help you take care of the rest.</em></h1>
+   <p class="cc-sub">Tell us where you're going and what needs sorting at home. Get a dated, shareable pre-trip plan in seconds.</p>
+  </div>
+  <div class="cc-bar">
+   <div class="cc-barhead"><span class="cc-bartag">Departure plan builder</span><ul class="cc-trust"><li>Free</li><li>No account to start</li><li>Dates stay private</li></ul></div>
    <div class="comp2">
     <label class="sr" for="tellIn">Tell us about your trip</label>
     <textarea id="tellIn" rows="2" placeholder="Where to, and what needs sorting at home?" data-input="autosize" data-keydown="tell-key"></textarea>
@@ -55,7 +83,7 @@
    </div>
    <p class="micnote" id="micNote">Free. No sign-up to start.</p>
    <div id="resume"></div>
-   <div class="exs"><b>Try one of these</b><div class="exsr"><button class="exq" data-action="use-ex">Lisbon in April for 8 nights. The dog stays with my sister.</button><button class="exq" data-action="use-ex">2 weeks in Japan in May. The cat stays home, need someone for the mail.</button><button class="exq" data-action="use-ex">Long weekend in Mexico City, flying from Chicago.</button></div></div>
+   <div class="exs"><b>Try:</b><div class="exsr"><button class="exq" data-action="use-ex" data-text="Lisbon in April for 8 nights. The dog stays with my sister.">Lisbon · 8 nights</button><button class="exq" data-action="use-ex" data-text="2 weeks in Japan in May. The cat stays home, need someone for the mail.">Japan · 2 weeks</button><button class="exq" data-action="use-ex" data-text="Long weekend in Mexico City, flying from Chicago.">Mexico City · Weekend</button></div></div>
    <div class="quick"><b>Or tap what needs sorting</b><div class="row" id="quick"></div></div>
    <p class="vlinks">Still deciding? <a href="#days" data-action="go-sec" data-sec="days">Stretch your vacation days</a> or <a href="#deals" data-action="go-sec" data-sec="deals">see fares</a> below.</p>
   </div>
@@ -176,6 +204,7 @@
 <script src="/utm.js"></script>
 <script src="/clarity.js" async></script>
 <script src="/ybug.js" async></script>
+<script src="/site-footer.js" defer></script>
 <script src="/signup-frequency.js" defer></script>
 <script src="/nav-auth.js" defer></script>
 <script src="/planner-signup.js" defer></script>

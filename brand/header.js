@@ -86,6 +86,8 @@
       if (existing) { existing.hidden = false; return; }
       var a = document.createElement('a');
       a.href = '/start'; a.textContent = 'My plan'; a.setAttribute('data-my-plan', '1');
+      // On the planner page itself the link opens the plan in place instead of reloading the page.
+      if (document.querySelector('script[src="/planner/main.js"]')) a.setAttribute('data-action', 'back-to-my-plan');
       var first = nav.querySelector('.sf-menu a[href^="/deals"]');
       if (first && first.parentNode) first.parentNode.insertBefore(a, first);
     }

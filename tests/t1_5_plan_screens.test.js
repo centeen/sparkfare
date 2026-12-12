@@ -605,11 +605,11 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
     assert.equal(undo.overflow, 0);
 
     // A+ text toggle & keyboard roving tabindex
-    await evalJs(`document.getElementById('tsBtn').click(); document.querySelector('[data-action="to-pass"]').click();`);
+    await evalJs(`document.querySelector('.sf-footer-a11y').click(); document.querySelector('[data-action="to-pass"]').click();`);
     await new Promise((r) => setTimeout(r, 100));
     const aPlusState = await evalJs(`({
-      big: document.documentElement.classList.contains('big'),
-      pressed: document.getElementById('tsBtn').getAttribute('aria-pressed'),
+      big: document.documentElement.classList.contains('sf-large-text'), // D-203: A+ moved from the header to the footer bar
+      pressed: document.querySelector('.sf-footer-a11y').getAttribute('aria-pressed'),
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth
     })`);
     assert.equal(aPlusState.big, true);
@@ -635,17 +635,18 @@ test('T1.5 headless browser audit: 280/360/375/390/430/1440 layout, contrast, 44
         await new Promise((r) => setTimeout(r, 100));
       }
       await new Promise((r) => setTimeout(r, 120));
-      const m1 = await evalJs(`(() => { const q = document.querySelector('#planIn .tk'); return { firstScreen: +(document.documentElement.scrollHeight / 844).toFixed(2), firstQ: +(q.getBoundingClientRect().top / 844).toFixed(2) }; })()`);
+      const m1 = await evalJs(`(() => { const q = document.querySelector('#planIn .tk'); return { firstScreen: +((document.documentElement.scrollHeight - ((document.getElementById('site-referral-footer') || {}).offsetHeight || 0)) / 844).toFixed(2), firstQ: +(q.getBoundingClientRect().top / 844).toFixed(2) }; })()`);
       await evalJs(`document.querySelector('[data-action="to-pass"]').click();`);
       await new Promise((r) => setTimeout(r, 120));
-      const m2 = await evalJs(`+(document.documentElement.scrollHeight / 844).toFixed(2)`);
+      const m2 = await evalJs(`+((document.documentElement.scrollHeight - ((document.getElementById('site-referral-footer') || {}).offsetHeight || 0)) / 844).toFixed(2)`);
       lens.push({ ...m1, planPage: m2 });
     }
     const avgFirstQ = lens.reduce((a, x) => a + x.firstQ, 0) / 3;
     const avgPlan = lens.reduce((a, x) => a + x.planPage, 0) / 3;
+    // D-203: sentence 2 budget 3.15 to 3.3 (64 px shared header). The shared footer (added to the planner page) is left out of these page-length measures; they are about the plan itself.
     // 1.87 was the prototype's length. The "Also needs sorting" chips (owner request 2026-12-10) add about a quarter of a screen on a phone, so the budget is 2.2.
     assert.ok(lens[0].firstScreen <= 2.2, `Sentence 1 firstScreen ${lens[0].firstScreen} > 2.2 (prototype 1.87 plus the Also needs sorting chips)`);
-    assert.ok(lens[1].firstScreen <= 3.15, `Sentence 2 firstScreen ${lens[1].firstScreen} > 3.15 (prototype 2.82 plus the Also needs sorting chips)`);
+    assert.ok(lens[1].firstScreen <= 3.3, `Sentence 2 firstScreen ${lens[1].firstScreen} > 3.3 (prototype 2.82 plus the Also needs sorting chips)`);
     assert.ok(avgFirstQ <= 0.85, `Average firstQ ${avgFirstQ.toFixed(2)} exceeded threshold`);
     assert.ok(avgPlan <= 4.02 * 1.10, `Average planPage ${avgPlan.toFixed(2)} exceeded 4.02 + 10%`);
   } finally {
