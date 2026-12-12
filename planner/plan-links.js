@@ -16,14 +16,8 @@ export const OFFICIAL_REL = 'noopener noreferrer';
 export const GROUP_DISCLOSURE = 'Sponsored links here: Sparkfare may earn a commission if you buy through them, at no extra cost to you.';
 
 const q = (s) => encodeURIComponent(s);
-// Free links: a search the visitor runs themselves. No brand, no tracking, no commission.
-export const FREE_SEARCH = {
-  'search:pet-boarding': 'https://www.google.com/maps/search/' + q('pet boarding near me'),
-  'search:house-check-services': 'https://www.google.com/maps/search/' + q('house check service near me'),
-  'search:smart-plugs': 'https://www.google.com/search?q=' + q('smart plugs'),
-  'search:airport-parking': 'https://www.google.com/search?q=' + q('airport parking'),
-  'search:port-parking': 'https://www.google.com/search?q=' + q('cruise port parking'),
-};
+// Free links: a search the visitor runs themselves. No brand, no tracking, no commission. None today (D-202).
+export const FREE_SEARCH = {}; // D-202: no link to a Google search or Google Maps anywhere in the planner. Add a search here only by an owner decision.
 
 // Plain links to a company's own front page, no relationship behind them (owner decision 2026-12-10: the pet-sitter and house-sitter
 // steps go straight to Rover and TrustedHousesitters). No tracking, no tag, no commission; shown as "Their site", never as sponsored.
@@ -41,7 +35,7 @@ export const NEVER_LINKED = ['safetywing', 'aviasales'];
 // Kit tile key -> link. `key` is set on each tile in planner/kit.js.
 export const KIT_LINKS = {
   flights: { type: 'flights' },
-  parking: { type: 'partner', target: 'parking-access', fallback: { type: 'free', target: 'search:airport-parking' } },
+  parking: { type: 'partner', target: 'parking-access' }, // no fallback: a partner that is not live shows no link (D-202)
   ride: { type: 'partner', target: 'welcome-pickups' },
   money: { type: 'partner', target: 'wise' },
   esim: { type: 'partner', target: 'yesim' },
@@ -53,7 +47,6 @@ export const KIT_LINKS = {
   storage: { type: 'partner', target: 'bounce' },
   sitter: { type: 'free', target: 'search:pet-sitters' },
   housesitter: { type: 'free', target: 'search:house-sitters' },
-  housecheck: { type: 'free', target: 'search:house-check-services' },
   holdmail: { type: 'official', target: 'https://www.usps.com/manage/hold-mail.htm' },
   mailbox: { type: 'partner', target: 'us-global-mail' },
   delay: { type: 'partner', target: 'airhelp' },

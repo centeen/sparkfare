@@ -133,7 +133,7 @@ export function Q(id, stateArg) {
       q: 'Any home security to set up?',
       o: [
         ['alarm', 'We have an alarm or cameras', 'Tell the monitoring company your dates', "Tell them who has a key while you're away."],
-        ['lights', 'Lights on timers', 'So the house looks lived-in', 'Two lamps on timers, in rooms you use in the evening.', ['Smart plugs', 'f', 'search:smart-plugs']],
+        ['lights', 'Lights on timers', 'So the house looks lived-in', 'Two lamps on timers, in rooms you use in the evening.'],
         ['basic', 'Just lock up', 'Doors, windows, garage', 'It goes on your leaving-day list.'],
       ],
     };
@@ -167,7 +167,7 @@ export function Q(id, stateArg) {
           ['known', 'Family or a friend', "We'll write up care notes you can send them", "We'll write up care notes for " + (helperOfState('pet', state) || 'them') + '. Send them in one tap.', null, 'page'],
           ['usual', 'Our usual sitter', "Check they're free on your dates", "Ask early. Holidays fill up first. We'll write their care notes.", null, 'page'],
           ['paid', 'A new sitter', 'Find one near you', "Meet them first. Sparkfare doesn't vet sitters.", ['Pet sitters near you', 'f', 'search:pet-sitters']],
-          ['board', 'Boarding', 'Kennels near you', hol ? 'Holiday weeks fill up. Line it up soon.' : 'Line it up a few weeks ahead.', ['Kennels near you', 'f', 'search:pet-boarding']],
+          ['board', 'Boarding', 'Kennels near you', hol ? 'Holiday weeks fill up. Line it up soon.' : 'Line it up a few weeks ahead.', ['Boarding on Rover', 'f', 'search:pet-sitters']],
           ['with', 'Coming with us', '', ab ? 'Pet entry rules can take weeks. Check them early.' : 'Pack food, meds and the leash.', ab ? ['Pet entry rules', 'o'] : null],
         ],
       };
@@ -176,7 +176,7 @@ export function Q(id, stateArg) {
         ['police', 'Free police vacation check', 'Many cities check on empty homes for free', 'Ask your city police whether they offer one.', null, 'police'],
         ['known', 'Someone I know', 'A neighbor, friend or family', "We'll write up house notes for " + (helperOfState('house', state) || 'them') + '.', null, 'page'],
         ['find', 'Not sure yet', 'We\'ll put "find someone" on your list', "Ask a neighbor, friend or family first. If nobody can, look for a local house-sitter. Sparkfare doesn't vet them.", ['House-sitters near you', 'f', 'search:house-sitters']],
-        ['check', 'Pay someone to check in', 'A local house-check service', "Meet or call them first. Sparkfare doesn't vet them.", ['House-check services near you', 'f', 'search:house-check-services']],
+        ['check', 'Pay someone to check in', 'A local house-check service', "Meet or call them first. Sparkfare doesn't vet them."],
         ['paid', 'A house-sitter stays', 'Sitters who stay at your home', "Sparkfare doesn't vet sitters.", ['House-sitters near you', 'f', 'search:house-sitters']],
         ['nobody', state.renter ? "Nobody needed, it's an apartment" : 'Nobody, just lock up', N >= 14 ? 'For ' + N + ' nights, think about someone looking in' : "We'll give you a quick checklist for the day you leave", (N >= 14 ? 'The house will be empty for ' + N + ' nights. ' : '') + 'On the day: lock up, a lamp on a timer, heat or AC on low.'],
       ];
@@ -261,7 +261,7 @@ export function Q(id, stateArg) {
         return {
           q: 'How are you getting to the port?',
           o: [
-            ['park', 'Park at the port', 'Compare lots nearby', 'Line it up ahead on busy weeks.', ['Port parking', 'f', 'search:port-parking']],
+            ['park', 'Park at the port', 'Compare lots nearby', 'Line it up ahead on busy weeks.'],
             ['ride', 'Get a ride', 'Taxi, rideshare or a friend', ''],
           ],
         };
