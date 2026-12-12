@@ -78,3 +78,11 @@ Shared shell: `brand/tokens.css`, `brand/fonts.css`, `brand/header.{html,css,js}
 - `/sign-up` is hosted on `accounts.sparkfare.com` and themed in the Clerk dashboard: report only. Use `docs/handoff/coastal_calm/clerk-coastal-calm-theme.json` there; its Tailwind `elements` strings do not apply in Clerk's own appearance, only `variables`.
 - Mockup-only items not built: IBM Plex Mono formula on `/how-it-works`, 3-column country guide grid changes, the hub tier lock/unlock Sage states beyond tokens.
 - Not verified: digest, pricing, hub and blog pages were not screenshotted in this run.
+## P3: vacation days, Away Mode, plan, leave, home card: BUILT (PR to `coastal/redesign`)
+- `/home-card` (maker page, `home-card.html`): had its own hex palette, no nav and no footer. Now uses the shared header and footer, token colours, 44 px controls, a white rounded card for the result, terracotta `Make the card` button. Behavior and copy unchanged. The private `/card/<id>` viewer page is a different template and is not touched.
+- `/time-off`, `/away-mode`, `/plan`, `/leave`: restyled through P0 tokens and the shared header/footer; no markup changes. Away Mode's two accordions and `Who can help` list already exist.
+### Not built / held
+- Handoff's unified label "Vacation Days & Long Weekends (2026–2027)" for the `/time-off` heading: the live H1 is "Long weekends and PTO planner, 2026-2027" and tests pin it; changed copy needs a Guard read, so it is held.
+- `Plan this trip` links into the planner, the 12-month timeline bar, and shared state between `/plan`, `/leave`, `/home-card`, `/away-mode` and `/` (behavior; follow-up).
+- Item 2 (leave-planning asks the same question twice): reported only; not investigated in this run.
+- Not verified: `/time-off`, `/leave`, `/plan` were not screenshotted (they need the Worker).
