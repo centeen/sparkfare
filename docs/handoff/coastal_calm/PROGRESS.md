@@ -69,3 +69,12 @@ Shared shell: `brand/tokens.css`, `brand/fonts.css`, `brand/header.{html,css,js}
 ### Not built / not verified
 - `Plan this trip` links on fare cards and route pages (new behavior): follow-up. The `/data/` ledger card and `/flight/` pages are restyled by tokens only; not screenshotted.
 - Verdict check (item 6): not examined for 15%+ below median cards labelled Typical; stale cards: `Last seen` cards keep their existing no-link behaviour (not verified per card).
+
+## P3: vacation days, Away Mode, plan, leave, home card: BUILT (PR to `coastal/redesign`)
+- `/home-card` (maker page, `home-card.html`): had its own hex palette, no nav and no footer. Now uses the shared header and footer, token colours, 44 px controls, a white rounded card for the result, terracotta `Make the card` button. Behavior and copy unchanged. The private `/card/<id>` viewer page is a different template and is not touched.
+- `/time-off`, `/away-mode`, `/plan`, `/leave`: restyled through P0 tokens and the shared header/footer; no markup changes. Away Mode's two accordions and `Who can help` list already exist.
+### Not built / held
+- Handoff's unified label "Vacation Days & Long Weekends (2026–2027)" for the `/time-off` heading: the live H1 is "Long weekends and PTO planner, 2026-2027" and tests pin it; changed copy needs a Guard read, so it is held.
+- `Plan this trip` links into the planner, the 12-month timeline bar, and shared state between `/plan`, `/leave`, `/home-card`, `/away-mode` and `/` (behavior; follow-up).
+- Item 2 (leave-planning asks the same question twice): reported only; not investigated in this run.
+- Not verified: `/time-off`, `/leave`, `/plan` were not screenshotted (they need the Worker).
