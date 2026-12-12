@@ -1,7 +1,8 @@
-# D-202 PR 2: rendered answer strings for the Hub Guard read
+# D-202 PR 2: rendered answer strings for the Hub Guard read (revision 2, after the Hub read of Dec 12)
 
 Generated from `Q()` for a flying trip abroad (20 nights, JFK, a dog). "Link" is what the answer carries; it shows only when that partner is live in `/api/partners`, and then the card adds the tag "Comes with a link". Nothing is pre-selected; every answer is an enabled button.
-Revised after a plain-language edit: three repeated phrases removed (airport parking "Compare" twice in the car answer and again in the getting-there answer; the Wise "check the fees" line said twice).
+
+Applied from the Hub read: G1 (carrier sub-line), G2 (eSIM sub-line, second wording), G3 (pet card shows all five answers), G4 (sponsored line beside the link after a choice, shown at the end), N1, N2, N3. Not applied, owner decides: N5 (label "Pet sitters near you"), N7 (tag scope).
 
 ## Pool or hot tub
 
@@ -20,7 +21,7 @@ Revised after a plain-language edit: three repeated phrases removed (airport par
 | answer | label | button sub-line | after choosing | link |
 |---|---|---|---|---|
 | known | Family or a friend | Care notes for them, and a way to see your pet from your phone | We'll write up care notes for them. Send them in one tap. | Pet cameras (p, petcube) |
-| usual | Our usual sitter | Check they're free, and see your pet from your phone | Ask early. Holidays fill up first. We'll write their care notes. | Pet cameras (p, petcube) |
+| usual | Our usual sitter | Check they're free, and see your pet from your phone | Ask early, especially around holidays. We'll write their care notes. | Pet cameras (p, petcube) |
 | paid | A new sitter | Find one near you | Meet them first. Sparkfare doesn't vet sitters. | Pet sitters near you (f, search:pet-sitters) |
 | board | Boarding | Overnight stays with a local host | Line it up a few weeks ahead. | Boarding on Rover (f, search:pet-sitters) |
 | with | Coming with us |  | Pet entry rules can take weeks. Check them early. | Pet entry rules (o) |
@@ -31,10 +32,10 @@ Revised after a plain-language edit: three repeated phrases removed (airport par
 
 | answer | label | button sub-line | after choosing | link |
 |---|---|---|---|---|
-| rent | Renting one when we land | Compare rental cars at your destination | Bring your driver's license and the card you'll pay with. | Rental cars (p, getrentacar, fallback qeeq) |
+| rent | Renting one when we land | Compare rental cars at your destination | Bring your driver's license and the card you'll pay with. Check what the rental company asks for. | Rental cars (p, getrentacar, fallback qeeq) |
 | airport | It's coming to the airport | Compare airport parking | Check what each lot charges for your dates. | Airport parking (p, parking-access) |
 | drive | It stays in the driveway | Ask someone to move it now and then | A car that moves looks like someone's home. |  |
-| garage | It's in the garage | Lock the garage | Lock the garage and take the opener inside. |  |
+| garage | It's in the garage | Garage door and opener | Lock the garage and take the opener inside. |  |
 
 ## Car, not flying
 
@@ -43,7 +44,7 @@ Revised after a plain-language edit: three repeated phrases removed (airport par
 | answer | label | button sub-line | after choosing | link |
 |---|---|---|---|---|
 | drive | It stays in the driveway | Ask someone to move it now and then | A car that moves looks like someone's home. |  |
-| garage | It's in the garage | Lock the garage | Lock the garage and take the opener inside. |  |
+| garage | It's in the garage | Garage door and opener | Lock the garage and take the opener inside. |  |
 | airport | It's coming to the airport | Compare airport parking | Check what each lot charges for your dates. | Airport parking (p, parking-access) |
 
 ## Getting there, flying
@@ -52,7 +53,7 @@ Revised after a plain-language edit: three repeated phrases removed (airport par
 
 | answer | label | button sub-line | after choosing | link |
 |---|---|---|---|---|
-| park | Park at the airport | Lots and prices near the airport | Check what each lot charges for your dates. | Airport parking (p, parking-access) |
+| park | Park at the airport | Lots and prices near the airport | Pick a lot that suits how long you're away. | Airport parking (p, parking-access) |
 | ride | Taxi or rideshare |  | We'll add a step to line up your ride. |  |
 | drop | Someone drops me off |  |  |  |
 | pick | And a ride waiting when I land | A driver meets you at arrivals |  | Welcome Pickups (p, welcome-pickups, fallback gettransfer) |
@@ -63,9 +64,9 @@ Revised after a plain-language edit: three repeated phrases removed (airport par
 
 | answer | label | button sub-line | after choosing | link |
 |---|---|---|---|---|
-| esim | An eSIM | Data when you land, keep your number | Install it before you fly. | Yesim eSIM (p, yesim) |
+| esim | An eSIM | Data when you land. Needs a phone that takes eSIMs. | Install it before you fly. | Yesim eSIM (p, yesim) |
 | wifi | Wi-Fi only | Plus a VPN for hotel and airport Wi-Fi | Download offline maps first. | NordVPN (p, nordvpn) |
-| carrier | My carrier's travel plan | Easy, often pricier | Check the daily rate before you go. |  |
+| carrier | My carrier's travel plan | Uses the plan you already have | Check the daily rate before you go. |  |
 
 ## Money abroad
 
@@ -94,4 +95,14 @@ Revised after a plain-language edit: three repeated phrases removed (airport par
 |---|---|---|---|---|
 | hold | Hold it at the post office | Free, up to 30 days | It goes on your list for the week before. | USPS Hold Mail (o) |
 | grab | Someone grabs it | Added to your helper's page | We'll add mail and packages to their page. |  |
+
+## After-choice card (G4): "Family or a friend", Petcube live, pet named Biscuit, leaving Apr 10 from JFK
+
+The link and the sponsored line beside it, as rendered:
+
+```html
+<div class="svc"><a class="sv" href="/out/petcube?src=planner&rule=pet&bucket=7-10" target="_blank" rel="sponsored nofollow noopener noreferrer">Pet cameras ↗ </a><p class="tiny spd">Sponsored links here: Sparkfare may earn a commission if you buy through them, at no extra cost to you.</p></div>
+```
+
+The link carries only the step id and the trip-length range: no pet name, airport, place or date.
 

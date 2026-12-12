@@ -73,7 +73,8 @@ test('phone and money: eSIM, then Wi-Fi with a VPN, then carrier; Wise leads wit
   const q = Q('phone', flying);
   assert.deepEqual(ids(q), ['esim', 'wifi', 'carrier']);
   assert.deepEqual(link(q, 'wifi'), ['NordVPN', 'p', 'nordvpn']);
-  assert.equal(q.o[0][2], 'Data when you land, keep your number');
+  assert.equal(q.o[0][2], 'Data when you land. Needs a phone that takes eSIMs.');
+  assert.equal(q.o[2][2], 'Uses the plan you already have', 'no price comparison on the one answer with no partner link (Guard G1)');
   assert.equal(q.o[1][2], 'Plus a VPN for hotel and airport Wi-Fi');
   const m = Q('money', flying);
   assert.equal(m.o[0][0], 'wise');
@@ -136,4 +137,46 @@ test('the tag "Comes with a link" shows only on an answer whose partner is live'
 test('the links copies stay in step', () => {
   assert.equal(read('src/data/planLinks.js'), read('planner/plan-links.js'));
   assert.equal(read('src/data/planAnswers.js'), read('planner/plan-answers.js'));
+});
+
+test('Guard G3: the pet card shows all five answers, so the one without a partner link is not behind a tap', () => {
+  resetState();
+  Object.assign(S, { abroad: true, mode: 'plane', nights: 8, home: 'JFK', where: 'Lisbon, Portugal' });
+  S.w = { pet: true }; S.pet = { kinds: ['dog'], kind: 'dog' };
+  const h = cardHTML('pet');
+  assert.equal([...h.matchAll(/<button class="an"/g)].length, 5);
+  assert.doesNotMatch(h, /Other options/);
+  assert.ok(h.indexOf('data-key="board"') < h.indexOf('data-key="paid"'), 'order stays known, usual, board, paid, with');
+  S.w = { house: true };
+  assert.match(cardHTML('house'), /Other options/, 'other cards keep four visible');
+});
+
+test('Guard G4: after a choice the sponsored line sits beside the partner link, and the link carries no traveler data', () => {
+  resetState();
+  Object.assign(S, { abroad: true, mode: 'plane', nights: 8, home: 'JFK', where: 'Lisbon, Portugal', leave: new Date(Date.UTC(2027, 3, 10)) });
+  S.w = { pet: true }; S.pet = { kinds: ['dog'], kind: 'dog', name: 'Biscuit' };
+  setLivePartners(['petcube']);
+  S.ch = { pet: 'known' };
+  const h = cardHTML('pet');
+  const svc = h.match(/<div class="svc">([\s\S]*?)<\/div>/)[1];
+  assert.match(svc, /Sponsored links here: Sparkfare may earn a commission/);
+  const href = svc.match(/href="([^"]+)"/)[1];
+  assert.match(href.replace(/&amp;/g, '&'), /^\/out\/petcube\?src=planner&rule=[a-z0-9-]*&bucket=[0-9a-z+-]*$/);
+  assert.doesNotMatch(href, /Biscuit|JFK|Lisbon|2027|04-10/i);
+  S.ch = { pet: 'board' };
+  assert.doesNotMatch(cardHTML('pet'), /Sponsored links here/, 'a plain Rover link is not sponsored, so no sponsored line');
+  setLivePartners([]);
+});
+
+test('Guard notes N1 to N3 applied: softer holiday line, rental checklist caveat, no repeated parking or garage wording', () => {
+  const pet = Q('pet', flying).o.find((o) => o[0] === 'usual');
+  assert.match(pet[3], /^Ask early, especially around holidays\./);
+  const rent = Q('car', flying).o.find((o) => o[0] === 'rent');
+  assert.match(rent[3], /Check what the rental company asks for\.$/);
+  const car = Q('car', flying);
+  const getting = Q('getting', flying);
+  assert.notEqual(car.o.find((o) => o[0] === 'airport')[3], getting.o.find((o) => o[0] === 'park')[3]);
+  const g = car.o.find((o) => o[0] === 'garage');
+  assert.notEqual(g[2], g[3]);
+  assert.ok(!g[3].startsWith(g[2]));
 });

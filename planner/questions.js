@@ -10,6 +10,7 @@ import { checkPassport, LEAVE_BY_RULES, stateDeptCountryUrl } from '../leave-by-
 import { wById } from './topics.js';
 import { askBtn } from './ask.js';
 import { linkBtn, resolveStepLink } from './steps.js';
+import { GROUP_DISCLOSURE } from './plan-links.js';
 import { routeFare, FARE_DISCLAIMER, LINK_DISCLOSURE } from './fares.js';
 import { holidayMap, suggestBreaks, breaksIn, breakName } from './pto.js';
 
@@ -150,9 +151,9 @@ export function Q(id, stateArg) {
   }
   if (id === 'car') {
     const drive = ['drive', 'It stays in the driveway', 'Ask someone to move it now and then', "A car that moves looks like someone's home."];
-    const garage = ['garage', "It's in the garage", 'Lock the garage', N >= 21 ? "Over 3 weeks, a battery maintainer helps it start when you're back." : 'Lock the garage and take the opener inside.'];
+    const garage = ['garage', "It's in the garage", 'Garage door and opener', N >= 21 ? "Over 3 weeks, a battery maintainer helps it start when you're back." : 'Lock the garage and take the opener inside.'];
     const airport = ['airport', "It's coming to the airport", 'Compare airport parking', 'Check what each lot charges for your dates.', ['Airport parking', 'p', 'parking-access']];
-    const rent = ['rent', 'Renting one when we land', 'Compare rental cars at your destination', "Bring your driver's license and the card you'll pay with.", ['Rental cars', 'p', 'getrentacar', 'qeeq']];
+    const rent = ['rent', 'Renting one when we land', 'Compare rental cars at your destination', "Bring your driver's license and the card you'll pay with. Check what the rental company asks for.", ['Rental cars', 'p', 'getrentacar', 'qeeq']];
     return {
       q: 'Any cars to sort for this trip?',
       o: m === 'plane' ? [rent, airport, drive, garage] : [drive, garage, airport],
@@ -165,7 +166,7 @@ export function Q(id, stateArg) {
         q: "Who's looking after " + p + '?',
         o: [
           ['known', 'Family or a friend', 'Care notes for them, and a way to see ' + p + ' from your phone', "We'll write up care notes for " + (helperOfState('pet', state) || 'them') + '. Send them in one tap.', ['Pet cameras', 'p', 'petcube'], 'page'],
-          ['usual', 'Our usual sitter', "Check they're free, and see " + p + ' from your phone', "Ask early. Holidays fill up first. We'll write their care notes.", ['Pet cameras', 'p', 'petcube'], 'page'],
+          ['usual', 'Our usual sitter', "Check they're free, and see " + p + ' from your phone', "Ask early, especially around holidays. We'll write their care notes.", ['Pet cameras', 'p', 'petcube'], 'page'],
           ['paid', 'A new sitter', 'Find one near you', "Meet them first. Sparkfare doesn't vet sitters.", ['Pet sitters near you', 'f', 'search:pet-sitters']],
           ['board', 'Boarding', 'Overnight stays with a local host', hol ? 'Holiday weeks fill up. Line it up soon.' : 'Line it up a few weeks ahead.', ['Boarding on Rover', 'f', 'search:pet-sitters']],
           ['with', 'Coming with us', '', ab ? 'Pet entry rules can take weeks. Check them early.' : 'Pack food, meds and the leash.', ab ? ['Pet entry rules', 'o'] : null],
@@ -269,7 +270,7 @@ export function Q(id, stateArg) {
       return {
         q: 'How are you getting to the airport?',
         o: [
-          ['park', 'Park at the airport', 'Lots and prices near the airport', hol ? 'Lots fill up on holiday weeks. Line it up early.' : 'Check what each lot charges for your dates.', ['Airport parking', 'p', 'parking-access']],
+          ['park', 'Park at the airport', 'Lots and prices near the airport', hol ? 'Lots fill up on holiday weeks. Line it up early.' : "Pick a lot that suits how long you're away.", ['Airport parking', 'p', 'parking-access']],
           ['ride', 'Taxi or rideshare', '', "We'll add a step to line up your ride."],
           ['drop', 'Someone drops me off', '', ''],
         ].concat(ab ? [['pick', 'And a ride waiting when I land', 'A driver meets you at arrivals', '', ['Welcome Pickups', 'p', 'welcome-pickups', 'gettransfer']]] : []),
@@ -300,9 +301,9 @@ export function Q(id, stateArg) {
       return {
         q: 'Phone data abroad?',
         o: [
-          ['esim', 'An eSIM', 'Data when you land, keep your number', 'Install it before you fly.', ['Yesim eSIM', 'p', 'yesim']],
+          ['esim', 'An eSIM', 'Data when you land. Needs a phone that takes eSIMs.', 'Install it before you fly.', ['Yesim eSIM', 'p', 'yesim']],
           ['wifi', 'Wi-Fi only', 'Plus a VPN for hotel and airport Wi-Fi', 'Download offline maps first.', ['NordVPN', 'p', 'nordvpn']],
-          ['carrier', "My carrier's travel plan", 'Easy, often pricier', 'Check the daily rate before you go.'],
+          ['carrier', "My carrier's travel plan", 'Uses the plan you already have', 'Check the daily rate before you go.'],
         ],
       };
   }
@@ -674,14 +675,19 @@ export function cardHTML(id) {
       });
     }
     const mo = (S.more || {})[id];
-    const vis = oo.length > 4 && !mo ? oo.slice(0, 4) : oo;
+    const lim = id === 'pet' ? 5 : 4; // the pet card shows all five answers: "Coming with us" has no partner link and is not tucked behind a tap (Guard G3)
+    const vis = oo.length > lim && !mo ? oo.slice(0, lim) : oo;
     h += '<p class="qq">' + esc(q.q) + '</p><div class="ans">' + vis.map((x) => '<button class="an" data-action="choose" data-id="' + id + '" data-key="' + x[0] + '"><b>' + esc(x[1]) + '</b>' + (x[2] ? '<span>' + esc(x[2]) + '</span>' : '') + withLinkTag(x[4], id) + '</button>').join('') + '</div>'
-      + (oo.length > 4 && !mo ? '<button class="link morea" data-action="more-opts" data-id="' + id + '">Other options (' + (oo.length - 4) + ')</button>' : '');
+      + (oo.length > lim && !mo ? '<button class="link morea" data-action="more-opts" data-id="' + id + '">Other options (' + (oo.length - lim) + ')</button>' : '');
   } else {
     h += '<p class="done1">' + esc(o[1]) + '</p>' + (o[3] ? '<p class="then">' + esc(o[3]) + '</p>' : '');
     if (o[5] === 'police') h += polHTML();
     if (o[5] === 'page') h += '<div class="hrow"><input value="' + esc(S.helper[id] || '') + '" placeholder="Their name" aria-label="Their name" data-change="helper" data-id="' + id + '">' + askBtn(id) + '</div>';
-    if (o[4]) { const lb = linkBtn(o[4], id); if (lb) h += '<div class="svc">' + lb + '</div>'; }
+    if (o[4]) {
+      const lb = linkBtn(o[4], id);
+      // D-202 Guard G4: the sponsored line sits beside a partner link right after the choice, as well as at the foot of the page.
+      if (lb) h += '<div class="svc">' + lb + (resolveStepLink(o[4], { id }).sponsored ? '<p class="tiny spd">' + esc(GROUP_DISCLOSURE) + '</p>' : '') + '</div>';
+    }
   }
   return h + '</div></div>';
 }
