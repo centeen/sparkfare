@@ -29,9 +29,9 @@ test('Clerk variables are the brand tokens, read from the page; a token that can
   assert.equal(all.colorDanger, tok('clay'));
   assert.equal(all.colorTextOnPrimaryBackground, '#FFFFFF');
   assert.match(all.fontFamily, /^Inter,/);
-  assert.equal(all.borderRadius, '6px');
+  assert.equal(all.borderRadius, '0.75rem');
   const bare = page.clerkVariables(null);
-  assert.deepEqual(Object.keys(bare).sort(), ['borderRadius', 'fontFamily']);
+  assert.deepEqual(Object.keys(bare).sort(), ['borderRadius', 'fontFamily', 'fontFamilyButtons']);
 });
 
 function fakeDoc({ ours = 'H1', clerkH1 = false } = {}) {

@@ -69,3 +69,12 @@ Shared shell: `brand/tokens.css`, `brand/fonts.css`, `brand/header.{html,css,js}
 ### Not built / not verified
 - `Plan this trip` links on fare cards and route pages (new behavior): follow-up. The `/data/` ledger card and `/flight/` pages are restyled by tokens only; not screenshotted.
 - Verdict check (item 6): not examined for 15%+ below median cards labelled Typical; stale cards: `Last seen` cards keep their existing no-link behaviour (not verified per card).
+
+## P4: digest, trust pages, blog, sign-in, sign-up, referral hub: BUILT (PR to `coastal/redesign`)
+- Fixed walkthrough item 5: `(D-021)` removed from the public `/how-it-works` heading.
+- `/sign-in`: Clerk card follows `clerk-coastal-calm-theme.json` (slate links and text, canvas inputs with a terracotta focus ring, 0.75rem radius, terracotta primary button, Plus Jakarta Sans buttons). Page was already on the Sand page with the Ticket Stub header. `tests/k_b8_signin.test.js` updated for the new radius and button font.
+- Digest, `/pricing`, `/disclosure`, `/blog`, `/hub` and the Worker-rendered pages follow the P0 tokens, shared header and footer; no markup changes.
+### Not done
+- `/sign-up` is hosted on `accounts.sparkfare.com` and themed in the Clerk dashboard: report only. Use `docs/handoff/coastal_calm/clerk-coastal-calm-theme.json` there; its Tailwind `elements` strings do not apply in Clerk's own appearance, only `variables`.
+- Mockup-only items not built: IBM Plex Mono formula on `/how-it-works`, 3-column country guide grid changes, the hub tier lock/unlock Sage states beyond tokens.
+- Not verified: digest, pricing, hub and blog pages were not screenshotted in this run.
