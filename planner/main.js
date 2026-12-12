@@ -682,12 +682,11 @@ function handleAction(el, e) {
       break;
     }
     case 'open-pass': openPass(); break;
-    case 'print-from-pass': closeRv(); go('print'); break;
+    case 'print-from-pass': closeRv(); if (signinGateOn() && !signedInEmail()) openGate('print'); else go('print'); break;
     case 'wallet-soon': toast(WALLET_SOON[el.dataset.wallet] || WALLET_SOON.apple); break;
     case 'do-print':
-      planner.print();
-      try { window.print(); } catch (err) {}
-      toast("If no print window opened, use your browser's Print or Share menu.");
+      if (signinGateOn() && !signedInEmail()) { openGate('print'); break; }
+      doPrint();
       break;
     case 'need-acct': if (signinGateOn()) openGate(el.dataset.gate || 'save'); else signSheet(); break;
     case 'open-guide': window.open(el.dataset.url, '_blank', 'noopener'); break;
@@ -792,6 +791,11 @@ function handleChange(el) {
 }
 
 // D-201: signed in already means the action runs now; signed out opens the sheet, and signing in saves the plan and then runs the action once.
+function doPrint() {
+  planner.print();
+  try { window.print(); } catch (err) {}
+  toast("If no print window opened, use your browser's Print or Share menu.");
+}
 function openGate(action) {
   if (signedInEmail()) { runGated(signedInEmail(), action); return; }
   rememberAction(action);
@@ -802,7 +806,7 @@ function runGated(email, action) {
     email,
     hasPlan: () => !!S.made,
     save: (e) => new Promise((done) => savePlan(e, saveWanted(), () => { if (S.made) renderPlan(); done(); })),
-    handlers: { print: () => { planner.print(); try { window.print(); } catch (err) {} } },
+    handlers: { print: () => { if (S.view !== 'print') go('print'); doPrint(); } },
     direct: action,
   });
 }

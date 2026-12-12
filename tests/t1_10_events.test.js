@@ -155,7 +155,8 @@ test('the planner calls each event from the right place, and nowhere else sends 
   assert.match(m, /planner\.question\(id, k\)/);
   assert.match(m, /go\('plan'\);\s*planner\.plan\(\)/);
   assert.equal((m.match(/planner\.ask\(/g) || []).length, 2, 'copy and send both count');
-  assert.match(m, /case 'do-print':\s*planner\.print\(\)/);
+  assert.match(m, /case 'do-print':[^\n]*\n(?:[^\n]*openGate[^\n]*\n)?\s*doPrint\(\)/);
+  assert.match(m, /function doPrint\(\) \{\s*planner\.print\(\)/);
   assert.doesNotMatch(m, /\/api\/events/);
   const e = read('planner/events.js');
   assert.equal((e.match(/fetch\(/g) || []).length, 1);
