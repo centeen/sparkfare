@@ -799,10 +799,12 @@ function doPrint() {
 function openGate(action) {
   if (signedInEmail()) { runGated(signedInEmail(), action); return; }
   rememberAction(action);
-  openKeepSheet({}, (email) => runGated(email, null));
+  planner.gate('gate_shown', action);
+  openKeepSheet({}, (email, method) => { planner.gate('signin_done', action, method); runGated(email, null, action); }, () => planner.gate('gate_dismissed', action));
 }
-function runGated(email, action) {
+function runGated(email, action, pressed) {
   return afterSignInRun({
+    onDone: (a) => planner.gate('action_done', a || pressed || 'save'),
     email,
     hasPlan: () => !!S.made,
     save: (e) => new Promise((done) => savePlan(e, saveWanted(), () => { if (S.made) renderPlan(); done(); })),

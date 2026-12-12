@@ -64,12 +64,16 @@ async function clerkWithUi() {
 }
 
 /** Open the sheet. `afterSignIn(email)` runs once when this tab has a session; the sheet is closed first. */
-export async function openKeepSheet(caps = {}, afterSignIn = () => {}) {
+export async function openKeepSheet(caps = {}, afterSignIn = () => {}, onDismiss = () => {}) {
   const d = document.createElement('dialog');
   d.className = 'rv'; d.id = 'rv';
   d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'keepH');
   d.innerHTML = keepSheetHTML(caps);
   showSheet(d);
+  let signedIn = false;
+  // Closed without signing in (Not now, Esc, backdrop): count it once.
+  const watch = new MutationObserver(() => { if (!document.body.contains(d)) { watch.disconnect(); if (!signedIn) onDismiss(); } });
+  watch.observe(document.body, { childList: true });
   const box = d.querySelector('#keepClerk');
   try {
     const clerk = await clerkWithUi();
@@ -87,10 +91,13 @@ export async function openKeepSheet(caps = {}, afterSignIn = () => {}) {
   }
   function done(clerk) {
     const email = clerk.user && clerk.user.primaryEmailAddress && clerk.user.primaryEmailAddress.emailAddress;
-    if (!email) return;
+    if (!email || signedIn) return;
+    signedIn = true;
+    const ext = (clerk.user.externalAccounts || []).map((a) => String(a.provider || ''));
+    const method = ext.length === 0 ? 'email' : ext.some((p) => p.includes('google')) ? 'google' : 'other'; // a word only, never the account
     setSession(clerk.session);
     setSignedInEmail(email);
     closeRv();
-    afterSignIn(email);
+    afterSignIn(email, method);
   }
 }

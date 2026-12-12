@@ -67,7 +67,7 @@ test('a signed-in visitor: the named action runs directly; only "save" saves', a
 
 test('wiring: a signed-out press remembers the action and opens the sheet; sign-in runs it; no address carries it', () => {
   const m = read('planner/main.js');
-  assert.match(m, /function openGate\(action\) \{\s*if \(signedInEmail\(\)\) \{ runGated\(signedInEmail\(\), action\); return; \}\s*rememberAction\(action\);\s*openKeepSheet\(\{\}, \(email\) => runGated\(email, null\)\);/);
+  assert.match(m, /function openGate\(action\) \{\s*if \(signedInEmail\(\)\) \{ runGated\(signedInEmail\(\), action\); return; \}\s*rememberAction\(action\);\s*planner\.gate\('gate_shown\', action\);\s*openKeepSheet\(\{\}, \(email, method\) => \{ planner\.gate\('signin_done\', action, method\); runGated\(email, null, action\); \}/);
   const r = read('planner/resume.js');
   assert.ok(!/location|history\.|URLSearchParams|fetch\(/.test(r), 'the resume code touches no address and sends nothing itself');
 });

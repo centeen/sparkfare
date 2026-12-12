@@ -316,9 +316,9 @@ export function renderDealsPage(html, indexable) {
 import { plannerStartEnabled, dealsPageEnabled } from './plannerFlags.js';
 import { homePageEnabled, renderHomePage } from './homePage.js';
 export { plannerStartEnabled, dealsPageEnabled };
-import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
+import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS, GATE_EVENTS, PLANNER_SOURCE, PLAN_SOURCE } from './planEvents.js';
 import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardUpdate, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
-import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, handleTripPlanIcs, purgeTripPlans, verifiedAddress } from './tripPlans.js';
+import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, handleTripPlanIcs, purgeTripPlans, verifiedAddress, tripPlansEnabled } from './tripPlans.js';
 import { handleFareWatchCreate, handleFareWatchConfirm, handleFareWatchCancel, runTripFareWatches, tripFareWatchEnabled } from './tripFareWatch.js';
 import { runTripReminders, tripPlanCoversTrip, tripRemindersEnabled } from './tripReminders.js';
 import { DESTINATION_COUNTRY_MAP as TRIP_COUNTRY_MAP } from './data/leaveByRules.js';
@@ -5569,6 +5569,21 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
             source: PLAN_SOURCE,
             meta: { ...pm, ua_class: classifyUserAgent(request.headers.get('User-Agent')) }
           }));
+        }
+        return jsonResponse(200, { ok: true });
+      }
+
+      // D-201: the sign-in sheet's events, only while ENABLE_PLAN_SIGNIN_GATE is on and saving is on. Same fixed-shape rule.
+      if (GATE_EVENTS.includes(data.event_type)) {
+        if (env.ENABLE_PLAN_SIGNIN_GATE === 'true' && tripPlansEnabled(env)) {
+          const gm = planEventMeta(data.event_type, data.meta);
+          if (gm) {
+            ctx.waitUntil(logEvent(env, {
+              event_type: data.event_type,
+              source: PLANNER_SOURCE,
+              meta: { ...gm, ua_class: classifyUserAgent(request.headers.get('User-Agent')) }
+            }));
+          }
         }
         return jsonResponse(200, { ok: true });
       }

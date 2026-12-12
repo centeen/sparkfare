@@ -18,6 +18,11 @@ export const SERVER_PLAN_EVENTS = ['reminder_optin', 'homecard_created', 'homeca
 // a fixed shape, tokens and small numbers only, never a date, a name, a place the visitor typed, a message or an address.
 export const PLANNER_SOURCE = 'planner';
 export const PLANNER_CLIENT_EVENTS = ['planner_start', 'planner_question', 'planner_plan', 'planner_ask', 'planner_print'];
+// D-201: the sign-in sheet's four events. A fixed word for the action and, for signin_done, how the visitor signed in. Only logged while
+// ENABLE_PLAN_SIGNIN_GATE is on (see /api/events). No address, no plan, no account id.
+export const GATE_EVENTS = ['gate_shown', 'gate_dismissed', 'signin_done', 'action_done'];
+export const GATE_ACTIONS = ['save', 'print'];
+export const GATE_METHODS = ['google', 'email', 'other'];
 export const PLANNER_ENTRY_SOURCES = ['direct', 'home', 'away-mode', 'route', 'check', 'time-off', 'other'];
 export const ASK_TONES = ['short', 'warm'];
 
@@ -65,6 +70,12 @@ export function planEventMeta(type, m) {
     }
     case 'planner_print': // a count only
       return {};
+    case 'gate_shown':
+    case 'gate_dismissed':
+    case 'action_done':
+      return GATE_ACTIONS.includes(x.action) ? { action: x.action } : null;
+    case 'signin_done':
+      return GATE_ACTIONS.includes(x.action) ? { action: x.action, method: GATE_METHODS.includes(x.method) ? x.method : 'other' } : null;
     case 'away_mode_view': // a visit to /away-mode, counted so partner clicks can be compared per 100 views
       return {};
     case 'reminder_optin':
