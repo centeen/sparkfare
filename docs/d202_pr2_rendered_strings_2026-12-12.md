@@ -2,7 +2,7 @@
 
 Generated from `Q()` for a flying trip abroad (20 nights, JFK, a dog). "Link" is what the answer carries; it shows only when that partner is live in `/api/partners`, and then the card adds the tag "Comes with a link". Nothing is pre-selected; every answer is an enabled button.
 
-Applied from the Hub read: G1 (carrier sub-line), G2 (eSIM sub-line, second wording), G3 (pet card shows all five answers), G4 (sponsored line beside the link after a choice, shown at the end), N1, N2, N3. Not applied, owner decides: N5 (label "Pet sitters near you"), N7 (tag scope).
+Applied from the Hub read: G1 (carrier sub-line), G2 (eSIM sub-line, second wording), G3 (pet card shows all five answers), G4 (sponsored line beside the link after a choice, shown at the end), N1, N2, N3. N5 applied afterwards (label is now "Sitters on Rover"). Not applied, owner decides: N7 (tag scope).
 
 ## Pool or hot tub
 
@@ -22,7 +22,7 @@ Applied from the Hub read: G1 (carrier sub-line), G2 (eSIM sub-line, second word
 |---|---|---|---|---|
 | known | Family or a friend | Care notes for them, and a way to see your pet from your phone | We'll write up care notes for them. Send them in one tap. | Pet cameras (p, petcube) |
 | usual | Our usual sitter | Check they're free, and see your pet from your phone | Ask early, especially around holidays. We'll write their care notes. | Pet cameras (p, petcube) |
-| paid | A new sitter | Find one near you | Meet them first. Sparkfare doesn't vet sitters. | Pet sitters near you (f, search:pet-sitters) |
+| paid | A new sitter | Find one near you | Meet them first. Sparkfare doesn't vet sitters. | Sitters on Rover (f, search:pet-sitters) |
 | board | Boarding | Overnight stays with a local host | Line it up a few weeks ahead. | Boarding on Rover (f, search:pet-sitters) |
 | with | Coming with us |  | Pet entry rules can take weeks. Check them early. | Pet entry rules (o) |
 

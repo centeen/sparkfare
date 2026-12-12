@@ -41,6 +41,7 @@ test('pets: family and usual sitter carry Petcube; boarding goes to Rover; nobod
   assert.deepEqual(link(q, 'known'), ['Pet cameras', 'p', 'petcube']);
   assert.deepEqual(link(q, 'usual'), ['Pet cameras', 'p', 'petcube']);
   assert.deepEqual(link(q, 'board'), ['Boarding on Rover', 'f', 'search:pet-sitters']);
+  assert.deepEqual(link(q, 'paid'), ['Sitters on Rover', 'f', 'search:pet-sitters'], 'the new-sitter link says where it goes (Guard N5)');
   assert.notEqual((link(q, 'with') || [])[1], 'p', 'coming with us carries no partner link');
   assert.match(q.o.find((o) => o[0] === 'board')[2], /^Overnight stays with a local host$/);
 });

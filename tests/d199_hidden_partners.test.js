@@ -52,11 +52,21 @@ test('the migration is idempotent (a second run changes nothing) and never sets 
 
 test('no in-code partner list, static page, blog post, generator or email template names the new partners', () => {
   for (const slug of NEW) assert.ok(!AWAY_MODE_PARTNERS.some((p) => p.slug === slug), `${slug} must not be in AWAY_MODE_PARTNERS`);
-  const files = ['disclosure.html', 'away-mode.html', 'about.html', 'plan.html', 'src/data/planLinks.js', 'src/data/planSteps.js', 'src/email.js', 'src/leaveReady.js', 'src/longLeave.js']
+  const files = ['disclosure.html', 'away-mode.html', 'about.html', 'plan.html', 'src/data/planSteps.js', 'src/email.js', 'src/leaveReady.js', 'src/longLeave.js']
     .concat(fs.readdirSync(path.join(ROOT, 'blog')).filter((f) => f.endsWith('.html')).map((f) => `blog/${f}`));
   for (const f of files) {
     const t = read(f);
     for (const needle of ['getrentacar', 'gettransfer', 'GetRentacar', 'GetTransfer']) assert.ok(!t.includes(needle), `${f} must not mention ${needle}`);
+  }
+});
+
+// D-202 PR 2 puts both slugs in the planner's partner list on purpose. A slug in that list resolves to a link only when the partner is live, so while
+// the rows are pending the planner shows nothing for them.
+test('the planner lists the new slugs but resolves no link for them while they are not live', async () => {
+  const { resolveLink, PLANNER_PARTNERS } = await import('../src/data/planLinks.js');
+  for (const slug of NEW) {
+    assert.ok(PLANNER_PARTNERS.includes(slug), slug);
+    assert.equal(resolveLink({ type: 'partner', target: slug }, { livePartners: [] }), null, slug);
   }
 });
 

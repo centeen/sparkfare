@@ -167,7 +167,7 @@ export function Q(id, stateArg) {
         o: [
           ['known', 'Family or a friend', 'Care notes for them, and a way to see ' + p + ' from your phone', "We'll write up care notes for " + (helperOfState('pet', state) || 'them') + '. Send them in one tap.', ['Pet cameras', 'p', 'petcube'], 'page'],
           ['usual', 'Our usual sitter', "Check they're free, and see " + p + ' from your phone', "Ask early, especially around holidays. We'll write their care notes.", ['Pet cameras', 'p', 'petcube'], 'page'],
-          ['paid', 'A new sitter', 'Find one near you', "Meet them first. Sparkfare doesn't vet sitters.", ['Pet sitters near you', 'f', 'search:pet-sitters']],
+          ['paid', 'A new sitter', 'Find one near you', "Meet them first. Sparkfare doesn't vet sitters.", ['Sitters on Rover', 'f', 'search:pet-sitters']],
           ['board', 'Boarding', 'Overnight stays with a local host', hol ? 'Holiday weeks fill up. Line it up soon.' : 'Line it up a few weeks ahead.', ['Boarding on Rover', 'f', 'search:pet-sitters']],
           ['with', 'Coming with us', '', ab ? 'Pet entry rules can take weeks. Check them early.' : 'Pack food, meds and the leash.', ab ? ['Pet entry rules', 'o'] : null],
         ],
