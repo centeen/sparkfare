@@ -9,17 +9,51 @@
 <link rel="stylesheet" href="/brand/tokens.css">
 <link rel="stylesheet" href="/brand/fonts.css">
 <style>
-body{font-family: var(--font-body);max-width:40rem;margin:0 auto;padding:1.25rem 1rem 3rem;color:#1d1d1b;background:#fbf8f1;line-height:1.5}
-h1{font-size:1.6rem}label{display:block;margin:.8rem 0 .2rem;font-weight:600}
-input,select,button,textarea{font:inherit;padding:.5rem;box-sizing:border-box}
+body{font-family:var(--font-body);margin:0;color:var(--sf-ink);background:var(--sf-canvas);line-height:1.5}
+main{max-width:40rem;margin:0 auto;padding:var(--space-5) var(--space-4) var(--space-7)}
+h1,h2{font-family:var(--font-display);color:var(--sf-primary);letter-spacing:-.02em}
+h1{font-size:1.9rem;font-weight:800}h2{font-size:1.2rem;font-weight:700}
+label{display:block;margin:.8rem 0 .2rem;font-weight:600}
+input,select,button,textarea{font:inherit;padding:.6rem .75rem;box-sizing:border-box;min-height:44px;border:1px solid var(--sf-border);border-radius:var(--sf-radius-md);background:var(--sf-surface);color:var(--sf-ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sf-accent);box-shadow:0 0 0 3px var(--sf-accent-soft)}
 input[type=text],input[type=date],textarea{width:100%}
+button{cursor:pointer;background:var(--sf-surface-alt);font-weight:600}
 .row{display:flex;gap:.5rem;margin:.4rem 0}.row input[type=text]{flex:1}
-.hint{color:#555;font-size:.92rem}.err{color:#a32;margin:.6rem 0}.box{background:#fff;border:1px solid #ddd;border-radius:8px;padding:1rem;margin:1rem 0}
-button.primary{background:var(--sage);color:var(--on-sage);border:0;border-radius:6px;padding:.7rem 1.2rem;margin-top:1rem}
+.hint{color:var(--sf-ink-muted);font-size:.92rem}.err{color:var(--sf-stale);margin:.6rem 0}
+.box{background:var(--sf-surface);border:1px solid var(--sf-border);border-radius:var(--sf-radius-xl);box-shadow:var(--sf-shadow-md);padding:var(--space-5);margin:1rem 0}
+button.primary{background:var(--sf-accent-strong);color:var(--sf-accent-text);border:0;border-radius:var(--sf-radius-md);padding:.7rem 1.4rem;margin-top:1rem;font-family:var(--font-display);font-weight:700}
+button.primary:hover{background:var(--sf-accent-strong-hover)}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav sf-nav" aria-label="Main">
+      <a href="/" class="brand-link">
+        <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M8,8 L8,36 L30,36 L27,29 L30,22 L27,15 L30,8 Z" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="18" cy="22" r="3.5" fill="var(--sf-accent)"/>
+        </svg>
+        Sparkfare
+      </a>
+      <div class="sf-menu" id="sf-menu">
+        <a href="/deals#deals">Deals</a>
+        <a href="/time-off">Vacation days</a>
+        <a href="/away-mode">Away Mode</a>
+        <a href="/how-it-works" class="sf-menu-phone">How it works</a>
+        <div class="sf-account">
+          <details class="sf-account-menu sf-signed-in-only" hidden>
+            <summary>Account</summary>
+            <div class="sf-account-links"><a href="/watchlists">Watchlists</a><a href="/trips">Trips</a><a href="/account">Preferences</a></div>
+          </details>
+          <a class="sign-in-link" id="sign-in-nav-link" href="/sign-in">Sign in</a>
+          <a class="sign-up-link sf-signed-out-only sf-menu-phone" id="sign-up-nav-link" href="https://accounts.sparkfare.com/sign-up?redirect_url=https%3A%2F%2Fsparkfare.com%2Faccount">Sign up</a>
+        </div>
+      </div>
+      <a href="/" class="sf-cta" id="sf-nav-cta">Start a plan &rarr;</a>
+      <button type="button" class="sf-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="sf-menu">☰</button>
+    </nav>
+    <link rel="stylesheet" href="/brand/header.css">
+    <script src="/brand/header.js"></script>
 <main id="main">
 <p><a href="/plan">Back to your plan</a></p>
 <h1>Home card</h1>
@@ -113,5 +147,7 @@ button.primary{background:var(--sage);color:var(--on-sage);border:0;border-radiu
   });
 })();
 </script>
+<script src="/nav-auth.js"></script>
+<script src="/site-footer.js" defer></script>
 </body>
 </html>
