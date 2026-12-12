@@ -356,9 +356,9 @@ test('every planner/*.js module imports cleanly and every inline script in start
   assert.ok(html.includes('<script type="module" src="/planner/main.js"></script>'), 'start.html loads /planner/main.js');
 });
 
-test('wrangler.jsonc keeps ENABLE_PLANNER_V11 dark and lists /start, /start.html, and /planner/* in run_worker_first', () => {
+test('wrangler.jsonc has ENABLE_PLANNER_V11 on (D-198) and lists /start, /start.html, and /planner/* in run_worker_first', () => {
   const raw = read('wrangler.jsonc');
-  assert.match(raw, /"ENABLE_PLANNER_V11"\s*:\s*"false"/);
+  assert.match(raw, /"ENABLE_PLANNER_V11"\s*:\s*"true"/);
   assert.match(raw, /"run_worker_first"\s*:\s*\[[^\]]*"\/start"/);
   assert.match(raw, /"run_worker_first"\s*:\s*\[[^\]]*"\/start\.html"/);
   assert.match(raw, /"run_worker_first"\s*:\s*\[[^\]]*"\/planner\/\*"/);

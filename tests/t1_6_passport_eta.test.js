@@ -373,8 +373,8 @@ test('T1.6 privacy, prototype-rule removal, dark gating, flags, and inline scrip
 
     // 3. wrangler.jsonc keeps flags off and Worker gates /start, /planner/*, /passport, /api/passport-check/status
     const cfg = read('wrangler.jsonc');
-    assert.match(cfg, /"ENABLE_PLANNER_V11"\s*:\s*"false"/);
-    assert.match(cfg, /"ENABLE_PASSPORT_CHECK"\s*:\s*"false"/);
+    assert.match(cfg, /"ENABLE_PLANNER_V11"\s*:\s*"true"/);
+    assert.match(cfg, /"ENABLE_PASSPORT_CHECK"\s*:\s*"true"/);
 
     const ctx = { waitUntil: () => {} };
     const fakeAssets = {

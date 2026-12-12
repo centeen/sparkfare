@@ -101,7 +101,7 @@ test('/start is in no sitemap and has no link from any page or the shared header
 test('routing: /api/* reaches the Worker, so the status route is served by it and not as a static file', () => {
   const raw = read('wrangler.jsonc');
   assert.match(raw, /"\/api\/\*"/);
-  assert.match(raw, /"ENABLE_PLANNER_V11"\s*:\s*"false"/);
+  assert.match(raw, /"ENABLE_PLANNER_V11"\s*:\s*"true"/);
   assert.ok(!fs.existsSync(path.join(ROOT, 'api', 'planner', 'status')), 'no static file may shadow the route');
 });
 

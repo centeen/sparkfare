@@ -325,6 +325,6 @@ test('plan-entry.js: flag off changes nothing and remembers it; flag on un-hides
 });
 
 test('the flag ships off and /plan is routed to the Worker', () => {
-  assert.match(read('wrangler.jsonc'), /"ENABLE_LEAVE_BY_PLAN":\s*"false"/);
+  assert.match(read('wrangler.jsonc'), /"ENABLE_LEAVE_BY_PLAN":\s*"true"/);
   assert.match(read('wrangler.jsonc'), /"\/plan",/);
 });

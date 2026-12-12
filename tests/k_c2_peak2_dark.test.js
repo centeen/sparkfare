@@ -11,10 +11,10 @@ import { renderCardHtml } from '../src/homeCard.js';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 
-test('the Wave 1 flags stay off', () => {
+test('the Wave 1 flags are on since D-198 (2026-12-12)', () => {
   const w = read('wrangler.jsonc');
   for (const flag of ['ENABLE_LEAVE_BY_PLAN', 'ENABLE_PLAN_REMINDERS', 'ENABLE_HOME_CARD', 'ENABLE_PASSPORT_CHECK']) {
-    assert.match(w, new RegExp('"' + flag + '":\\s*"false"'), flag + ' must stay "false" until the owner flips it');
+    assert.match(w, new RegExp('"' + flag + '":\\s*"true"'), flag + ' is on since D-198');
   }
 });
 
