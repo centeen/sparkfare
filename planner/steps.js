@@ -21,7 +21,8 @@ export function linkBtn(x, ruleId) {
 export const LINK_TYPES = { o: 'official', p: 'partner', f: 'free' };
 export function resolveStepLink(l, x) {
   const nights = trip().nights;
-  return resolveLink({ type: LINK_TYPES[l[1]] || 'free', target: l[2] || '' }, { livePartners, ruleId: x && x.id, bucket: bucketForDays(nights), officialUrl: x && x.officialUrl });
+  const fb = l[1] === 'p' && l[3] ? { type: 'partner', target: l[3] } : undefined; // an optional second partner when the first is not live (D-202)
+  return resolveLink({ type: LINK_TYPES[l[1]] || 'free', target: l[2] || '', ...(fb ? { fallback: fb } : {}) }, { livePartners, ruleId: x && x.id, bucket: bucketForDays(nights), officialUrl: x && x.officialUrl });
 }
 export function linkHTML(l, x) {
   const r = resolveStepLink(l, x);

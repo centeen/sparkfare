@@ -41,7 +41,7 @@ export const ANSWER_TABLE = {
   visa: ['need', 'checked', 'applied'],
   security: ['alarm', 'lights', 'basic'],
   pool: ['service', 'someone', 'self'],
-  car: ['drive', 'garage', 'airport'],
+  car: ['drive', 'garage', 'airport', 'rent'],
 };
 
 const TOPIC_ID_SET = new Set(CANONICAL_TOPIC_IDS);
@@ -60,10 +60,14 @@ export function allowedAnswerIds(topicId, context = null) {
   if (abroad === false && ABROAD_ONLY_SET.has(topicId)) return [];
 
   if (topicId === 'mail') {
-    if (typeof nights === 'number' && nights <= 30) {
+    if (typeof nights === 'number' && nights < 14) { // D-202: scan is offered from 14 nights
       return base.filter((k) => k !== 'scan');
     }
     return base.slice();
+  }
+
+  if (topicId === 'car') {
+    return mode === 'plane' ? base.slice() : base.filter((k) => k !== 'rent'); // renting when we land only makes sense when flying (D-202)
   }
 
   if (topicId === 'money') {

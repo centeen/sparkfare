@@ -45,7 +45,7 @@ const CANONICAL_ANSWER_TABLE = {
   visa: ['need', 'checked', 'applied'],
   security: ['alarm', 'lights', 'basic'],
   pool: ['service', 'someone', 'self'],
-  car: ['drive', 'garage', 'airport'],
+  car: ['drive', 'garage', 'airport', 'rent'], // D-202: renting when we land (flying only)
 };
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;

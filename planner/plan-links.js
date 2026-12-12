@@ -7,6 +7,9 @@
 //   partner   a Sparkfare partner, only when that slug is LIVE (the caller passes the live set from GET /api/partners), through
 //             /out/<slug>?src=planner&rule=<step id>&bucket=<bucket>, marked sponsored, with the commission line before the first one in a group;
 //   none      nothing to link (a partner that is not live, a city page not built yet): the step still shows, without a button.
+// D-202a (order rule): on the planner's QUESTION cards an answer that carries a partner link may be placed first. Lists of partner cards (Away Mode
+// checklist, Trip kit tiles, any partners side by side) stay payment-neutral. Still banned on question cards: a pre-selected answer, "recommended", "popular",
+// urgency, savings claims, a greyed or hidden alternative, guilt wording on another answer.
 // Brands with no affiliate relationship are not named or linked, with one owner-approved exception: SITE_LINKS (Rover, TrustedHousesitters), plain links.
 
 export const PLANNER_SRC = 'planner';
@@ -28,7 +31,8 @@ export const SITE_LINKS = {
 };
 
 // The partner slugs the planner may link, and what each tile falls back to when the slug is not live.
-export const PLANNER_PARTNERS = ['us-global-mail', 'parking-access', 'welcome-pickups', 'wise', 'yesim', 'nordvpn', 'tiqets', 'gocity', 'bounce', 'rocket-languages', 'timekettle', 'airhelp'];
+export const PLANNER_PARTNERS = ['us-global-mail', 'parking-access', 'welcome-pickups', 'wise', 'yesim', 'nordvpn', 'tiqets', 'gocity', 'bounce', 'rocket-languages', 'timekettle', 'airhelp', 'qeeq', 'getrentacar', 'gettransfer', 'petcube', 'discountfilterstore'];
+// qeeq, getrentacar, gettransfer, petcube and discountfilterstore (D-202) resolve only once the partner is live in /api/partners; until then their answers show no link and no tag.
 // Slugs that are never linked from the planner: insurance is blocked until the legal review; flights have their own card.
 export const NEVER_LINKED = ['safetywing', 'aviasales'];
 
