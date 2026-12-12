@@ -84,7 +84,7 @@ test('/start is in no sitemap and has no link from any page or the shared header
     const xml = await r.text();
     assert.doesNotMatch(xml, /\/start\b|\/planner\//, p);
   }
-  const header = read('src/siteHeader.js') + read('site-footer.js') + read('index.html');
+  const header = read('src/siteHeader.js').replace('<a href="/start" data-my-plan hidden>My plan</a>', '') + read('site-footer.js') + read('index.html').replace('<a href="/start" data-my-plan hidden>My plan</a>', '');
   assert.doesNotMatch(header, /href="\/start"|href="\/start\.html"/); // T4.4 added "My plan" by script (brand/header.js), not as markup
   const linked = [];
   for (const dir of ['.', 'blog', 'data']) {

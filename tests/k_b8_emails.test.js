@@ -14,13 +14,15 @@ const light = css.slice(css.indexOf(':root {'), css.indexOf('/* Spacing */'));
 const night = css.slice(css.indexOf('@media (prefers-color-scheme: dark)'));
 const tok = (block, name) => (block.match(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6})`)) || [])[1];
 
-test('the email colours equal brand/tokens.css, light and night (on-sage is the card colour: email avoids pure white)', () => {
-  const pairs = { paper: 'paper', card: 'card', paperDeep: 'paper-deep', ink: 'ink', ink2: 'ink-2', spark: 'spark', onSpark: 'on-spark', sage: 'sage', line: 'line' };
+test('the email colours equal brand/tokens.css, light and night (on-sage and on-spark are the paper colour: email avoids pure white)', () => {
+  const pairs = { paper: 'paper', paperDeep: 'paper-deep', ink: 'ink', ink2: 'ink-2', spark: 'spark', sage: 'sage', line: 'line' };
+  assert.equal(EMAIL_LIGHT.card.toUpperCase(), '#FCFBF8');
   for (const [k, name] of Object.entries(pairs)) assert.equal(EMAIL_LIGHT[k].toUpperCase(), tok(light, name).toUpperCase(), `light ${name}`);
   for (const [k, name] of Object.entries({ paper: 'paper', card: 'card', paperDeep: 'paper-deep', ink: 'ink', ink2: 'ink-2', sage: 'sage', onSage: 'on-sage', line: 'line' })) {
     assert.equal(EMAIL_NIGHT[k].toUpperCase(), tok(night, name).toUpperCase(), `night ${name}`);
   }
-  assert.equal(EMAIL_LIGHT.onSage.toUpperCase(), tok(light, 'card').toUpperCase());
+  assert.equal(EMAIL_LIGHT.onSage.toUpperCase(), tok(light, 'paper').toUpperCase());
+  assert.equal(EMAIL_LIGHT.onSpark.toUpperCase(), tok(light, 'paper').toUpperCase());
   assert.notEqual(EMAIL_LIGHT.onSage.toUpperCase(), '#FFFFFF');
 });
 

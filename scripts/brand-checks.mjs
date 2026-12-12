@@ -4,7 +4,7 @@
 //   targets    interactive elements under 24 x 24 px                                       ratchet
 //   smallText  visible text under 13 px                                                    ratchet
 //   headerBroken  the shared header is not one row (brand and Menu/first link on one line, under 70 px)   ratchet
-//   brandFont  the page's body font starts with Inter, Space Grotesk or IBM Plex Mono      must hold
+//   brandFont  the page's body font starts with Inter, Plus Jakarta Sans, Space Grotesk or IBM Plex Mono      must hold
 // "Ratchet" = may not exceed scripts/brand-checks-baseline.json; lower the numbers as pages are fixed.
 // Needs Playwright, which is NOT a dependency of this repo (adding it changes the lockfile): CI installs it with
 // `npm i --no-save playwright`; locally set PLAYWRIGHT_DIR to a folder that has it. Usage:

@@ -1,0 +1,54 @@
+# Coastal Calm progress log (D-203)
+
+Integration branch: `coastal/redesign` (never merged to `main` by the agent).
+
+## P0 discovery: real files behind every route
+
+| Route | Served by | File / generator |
+|---|---|---|
+| `/` | Worker `src/index.js` (`homePageEnabled`): `start.html` through `renderHomePage` (`src/homePage.js`); flag off: `index.html` as deal board | `start.html`, `planner/*.js`, `planner/planner.css`; `index.html` |
+| `/start` | Worker, flag `plannerStartEnabled` | `start.html` |
+| `/deals` | Worker, flag `dealsPageEnabled`, `renderDealsPage` | `index.html` |
+| `/data/`, `/data/<slug>` | static assets, generated | `data/*.html`; generator `Phase 17 pSEO Generator (Step 106).py` |
+| `/flight/<origin>/<dest>` | Worker template | `src/index.js` |
+| `/check` | Worker, `ENABLE_PRICE_CHECK` | `check.html`, `src/priceCheck.js`, `src/checkOg.js` |
+| `/time-off`, `/time-off/<origin>` | Worker | `src/ptoPages.js`, `src/ptoCalendar.js` |
+| `/away-mode` | static | `away-mode.html` |
+| `/plan` | Worker, `ENABLE_LEAVE_BY_PLAN` | `plan.html`, `plan-entry.js`, `leave-by-rules.js` |
+| `/leave` | Worker, `ENABLE_LEAVE_READY` | `leave.html`, `src/leaveReady.js`, `long-leave.js` |
+| `/home-card`, `/card/<id>` | Worker, `homeCardEnabled` | `home-card.html`, `src/homeCard.js` |
+| `/digest`, `/digest/*` | Worker | `src/digestArchive.js`, `src/emailTemplates/dailyDigest.js` |
+| `/how-it-works` | Worker | `how-it-works.html` |
+| `/pricing` | Worker, `ENABLE_PLUS_WAITLIST` | `src/plusWaitlist.js` |
+| `/disclosure`, `/privacy`, `/terms`, `/about` | static | `disclosure.html`, `privacy.html`, `terms.html`, `about.html` |
+| `/blog`, `/blog/<slug>` | static, generated | `blog/*.html`; generator `Phase 20 Blog Generator.py`; country guides `src/countryGuides.js` |
+| `/sign-in` | static (Clerk) | `sign-in.html` |
+| `/sign-up` | hosted on `accounts.sparkfare.com` (Clerk dashboard, not in this repo) | n/a |
+| `/hub`, `/reward-terms` | Worker, `ENABLE_T3_REFERRALS` | `hub.html`, `reward-terms.html`, `src/rewards.js` |
+| `/account`, `/watchlists`, `/trips`, `/preferences`, `/welcome`, `/passport`, `/404` | static / Worker | `account.html`, `watchlists.html`, `trips.html`, `preferences.html`, `welcome.html`, `passport.html`, `404.html` |
+
+Shared shell: `brand/tokens.css`, `brand/fonts.css`, `brand/header.{html,css,js}` (generated from `src/siteHeader.js` by `scripts/apply-shared-header.mjs`, which rewrites ~980 pages, both generators and the Worker templates), `site-footer.js`, `ybug.js`, `src/emailTokens.js`.
+
+## P0: tokens, fonts, hero image, header, footer, phone menu, Feedback pill: BUILT (not yet merged)
+
+- `brand/tokens.css`: Coastal Calm `--sf-*` tokens; every older name (`--paper`, `--card`, `--sage`, `--spark`, `--tp-*` ...) now resolves to a Coastal value, so every page recolours at once. `--sage` (action colour) is Twilight Slate; `--spark` (Deal chip fill) is `#A8561E` with white text (contrast fix, section 0.4). A night block is kept (Coastal-derived dark values), because removing night mode would remove a working feature.
+- Fonts self-hosted: Plus Jakarta Sans 600/700/800 (+ OFL licence), IBM Plex Mono 400/500/600.
+- Hero: `brand/images/hero-family-departure.jpg` (1600 px wide, 347 KB).
+- Header: one sticky 64 px bar; `My plan` (revealed only when `/api/planner/status` says the planner is on, so it never links to a 404), `Deals`, `Vacation days`, `Away Mode`, `Sign in`, `Start a plan →`; phone: logo, `Start a plan →`, 44 px menu button (aria-label, aria-expanded) with `How it works` and `Sign up` inside. `Time off`/`Leave-by plan`/`Check a price`/`Routes` left the header (footer carries them).
+- Footer: full-width Twilight Slate, 4 columns, both referral lines kept verbatim, `A+ Larger text` toggle (`html.sf-large-text`, remembered in this browser). A page's own `<footer>` text is moved into the bottom bar.
+- Feedback pill: own pill in `ybug.js` (opens Ybug via `Ybug.open('feedback')`, built-in launcher hidden by `hide_launcher`).
+
+### Not verified (P0)
+- No browser run yet: screenshots at 360/390/430/1280, console errors, sideways scroll.
+- Ybug `hide_launcher` and `Ybug.open('feedback')` are from Ybug's public docs, not tested against the live widget (the widget only loads on sparkfare.com).
+- `A+` scales rem and token-sized text only; text with hard-coded px does not grow.
+- Footer link `All routes` has no hard-coded route count; `Home card` links to a route that is 404 while its flag is off.
+- Full `npm test` and `npm run check:copy` for P0: see the entry below when run.
+
+### P0 review by Claude Code (rev 2 handoff), Dec 12
+- Kept the Antigravity P0 work and reviewed it against `HANDOFF.md` (rev 2). `HANDOFF.md` is now the rev 2 file; `ANTIGRAVITY_SETTINGS.md` and `KICKOFF_PROMPT.md` are deleted.
+- Fixed: the header carried `/start` as markup, which `tests/t1_9_start_route.test.js` forbids; `My plan` is added by `brand/header.js` (before `Deals`) only when the planner status route is on and the browser has a saved plan. The footer's mission line said the planning "handles pets, home, parking": replaced with the site's tagline (handoff 3.2). A syntax error in `tests/price_check.test.js` (from the earlier edit) fixed.
+- Tests updated because they pinned the old menu: `tests/k_b1_shared_header.test.js` (no `/start` in the header markup), `tests/price_check.test.js` (`/check` now lives in the footer, not the header).
+- Browser check (static server, 360 px): no sideways scroll, menu button 44 px with `aria-label` and `aria-expanded`, menu entries 44 px, no tap target under 44 px in header or footer.
+- Footer column 2 has no `My plan` link: the guard test forbids any `/start` link in markup. Header `Save plan` (unsaved plan on `/`) is not built: it changes planner behavior; follow-up.
+- Follow-ups for the owner: Clerk sign-up on `accounts.sparkfare.com` is themed in the Clerk dashboard (`clerk-coastal-calm-theme.json`), not attempted.

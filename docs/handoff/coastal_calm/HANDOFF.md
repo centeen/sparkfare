@@ -1,59 +1,86 @@
-# Coastal Calm full-site redesign: Antigravity handoff (D-203)
+# Coastal Calm full-site redesign: Claude Code handoff (D-203, rev 2)
 
-**For:** Google Antigravity, model Claude Sonnet 5.5 (Medium if the picker offers a level), auto-approve on.
-**Replaces:** `handoff_CLAUDE_CODE_coastal_calm_redesign_D-203_2026-12-12.md`. **Date:** Dec 12, 2026.
-**Files:** this folder, `docs/handoff/coastal_calm/`. **Progress log:** `PROGRESS.md` in the same folder (create it).
+**For:** Claude Code (terminal), model `claude-sonnet-5-5`, effort `medium`, running unattended.
+**Replaces:** the Antigravity handoff and the first Claude Code handoff of Dec 12, 2026. **Date:** Sat Dec 12, 2026.
+**Repo read at:** `main` `86029be`; `coastal/redesign` `d2e4b75`.
+
+```
+MERGE_TO_MAIN: no
+```
+Owner switch. `no`: stop with one open PR from `coastal/redesign` to `main`. `yes`: merge it yourself and check the live site (0.4). Only the owner changes this line.
 
 ## 0. Read first
 
-### 0.1 How this run works
-Run unattended. Do not ask for approval between steps. Work one package at a time, in order.
-1. Create `coastal/redesign` from the latest `main` and push it. This is the integration branch.
-2. For each package: branch `coastal/<id>-<slug>` from `coastal/redesign`, build, test, open a PR **with base `coastal/redesign`**, wait with `gh pr checks <n> --watch`, and squash-merge it yourself when every check passed.
-3. Before each new package, merge `origin/main` into `coastal/redesign` (data jobs commit to `main` often).
-4. **Never merge or push to `main`.** A merge to `main` deploys the live site. After P5, open one PR from `coastal/redesign` to `main`, leave it unmerged, and stop. The owner approves that one.
-5. After each package, update `PROGRESS.md`: package, PR, commit, checks, what is not verified. A new session resumes from it.
+### 0.1 Where things stand
+- `coastal/redesign` exists on GitHub. Its one commit of its own adds `docs/handoff/coastal_calm/`. No redesign code and no package branch had been pushed. Open PRs were **not checked**: run `gh pr list --state open` first.
+- That folder holds the mockup (`Sparkfare_Coastal_Calm_mockup_v2.html`), `coastal-calm-tokens.css`, `clerk-coastal-calm-theme.json` and `assets/hero-family-departure.jpg`.
+- If you find local or pushed Antigravity work anyway, keep it, review it against this file and continue from it. Do not reset or overwrite it.
+- D-199 PR 1, D-200 PR 1, D-201 (dark) and D-202 are merged on `main`, including the D-202 wording fixes. Keep them.
 
-### 0.2 Packages
+### 0.2 How this run works
+Do not ask for approval between steps. One package at a time.
+1. `git fetch`, check out `coastal/redesign`, merge `origin/main` into it.
+2. For each package: branch `coastal/<id>-<slug>` from `coastal/redesign`, build, test, open a PR **with base `coastal/redesign`**, run `gh pr checks <n> --watch`, and when every check passed `gh pr merge <n> --squash --delete-branch`.
+3. Before each new package, merge `origin/main` into `coastal/redesign` (data jobs commit to `main` often).
+4. Never `git push` to `main`, force-push, use `--admin`, or merge with a failing, pending or skipped required check.
+5. After each package, update `docs/handoff/coastal_calm/PROGRESS.md`: package, PR, commit, checks, what is not verified. A new session resumes from it.
+
+### 0.3 Packages
 | ID | Scope | Screens |
 |---|---|---|
-| P0 | Discover, then tokens, fonts, hero image, shared header, footer, phone menu, Feedback pill | shell |
+| P0 | This file into the folder as `HANDOFF.md` (delete `ANTIGRAVITY_SETTINGS.md` and `KICKOFF_PROMPT.md`), then tokens, fonts, hero image, shared header, footer, phone menu, Feedback pill | shell |
 | P1 | Planner: home, confirm, plan, modals | 1 to 3 |
 | P2 | Deals, routes, price checker | 4 to 6 |
 | P3 | Vacation days, Away Mode, plan, leave, home card | 7 to 9 |
 | P4 | Digest, trust pages, blog, sign-in, sign-up, referral hub | 10 to 12 |
 | P5 | Full check, screenshots at 360, 390, 430 and 1280 px, final PR | all |
 
-P0 is done when the real files behind every route in section 1 are listed in `PROGRESS.md`, including generated pages and their generator scripts. Change generators, not only their output.
+Starting map (verify each in P0, then record it in `PROGRESS.md`):
+| What | Where |
+|---|---|
+| Planner at `/` and `/start` | `start.html`, `src/homePage.js`, `planner/*.js`, `planner/planner.css` |
+| Planner colors | `planner/planner.css` reads the `--tp-*` tokens in `brand/tokens.css` |
+| Deals at `/deals` | `index.html` |
+| Shared header and footer | `brand/header.html`, `brand/header.css`, `brand/header.js`, `site-footer.js` |
+| Generated route and blog pages | `Phase 17 pSEO Generator (Step 106).py`, `Phase 20 Blog Generator.py` |
+| Worker-rendered pages | `src/` (`index.js`, `ptoPages.js`, `countryGuides.js`, `digestArchive.js`, `homeCard.js`, `tripPlans.js` and others) |
 
-### 0.3 Repo rules that apply, and the ones this task overrides
-- Read `.agents/rules/sparkfare-planner-v11.md`. Its safety rules apply in full: no deploy, secret or remote D1 commands; no flag set to `"true"` or changed; no migrations; no dependency changes (`npm ci` only); no private data in URLs or logs; no clicks on fare or partner links on production; no real emails.
-- **Overridden for this task only:** its package list and reading list (Addendum T), "behind `ENABLE_PLANNER_V11`", and "confirm the production deploy". The integration branch replaces the flag.
-- `CLAUDE.md` is very large and partly historical. Search it for what you need; do not load it whole.
+Change generators and templates, not only their output.
 
-### 0.4 Brand system
-- Colors may be defined only in `brand/tokens.css` (`scripts/brand-lint.mjs` enforces this). Put the Coastal Calm values there and use variables. No hex literals in pages, and no Tailwind CDN or other new CDN.
-- Never raise a number in `scripts/brand-baseline.json`. You may update the lint's gold rule to the new accent, and re-measure the screenshot and contrast baselines; list every such change in the final PR.
-- `src/emailTokens.js` must stay tied to `brand/tokens.css` (there is a test).
-- Self-host fonts in `brand/fonts/` with their OFL licence files, like the existing ones. If you cannot download Plus Jakarta Sans or a missing IBM Plex Mono weight, keep the fallback and say so.
-- **Contrast fix (changes the mockup slightly):** white on `#D97736` is 3.16:1 and fails WCAG AA. Use `#D97736` for dots, borders and decoration only. For button fills with white text, `Deal` badges and small accent text use `--sf-accent-strong: #A8561E` (hover `#8C4717`). For small green text on `#EAF3EC` use `#3F6B4C`.
+### 0.4 After P5
+Open one PR from `coastal/redesign` to `main` with screenshots, the list of changed visitor-facing strings, baseline changes and "not verified" items.
+- **`MERGE_TO_MAIN: no`:** leave it open and stop. The owner approves it after the Hub's Guard read.
+- **`MERGE_TO_MAIN: yes`:** first restore the live wording for every new or changed string that has had no Guard read, keeping only menu and footer labels that name existing pages, and list the held strings in `PROGRESS.md`. Then, when every check passed, `gh pr merge <n> --squash`. Wait for the Cloudflare deploy to finish, and check `/`, `/deals`, `/check`, `/time-off`, `/away-mode`, one route page and `/sign-in` load with the new styles and no console errors. Do not click fare or partner links. If a page is broken, open a revert PR, merge it on green, confirm the site is back, and stop.
 
-### 0.5 Keep what already exists
-Check `main` for what is merged of D-198 to D-202 (several are, dark or live). Restyle whatever exists, including buttons and sheets the mockup does not show, such as partner answers, the sign-in sheet and calendar. Do not build the unmerged parts of those decisions here, and do not bring back any Google search or Maps link.
+### 0.5 Repo rules
+- Read `.agents/rules/sparkfare-planner-v11.md`. Its safety rules apply: no deploy, secret or remote D1 commands; no flag set or changed; no migrations; no dependency changes (`npm ci` only); no private data in URLs or logs; no clicks on fare or partner links on production; no real emails.
+- **Overridden for this task only:** its package list and reading list (Addendum T), "behind `ENABLE_PLANNER_V11`", and, while `MERGE_TO_MAIN` is `no`, "confirm the production deploy".
+- Do not edit `.claude/settings.json`, CI workflows or branch settings.
+- `CLAUDE.md` is very large. Search it; do not load it whole.
 
-### 0.6 Reference and copy
-- Visual reference: `Sparkfare_Coastal_Calm_mockup_v2.html`. Where it and this file differ, this file wins. It is a mockup: copy its look, not its code, data, Unsplash links or script. Use the site's existing photos; the hero is `assets/hero-family-departure.jpg` (copy to `brand/images/`, and serve a compressed version).
-- Copy rules: never "book", "pre-book" or "secured" in referral copy; no "vetted" or "trusted" about partners; no "Save N%" or "you saved"; nothing "fully handled". "Booking confirmation" and "We don't sell or book travel" are fine.
-- Change copy only where this file says to. Keep existing disclosures beside every fare and partner link. List every new or changed visitor-facing string in the final PR for the Hub's Guard read.
-- Never hardcode mockup data. The mockup shows 39 days off for 10 PTO days and the Nov 13 ledger says 45: keep the current calculation and report the value.
+### 0.6 Brand system and checks
+- Colors are defined only in `brand/tokens.css` (`scripts/brand-lint.mjs` enforces this). Put the Coastal Calm values there and use variables. No hex literals in pages, no Tailwind CDN or other new CDN.
+- Never raise a number in `scripts/brand-baseline.json`. You may move the lint's gold rule to the new accent and re-measure the browser brand-check and contrast baselines; list every such change in the final PR.
+- `src/emailTokens.js` stays tied to `brand/tokens.css` (there is a test).
+- Self-host fonts in `brand/fonts/` with their OFL licence files. If Plus Jakarta Sans or a missing IBM Plex Mono weight cannot be downloaded, keep the fallback and say so.
+- Tests that pin the old look or the old menu may be updated, with the reason in the PR. Never weaken a copy, safety, privacy or asset test.
+- CI also prints a text-node diff against the base branch. Read it on every PR: every line in it must be explained.
+- **Contrast fix:** white on `#D97736` is 3.16:1 and fails WCAG AA. Use `#D97736` for dots, borders and decoration only. For button fills with white text, `Deal` badges and small accent text use `--sf-accent-strong: #A8561E` (hover `#8C4717`). For small green text on `#EAF3EC` use `#3F6B4C`.
+
+### 0.7 Look and copy
+- D-203 approves the **look only**. No changes to behavior, flow, ranking or data. Where a screen section below asks for something the site does not do today (for example a new `Plan this trip` link that pre-fills the planner), do not build it: list it in `PROGRESS.md` as a follow-up.
+- Where the mockup and this file differ, this file wins. Copy the mockup's look, not its code, data, Unsplash links or script. Keep the site's existing photos; the hero is the included asset (copy to `brand/images/`, serve compressed).
+- Never "book", "pre-book" or "secured" in referral copy; no "vetted" or "trusted" about partners; no "Save N%" or "you saved"; nothing "fully handled". "Booking confirmation" and "We don't sell or book travel" are fine.
+- Change copy only where this file says to. Keep disclosures beside every fare and partner link. No Google search or Maps link.
+- Never hardcode mockup data (days off, route counts, prices). Keep the current calculation and report the value.
 - Do not build design notes ("Fixed: ...", "Syncs with Main Planner", "Internal ID (D-021) removed").
-- Away Mode, Routes and Trust/Blog are only partly drawn. Restyle the existing content and keep all of it.
+- Away Mode, Routes and Trust/Blog are only partly drawn. Restyle what is there and keep all of it.
 
-### 0.7 Stop and report only if
-A test you did not touch fails on `main`; the same package fails its checks three times; finishing would need something 0.3 forbids; or a requirement here would remove a working feature. Write the question in `PROGRESS.md`, carry on with independent work, and end with it. Sign-up hosted on `accounts.sparkfare.com` is themed in the Clerk dashboard: report it, do not attempt it.
+### 0.8 Stop and report only if
+A test you did not touch fails on `main`; the same package fails its checks three times; finishing would need something 0.5 forbids; or a requirement here would remove a working feature. Write the question in `PROGRESS.md`, carry on with independent work, and end with it. Sign-up on `accounts.sparkfare.com` is themed in the Clerk dashboard: report it, do not attempt it.
 
-### 0.8 Done means
-`npm test`, `npm run check:copy` and the brand checks pass (name any known baseline failure); no sideways scroll at 360 px and up; 44 px tap targets; 0 console errors; the final PR is open with screenshots, the string list, baseline changes and "not verified" items.
+### 0.9 Done means
+`npm test`, `npm run check:copy` and the brand checks pass (name any known baseline failure); no sideways scroll at 360 px and up; 44 px tap targets; 0 console errors; the final PR is open (or merged and checked live).
 
 ---
 
@@ -65,7 +92,7 @@ Keep the **existing user flow intact** (three-step planner on `/`: describe trip
 ---
 
 ## 2. Coastal Calm Design System (60-30-10 Rule)
-Fold the values of `coastal-calm-tokens.css` into `brand/tokens.css` (see 0.4). Never hardcode legacy navy (`#0B1D3A`), legacy bright yellow (`#FACC15` / `#FFCC00`), legacy forest green (`#2D6A4F`), or Clerk default purple (`#6C47FF`).
+Fold the values of `coastal-calm-tokens.css` into `brand/tokens.css` (see 0.6). Never hardcode legacy navy (`#0B1D3A`), legacy bright yellow (`#FACC15` / `#FFCC00`), legacy forest green (`#2D6A4F`), or Clerk default purple (`#6C47FF`).
 
 | Role | Token | Hex | Usage |
 | :--- | :--- | :--- | :--- |
@@ -103,16 +130,17 @@ Replace both the navy/yellow nav and the legacy cream/green nav with **one consi
   - Signed out: `Sign in` (text link `/sign-in`) + `Start a plan →` (Twilight Slate pill `#1B365D`).
   - Active unsaved plan (Steps 2 & 3 on `/`): `Sign in` + `Save plan` (Twilight Slate pill).
   - Signed in: `Watchlists` / Account avatar menu.
-- **Phone widths (below `md`):** show the logo, `Start a plan →` and a ☰ menu button (44 px, `aria-label="Menu"`, `aria-expanded`). The menu lists `My plan`, `Deals`, `Vacation days`, `Away Mode`, `How it works`, `Sign in`, and closes on navigation. Signed-in and unsaved-plan actions must also stay reachable.
+- **Phone widths (below `md`):** show the logo, `Start a plan →` and a ☰ menu button (44 px, `aria-label="Menu"`, `aria-expanded`). The menu lists `My plan`, `Deals`, `Vacation days`, `Away Mode`, `How it works`, `Sign in`, `Sign up`, and closes on navigation. Signed-in and unsaved-plan actions must also stay reachable.
+- **Keep the `Sign up` link** (signed-out only, D-079) at every width, with its current URL handling.
 - **Move `A+` (text size toggle)** out of the top nav and into the footer utility bar (toggles `html.sf-large-text`).
 
 ### 3.2 Unified Footer (All Pages, including `/home-card`)
 Full-width Twilight Slate (`#1B365D`) footer with white/85 text:
-- **Col 1 (Brand):** White Ticket Stub mark + mission line (*"Honest flight deals ranked against real 30-day price history, paired with pre-trip planning that handles pets, home, parking, and logistics before you leave."*).
+- **Col 1 (Brand):** White Ticket Stub mark + the site's existing tagline. Do not add the mockup's mission line: it says the planning "handles" pets, home and parking, which Sparkfare does not do.
 - **Col 2 (Planner):** `Start a plan` (`/`), `My plan` (`/start`), `Vacation days` (`/time-off`), `Away Mode` (`/away-mode`), `Home card` (`/home-card`).
 - **Col 3 (Fares):** `Deals board` (`/deals`), `Check a price` (`/check`), `All 880 routes` (`/data/`), `Daily digest` (`/digest`).
 - **Col 4 (Trust & Info):** `How it works` (`/how-it-works`), `Sparkfare Plus` (`/pricing`), `Affiliate disclosure` (`/disclosure`), `Blog` (`/blog`), `Referral hub` (`/hub`), `Privacy` (`/privacy`), `Terms` (existing terms page; report if there is none).
-- **Bottom Bar:** Copyright, FTC affiliate disclosure, and `A+ Larger text` accessibility toggle.
+- **Bottom Bar:** Copyright, `A+ Larger text` toggle, and the two sitewide lines from `site-footer.js` **word for word** (a test ties them to `src/referralCopy.js`). Keep its `About` link too.
 
 ### 3.3 Feedback Tab (Global)
 Replace the bright yellow pinned Feedback tab with a refined Coastal Calm pill pinned bottom-right: `bg-[#1B365D] text-white border border-white/15 shadow-lg` with a `#D97736` dot.
@@ -125,7 +153,7 @@ Replace the bright yellow pinned Feedback tab with a refined Coastal Calm pill p
 Keep all existing sections in order, upgraded to Coastal Calm:
 1. **Framed Hero Banner (`rounded-3xl`):** Use the included asset `assets/hero-family-departure.jpg` (copy to your repo's static/public image folder, e.g. `/images/hero-family-departure.jpg`) showing the culturally diverse family packing luggage into their SUV outside a sunlit home with a golden retriever on the porch. Apply a Twilight Slate left-to-right gradient scrim (`linear-gradient(95deg, rgba(27,54,93,0.88) 0%, rgba(27,54,93,0.42) 44%, rgba(27,54,93,0.04) 76%)`) with `background-position: center 35%` so the headline stays crisp on the left while the family and dog remain bright on the right.
    - Eyebrow pill: `GOING AWAY? BREATHE.`
-   - H1: `Pack your bag.` (white) / `We'll take care of the rest.` (`#F4A261`)
+   - H1: **keep the live headline** (`Pack the bag.` / `We'll help you take care of the rest.`), with the second line in `#F4A261`. The mockup's shorter line says Sparkfare does the work itself; do not use it.
    - Subcopy: *"Tell us where you're going and what needs sorting at home. Get a dated, shareable pre-trip plan in seconds."*
 2. **Overlapping Boarding-Pass Prompt Bar (`-mt-16`):** White `rounded-3xl` card with `DEPARTURE PLAN BUILDER` header + trust strip (`✓ Free`, `✓ No account to start`, `✓ Dates stay private`).
    - Input: `"Where to, and what needs sorting at home?"` + `Paste booking` button + Voice mic button + Terracotta `Build my plan →` button.
@@ -139,7 +167,7 @@ Keep all existing sections in order, upgraded to Coastal Calm:
 4. **Interactive Example Plan Banner (`bg-[#1B365D] rounded-[2rem]`):**
    - Left: *"See what a calm departure actually looks like."* + `Make a plan like this for my trip →`.
    - Right: White `Christmas in Lapland (ORD → RVN · 6 nights)` card with live progress bar and 6 mixed-mode items (Housesitter waters plants & mail, Petsitter confirmed, Airport parking sorted, Travel eSIM ready, Pre-trip car check, USPS Mail Hold & smart lights). Completed rows use Sage `#EAF3EC` / `#4A7C59`.
-5. **Integrated Fares Section ("Find a deal. Set your vacation. We'll handle the rest."):**
+5. **Integrated Fares Section (keep the current heading):**
    - Origin airport picker + 4 photo cards (`Deal` badge in Terracotta `#D97736`, route & price in `IBM Plex Mono`, `% below 30-day median · N observations`, age).
    - Each card has **two actions:** `See flight deal →` (Aviasales) and `Plan this trip` (scrolls to hero & pre-fills prompt).
    - Unsplash credits, Aviasales disclaimer, and `See every deal on the board →` (`/deals`).
@@ -240,7 +268,7 @@ Keep all existing sections in order, upgraded to Coastal Calm:
 - **Visual Upgrade:** Restyle all three in Coastal Calm using the unified header/footer. Specifically fix `/home-card`, which previously had zero CSS and no site nav.
 - **Flow Consolidation (recommended):**
   - Keep `/home-card` as a standalone private shareable helper-sheet tool (and link it seamlessly from the **Helpers** tab of `/`).
-  - Add a subtle banner on `/plan` and `/leave` offering one-click upgrade to the full interactive planner on `/`, and share localStorage state so answers entered on `/leave` or `/plan` carry over automatically into `/` and `/away-mode`.
+  - Do **not** merge or share state between `/plan`, `/leave`, `/home-card`, `/away-mode` and `/`: that changes behavior, and D-203 is look only. List it in `PROGRESS.md` as a follow-up.
 
 ---
 
@@ -267,10 +295,10 @@ Keep all existing sections in order, upgraded to Coastal Calm:
 ## 5. Mandatory Walkthrough Bug & UX Fixes Checklist
 You MUST address all 8 issues identified in the Dec 12, 2026 walkthrough:
 - [ ] **1. Single Design & Single Nav:** Replace all cream/green and navy/yellow styles with Coastal Calm tokens (`coastal-calm-tokens.css`). Standardize nav labels (`My plan`, `Deals`, `Vacation days`, `Away Mode`).
-- [ ] **2. Consolidate Leave-Planning State:** Share a single client-side trip state (`localStorage` / store) across `/`, `/away-mode`, `/plan`, `/leave`, and `/home-card` so users never re-answer pet/mail/house questions.
+- [ ] **2. Leave-planning state (report only):** note in `PROGRESS.md` where the same question is asked twice. Do not change behavior.
 - [ ] **3. Style `/home-card`:** Wrap `/home-card` in the unified Coastal Calm layout with nav, footer, and clean form styling.
 - [ ] **4. Brand `/sign-up`:** Apply `clerk-coastal-calm-theme.json` to both Sign In and Sign Up.
 - [ ] **5. Remove Internal Decision ID:** Strip `(D-021)` from `/how-it-works` public heading.
-- [ ] **6. Fix Verdict Badge Logic:** Ensure any fare card showing `>= 15% below 30-day median` (and meeting MAD/observation thresholds) displays `Deal`, never `Typical`; ensure no active card renders with a missing badge (fall back to `Building history` if `< 10` observations).
-- [ ] **7. Clean Thin-Board Presentation:** On `/deals`, group `Last seen` (stale) cards visually below active fares with muted clay badges (`--sf-stale-soft`) and no outbound `View fare` button.
+- [ ] **6. Verdict badges (report only):** restyle the badges. If a card at 15% or more below the median shows `Typical`, or has no badge, record the example in `PROGRESS.md`. Do not change ranking or verdict logic.
+- [ ] **7. Thin board:** restyle `Last seen` (stale) cards with muted clay badges (`--sf-stale-soft`). Do not change their order or links; if a stale card shows a `View fare` button, record it in `PROGRESS.md`.
 - [ ] **8. Clean Up Away Pass Wallet Buttons:** Replace dead `Coming soon` Apple/Google Wallet buttons with a working `Print / Save PDF` CTA and a small muted note for future Wallet support.

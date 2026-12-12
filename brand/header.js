@@ -68,9 +68,9 @@
   });
 })();
 
-// T4.4: the planner's entry points. "My plan" in the header (only when this browser has a saved plan) and any block marked data-planner-entry
-// are shown only when GET /api/planner/status says the planner is on; off, that route is 404 and the page is unchanged. A visitor with no saved
-// plan on a page with no such block makes no request at all. The answer is remembered for ten minutes per tab. No data is sent.
+// T4.4: (D-203) the planner's entry points. "My plan" in the header (only when this browser has a saved plan) and any block marked
+// data-planner-entry are shown only when GET /api/planner/status says the planner is on; off, that route is 404 and the page is unchanged.
+// A visitor with no saved plan on a page with no such block makes no request at all. The answer is remembered for ten minutes per tab.
 (function () {
   if (typeof document.querySelectorAll !== 'function') return;
   var blocks = document.querySelectorAll('[data-planner-entry]');
@@ -81,11 +81,13 @@
   function reveal() {
     for (var i = 0; i < blocks.length; i++) blocks[i].hidden = false;
     var nav = document.querySelector('nav.sf-nav');
-    if (hasPlan && nav && !nav.querySelector('a[data-my-plan]')) {
+    if (hasPlan && nav) {
+      var existing = nav.querySelector('a[data-my-plan]');
+      if (existing) { existing.hidden = false; return; }
       var a = document.createElement('a');
       a.href = '/start'; a.textContent = 'My plan'; a.setAttribute('data-my-plan', '1');
-      var after = nav.querySelector('a[href="/check"]');
-      if (after && after.parentNode) after.parentNode.insertBefore(a, after.nextSibling);
+      var first = nav.querySelector('.sf-menu a[href^="/deals"]');
+      if (first && first.parentNode) first.parentNode.insertBefore(a, first);
     }
   }
   var cached = null;

@@ -13,8 +13,8 @@ const T44 = SRC.slice(SRC.indexOf('// T4.4:'));
 function run({ plan, blocks = 1, statusOk, enabled, cache }) {
   const blockEls = Array.from({ length: blocks }, () => ({ hidden: true }));
   const inserted = [];
-  const checkLink = { parentNode: { insertBefore: (el, ref) => inserted.push(el) } };
-  const nav = { querySelector: (q) => (q === 'a[data-my-plan]' ? null : q === 'a[href="/check"]' ? checkLink : null) };
+  const dealsLink = { parentNode: { insertBefore: (el, ref) => inserted.push(el) } };
+  const nav = { querySelector: (q) => (q === 'a[data-my-plan]' ? null : q === '.sf-menu a[href^="/deals"]' ? dealsLink : null) };
   const calls = [];
   const store = {}; if (cache) store.sparkfare_planner_status = JSON.stringify(cache);
   const ctx = {
