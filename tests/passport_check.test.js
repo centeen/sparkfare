@@ -191,7 +191,7 @@ test('flag off: /passport and its status route answer 404', async () => {
     assert.equal((await worker.fetch(req('/passport'), env, ctx)).status, 404);
     assert.equal((await worker.fetch(req('/api/passport-check/status'), env, ctx)).status, 404);
   }
-  assert.match(read('wrangler.jsonc'), /"ENABLE_PASSPORT_CHECK":\s*"false"/);
+  assert.match(read('wrangler.jsonc'), /"ENABLE_PASSPORT_CHECK":\s*"true"/);
   assert.match(read('wrangler.jsonc'), /"\/passport",/);
 });
 

@@ -127,7 +127,7 @@ test('flags: off means every route is 404 and nothing is stored; the plan flag i
     assert.deepEqual(await runPlanReminders(e, { now: NOW }), { ok: true, skipped: true });
   }
   assert.equal((await optIn(env({ UNSUBSCRIBE_SECRET: undefined }))).status, 503);
-  assert.match(read('wrangler.jsonc'), /"ENABLE_PLAN_REMINDERS":\s*"false"/);
+  assert.match(read('wrangler.jsonc'), /"ENABLE_PLAN_REMINDERS":\s*"true"/);
 });
 
 // ---- opt-in and the confirmation email ----

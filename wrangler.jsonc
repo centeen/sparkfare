@@ -161,18 +161,18 @@
     "ENABLE_PINTEREST": "true",
     "PINTEREST_ENV": "sandbox",
     // Leave-by plan (G23 / Addendum E): client-side and trip-attached leave-by checklist. Off: routes 404 and site unchanged. Only "true" turns it on.
-    "ENABLE_LEAVE_BY_PLAN": "false",
+    "ENABLE_LEAVE_BY_PLAN": "true",
     // Rule watcher (Addendum G, G2): weekly page-change check on the leave-by rules' official pages, held rules, /admin/rules.
     // Rides the existing Monday trigger. Off: nothing runs and /admin/rules returns 404. Only "true" turns it on.
     "ENABLE_RULE_WATCHER": "false",
     // Passport check (Addendum G, G5): the expiry-month check in the leave-by plan and the standalone /passport page. Off: /passport
     // and its status route return 404 and the plan has no passport fields. Only "true" turns it on.
-    "ENABLE_PASSPORT_CHECK": "false",
+    "ENABLE_PASSPORT_CHECK": "true",
     // Plan reminders (Addendum G, G7): the opt-in, the confirmation email, the due-date emails and the stop link. Needs ENABLE_LEAVE_BY_PLAN
     // too. Off: the routes return 404, nothing is stored, nothing is sent. Only "true" turns it on.
-    "ENABLE_PLAN_REMINDERS": "false",
+    "ENABLE_PLAN_REMINDERS": "true",
     // The Home card (Addendum G, G9): a private page for the person staying behind. Needs ENABLE_LEAVE_BY_PLAN.
-    "ENABLE_HOME_CARD": "false",
+    "ENABLE_HOME_CARD": "true",
     // Holiday Fare Report (Addendum M, M5): /reports/holiday-2026, /reports/holiday-2026.csv, /reports/holiday-2026-departures.csv. Off: all 404. Only "true" turns it on.
     // Turned on for the Nov 11 release (D-061). With ENABLE_REPORT_CC_BY off below, the report goes live with a plain credit line and no licence.
     "ENABLE_REPORTS": "true",
@@ -190,7 +190,7 @@
     // D-081: the homepage "Create alert" buttons go to Clerk sign-up instead of posting an email. Default off; only the exact string "true" turns it on.
     "ENABLE_ALERT_VIA_SIGNUP": "true",
     // Addendum T (ROADMAP steps 197-223, D-182): planner v11 (rev 24d). Off: /start and every planner route 404 and the site is unchanged. Only the exact string "true" turns it on.
-    "ENABLE_PLANNER_V11": "false",
+    "ENABLE_PLANNER_V11": "true",
     // Addendum T, T4.1: the /start shadow only. "true" serves /start (noindex, no nav link), /planner/* and the planner's event logging; saved plans, emails,
     // fare watches and reminders stay off (they need ENABLE_PLANNER_V11). To end the shadow set it back to "false".
     "ENABLE_PLANNER_START": "true",

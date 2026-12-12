@@ -186,7 +186,7 @@ test('flag off: every Home card route is a 404 and nothing is created or stored'
     assert.equal((await worker.fetch(get('/api/home-card/remove?token=' + 'A'.repeat(32)), e, ctx)).status, 404);
     assert.equal(e.DB.raw.prepare("SELECT count(*) AS n FROM sqlite_master WHERE name = 'home_cards'").get().n, 0);
   }
-  assert.match(read('wrangler.jsonc'), /"ENABLE_HOME_CARD": "false"/);
+  assert.match(read('wrangler.jsonc'), /"ENABLE_HOME_CARD": "true"/);
 });
 
 test('flag on: the routes work through the Worker', async () => {
