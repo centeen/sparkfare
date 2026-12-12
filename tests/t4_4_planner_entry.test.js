@@ -56,7 +56,7 @@ test('the status route is 404 with the planner off; the start-only flag turns on
   assert.equal((await get({})).status, 404);
   assert.equal((await get({ ENABLE_PLANNER_START: 'false' })).status, 404);
   const only = await (await get({ ENABLE_PLANNER_START: 'true', ENABLE_PLAN_REMINDERS: 'true', ENABLE_LEAVE_BY_PLAN: 'true', ENABLE_HOME_CARD: 'true', ENABLE_TRIP_FARE_WATCH: 'true' })).json();
-  assert.deepEqual(only, { ok: true, enabled: true, passportCheck: false, reminders: false, homeCard: false, fareWatch: false });
+  assert.deepEqual(only, { ok: true, enabled: true, passportCheck: false, reminders: false, homeCard: false, fareWatch: false, saving: false });
   const full = await (await get({ ENABLE_PLANNER_V11: 'true', ENABLE_PLAN_REMINDERS: 'true', ENABLE_LEAVE_BY_PLAN: 'true' })).json();
   assert.equal(full.reminders, true);
 });

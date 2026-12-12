@@ -3,6 +3,7 @@ import {
   trip, petN, wl, helperIds, wantsFlights,
 } from './state.js';
 import { signedInEmail } from './auth.js';
+import { savingOn, savingBox } from './save.js';
 import { MONTHS, knownCode } from './places.js';
 import { decisionsOpen, laterTopics } from './topics.js';
 import {
@@ -20,8 +21,9 @@ export function stepAct(x) {
     + (x.link ? linkHTML(x.link, x) : x.share ? '<button class="sv" data-action="set-tab" data-tab="helpers">Open care notes</button>' : '');
 }
 
-// Saving by email is not wired yet (G2), so this box makes no offer and claims nothing was saved or switched on.
+// With saving off the box makes no offer and claims nothing was saved or switched on; with it on, planner/save.js draws it.
 export function saveBox() {
+  if (savingOn()) return savingBox();
   const who = signedInEmail();
   return '<div class="keep2 k3" id="saveBox"><h2 class="k2h">Keep this plan</h2><p>Your plan stays in this browser.</p>'
     + (who ? '<p class="tiny">Signed in as ' + esc(who) + '.</p>' : '<button class="link" type="button" data-action="need-acct">Sign in</button>')

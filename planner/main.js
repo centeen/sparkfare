@@ -18,6 +18,7 @@ import { looksLikeSecret } from './secret-check.js';
 import { planner } from './events.js';
 import { loadLivePartners, loadPoliceHolds } from './partners.js';
 import { loadSession, signedInEmail } from './auth.js';
+import { loadSaveStatus, savePlan, deleteSaved } from './save.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
 import { renderPass, renderPrint } from './render-pass.js';
@@ -534,6 +535,9 @@ function handleAction(el, e) {
     case 'edit-fact': editFact(el.dataset.key); break;
     case 'edit-done': S.edit = null; renderPlan(); break;
     case 'save-fact': saveFact(el.dataset.key); break;
+    // G2: handled here, with every other data-action, so one click listener runs them (a second listener would run beside this one).
+    case 'save-own': savePlan(signedInEmail(), saveWanted(), () => { if (S.made) renderPlan(); }); break;
+    case 'delete-saved': deleteSaved(() => { if (S.made) renderPlan(); }); break;
     case 'set-abroad': S.abroad = el.dataset.val === 'true'; S.userAbroad = 1; S.edit = null; renderPlan(); break;
     case 'set-trav': {
       const n = +el.dataset.val;
@@ -785,6 +789,8 @@ function handleChange(el) {
   }
 }
 
+const saveWanted = () => ({ remind: !!$('kRem')?.checked, watch: !!$('kFw')?.checked });
+
 export function initPlanner() {
   if (typeof document === 'undefined') return;
   window.S = S;
@@ -792,6 +798,15 @@ export function initPlanner() {
   loadLivePartners(() => { if (S.made) renderPlan(); });
   loadPoliceHolds(() => { if (S.made) renderPlan(); });
   loadSession(() => { renderResume(); if (S.made) renderPlan(); });
+  loadSaveStatus(() => { if (S.made) renderPlan(); });
+  const redraw = () => { if (S.made) renderPlan(); };
+  document.addEventListener('submit', (e) => {
+    if (!e.target.closest('[data-submit="save-plan"]')) return;
+    e.preventDefault();
+    const v = ($('kIn').value || '').trim();
+    if (!/\S+@\S+\.\S+/.test(v)) { toast('Add an email address'); $('kIn').focus(); return; }
+    savePlan(v, saveWanted(), redraw);
+  });
   onFaresChange(() => { renderDeals(); if (S.made) renderPlan(); });
   onPhotosReady(() => renderDeals());
   // A photo that fails to load is dropped, which leaves the drawn card art underneath it (error events do not bubble, so capture).
