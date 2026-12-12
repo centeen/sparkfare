@@ -49,6 +49,6 @@
     if (Math.abs((brand.top + brand.height / 2) - (other.top + other.height / 2)) > 12 || nav.getBoundingClientRect().height > 70) headerBroken = 1;
   }
   const bodyFont = getComputedStyle(document.body).fontFamily;
-  const brandFont = /^["']?(Inter|Space Grotesk|IBM Plex Mono)/.test(bodyFont);
+  const brandFont = /^["']?(Inter|Plus Jakarta Sans|Space Grotesk|IBM Plex Mono)/.test(bodyFont);
   return { headerBroken, targets: targets.length, targetExamples: targets.slice(0, 5), smallText: small.length, smallExamples: small.slice(0, 5), bodyFont, brandFont };
 })()
