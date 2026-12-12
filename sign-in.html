@@ -166,6 +166,21 @@
       return true;
     }
 
+    // redirect_to comes from the address bar, so anyone can write it into a link. Only this site's own http(s) pages are followed; a javascript: URL,
+    // another host (including //host and backslash spellings) or an unreadable value goes to the account page. The full URL is returned, never the path
+    // alone: a same-origin URL can have a path starting with //, which on its own would point at another host.
+    function safeRedirect(value, origin) {
+      const fallback = '/account.html';
+      if (!value) return fallback;
+      try {
+        const url = new URL(value, origin);
+        const web = url.protocol === 'https:' || url.protocol === 'http:';
+        return web && url.origin === origin ? url.href : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
     if (!appKey || appKey.includes('placeholder')) {
       status.textContent = 'Set SPARKFARE_CLERK_PUBLISHABLE_KEY before enabling live sign-in.';
       status.className = 'status error';
@@ -179,7 +194,7 @@
         script.setAttribute('data-clerk-publishable-key', appKey);
         script.crossOrigin = 'anonymous';
         const urlParams = new URLSearchParams(window.location.search);
-        const redirectParam = urlParams.get('redirect_to') || '/account.html';
+        const redirectParam = safeRedirect(urlParams.get('redirect_to'), window.location.origin);
 
         script.onload = async () => {
         try {
