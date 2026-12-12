@@ -9,7 +9,7 @@ import {
 import { checkPassport, LEAVE_BY_RULES, stateDeptCountryUrl } from '../leave-by-rules.js';
 import { wById } from './topics.js';
 import { askBtn } from './ask.js';
-import { linkBtn } from './steps.js';
+import { linkBtn, resolveStepLink } from './steps.js';
 import { routeFare, FARE_DISCLAIMER, LINK_DISCLOSURE } from './fares.js';
 import { holidayMap, suggestBreaks, breaksIn, breakName } from './pto.js';
 
@@ -140,34 +140,34 @@ export function Q(id, stateArg) {
   }
   if (id === 'pool') {
     return {
-      q: 'Who looks after the pool or hot tub?',
+      q: 'Pool or hot tub: what needs doing before you go?',
       o: [
-        ['service', 'Our pool service keeps going', 'Tell them your dates', 'Ask them to keep their usual visits.'],
-        ['someone', 'Someone I know', "Added to your helper's page", 'We add pool checks to their page.'],
-        ['self', "We'll set it before we go", 'Balance the water, set the pump timer', 'Do it a day or two before you leave.'],
+        ['self', "We'll clean it and set it ourselves", 'Clean or swap the filter, balance the water, set the pump timer', 'Do it a day or two before you leave. If the filter is worn, swap in a new one.', ['Pool and hot-tub filters', 'p', 'discountfilterstore']],
+        ['service', 'Our pool service keeps coming', 'Tell them your dates', 'Ask them to keep their usual visits.'],
+        ['someone', 'Someone I know checks it', "Added to your helper's page", 'We add pool checks to their page.'],
       ],
     };
   }
   if (id === 'car') {
+    const drive = ['drive', 'It stays in the driveway', 'Ask someone to move it now and then', "A car that moves looks like someone's home."];
+    const garage = ['garage', "It's in the garage", 'Lock the garage', N >= 21 ? "Over 3 weeks, a battery maintainer helps it start when you're back." : 'Lock the garage and take the opener inside.'];
+    const airport = ['airport', "It's coming to the airport", 'Compare airport parking', 'Compare lots ahead of time.', ['Airport parking', 'p', 'parking-access']];
+    const rent = ['rent', 'Renting one when we land', 'Compare rental cars at your destination', "Bring your driver's license and the card you'll pay with.", ['Rental cars', 'p', 'getrentacar', 'qeeq']];
     return {
-      q: 'Leaving a car at home?',
-      o: [
-        ['drive', 'It stays in the driveway', 'Ask someone to move it now and then', "A car that moves looks like someone's home."],
-        ['garage', "It's in the garage", 'Lock the garage', N >= 21 ? "Over 3 weeks, a battery maintainer helps it start when you're back." : 'Lock the garage and take the opener inside.'],
-        ['airport', "It's coming to the airport", 'Covered under getting there', 'Parking is on the getting there card.'],
-      ],
+      q: 'Any cars to sort for this trip?',
+      o: m === 'plane' ? [rent, airport, drive, garage] : [drive, garage, airport],
     };
   }
 
   switch (id) {
     case 'pet':
       return {
-        q: "Who's got " + p + '?',
+        q: "Who's looking after " + p + '?',
         o: [
-          ['known', 'Family or a friend', "We'll write up care notes you can send them", "We'll write up care notes for " + (helperOfState('pet', state) || 'them') + '. Send them in one tap.', null, 'page'],
-          ['usual', 'Our usual sitter', "Check they're free on your dates", "Ask early. Holidays fill up first. We'll write their care notes.", null, 'page'],
+          ['known', 'Family or a friend', 'Care notes for them, and a way to see ' + p + ' from your phone', "We'll write up care notes for " + (helperOfState('pet', state) || 'them') + '. Send them in one tap.', ['Pet cameras', 'p', 'petcube'], 'page'],
+          ['usual', 'Our usual sitter', "Check they're free, and see " + p + ' from your phone', "Ask early. Holidays fill up first. We'll write their care notes.", ['Pet cameras', 'p', 'petcube'], 'page'],
           ['paid', 'A new sitter', 'Find one near you', "Meet them first. Sparkfare doesn't vet sitters.", ['Pet sitters near you', 'f', 'search:pet-sitters']],
-          ['board', 'Boarding', 'Kennels near you', hol ? 'Holiday weeks fill up. Line it up soon.' : 'Line it up a few weeks ahead.', ['Boarding on Rover', 'f', 'search:pet-sitters']],
+          ['board', 'Boarding', 'Overnight stays with a local host', hol ? 'Holiday weeks fill up. Line it up soon.' : 'Line it up a few weeks ahead.', ['Boarding on Rover', 'f', 'search:pet-sitters']],
           ['with', 'Coming with us', '', ab ? 'Pet entry rules can take weeks. Check them early.' : 'Pack food, meds and the leash.', ab ? ['Pet entry rules', 'o'] : null],
         ],
       };
@@ -199,7 +199,7 @@ export function Q(id, stateArg) {
         ['hold', 'Hold it at the post office', long ? "Free, but holds stop at 30 days. You're away " + N + ' nights' : 'Free, up to 30 days', long ? 'Holds stop at 30 days. Start it as late as you can and ask someone to grab what comes after.' : 'It goes on your list for the week before.', ['USPS Hold Mail', 'o']],
         ['grab', 'Someone grabs it', "Added to your helper's page", "We'll add mail and packages to their page."],
       ];
-      if (long) mo.unshift(['scan', 'Forward and scan it', 'Read it online while away, for trips over 30 days', 'Set it up about three weeks before.', ['Mail scanning', 'p', 'us-global-mail']]);
+      if (N >= 14) mo.unshift(['scan', 'Read it online while away', 'A virtual mailbox scans your letters', 'Set it up about three weeks before.', ['Mail scanning', 'p', 'us-global-mail']]);
       return { q: 'What about the mail?', o: mo };
     }
     case 'plants':
@@ -223,7 +223,7 @@ export function Q(id, stateArg) {
         ? {
           q: 'How will you pay abroad?',
           o: [
-            ['wise', 'A travel card', 'A card built for spending abroad', 'Check the fees and exchange rate before you pick. Order ahead so it arrives.', ['Wise', 'p', 'wise']],
+            ['wise', 'A card made for spending abroad', 'Check the fees and rate before you pick', 'Check the fees and exchange rate before you pick. Order ahead so it arrives.', ['Wise', 'p', 'wise']],
             ['usual', 'My usual card', 'Check its fees for spending abroad', 'Telling your bank goes on your list.'],
           ],
         }
@@ -272,7 +272,7 @@ export function Q(id, stateArg) {
           ['park', 'Park at the airport', 'Compare lots and prices', hol ? 'Lots fill up on holiday weeks. Line it up early.' : 'Compare options ahead of time.', ['Airport parking', 'p', 'parking-access']],
           ['ride', 'Taxi or rideshare', '', "We'll add a step to line up your ride."],
           ['drop', 'Someone drops me off', '', ''],
-        ].concat(ab ? [['pick', 'And a ride waiting when I land', 'A driver meets you at arrivals', '', ['Welcome Pickups', 'p', 'welcome-pickups']]] : []),
+        ].concat(ab ? [['pick', 'And a ride waiting when I land', 'A driver meets you at arrivals', '', ['Welcome Pickups', 'p', 'welcome-pickups', 'gettransfer']]] : []),
       };
     case 'papers': {
       const countryUrl = stateDeptCountryUrl(resolveStateCountry(state));
@@ -300,9 +300,9 @@ export function Q(id, stateArg) {
       return {
         q: 'Phone data abroad?',
         o: [
-          ['esim', 'An eSIM', 'Keep your number, no SIM swap', 'Install it before you fly.', ['Yesim eSIM', 'p', 'yesim']],
+          ['esim', 'An eSIM', 'Data when you land, keep your number', 'Install it before you fly.', ['Yesim eSIM', 'p', 'yesim']],
+          ['wifi', 'Wi-Fi only', 'Plus a VPN for hotel and airport Wi-Fi', 'Download offline maps first.', ['NordVPN', 'p', 'nordvpn']],
           ['carrier', "My carrier's travel plan", 'Easy, often pricier', 'Check the daily rate before you go.'],
-          ['wifi', 'Wi-Fi only', '', 'Download offline maps first.'],
         ],
       };
   }
@@ -334,10 +334,11 @@ export function status(id, k, stateArg) {
     'security.basic': ['ok', 'Lock up on the day'],
     'pool.service': ['todo', 'Tell the pool service'],
     'pool.someone': ['ok', "On the helper's page"],
-    'pool.self': ['todo', 'Set it before you go'],
+    'pool.self': ['todo', 'Filter, water and timer to do'],
     'car.drive': ['todo', 'Ask someone to move it'],
     'car.garage': ['ok', N >= 21 ? 'Battery tip on your list' : 'Lock the garage'],
-    'car.airport': ['ok', 'With getting there'],
+    'car.airport': ['todo', 'Parking to line up'],
+    'car.rent': ['todo', 'Rental car to compare'],
     'visa.checked': ['ok', 'Checked'],
     'visa.need': ['todo', 'Entry rules to check'],
     'visa.applied': ['todo', 'Waiting for approval'],
@@ -645,6 +646,13 @@ export function flightsCard() {
   return h + '</div></div>';
 }
 
+// D-202: an answer that carries a live partner link says so, in small text under its sub-line. Not live: no link and no tag.
+function withLinkTag(link, id) {
+  if (!link || link[1] !== 'p') return '';
+  const r = resolveStepLink(link, { id });
+  return r && r.href ? '<small class="cwl">Comes with a link</small>' : '';
+}
+
 export function cardHTML(id) {
   const w = wById(id);
   if (id === 'flights') return flightsCard();
@@ -667,7 +675,7 @@ export function cardHTML(id) {
     }
     const mo = (S.more || {})[id];
     const vis = oo.length > 4 && !mo ? oo.slice(0, 4) : oo;
-    h += '<p class="qq">' + esc(q.q) + '</p><div class="ans">' + vis.map((x) => '<button class="an" data-action="choose" data-id="' + id + '" data-key="' + x[0] + '"><b>' + esc(x[1]) + '</b>' + (x[2] ? '<span>' + esc(x[2]) + '</span>' : '') + '</button>').join('') + '</div>'
+    h += '<p class="qq">' + esc(q.q) + '</p><div class="ans">' + vis.map((x) => '<button class="an" data-action="choose" data-id="' + id + '" data-key="' + x[0] + '"><b>' + esc(x[1]) + '</b>' + (x[2] ? '<span>' + esc(x[2]) + '</span>' : '') + withLinkTag(x[4], id) + '</button>').join('') + '</div>'
       + (oo.length > 4 && !mo ? '<button class="link morea" data-action="more-opts" data-id="' + id + '">Other options (' + (oo.length - 4) + ')</button>' : '');
   } else {
     h += '<p class="done1">' + esc(o[1]) + '</p>' + (o[3] ? '<p class="then">' + esc(o[3]) + '</p>' : '');

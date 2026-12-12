@@ -314,7 +314,7 @@ test('T1.5 five Addendum T §11 persona flows & screenshot artifacts', () => {
     assert.match(p3Checklist, /PHX/);
     assert.match(p3Checklist, /Spain/);
     assert.match(p3Checklist, /40/);
-    assert.match(p3Checklist, /Forward and scan it/);
+    assert.match(p3Checklist, /Read it online while away/);
     assert.match(p3Checklist, /Nobody checking for 40 nights|empty for 40 nights/i);
 
     // Persona 4: Domestic road trip Atlanta to Asheville with dog, neighbor checks house
