@@ -123,6 +123,12 @@ test('the page sends only the listed fields, in a shape the Worker accepts, and 
   assert.equal(validateTripPlan({ email: 'a@example.com', plan: p }, '2026-12-10').ok, true, JSON.stringify(p));
   assert.doesNotMatch(JSON.stringify(p), /Biscuit|Maya|salem|2029|private sentence|bogus|nope/);
   assert.equal(p.remind, false);
+  save.setSaveStatus({ saving: true, reminders: true });
+  assert.equal(save.planPayload({ remind: true }).remind, true);
+  assert.equal(validateTripPlan({ email: 'a@example.com', plan: save.planPayload({ remind: true }) }, '2026-12-10').ok, true);
+  save.setSaveStatus({ saving: true, reminders: false });
+  assert.equal(save.planPayload({ remind: true }).remind, false, 'reminders off: never sent as on');
+  save.setSaveStatus({ saving: false });
   assert.deepEqual(save.PET_KINDS, PET_KINDS);
   assert.deepEqual(save.EXTRAS, EXTRAS);
 });
@@ -169,7 +175,7 @@ test('saving on: the box says only what happened, in each state', async () => {
   assert.match(saveBox(), /Try again in 10 minutes/);
 });
 
-test('reminders and fare watch: hidden unless on, unticked, and posted to their own confirmation routes only when ticked', async () => {
+test('reminders and fare watch: hidden unless on, unticked; reminders ride on the saved plan, the fare watch has its own confirmation route', async () => {
   planState();
   save.setSaveStatus({ saving: true, reminders: true, fareWatch: true });
   assert.match(saveBox(), /id="kRem">[\s\S]*id="kFw">/);
@@ -180,6 +186,14 @@ test('reminders and fare watch: hidden unless on, unticked, and posted to their 
   assert.deepEqual(urls, ['/api/plan']);
   S.nights = 9; urls.length = 0;
   await save.savePlan('a@example.com', { remind: true, watch: true });
-  assert.deepEqual(urls, ['/api/plan', '/api/plan-reminders/optin', '/api/trip-fare-watch']);
+  assert.deepEqual(urls, ['/api/plan', '/api/trip-fare-watch'], 'reminders ride on the saved plan; the older six-email opt-in is never called');
   save.setSaveStatus({ saving: false });
+});
+
+test('the planner status offers reminders from the saved-plan flags alone, without ENABLE_LEAVE_BY_PLAN', async () => {
+  const { default: worker } = await import('../src/index.js');
+  const ask = async (env) => (await (await worker.fetch(new Request('https://sparkfare.com/api/planner/status'), env, { waitUntil() {} })).json());
+  assert.equal((await ask({ ENABLE_PLANNER_V11: 'true', ENABLE_PLAN_REMINDERS: 'true' })).reminders, true);
+  assert.equal((await ask({ ENABLE_PLANNER_V11: 'true', ENABLE_PLAN_REMINDERS: 'false' })).reminders, false);
+  assert.equal((await ask({ ENABLE_PLANNER_V11: 'false', ENABLE_PLANNER_START: 'true', ENABLE_PLAN_REMINDERS: 'true' })).reminders, false);
 });
