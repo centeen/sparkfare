@@ -1,7 +1,7 @@
 # D-202 PR 2: rendered answer strings for the Hub Guard read
 
 Generated from `Q()` for a flying trip abroad (20 nights, JFK, a dog). "Link" is what the answer carries; it shows only when that partner is live in `/api/partners`, and then the card adds the tag "Comes with a link". Nothing is pre-selected; every answer is an enabled button.
-Revised after a plain-language edit: two repeated phrases removed (airport parking "Compare" twice; the Wise "check the fees" line said twice).
+Revised after a plain-language edit: three repeated phrases removed (airport parking "Compare" twice in the car answer and again in the getting-there answer; the Wise "check the fees" line said twice).
 
 ## Pool or hot tub
 
@@ -52,7 +52,7 @@ Revised after a plain-language edit: two repeated phrases removed (airport parki
 
 | answer | label | button sub-line | after choosing | link |
 |---|---|---|---|---|
-| park | Park at the airport | Compare lots and prices | Compare options ahead of time. | Airport parking (p, parking-access) |
+| park | Park at the airport | Lots and prices near the airport | Check what each lot charges for your dates. | Airport parking (p, parking-access) |
 | ride | Taxi or rideshare |  | We'll add a step to line up your ride. |  |
 | drop | Someone drops me off |  |  |  |
 | pick | And a ride waiting when I land | A driver meets you at arrivals |  | Welcome Pickups (p, welcome-pickups, fallback gettransfer) |

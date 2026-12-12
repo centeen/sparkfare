@@ -269,7 +269,7 @@ export function Q(id, stateArg) {
       return {
         q: 'How are you getting to the airport?',
         o: [
-          ['park', 'Park at the airport', 'Compare lots and prices', hol ? 'Lots fill up on holiday weeks. Line it up early.' : 'Compare options ahead of time.', ['Airport parking', 'p', 'parking-access']],
+          ['park', 'Park at the airport', 'Lots and prices near the airport', hol ? 'Lots fill up on holiday weeks. Line it up early.' : 'Check what each lot charges for your dates.', ['Airport parking', 'p', 'parking-access']],
           ['ride', 'Taxi or rideshare', '', "We'll add a step to line up your ride."],
           ['drop', 'Someone drops me off', '', ''],
         ].concat(ab ? [['pick', 'And a ride waiting when I land', 'A driver meets you at arrivals', '', ['Welcome Pickups', 'p', 'welcome-pickups', 'gettransfer']]] : []),
