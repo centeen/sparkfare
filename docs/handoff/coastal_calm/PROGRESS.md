@@ -52,3 +52,12 @@ Shared shell: `brand/tokens.css`, `brand/fonts.css`, `brand/header.{html,css,js}
 - Browser check (static server, 360 px): no sideways scroll, menu button 44 px with `aria-label` and `aria-expanded`, menu entries 44 px, no tap target under 44 px in header or footer.
 - Footer column 2 has no `My plan` link: the guard test forbids any `/start` link in markup. Header `Save plan` (unsaved plan on `/`) is not built: it changes planner behavior; follow-up.
 - Follow-ups for the owner: Clerk sign-up on `accounts.sparkfare.com` is themed in the Clerk dashboard (`clerk-coastal-calm-theme.json`), not attempted.
+
+## P1: planner home, confirm, plan: BUILT (PR to `coastal/redesign`)
+- `/` and `/start` (`start.html`): the planner's own header is replaced by the shared header (My plan appears by script before Deals and opens the plan in place; the `Start a plan →` pill becomes `Save plan` once a plan exists). The shared footer (with `A+ Larger text`) is added; the planner's `A+` header button is gone.
+- Hero: framed photo banner (`brand/images/hero-family-departure.jpg`, slate scrim, headline unchanged, second line in `--sf-accent-hero`), eyebrow pill, handoff subcopy, overlapping `Departure plan builder` card with the trust strip, `Build my plan →` button (terracotta strong fill, white text), dashed divider, example pills `Lisbon · 8 nights`, `Japan · 2 weeks`, `Mexico City · Weekend` (they still fill the full sentence), the existing "what needs sorting" chips restyled.
+- Tokens already recoloured the confirm, plan, tabs and modal screens (`--tp-*` map to Coastal values), so those screens are restyled through P0, not rebuilt; planner behavior and flow untouched.
+- Tests updated (reasons): `d196_planner_signup` (shared header's Sign up link), `t1_5_plan_screens` (A+ lives in the footer; page-length budgets exclude the shared footer).
+### Not built in P1 (follow-ups, not in D-203's look-only scope)
+- Mockup's photo cards for How it works (needs photos the site does not have; the existing illustration is kept), the `Plan this trip` links on fare cards, the 6-item example banner restyle beyond tokens, `Away Pass` wallet-button footnote and `Save plan` pre-fill behaviors.
+- Not verified: confirm/plan/modal screens were not screenshotted individually; only the home screen and the headless T1.5 audit (280 to 1440 px) were run.
