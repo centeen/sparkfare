@@ -14,13 +14,14 @@ export const EXTRAS = ['bags', 'sump', 'pipes', 'rx', 'pool', 'mow', 'pkg', 'hoa
 const MODES = ['plane', 'car', 'bus', 'boat'];
 const STEP_IDS = new Set([...PLAN_STEPS.map((s) => s.id), ...LEAVE_BY_RULES.map((r) => r.id)]);
 
-const OFF = { saving: false, reminders: false, fareWatch: false };
+const OFF = { saving: false, reminders: false, fareWatch: false, signinGate: false };
 let status = OFF;
 let result = null; // what happened to the last save, for the plan it was made from
 let busy = false;
 
 export const savingOn = () => status.saving;
-export function setSaveStatus(s) { status = { saving: s?.saving === true, reminders: s?.reminders === true, fareWatch: s?.fareWatch === true }; result = null; busy = false; }
+export const signinGateOn = () => status.saving && status.signinGate;
+export function setSaveStatus(s) { status = { saving: s?.saving === true, reminders: s?.reminders === true, fareWatch: s?.fareWatch === true, signinGate: s?.signinGate === true }; result = null; busy = false; }
 
 export async function loadSaveStatus(afterLoad) {
   if (typeof fetch === 'undefined') return;
