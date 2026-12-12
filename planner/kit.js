@@ -25,7 +25,7 @@ export function kit() {
     (g[grp] = g[grp] || []).push({ ic: ic2, t, why, btn, type, key });
   }
   if (m === 'plane' && ab && c.flights !== 'have') A('Getting there', 'plane', 'Flights to ' + S.where, 'Search with your dates and airport filled in.', 'Search flights', 'p', 'flights');
-  if (m === 'plane' && (!c.getting || c.getting === 'park')) A('Getting there', 'car', 'Parking at ' + home, 'Compare options ahead of time.', 'Compare parking', 'p', 'parking');
+  if (m === 'plane' && (!c.getting || c.getting === 'park')) A('Getting there', 'car', 'Parking at ' + home, 'Check what each lot charges for your dates.', 'See parking options', 'p', 'parking');
   if (ab && m === 'plane' && (!c.getting || c.getting === 'pick')) A('Getting there', 'car', 'A driver waiting when you land', 'Some drivers meet you at arrivals. Check the details before you pay.', 'See rides', 'p', 'ride');
   if (ab) A('Money and phone', 'card', 'Spend like a local', 'A card built for spending abroad. Check the fees and exchange rate before you pick.', 'Get the card', 'p', 'money');
   if (ab) A('Money and phone', 'sim', 'Phone data from the moment you land', 'Some plans let you keep your number. Check before you buy.', 'Get an eSIM', 'p', 'esim');
