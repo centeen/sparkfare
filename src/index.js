@@ -290,7 +290,8 @@ import { longLeaveEnabled, normalizeTripLength, buildLongLeaveLead, tripLengthFr
 import { meterForPartner, clickContext, meterTrackingEnabled, computeRevenueReport, validatePayoutRows, upsertPayouts, listPayouts, isValidMonth } from './meters.js';
 
 // D-002: partner slugs whose links were removed. /out/<slug> and /go/<slug> redirect to /away-mode and log nothing.
-const RETIRED_PARTNER_SLUGS = new Set(['safetywing']);
+import { resolvePartnerTarget } from './partnerTargets.js';
+const RETIRED_PARTNER_SLUGS =new Set(['safetywing']);
 import { sendWeeklyStandup } from './weeklyStandup.js';
 import { buildPlan, buildIcs, encodeHolidaySet, DEFAULT_HOLIDAY_CODE } from './ptoCalendar.js';
 import { PTO_ORIGINS, PTO_LAST_DAY, DEFAULT_BUDGET, isPtoOrigin, parseBudget, holidayKeysFromParams, renderTimeOffIndex, renderTimeOffOrigin, ptoCardText, ptoSitemapUrls, renderTimeOffEmbed } from './ptoPages.js';
@@ -5433,6 +5434,9 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
     if (!partner) return new Response('Not found', { status: 404 });
     if (partner.status !== 'live') return new Response('Forbidden', { status: 403 });
 
+    // Deep-link target (src/partnerTargets.js): only for a live partner, only a stored name; anything else keeps the default link.
+    const deepTarget = resolvePartnerTarget(affiliateSlug, url.searchParams.get('target'));
+
     if (env?.DB) {
       // The click is logged off the redirect's critical path (the lookup in clickContext is one indexed query and runs
       // here too). Without a ctx (some tests) it is awaited so the event still exists when the response returns.
@@ -5461,7 +5465,8 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
           // G6: a click from the leave-by plan also records which rule it came from and the trip-length bucket (tokens only).
           const extra = {
             ...(await clickContext(env, { slug: affiliateSlug, tripId: url.searchParams.get('trip_id'), src: url.searchParams.get('src'), slot: url.searchParams.get('slot') })),
-            ...((env.ENABLE_LEAVE_BY_PLAN === 'true' || plannerStartEnabled(env)) ? planClickMeta(url.searchParams) : {})
+            ...((env.ENABLE_LEAVE_BY_PLAN === 'true' || plannerStartEnabled(env)) ? planClickMeta(url.searchParams) : {}),
+            ...(deepTarget ? { target: deepTarget.name } : {})
           };
           const clickMeta = outboundClickMeta(request, url.searchParams.get('slot'), extra);
           const insertClick = () => env.DB.prepare(`
@@ -5487,7 +5492,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
       else await logClick();
     }
 
-    let targetUrl = partner.url_template;
+    let targetUrl = deepTarget ? deepTarget.url : partner.url_template;
     if (affiliateSlug === 'parking-access') {
       // No travel dates are ever read from the URL here (F0): only an airport code selects the page.
       const iata = String(url.searchParams.get('iata') || '').replace(/[^A-Za-z]/g, '').slice(0, 3);
