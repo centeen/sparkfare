@@ -320,7 +320,7 @@ import { planEventMeta, planClickMeta, CLIENT_PLAN_EVENTS, PLANNER_CLIENT_EVENTS
 import { homeCardEnabled, handleCardCreate, handleCardRemove, handleCardUpdate, handleCardView, purgeHomeCards, homeCardSummary } from './homeCard.js';
 import { handleTripPlanSave, handleTripPlanConfirm, handleTripPlanStop, handleTripPlanDone, handleTripPlanView, handleTripPlanIcs, purgeTripPlans, verifiedAddress } from './tripPlans.js';
 import { handleFareWatchCreate, handleFareWatchConfirm, handleFareWatchCancel, runTripFareWatches, tripFareWatchEnabled } from './tripFareWatch.js';
-import { runTripReminders, tripPlanCoversTrip } from './tripReminders.js';
+import { runTripReminders, tripPlanCoversTrip, tripRemindersEnabled } from './tripReminders.js';
 import { DESTINATION_COUNTRY_MAP as TRIP_COUNTRY_MAP } from './data/leaveByRules.js';
 import { planRemindersEnabled, handlePlanOptin, handlePlanConfirm, handlePlanStop, handlePlanDone, runPlanReminders, runYoureSetEmails, planCoversTrip } from './planReminders.js';
 import { computeSignupSource, confirmPendingReferral, computeGrowth, growthAdminPageHtml } from './growth.js';
@@ -5104,7 +5104,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
       ok: true,
       enabled: true,
       passportCheck: env.ENABLE_PASSPORT_CHECK === 'true',
-      reminders: full && planRemindersEnabled(env),
+      reminders: full && tripRemindersEnabled(env), // saved-plan reminders (T2.4); the older per-item reminders need ENABLE_LEAVE_BY_PLAN and are not offered here
       homeCard: full && homeCardEnabled(env),
       fareWatch: full && tripFareWatchEnabled(env),
       saving: full,

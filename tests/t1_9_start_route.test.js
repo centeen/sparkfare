@@ -44,12 +44,12 @@ test('status: exactly the six switches, nothing per visitor, cached for a minute
   assert.deepEqual(body, { ok: true, enabled: true, passportCheck: false, reminders: false, homeCard: false, fareWatch: false, saving: true });
 });
 
-test('status: each switch follows its own flag; reminders and the Home card also need the leave-by plan', async () => {
+test('status: each switch follows its own flag; the Home card also needs the leave-by plan, saved-plan reminders do not', async () => {
   const st = async (flags) => (await (await get('/api/planner/status', { DB: noDb, ASSETS: assets, ENABLE_PLANNER_V11: 'true', ...flags })).json());
   assert.equal((await st({ ENABLE_PASSPORT_CHECK: 'true' })).passportCheck, true);
   assert.equal((await st({ ENABLE_PASSPORT_CHECK: 'false' })).passportCheck, false);
-  assert.equal((await st({ ENABLE_PLAN_REMINDERS: 'true' })).reminders, false, 'reminders need ENABLE_LEAVE_BY_PLAN too');
-  assert.equal((await st({ ENABLE_PLAN_REMINDERS: 'true', ENABLE_LEAVE_BY_PLAN: 'true' })).reminders, true);
+  assert.equal((await st({ ENABLE_PLAN_REMINDERS: 'true' })).reminders, true, 'saved-plan reminders need the planner and reminder flags only');
+  assert.equal((await st({ ENABLE_PLAN_REMINDERS: 'false', ENABLE_LEAVE_BY_PLAN: 'true' })).reminders, false);
   assert.equal((await st({ ENABLE_HOME_CARD: 'true' })).homeCard, false, 'the Home card needs ENABLE_LEAVE_BY_PLAN too');
   assert.equal((await st({ ENABLE_HOME_CARD: 'true', ENABLE_LEAVE_BY_PLAN: 'true' })).homeCard, true);
   assert.equal((await st({ ENABLE_PASSPORT_CHECK: 'true', ENABLE_PLAN_REMINDERS: 'true', ENABLE_HOME_CARD: 'true', ENABLE_LEAVE_BY_PLAN: 'true' })).fareWatch, false, 'no fare watch until T2.5');

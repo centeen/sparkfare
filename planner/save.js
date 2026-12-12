@@ -33,7 +33,7 @@ export async function loadSaveStatus(afterLoad) {
 }
 
 // Only the fields the privacy paragraph lists. No trip text, booking paste, pet or helper names, passport expiry or police city.
-export function planPayload() {
+export function planPayload(want = {}) {
   const t = trip();
   const abroad = typeof S.abroad === 'boolean' ? S.abroad : null;
   const found = abroad === false ? 'US' : S.country || resolveCountry(S.where, true);
@@ -63,7 +63,7 @@ export function planPayload() {
     answers,
     pet: { kinds: (S.pet?.kinds || (S.pet?.kind ? [S.pet.kind] : [])).filter((k) => PET_KINDS.includes(k)), diet: !!S.pet?.diet },
     extras: (S.extras || []).filter((x) => EXTRAS.includes(x)),
-    remind: false, // reminders are their own opt-in with their own confirmation email; saving a plan never turns them on
+    remind: !!want.remind && canRemind(), // saved-plan reminders (1 to 3 emails by trip length), sent only after the plan is confirmed
     renter: !!S.renter,
     lawn: !!S.lawn,
     done: (Array.isArray(S.done) ? S.done : []).filter((id) => STEP_IDS.has(id)),
@@ -78,7 +78,7 @@ const listedPlace = () => {
   const w = String(S.where || '').toLowerCase();
   return w ? LEAVE_BY_DESTINATIONS.find((d) => d.toLowerCase() === w || d.split(',')[0].toLowerCase() === w) || null : null;
 };
-const canRemind = () => status.reminders && !!listedPlace() && !!trip().leave;
+const canRemind = () => status.reminders && !!trip().leave;
 const canWatch = () => status.fareWatch && !!listedPlace() && !!S.home && S.abroad !== false;
 
 async function post(url, body, token) {
@@ -93,16 +93,6 @@ async function post(url, body, token) {
 async function optIns(email, plan, want) {
   const out = [];
   const place = listedPlace();
-  if (want.remind && canRemind()) {
-    const t = trip();
-    const petHome = ['known', 'usual', 'paid'].includes(S.ch.pet);
-    const r = await post('/api/plan-reminders/optin', {
-      email, destination: place, departureDate: iso(t.leave), returnDate: iso(t.back),
-      answers: { pet_home: petHome ? 'yes' : 'no', keeper: petHome || ['known', 'paid'].includes(S.ch.house) ? 'yes' : 'no', driving: 'no', airport_parking: S.ch.getting === 'park' ? 'yes' : 'no' },
-      origin: S.home || null, done: plan.done,
-    }).catch(() => null);
-    out.push(r?.data?.ok ? 'Reminders need their own confirmation. Check your email.' : "We couldn't set up reminders.");
-  }
   if (want.watch && canWatch()) {
     const t = trip();
     const month = t.leave ? t.leave.getUTCMonth() + 1 : plan.trip.month;
@@ -122,7 +112,7 @@ const REFUSED = {
 export async function savePlan(email, want = {}, changed = () => {}) {
   if (!status.saving || busy) return;
   const to = String(email || '').trim();
-  const plan = planPayload();
+  const plan = planPayload(want);
   const key = planKey(plan);
   busy = true;
   try {
@@ -168,7 +158,7 @@ export function savingBox() {
   }
   if (mine?.kind === 'pending') return head + '<p role="status">Check your email to confirm this plan. Nothing is saved until you do.</p>' + extra + '</div>';
 
-  const opts = (canRemind() ? '<label class="k2c"><input type="checkbox" id="kRem"><span>Also email me reminders before I leave<small>A separate email asks you to confirm</small></span></label>' : '')
+  const opts = (canRemind() ? '<label class="k2c"><input type="checkbox" id="kRem"><span>Also email me reminders before I leave<small>Up to three emails, each with a link to stop them</small></span></label>' : '')
     + (canWatch() ? '<label class="k2c"><input type="checkbox" id="kFw"><span>Also watch round-trip fares from ' + esc(airName(S.home)) + '<small>A separate email asks you to confirm</small></span></label>' : '');
   const form = (label) => '<form data-submit="save-plan"><label class="k2l" for="kIn">' + label + '</label>'
     + '<div class="ef"><input type="email" id="kIn" autocomplete="email" required><button class="b1" type="submit">Save this plan</button></div></form>';
