@@ -46,6 +46,9 @@ export const PARTNER_REGISTRY = {
   'parking-access': { meter: 'leave', category_slug: 'parking', attribution: 'none' },
   rover: { meter: 'leave', category_slug: 'pet_care', attribution: 'none' },
   'pet-gear': { meter: 'leave', category_slug: 'pet_supplies', attribution: 'none' },
+  // D-199: staged dark (partners.status = 'pending'), Travelpayouts links supplied 2026-12-12.
+  getrentacar: { meter: 'leave', category_slug: 'car_rental', attribution: 'none' },
+  gettransfer: { meter: 'leave', category_slug: 'transfers', attribution: 'none' },
   // D-013: staged dark (partners.status = 'pending'). Awin merchant 33889; no link stored until the owner's flip PR.
   petcube: { meter: 'leave', category_slug: 'pet_care', attribution: 'none' },
   // Insurance: meter leave, category insurance. Step 19 is open, so it is never enriched or counted as new tracking.
