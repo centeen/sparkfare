@@ -20,6 +20,7 @@ import { loadLivePartners, loadPoliceHolds } from './partners.js';
 import { loadSession, signedInEmail } from './auth.js';
 import { loadSaveStatus, savePlan, deleteSaved, signinGateOn } from './save.js';
 import { openKeepSheet } from './keep-sheet.js';
+import { rememberAction, afterSignInRun } from './resume.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
 import { renderPass, renderPrint } from './render-pass.js';
@@ -688,7 +689,7 @@ function handleAction(el, e) {
       try { window.print(); } catch (err) {}
       toast("If no print window opened, use your browser's Print or Share menu.");
       break;
-    case 'need-acct': if (signinGateOn()) openKeepSheet({}, () => { if (S.made) renderPlan(); }); else signSheet(); break;
+    case 'need-acct': if (signinGateOn()) openGate(el.dataset.gate || 'save'); else signSheet(); break;
     case 'open-guide': window.open(el.dataset.url, '_blank', 'noopener'); break;
     case 'undo-restore': {
       const u = $('undo');
@@ -790,6 +791,21 @@ function handleChange(el) {
   }
 }
 
+// D-201: signed in already means the action runs now; signed out opens the sheet, and signing in saves the plan and then runs the action once.
+function openGate(action) {
+  if (signedInEmail()) { runGated(signedInEmail(), action); return; }
+  rememberAction(action);
+  openKeepSheet({}, (email) => runGated(email, null));
+}
+function runGated(email, action) {
+  return afterSignInRun({
+    email,
+    hasPlan: () => !!S.made,
+    save: (e) => new Promise((done) => savePlan(e, saveWanted(), () => { if (S.made) renderPlan(); done(); })),
+    handlers: { print: () => { planner.print(); try { window.print(); } catch (err) {} } },
+    direct: action,
+  });
+}
 const saveWanted = () => ({ remind: !!$('kRem')?.checked, watch: !!$('kFw')?.checked });
 
 export function initPlanner() {

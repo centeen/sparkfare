@@ -28,7 +28,7 @@ test('the page opens the sheet only when saving and the gate are both on; otherw
   setSaveStatus({ saving: false, signinGate: true }); assert.equal(signinGateOn(), false);
   setSaveStatus({ saving: false });
   const main = read('planner/main.js');
-  assert.match(main, /case 'need-acct': if \(signinGateOn\(\)\) openKeepSheet\([^\n]*else signSheet\(\);/);
+  assert.match(main, /case 'need-acct': if \(signinGateOn\(\)\) openGate\([^\n]*else signSheet\(\);/);
 });
 
 test('the sheet says only what is true: a body that names only live actions', () => {
