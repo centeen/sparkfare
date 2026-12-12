@@ -403,6 +403,9 @@
 
   /* Linked from the Get Deal Alerts buttons (#signup-form): keep a margin above the form instead of landing flush against the top edge. */
   #signup-form { scroll-margin-top: 20px; }
+  /* Coastal Calm (D-203): the conversion button is terracotta; white text needs the strong value (5.4:1). */
+  .signup-form .field button[type="submit"]:not(.btn-secondary) { background: var(--sf-accent-strong); border-color: var(--sf-accent-strong); color: var(--sf-accent-text); }
+  .signup-form .field button[type="submit"]:not(.btn-secondary):hover { background: var(--sf-accent-strong-hover); border-color: var(--sf-accent-strong-hover); }
 
   .card-photo-fallback {
     background: linear-gradient(135deg, var(--card-hover), var(--sand));
@@ -446,9 +449,9 @@
   /* One chip, one word. Gold is for a deal and nothing else. */
   .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 0.8125rem; font-weight: 600; line-height: 1.3; padding: 2px 10px; border-radius: var(--radius-pill); border: 1px solid transparent; }
   .chip-deal { background: var(--spark); color: var(--on-spark); border-color: var(--spark-ink); }
-  .chip-typical { background: var(--card); color: var(--ink-2); border-color: var(--line); }
-  .chip-building { background: transparent; color: var(--ink-2); border: 1px dashed var(--line); }
-  .chip-lastseen { background: transparent; color: var(--clay); border-color: var(--clay); }
+  .chip-typical { background: var(--sf-surface-alt); color: var(--ink-2); border-color: var(--line); }
+  .chip-building { background: var(--sf-primary-soft); color: var(--sf-primary); border: 1px dashed var(--sf-border-strong); }
+  .chip-lastseen { background: var(--sf-stale-soft); color: var(--sf-stale); border-color: var(--sf-stale); }
   .chip-noverdict, .chip-nodata { background: transparent; color: var(--ink-2); }
   .chip-icon { flex: none; }
 

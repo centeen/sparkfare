@@ -61,3 +61,11 @@ Shared shell: `brand/tokens.css`, `brand/fonts.css`, `brand/header.{html,css,js}
 ### Not built in P1 (follow-ups, not in D-203's look-only scope)
 - Mockup's photo cards for How it works (needs photos the site does not have; the existing illustration is kept), the `Plan this trip` links on fare cards, the 6-item example banner restyle beyond tokens, `Away Pass` wallet-button footnote and `Save plan` pre-fill behaviors.
 - Not verified: confirm/plan/modal screens were not screenshotted individually; only the home screen and the headless T1.5 audit (280 to 1440 px) were run.
+
+## P2: deals, routes, price checker: BUILT (PR to `coastal/redesign`)
+- `/deals` (`index.html`): chips per handoff (`Typical` Warm Stone, `Building history` `--sf-primary-soft`, `Last seen` `--sf-stale-soft` with clay text, `Deal` strong terracotta from `--spark`); `Create alert` terracotta. Layout was already the hero split; no data or ranking changes.
+- Routes: price chart on `/data/<slug>` now slate line, dashed muted median, apricot deal zone (generator edited and the 432 chart pages patched with the same string replacements, because Python is not installed here; CI regenerates with the generator).
+- `/check`: `Check this price` and `Get fare alerts` terracotta (strong value, white text).
+### Not built / not verified
+- `Plan this trip` links on fare cards and route pages (new behavior): follow-up. The `/data/` ledger card and `/flight/` pages are restyled by tokens only; not screenshotted.
+- Verdict check (item 6): not examined for 15%+ below median cards labelled Typical; stale cards: `Last seen` cards keep their existing no-link behaviour (not verified per card).
