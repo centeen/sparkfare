@@ -148,7 +148,8 @@ test('the planner wires send, copy, paste and print to these functions', () => {
   assert.match(m, /sendAsk\(\$\('akIn'\) \? \$\('akIn'\)\.value : '', navigator\)/);
   assert.match(m, /case 'copy-ask': \{[\s\S]*?looksLikeSecret\(v\)[\s\S]*?SECRET_WARNING/);
   assert.match(m, /usePaste\(\(\) => \{[\s\S]*?planner\.plan\(\);\s*\}, toast\)/);
-  assert.match(m, /case 'do-print':\s*planner\.print\(\)/);
+  assert.match(m, /case 'do-print':[^\n]*\n(?:[^\n]*openGate[^\n]*\n)?\s*doPrint\(\)/);
+  assert.match(m, /function doPrint\(\) \{\s*planner\.print\(\)/);
 });
 
 test('worker: still dark (real SQLite D1, stubbed network)', async () => {

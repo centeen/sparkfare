@@ -169,6 +169,9 @@ export function savingBox() {
       + '<button class="b1 kown" type="button" data-action="save-own">Save this plan to ' + esc(who) + '</button>' + msg
       + '<details class="kother"><summary class="link">Use a different address</summary>' + form('Email address') + '<p class="tiny">We\'ll email that address first to confirm.</p></details></div>';
   }
+  // D-201 PR C: with the sign-in gate on, keeping the plan needs a sign-in. The email form, the reminders tick and the fare-watch tick are all
+  // behind it (they show once signed in); the plan itself stays fully usable.
+  if (signinGateOn()) return head + '<p>Your plan stays in this browser until you sign in.</p>' + msg + '<button class="b1 kown" type="button" data-action="need-acct" data-gate="save">Sign in to keep your plan</button></div>';
   return head + '<p>Your plan stays in this browser until you save it.</p>' + opts + form('Your email') + msg
     + '<button class="link" type="button" data-action="need-acct">Sign in</button></div>';
 }
