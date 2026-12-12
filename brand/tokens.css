@@ -1,20 +1,62 @@
-/* Sparkfare Brand v1 "Honest Anticipation": the only place colours, spacing, radii and type sizes are defined.
-   ROADMAP step 119 (K-A1a); night values added in K-B6 (step 129). Gold (--spark) is reserved for a verified deal chip and the mark. */
+/* Sparkfare brand "Coastal Calm" (D-203): the only place colours, spacing, radii and type sizes are defined.
+   60% Soft Sand canvas, 30% Twilight Slate, 10% Muted Terracotta. The names the pages already use (--paper, --card, --sage ...) resolve to
+   the Coastal Calm values, so a page changes colour by changing a token. Contrast: white on #D97736 is 3.16:1, so --sf-accent is for dots,
+   borders and decoration; button fills and small accent text use --sf-accent-strong. */
 :root {
-  /* Colour */
-  --paper: #F5EFE3;
-  --card: #FFFCF6;
-  --paper-deep: #EBE2D0;
-  --ink: #231C14;
-  --ink-2: #5A4C3C;
-  --spark: #E8B930;
-  --spark-ink: #7A4F00;
-  --sage: #2F6B47;
-  --sage-dark: #245337;
+  /* Coastal Calm tokens */
+  --sf-canvas: #F6F4EF;
+  --sf-surface: #FFFFFF;
+  --sf-surface-alt: #EBE7DE;
+  --sf-border: #DDD7CB;
+  --sf-border-strong: #C6BEB0;
+  --sf-primary: #1B365D;
+  --sf-primary-hover: #132847;
+  --sf-primary-soft: #E8EEF5;
+  --sf-slate: #1B365D; /* dark panels (ticket pass, footer, hero scrim): the same in day and night, white text on it */
+  --sf-slate-hover: #132847;
+  --sf-on-slate: #FFFFFF; /* text on --sf-slate */
+  --sf-accent: #D97736;
+  --sf-accent-strong: #A8561E;
+  --sf-accent-strong-hover: #8C4717;
+  --sf-accent-hover: #C26528;
+  --sf-accent-text: #FFFFFF;
+  --sf-accent-soft: #FBEDE3;
+  --sf-accent-hero: #F4A261;
+  --sf-done: #4A7C59;
+  --sf-done-ink: #3F6B4C; /* small green text on --sf-done-soft */
+  --sf-done-soft: #EAF3EC;
+  --sf-warn: #B86B27;
+  --sf-warn-soft: #FDF3E7;
+  --sf-stale: #9E4747;
+  --sf-stale-soft: #F9EBEB;
+  --sf-ink: #1C2533;
+  --sf-ink-muted: #5B6470;
+  --sf-ink-subtle: #6B7480;
+  --sf-scrim-start: rgba(27, 54, 93, 0.88);
+  --sf-scrim-mid: rgba(27, 54, 93, 0.45);
+  --sf-scrim-end: rgba(27, 54, 93, 0.08);
+  --sf-radius-sm: 8px;
+  --sf-radius-md: 12px;
+  --sf-radius-lg: 20px;
+  --sf-radius-xl: 24px;
+  --sf-shadow-sm: 0 1px 3px rgba(27, 54, 93, 0.06);
+  --sf-shadow-md: 0 8px 24px -6px rgba(27, 54, 93, 0.10);
+  --sf-shadow-lg: 0 20px 40px -12px rgba(27, 54, 93, 0.16);
+
+  /* Names the pages use. They resolve to the tokens above. */
+  --paper: #F6F4EF;
+  --card: #FFFFFF;
+  --paper-deep: #EBE7DE;
+  --ink: #1C2533;
+  --ink-2: #5B6470;
+  --spark: #A8561E; /* the Deal chip fill and nothing else; white text (--on-spark) is 5.4:1 */
+  --spark-ink: #A8561E;
+  --sage: #1B365D; /* the action colour: links and filled buttons are Twilight Slate */
+  --sage-dark: #132847;
   --on-sage: #FFFFFF; /* text on a sage fill */
-  --on-spark: #231C14; /* text on the gold chip: dark in both themes */
-  --clay: #A63D2A;
-  --line: #DCCFB8;
+  --on-spark: #FFFFFF; /* text on the Deal chip */
+  --clay: #9E4747;
+  --line: #DDD7CB;
 
   /* Spacing */
   --space-1: 4px;
@@ -27,11 +69,11 @@
   --space-8: 64px;
 
   /* Radius */
-  --radius: 6px;
+  --radius: 12px;
   --radius-pill: 999px;
 
   /* Type */
-  --font-display: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
   --text-xs: 13px;
@@ -45,51 +87,64 @@
   --measure: 68ch;
   --max-width: 1180px;
 
-  /* Names the pages used before Brand v1. They resolve to the tokens above, so a page changes colour by changing a token, not its own
-     copy of a hex value. K-A2 retires --amber as an action colour. */
+  /* Older names. They resolve to the tokens above. */
   --sand: var(--paper);
   --border: var(--line);
   --text: var(--ink);
   --muted: var(--ink-2);
   --muted-dim: var(--ink-2);
-  --amber: var(--sage); /* retired as a colour (K-A2): old amber links and buttons are sage; a deal is the gold chip, not a coloured price */
+  --amber: var(--sage);
   --card-hover: var(--paper-deep);
   --ledger: var(--ink);
   --ledger-muted: var(--ink-2);
 
-  /* Travel Pass palette (Addendum T Amendment 1 §9.1, owner decision 2026-12-07): for the v13 /away planner only.
-     New names, so no existing page changes. Day theme only: prototype v13 has no night values, so they must be
-     added under the dark block below before any public surface uses these. Text on --tp-gold is --tp-navy-deep. */
-  --tp-navy: #0F2F57;
-  --tp-navy-deep: #0A2342;
-  --tp-blue: #1B4F8A;
-  --tp-gold: #FFC93C;
-  --tp-gold-ink: #7A5200;
-  --tp-page: #EDF1F6;
-  --tp-card: #FFFFFF;
-  --tp-line: #D3DCE8;
-  --tp-muted: #55667C;
-  --tp-alert: #B42318;
+  /* Travel Pass names (the /start planner). They resolve to Coastal Calm. */
+  --tp-navy: var(--sf-slate);
+  --tp-navy-deep: var(--sf-slate-hover);
+  --tp-blue: var(--sf-slate);
+  --tp-gold: var(--sf-accent-hero);
+  --tp-gold-ink: var(--sf-accent-strong);
+  --tp-page: var(--sf-canvas);
+  --tp-card: var(--sf-surface);
+  --tp-line: var(--sf-border);
+  --tp-muted: var(--sf-ink-muted);
+  --tp-alert: var(--sf-stale);
 
   /* Follow the visitor's system theme: form controls, scrollbars and default backgrounds switch with the tokens below. */
   color-scheme: light dark;
 }
 
-/* Night (K-B6). Values from Brand v1; Sage fills carry dark text, and the gold chip keeps its dark text (--on-spark). */
+/* Night. Coastal Calm has no night values of its own, so these are the same hues on a deep slate. Sage (links, fills) carries dark text. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #17130E;
-    --card: #211B14;
-    --paper-deep: #2A231A;
-    --ink: #F2EADB;
-    --ink-2: #B9AC97;
-    --spark: #E8B930;
-    --spark-ink: #E8B930;
-    --sage: #7FBF93;
-    --sage-dark: #9CCFAD;
-    --on-sage: #17130E;
-    --clay: #E08A73;
-    --line: #3A3128;
+    --sf-canvas: #0F1B2D;
+    --sf-surface: #17263D;
+    --sf-surface-alt: #1F3150;
+    --sf-border: #2E4262;
+    --sf-border-strong: #43597C;
+    --sf-primary: #9DBBE6;
+    --sf-primary-hover: #BBD0EE;
+    --sf-primary-soft: #1F3150;
+    --sf-accent-soft: #3A2A20;
+    --sf-done: #86BE97;
+    --sf-done-ink: #86BE97;
+    --sf-done-soft: #1B3326;
+    --sf-stale: #E39A9A;
+    --sf-stale-soft: #3A2224;
+    --sf-ink: #EEF1F6;
+    --sf-ink-muted: #AAB4C3;
+    --sf-ink-subtle: #8D98A9;
+    --paper: #0F1B2D;
+    --card: #17263D;
+    --paper-deep: #1F3150;
+    --ink: #EEF1F6;
+    --ink-2: #AAB4C3;
+    --sage: #9DBBE6;
+    --sage-dark: #BBD0EE;
+    --clay: #E39A9A;
+    --line: #2E4262;
+    --on-sage: #0F1B2D;
+    --spark-ink: #F4A261;
   }
 }
 
@@ -115,3 +170,7 @@ main:focus { outline: none; }
 button, [type="submit"], [type="button"], select, input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) { min-height: 24px; }
 /* A link that stands alone in its list item, paragraph or definition is not "inline in a sentence", so it needs a 24px target too. */
 main li > a:only-child, main p > a:only-child, main dd > a:only-child { display: inline-block; padding: 4px 0; }
+
+/* Larger text (the "A+" toggle in the footer, site-footer.js): scales the rem-based text and every size that comes from a token. */
+html.sf-large-text { font-size: 112.5%; --text-xs: 15px; --text-sm: 17px; --text-md: 19px; --text-lg: 22px; --text-xl: 27px; --text-2xl: 34px; --text-3xl: 46px; }
+html.sf-large-text body { font-size: 112.5%; }

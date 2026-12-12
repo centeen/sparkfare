@@ -28,7 +28,7 @@ test('every static page with a site nav carries exactly the shared header', () =
 
 test('the header has the K-B1 primary links, the account menu, one Menu button, and no leftover old nav', () => {
   const hrefs = [...NAV.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, ['/', '/deals#deals', '/check', '/time-off', '/away-mode', '/data/', '/watchlists', '/trips', '/account', '/sign-in', 'https://accounts.sparkfare.com/sign-up?redirect_url=https%3A%2F%2Fsparkfare.com%2Faccount', '/brand/header.css']);
+  assert.deepEqual(hrefs, ['/', '/deals#deals', '/time-off', '/away-mode', '/how-it-works', '/watchlists', '/trips', '/account', '/sign-in', 'https://accounts.sparkfare.com/sign-up?redirect_url=https%3A%2F%2Fsparkfare.com%2Faccount', '/', '/brand/header.css']);
   assert.equal((NAV.match(/class="sf-menu-btn"/g) || []).length, 1);
   assert.match(NAV, /aria-expanded="false" aria-controls="sf-menu"/);
   assert.match(NAV, /id="sign-in-nav-link"/);
@@ -52,18 +52,18 @@ test('the generators and the Worker templates use the shared header, not their o
   assert.ok(norm(pto).includes(NAV), '/time-off pages carry the shared header');
 });
 
-test('a Worker route page carries the shared header; the Leave-by plan link appears only with its flag', async () => {
+test('a Worker route page carries the shared header; the Leave-by plan link is gone from the header (D-203)', async () => {
   const env = { ASSETS: { fetch: async () => ({ ok: true, json: async () => ({ deals: [{ origin: 'JFK', display_name: 'Paris, France', price: 400, observations: [] }], featured: [], priced_no_deal: [] }) }) } };
   const off = norm(await (await worker.fetch(new Request('https://sparkfare.com/flight/JFK/Paris%2C%20France'), env, { waitUntil() {} })).text());
   assert.ok(off.includes(NAV));
   assert.doesNotMatch(off, /Leave-by plan/);
-  assert.equal(siteNavHtml({ ENABLE_LEAVE_BY_PLAN: 'true' }).includes('<a href="/plan?src=nav">Leave-by plan</a>'), true);
+  assert.equal(siteNavHtml({ ENABLE_LEAVE_BY_PLAN: 'true' }), SITE_NAV_HTML);
   assert.equal(siteNavHtml({}), SITE_NAV_HTML);
 });
 
 test('mobile: header at most 64px, menu collapses behind the button with scripts on, tap targets 44px', () => {
   const css = read('brand/header.css');
-  assert.match(css, /@media \(max-width: 767px\)[\s\S]*height: 64px/);
+  assert.match(css, /nav\.site-nav\.sf-nav \{[^}]*height: 64px/);
   assert.match(css, /\.sf-js \.sf-menu \{[^}]*display: none/);
   assert.match(css, /\.sf-open \.sf-menu \{ display: flex; \}/);
   assert.match(css, /\.sf-menu-btn \{[^}]*min-height: 44px; min-width: 44px/);
@@ -74,7 +74,7 @@ test('mobile: header at most 64px, menu collapses behind the button with scripts
 
 test('the footer lists Disclosure, Terms, Privacy, Blog, Referrals and About; signing in reveals the account menu', () => {
   const f = read('site-footer.js');
-  for (const l of ["['Disclosure', '/disclosure']", "['Terms', '/terms']", "['Privacy', '/privacy']", "['Blog', '/blog/']", "['Referrals', '/hub']", "['About', '/about']"]) assert.ok(f.includes(l), l);
+  for (const l of ["['Affiliate disclosure', '/disclosure']", "['Terms', '/terms']", "['Privacy', '/privacy']", "['Blog', '/blog/']", "['Referral hub', '/hub']", "['About', '/about']", "['Check a price', '/check']", "['All routes', '/data/']", "['Vacation days', '/time-off']", "A+ Larger text"]) assert.ok(f.includes(l), l);
   assert.match(read('nav-auth.js'), /sf-signed-in-only[\s\S]*hidden = false/);
   assert.match(read('index.html'), /sf-signed-in-only[\s\S]*hidden = false/);
 });
@@ -86,7 +86,7 @@ test('the apply script is idempotent (nothing left to change)', () => {
 
 test('Sign up follows Sign in, is signed-out only, and is hidden for signed-in visitors', () => {
   assert.ok(NAV.indexOf('id="sign-in-nav-link"') < NAV.indexOf('id="sign-up-nav-link"'));
-  assert.match(NAV, /class="sign-up-link sf-signed-out-only" id="sign-up-nav-link" href="https:\/\/accounts\.sparkfare\.com\/sign-up\?redirect_url=[^"]+">Sign up<\/a>/);
+  assert.match(NAV, /class="sign-up-link sf-signed-out-only sf-menu-phone" id="sign-up-nav-link" href="https:\/\/accounts\.sparkfare\.com\/sign-up\?redirect_url=[^"]+">Sign up<\/a>/);
   assert.match(read('nav-auth.js'), /sf-signed-out-only[\s\S]{0,60}hidden = true/);
   assert.match(read('index.html'), /sf-signed-out-only[\s\S]{0,60}hidden = true/);
   assert.match(read('brand/header.css'), /\.sf-signed-out-only\[hidden\] \{ display: none; \}/);

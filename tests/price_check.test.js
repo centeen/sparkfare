@@ -142,19 +142,11 @@ test('wrangler: /check reaches the Worker and the flag is on (launched 2026-10-0
   assert.match(cfg, /"ENABLE_PRICE_CHECK":\s*"true"/);
 });
 
-test('the site nav links to /check on every page that has the nav, and the generators emit it', () => {
-  const missing = [];
-  const dirs = ['.', 'blog', 'data'];
-  for (const d of dirs) {
-    for (const f of fs.readdirSync(new URL(`../${d}`, import.meta.url)).filter((n) => n.endsWith('.html'))) {
-      const html = fs.readFileSync(new URL(`../${d}/${f}`, import.meta.url), 'utf8');
-      if (html.includes('class="site-nav') && !html.includes('href="/check">Check a price</a>')) missing.push(`${d}/${f}`);
-    }
-  }
-  assert.deepEqual(missing, []);
+// D-203: Check a price moved from the header to the footer (the header has four labels), so the footer file and the sitemap carry it.
+test('the footer links to /check on every page, and the generators emit the shared header', () => {
   const gen = fs.readFileSync(new URL('../Phase 17 pSEO Generator (Step 106).py', import.meta.url), 'utf8');
   assert.ok(gen.split('{SITE_NAV_HTML}').length - 1 >= 2, 'both pSEO templates must emit the shared header');
-  assert.ok(fs.readFileSync(new URL('../brand/header.html', import.meta.url), 'utf8').includes('href="/check">Check a price</a>'));
+  assert.ok(fs.readFileSync(new URL('../site-footer.js', import.meta.url), 'utf8').includes("'/check'"));
   assert.match(fs.readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8'), /<loc>https:\/\/sparkfare\.com\/check<\/loc>/);
 });
 

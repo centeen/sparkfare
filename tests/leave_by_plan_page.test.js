@@ -232,7 +232,7 @@ test('the status route lists holds and confirmations without reasons, notes or a
   assert.doesNotMatch(JSON.stringify(body), /private note|usps\.com/);
 });
 
-test('route pages: the plan line and the nav link appear only when the flag is on, and never inside a deal card', async () => {
+test('route pages: the plan line appears only when the flag is on, and never inside a deal card', async () => {
   const assets = {
     fetch: async (r) => {
       const u = String(r.url);
@@ -247,8 +247,8 @@ test('route pages: the plan line and the nav link appear only when the flag is o
   assert.doesNotMatch(off, /Make your leave-by plan|\/plan\?/);
   const on = await (await worker.fetch(req('/flight/JFK/Lisbon, Portugal'), { ASSETS: assets, ENABLE_LEAVE_BY_PLAN: 'true' }, ctx)).text();
   assert.match(on, /Leaving the country\? <a href="\/plan\?src=route">Make your leave-by plan<\/a>/);
-  assert.match(on, /<a href="\/plan\?src=nav">Leave-by plan<\/a>/);
-  assert.equal([...on.matchAll(/href="\/plan\?/g)].length, 2);
+  assert.doesNotMatch(on, /<a href="\/plan\?src=nav">Leave-by plan<\/a>/);
+  assert.equal([...on.matchAll(/href="\/plan\?/g)].length, 1);
 });
 
 // ---- the entry points ----
@@ -304,7 +304,7 @@ function runEntryScript({ status, cached = null }) {
   return new Promise((resolve) => setTimeout(() => resolve({ calls, blocks, nav, store }), 20));
 }
 
-test('plan-entry.js: flag off changes nothing and remembers it; flag on un-hides the blocks and adds one nav link', async () => {
+test('plan-entry.js: flag off changes nothing and remembers it; flag on un-hides the blocks and adds no nav link (D-203)', async () => {
   const off = await runEntryScript({ status: 404 });
   assert.deepEqual(off.calls, ['/api/leave-by-plan/status']);
   assert.ok(off.blocks.every((b) => b.hidden === true));
@@ -313,9 +313,7 @@ test('plan-entry.js: flag off changes nothing and remembers it; flag on un-hides
 
   const on = await runEntryScript({ status: 200 });
   assert.ok(on.blocks.every((b) => b.hidden === false));
-  assert.equal(on.nav.children.length, 1);
-  assert.equal(on.nav.children[0].href, '/plan?src=nav');
-  assert.equal(on.nav.children[0].textContent, 'Leave-by plan');
+  assert.equal(on.nav.children.length, 0, 'the header carries no Leave-by plan link any more');
 
   const remembered = await runEntryScript({ status: 404, cached: { enabled: true, t: Date.now() } });
   assert.deepEqual(remembered.calls, [], 'a fresh remembered answer means no request');
