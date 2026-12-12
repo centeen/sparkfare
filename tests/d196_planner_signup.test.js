@@ -11,8 +11,9 @@ const src = fs.readFileSync('planner-signup.js', 'utf8');
 
 test('the header has the same Sign up link as the deal board, and the homepage keeps it', () => {
   const href = index.match(/id="sign-up-nav-link" href="([^"]+)"/)[1];
-  assert.ok(start.includes('<a id="sign-up-nav-link" class="sf-signed-out-only" href="' + href + '">Sign up</a>'));
-  assert.ok(start.includes('<a id="sign-in-nav-link" href="/sign-in">Sign in</a>'));
+  // D-203: the planner uses the shared header, so its Sign up link is the shared one.
+  assert.ok(start.includes('class="sign-up-link sf-signed-out-only sf-menu-phone" id="sign-up-nav-link" href="' + href + '">Sign up</a>'));
+  assert.ok(start.includes('class="sign-in-link" id="sign-in-nav-link" href="/sign-in">Sign in</a>'));
   assert.ok(renderHomePage(start).includes('id="sign-up-nav-link"'));
 });
 

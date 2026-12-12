@@ -167,11 +167,14 @@ function renderDeals() {
 }
 
 function renderResume() {
-  const ns = $('navSign');
-  if (ns) ns.textContent = S.made ? 'Save plan' : 'Start a plan';
+  const ns = $('sf-nav-cta');
+  if (ns) {
+    ns.textContent = S.made ? 'Save plan' : 'Start a plan \u2192';
+    ns.setAttribute('data-action', 'sign-nav');
+  }
   const r = $('resume');
   const lb = $('startLbl');
-  if (lb) lb.textContent = S.made ? (S.editing ? 'Update my plan' : 'Start a new plan') : 'Start my plan';
+  if (lb) lb.textContent = S.made ? (S.editing ? 'Update my plan' : 'Start a new plan') : 'Build my plan';
   if (!r) return;
   const who = signedInEmail() ? '<p class="tiny">Signed in as ' + esc(signedInEmail()) + '.</p>' : '';
   if (!S.made) { r.innerHTML = who; return; }
@@ -233,7 +236,7 @@ function resetPlan(quiet) {
   if (tb) { tb.value = ''; tb.style.height = ''; }
   stopMic();
   const mn = $('micNote');
-  if (mn) mn.textContent = 'Free. No sign-up to start.';
+  if (mn) mn.textContent = '';
   renderQuick();
   save();
   if (!quiet) {
@@ -399,7 +402,7 @@ function handleAction(el, e) {
       break;
     case 'toggle-text': {
       const on = document.documentElement.classList.toggle('big');
-      $('tsBtn').setAttribute('aria-pressed', on);
+      if ($('tsBtn')) $('tsBtn').setAttribute('aria-pressed', on);
       break;
     }
     case 'sign-nav':
@@ -441,7 +444,7 @@ function handleAction(el, e) {
     case 'use-ex': {
       const ta = $('tellIn');
       if (ta) {
-        ta.value = el.textContent;
+        ta.value = el.dataset.text || el.textContent;
         ta.dispatchEvent(new Event('input', { bubbles: true }));
         ta.focus();
       }

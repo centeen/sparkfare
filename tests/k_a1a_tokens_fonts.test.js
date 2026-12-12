@@ -19,17 +19,17 @@ const pages = [
 
 test('the brand tokens are the spec values', () => {
   for (const [name, value] of Object.entries({
-    paper: '#F5EFE3', card: '#FFFCF6', 'paper-deep': '#EBE2D0', ink: '#231C14', 'ink-2': '#5A4C3C', spark: '#E8B930', 'spark-ink': '#7A4F00', sage: '#2F6B47', clay: '#A63D2A', line: '#DCCFB8',
+    paper: '#F6F4EF', card: '#FFFFFF', 'paper-deep': '#EBE7DE', ink: '#1C2533', 'ink-2': '#5B6470', spark: '#A8561E', 'spark-ink': '#A8561E', sage: '#1B365D', clay: '#9E4747', line: '#DDD7CB',
   })) assert.match(tokens, new RegExp(`--${name}:\\s*${value}\\b`, 'i'), name);
-  assert.match(tokens, /--radius:\s*6px/);
+  assert.match(tokens, /--radius:\s*12px/);
   assert.match(tokens, /--radius-pill:\s*999px/);
 });
 
 test('the fonts are self-hosted: every file fonts.css names exists, with its licence next to it', () => {
   const urls = [...fontsCss.matchAll(/url\('\/(brand\/fonts\/[^']+)'\)/g)].map((m) => m[1]);
-  assert.equal(urls.length, 6);
+  assert.equal(urls.length, 9);
   for (const u of urls) assert.ok(fs.statSync(path.join(root, u)).size > 5000, u);
-  for (const lic of ['space-grotesk', 'inter', 'ibm-plex-mono']) assert.match(read(`brand/fonts/LICENSE-${lic}.txt`), /SIL Open Font License/);
+  for (const lic of ['plus-jakarta-sans', 'inter', 'ibm-plex-mono']) assert.match(read(`brand/fonts/LICENSE-${lic}.txt`), /SIL Open Font License/);
   assert.ok(!/https?:/.test(fontsCss), 'no external URL in fonts.css');
 });
 

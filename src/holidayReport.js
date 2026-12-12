@@ -407,7 +407,6 @@ const RAW_HTML = `<!DOCTYPE html>
     </div>
   </main>
 
-  <script src="/brand/header.js"></script>
   <script src="/site-footer.js" defer></script>
   <script src="/nav-auth.js" defer></script>
 </body>

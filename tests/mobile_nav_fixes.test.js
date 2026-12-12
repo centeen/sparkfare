@@ -15,7 +15,7 @@ test('route page carries the site nav, the sign-in hook, and a wrapping nav row'
   assert.equal(res.status, 200);
   const html = await res.text();
   assert.match(html, /<nav class="site-nav sf-nav"/);
-  for (const href of ['/', '/check', '/time-off', '/away-mode', '/data/', '/watchlists', '/trips', '/account', '/sign-in']) {
+  for (const href of ['/', '/start', '/deals#deals', '/time-off', '/away-mode', '/how-it-works', '/watchlists', '/trips', '/account', '/sign-in']) {
     assert.ok(html.includes(`href="${href}"`), `nav missing ${href}`);
   }
   assert.match(html, /id="sign-in-nav-link"/);

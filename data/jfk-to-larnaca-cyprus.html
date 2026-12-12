@@ -173,26 +173,26 @@
       <a href="/" class="brand-link">
         <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
           <path d="M8,8 L8,36 L30,36 L27,29 L30,22 L27,15 L30,8 Z" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-          <circle cx="18" cy="22" r="3.5" fill="var(--spark)"/>
+          <circle cx="18" cy="22" r="3.5" fill="var(--sf-accent)"/>
         </svg>
         Sparkfare
       </a>
-      <button type="button" class="sf-menu-btn" aria-expanded="false" aria-controls="sf-menu">Menu</button>
       <div class="sf-menu" id="sf-menu">
         <a href="/deals#deals">Deals</a>
-        <a href="/check">Check a price</a>
-        <a href="/time-off">Time off</a>
+        <a href="/time-off">Vacation days</a>
         <a href="/away-mode">Away Mode</a>
-        <a href="/data/">Routes</a>
+        <a href="/how-it-works" class="sf-menu-phone">How it works</a>
         <div class="sf-account">
           <details class="sf-account-menu sf-signed-in-only" hidden>
             <summary>Account</summary>
             <div class="sf-account-links"><a href="/watchlists">Watchlists</a><a href="/trips">Trips</a><a href="/account">Preferences</a></div>
           </details>
           <a class="sign-in-link" id="sign-in-nav-link" href="/sign-in">Sign in</a>
-          <a class="sign-up-link sf-signed-out-only" id="sign-up-nav-link" href="https://accounts.sparkfare.com/sign-up?redirect_url=https%3A%2F%2Fsparkfare.com%2Faccount">Sign up</a>
+          <a class="sign-up-link sf-signed-out-only sf-menu-phone" id="sign-up-nav-link" href="https://accounts.sparkfare.com/sign-up?redirect_url=https%3A%2F%2Fsparkfare.com%2Faccount">Sign up</a>
         </div>
       </div>
+      <a href="/" class="sf-cta" id="sf-nav-cta">Start a plan &rarr;</a>
+      <button type="button" class="sf-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="sf-menu">☰</button>
     </nav>
     <link rel="stylesheet" href="/brand/header.css">
     <script src="/brand/header.js"></script>
@@ -201,7 +201,7 @@
   <div class="card">
     <h1>New York to Larnaca</h1>
       <div class="content-body">
-        <div class="ticket"><p class="ticket-route">JFK → Larnaca <span class="ticket-region">Cyprus</span></p><p class="ticket-price"><span class="price">$719</span> <span class="chip chip-typical">Typical</span></p><p class="ticket-basis">30-day median $752</p><p class="ticket-detail">Jan 30–Feb 1, 2 nights · KLM · round trip</p><p class="ticket-note">Price can differ on Aviasales. Bags may cost extra.</p><p class="ticket-asof">Search data retrieved <span data-asof="2026-12-11T19:25:34.688386+00:00">Dec 11, 7:25 PM UTC</span>.</p><div class="ticket-perf" aria-hidden="true"></div><div class="ticket-actions"><a class="fare-link" href="/out/aviasales?url=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3001LCA01021%3Fmarker%3D314524&amp;src=route" target="_blank" rel="sponsored nofollow noopener" aria-label="View this fare on a booking site (opens in a new tab). Sparkfare does not sell or book travel.">View fare ↗</a><a class="watch-link" href="#signup-form" aria-label="Get fare alerts from JFK by email">Get alerts</a></div><p class="ticket-disclosure">Sparkfare may earn a commission if you buy through this link, at no extra cost to you.</p></div><figure class="route-figure"><svg class="route-chart" viewBox="0 0 640 170" role="img" aria-label="Lowest fare seen each day over 31 days, from $535 to $1,030. The 30-day median is $752."><rect x="0" y="126.1" width="640" height="43.9" fill="var(--line)" opacity="0.35"/><line x1="0" x2="640" y1="93.7" y2="93.7" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="5 4"/><polyline points="10.0,84.3 30.7,84.3 51.3,84.3 72.0,54.2 92.7,54.2 113.3,14.0 134.0,83.7 154.7,83.7 175.3,83.7 196.0,83.7 216.7,83.7 237.3,83.7 258.0,156.0 278.7,156.0 299.3,156.0 320.0,156.0 340.7,156.0 361.3,156.0 382.0,156.0 402.7,49.9 423.3,49.9 444.0,49.9 464.7,110.1 485.3,110.1 506.0,110.1 526.7,110.1 547.3,103.2 568.0,103.2 588.7,103.2 609.3,103.2 630.0,103.2" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="630.0" cy="103.2" r="5" fill="var(--ink)"/></svg><figcaption>Solid line: the lowest fare we saw each day. Dashed line: the 30-day median, $752. Shaded area: 15% or more below the median.</figcaption></figure>
+        <div class="ticket"><p class="ticket-route">JFK → Larnaca <span class="ticket-region">Cyprus</span></p><p class="ticket-price"><span class="price">$719</span> <span class="chip chip-typical">Typical</span></p><p class="ticket-basis">30-day median $752</p><p class="ticket-detail">Jan 30–Feb 1, 2 nights · KLM · round trip</p><p class="ticket-note">Price can differ on Aviasales. Bags may cost extra.</p><p class="ticket-asof">Search data retrieved <span data-asof="2026-12-11T19:25:34.688386+00:00">Dec 11, 7:25 PM UTC</span>.</p><div class="ticket-perf" aria-hidden="true"></div><div class="ticket-actions"><a class="fare-link" href="/out/aviasales?url=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3001LCA01021%3Fmarker%3D314524&amp;src=route" target="_blank" rel="sponsored nofollow noopener" aria-label="View this fare on a booking site (opens in a new tab). Sparkfare does not sell or book travel.">View fare ↗</a><a class="watch-link" href="#signup-form" aria-label="Get fare alerts from JFK by email">Get alerts</a></div><p class="ticket-disclosure">Sparkfare may earn a commission if you buy through this link, at no extra cost to you.</p></div><figure class="route-figure"><svg class="route-chart" viewBox="0 0 640 170" role="img" aria-label="Lowest fare seen each day over 31 days, from $535 to $1,030. The 30-day median is $752."><rect x="0" y="126.1" width="640" height="43.9" fill="var(--sf-accent-soft)"/><line x1="0" x2="640" y1="93.7" y2="93.7" stroke="var(--sf-ink-muted)" stroke-width="1.5" stroke-dasharray="5 4"/><polyline points="10.0,84.3 30.7,84.3 51.3,84.3 72.0,54.2 92.7,54.2 113.3,14.0 134.0,83.7 154.7,83.7 175.3,83.7 196.0,83.7 216.7,83.7 237.3,83.7 258.0,156.0 278.7,156.0 299.3,156.0 320.0,156.0 340.7,156.0 361.3,156.0 382.0,156.0 402.7,49.9 423.3,49.9 444.0,49.9 464.7,110.1 485.3,110.1 506.0,110.1 526.7,110.1 547.3,103.2 568.0,103.2 588.7,103.2 609.3,103.2 630.0,103.2" fill="none" stroke="var(--sf-primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="630.0" cy="103.2" r="5" fill="var(--sf-primary)"/></svg><figcaption>Solid line: the lowest fare we saw each day. Dashed line: the 30-day median, $752. Shaded area: 15% or more below the median.</figcaption></figure>
         <img class="dest-photo" src="https://images.unsplash.com/photo-1602523362493-529ae4e7e4ea?cs=tinysrgb&ixid=M3wxMDU0NjM4fDB8MXxzZWFyY2h8MXx8TGFybmFjYSUyMEZvaW5pa291ZGVzJTIwcHJvbWVuYWRlJTIwc3Vuc2V0JTJDJTIwQ3lwcnVzJTIwc2VhZnJvbnQlMjBnb2xkZW4lMjBob3VyJTJDJTIwTWVkaXRlcnJhbmVhbiUyMGNvYXN0YWwlMjB3YWxrJTIwcGFsbSUyMHRyZWVzfGVufDB8MHx8fDE3ODg1MTcyOTZ8MA&ixlib=rb-4.1.0&fm=webp&q=70&w=480&h=360&fit=crop&crop=entropy" srcset="https://images.unsplash.com/photo-1602523362493-529ae4e7e4ea?cs=tinysrgb&ixid=M3wxMDU0NjM4fDB8MXxzZWFyY2h8MXx8TGFybmFjYSUyMEZvaW5pa291ZGVzJTIwcHJvbWVuYWRlJTIwc3Vuc2V0JTJDJTIwQ3lwcnVzJTIwc2VhZnJvbnQlMjBnb2xkZW4lMjBob3VyJTJDJTIwTWVkaXRlcnJhbmVhbiUyMGNvYXN0YWwlMjB3YWxrJTIwcGFsbSUyMHRyZWVzfGVufDB8MHx8fDE3ODg1MTcyOTZ8MA&ixlib=rb-4.1.0&fm=webp&q=70&w=480&h=360&fit=crop&crop=entropy 480w, https://images.unsplash.com/photo-1602523362493-529ae4e7e4ea?cs=tinysrgb&ixid=M3wxMDU0NjM4fDB8MXxzZWFyY2h8MXx8TGFybmFjYSUyMEZvaW5pa291ZGVzJTIwcHJvbWVuYWRlJTIwc3Vuc2V0JTJDJTIwQ3lwcnVzJTIwc2VhZnJvbnQlMjBnb2xkZW4lMjBob3VyJTJDJTIwTWVkaXRlcnJhbmVhbiUyMGNvYXN0YWwlMjB3YWxrJTIwcGFsbSUyMHRyZWVzfGVufDB8MHx8fDE3ODg1MTcyOTZ8MA&ixlib=rb-4.1.0&fm=webp&q=70&w=960&h=720&fit=crop&crop=entropy 960w" sizes="(max-width: 767px) 100vw, 760px" width="480" height="360" alt="Larnaca, Cyprus" loading="lazy" decoding="async"><p class="attribution">Photo by <a href="https://unsplash.com/@hertwashere?utm_source=sparkfare&utm_medium=referral" target="_blank" rel="noopener">Hert Niks</a> on <a href="https://unsplash.com/?utm_source=sparkfare&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></p>
         
       </div>

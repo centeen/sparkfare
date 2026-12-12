@@ -131,8 +131,6 @@ h1{margin-top:0;font-size:2rem;letter-spacing:-0.03em}h2{font-size:1.25rem;margi
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="wrap">
 ${siteNav}
-<link rel="stylesheet" href="/brand/header.css">
-<script src="/brand/header.js"></script>
 <main id="main">
 <div class="card">
 <h1>${esc(title)}</h1>

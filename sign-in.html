@@ -86,6 +86,11 @@
        narrow screen or inside the 420px modal it spilled past the right edge. Make every layer fill the container and
        never exceed it. (The appearance.elements strings in the script below are passed as class names, not CSS, so
        they never sized anything; this stylesheet does.) */
+    /* Coastal Calm (D-203): clerk-coastal-calm-theme.json. Twilight Slate links and text, terracotta (strong value, white text) primary button. */
+    #clerk-root .cl-formButtonPrimary { background: var(--sf-accent-strong); color: var(--sf-accent-text); font-weight: 700; text-transform: none; }
+    #clerk-root .cl-formButtonPrimary:hover, #clerk-root .cl-formButtonPrimary:focus { background: var(--sf-accent-strong-hover); }
+    #clerk-root .cl-formFieldInput { background: var(--sf-canvas); }
+    #clerk-root .cl-formFieldInput:focus { border-color: var(--sf-accent); box-shadow: 0 0 0 3px var(--sf-accent-soft); }
     #clerk-root .cl-cardBox,
     #clerk-root .cl-card {
       width: 100%;
@@ -147,7 +152,7 @@
         colorDanger: '--clay',
         colorTextOnPrimaryBackground: '--on-sage'
       };
-      const out = { fontFamily: "Inter, 'Segoe UI', system-ui, -apple-system, sans-serif", borderRadius: '6px' };
+      const out = { fontFamily: "Inter, 'Segoe UI', system-ui, -apple-system, sans-serif", borderRadius: '0.75rem', fontFamilyButtons: "'Plus Jakarta Sans', sans-serif" };
       Object.keys(colours).forEach((key) => { const value = read(colours[key]); if (value) out[key] = value; });
       return out;
     }

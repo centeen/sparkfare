@@ -247,13 +247,13 @@ def route_chart_svg(record, state):
 
     parts = [f'<svg class="route-chart" viewBox="0 0 {width} {height}" role="img" aria-label="{esc(chart_alt(points, median, price))}">']
     if floor is not None:
-        parts.append(f'<rect x="0" y="{y(floor):.1f}" width="{width}" height="{height - y(floor):.1f}" fill="var(--line)" opacity="0.35"/>')
+        parts.append(f'<rect x="0" y="{y(floor):.1f}" width="{width}" height="{height - y(floor):.1f}" fill="var(--sf-accent-soft)"/>')
     if median is not None:
-        parts.append(f'<line x1="0" x2="{width}" y1="{y(median):.1f}" y2="{y(median):.1f}" stroke="var(--ink-2)" stroke-width="1.5" stroke-dasharray="5 4"/>')
+        parts.append(f'<line x1="0" x2="{width}" y1="{y(median):.1f}" y2="{y(median):.1f}" stroke="var(--sf-ink-muted)" stroke-width="1.5" stroke-dasharray="5 4"/>')
     line = " ".join(f"{x(i):.1f},{y(p):.1f}" for i, (_, p) in enumerate(points))
-    parts.append(f'<polyline points="{line}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
+    parts.append(f'<polyline points="{line}" fill="none" stroke="var(--sf-primary)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
     if state in ("current", "older") and isinstance(price, (int, float)):
-        dot = 'fill="var(--spark)" stroke="var(--spark-ink)" stroke-width="1.5"' if record.get("status") == "deal" else 'fill="var(--ink)"'
+        dot = 'fill="var(--spark)" stroke="var(--spark-ink)" stroke-width="1.5"' if record.get("status") == "deal" else 'fill="var(--sf-primary)"'
         parts.append(f'<circle cx="{x(len(points) - 1):.1f}" cy="{y(price):.1f}" r="5" {dot}/>')
     parts.append("</svg>")
     return "".join(parts)

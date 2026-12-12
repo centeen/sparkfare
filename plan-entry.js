@@ -1,5 +1,5 @@
 // Entry points for the leave-by plan (Addendum G, task G3). With ENABLE_LEAVE_BY_PLAN off, GET /api/leave-by-plan/status answers 404, so
-// this script changes nothing on the page. With it on, it adds a "Leave-by plan" link to the navigation and un-hides the blocks marked
+// this script changes nothing on the page. With it on, it un-hides (D-203: the header no longer carries a Leave-by plan link) the blocks marked
 // data-plan-entry. The answer is remembered for ten minutes per tab so a visit makes at most one request. No dates, no user data.
 (function () {
   var KEY = 'sparkfare_plan_status';
@@ -15,15 +15,6 @@
 
   function reveal() {
     countAwayModeView();
-    var nav = document.querySelector('.site-nav, nav');
-    if (nav && !nav.querySelector('a[href^="/plan"]')) {
-      var a = document.createElement('a');
-      a.href = '/plan?src=nav';
-      a.textContent = 'Leave-by plan';
-      var after = nav.querySelector('a[href="/check"]');
-      if (after) after.parentNode.insertBefore(a, after.nextSibling);
-      else nav.appendChild(a);
-    }
     var blocks = document.querySelectorAll('[data-plan-entry]');
     for (var i = 0; i < blocks.length; i++) blocks[i].hidden = false;
   }

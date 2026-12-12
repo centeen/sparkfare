@@ -1,0 +1,176 @@
+/* ==========================================================================
+   SPARKFARE — COASTAL CALM DESIGN SYSTEM TOKENS (v1.0)
+   60% Soft Sand (#F6F4EF) | 30% Twilight Slate (#1B365D)
+   10% Muted Terracotta (#D97736) | Status Done: Sage (#4A7C59)
+   ========================================================================== */
+
+:root {
+  /* 60% Calm Neutral Canvas & Surfaces */
+  --sf-canvas: #F6F4EF;          /* Soft Sand — primary page background */
+  --sf-surface: #FFFFFF;         /* Pure White — cards, inputs, modals */
+  --sf-surface-alt: #EBE7DE;     /* Warm Stone — secondary containers, chips */
+  --sf-border: #DDD7CB;          /* Sand Hairline — borders, ticket perforations */
+  --sf-border-strong: #C6BEB0;   /* Input hover / active outline */
+
+  /* 30% Trustworthy Brand Primary */
+  --sf-primary: #1B365D;         /* Twilight Slate — nav CTAs, ticket passes, headers, footer */
+  --sf-primary-hover: #132847;   /* Deep Slate — primary hover state */
+  --sf-primary-soft: #E8EEF5;    /* Mist Blue — subtle info badges, official tags */
+
+  /* 10% Warm Action Accent (No Neon Urgency) */
+  --sf-accent: #D97736;          /* Muted Terracotta — primary conversion CTAs, Deal badges */
+  --sf-accent-hover: #C26528;    /* Burnished Terracotta — accent hover */
+  --sf-accent-text: #FFFFFF;     /* Text on Terracotta */
+  --sf-accent-soft: #FBEDE3;     /* Warm Apricot Tint — Up Next banner, soft badges */
+  --sf-accent-hero: #F4A261;     /* Sunlit Terracotta — headline highlight on dark hero scrim */
+
+  /* Semantic Status Colors */
+  --sf-done: #4A7C59;            /* Calm Sage — completed tasks, checkmarks */
+  --sf-done-soft: #EAF3EC;       /* Soft Sage — completed row background */
+  --sf-warn: #B86B27;            /* Muted Amber — open / needs attention */
+  --sf-warn-soft: #FDF3E7;       /* Soft Amber tint */
+  --sf-stale: #9E4747;           /* Muted Clay Red — "Last seen" stale fare badge */
+  --sf-stale-soft: #F9EBEB;      /* Soft Clay tint */
+
+  /* Typography Ink */
+  --sf-ink: #1C2533;             /* Primary body text */
+  --sf-ink-muted: #5B6470;       /* Secondary metadata & descriptions */
+  --sf-ink-subtle: #828A96;      /* Timestamps, footnotes, credits */
+
+  /* Hero Scrim */
+  --sf-scrim-start: rgba(27, 54, 93, 0.88);
+  --sf-scrim-mid: rgba(27, 54, 93, 0.45);
+  --sf-scrim-end: rgba(27, 54, 93, 0.08);
+
+  /* Typography Families */
+  --sf-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sf-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sf-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii */
+  --sf-radius-sm: 0.5rem;        /* 8px — small chips, tags */
+  --sf-radius-md: 0.75rem;       /* 12px — inputs, buttons */
+  --sf-radius-lg: 1.25rem;       /* 20px — cards, task rows */
+  --sf-radius-xl: 1.5rem;        /* 24px — hero banner, ticket passes, modals */
+  --sf-radius-pill: 9999px;      /* Pill buttons & filter chips */
+
+  /* Elevation */
+  --sf-shadow-sm: 0 1px 3px rgba(27, 54, 93, 0.06);
+  --sf-shadow-md: 0 8px 24px -6px rgba(27, 54, 93, 0.10);
+  --sf-shadow-lg: 0 20px 40px -12px rgba(27, 54, 93, 0.16);
+}
+
+/* Base Reset & Typography */
+body {
+  background-color: var(--sf-canvas);
+  color: var(--sf-ink);
+  font-family: var(--sf-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .sf-display {
+  font-family: var(--sf-font-display);
+  letter-spacing: -0.02em;
+}
+
+.sf-mono {
+  font-family: var(--sf-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Core Buttons */
+.sf-btn-accent {
+  background-color: var(--sf-accent);
+  color: var(--sf-accent-text);
+  font-family: var(--sf-font-display);
+  font-weight: 700;
+  border-radius: var(--sf-radius-md);
+  transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+}
+.sf-btn-accent:hover {
+  background-color: var(--sf-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(27, 54, 93, 0.25);
+}
+
+.sf-btn-primary {
+  background-color: var(--sf-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-radius: var(--sf-radius-md);
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+.sf-btn-primary:hover {
+  background-color: var(--sf-primary-hover);
+  transform: translateY(-1px);
+}
+
+.sf-btn-outline {
+  background-color: var(--sf-surface);
+  color: var(--sf-primary);
+  border: 1px solid var(--sf-border);
+  font-weight: 600;
+  border-radius: var(--sf-radius-md);
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.sf-btn-outline:hover {
+  border-color: var(--sf-primary);
+  background-color: var(--sf-surface-alt);
+}
+
+/* Boarding-Pass Ticket Pass Component */
+.sf-ticket {
+  background-color: var(--sf-primary);
+  color: #FFFFFF;
+  border-radius: var(--sf-radius-xl);
+  position: relative;
+  overflow: hidden;
+}
+.sf-ticket-divider {
+  border-top: 1.5px dashed rgba(255, 255, 255, 0.22);
+}
+.sf-ticket-divider-light {
+  border-top: 1.5px dashed var(--sf-border);
+}
+
+/* Badges */
+.sf-badge-deal {
+  background-color: var(--sf-accent);
+  color: #FFFFFF;
+  font-family: var(--sf-font-mono);
+  font-weight: 600;
+}
+.sf-badge-typical {
+  background-color: var(--sf-surface-alt);
+  color: var(--sf-ink-muted);
+  font-family: var(--sf-font-mono);
+  font-weight: 500;
+}
+.sf-badge-official {
+  background-color: var(--sf-primary-soft);
+  color: var(--sf-primary);
+  font-family: var(--sf-font-mono);
+  font-weight: 600;
+}
+.sf-badge-partner {
+  background-color: var(--sf-accent-soft);
+  color: var(--sf-accent-hover);
+  font-family: var(--sf-font-mono);
+  font-weight: 600;
+}
+.sf-badge-done {
+  background-color: var(--sf-done-soft);
+  color: var(--sf-done);
+  font-weight: 600;
+}
+.sf-badge-stale {
+  background-color: var(--sf-stale-soft);
+  color: var(--sf-stale);
+  font-family: var(--sf-font-mono);
+  font-weight: 500;
+}
+
+/* Large Text Accessibility Mode (A+ toggle in footer) */
+html.sf-large-text {
+  font-size: 112.5%;
+}

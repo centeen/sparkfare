@@ -1,0 +1,27 @@
+{
+  "variables": {
+    "colorPrimary": "#1B365D",
+    "colorDanger": "#9E4747",
+    "colorSuccess": "#4A7C59",
+    "colorWarning": "#D97736",
+    "colorText": "#1C2533",
+    "colorTextSecondary": "#5B6470",
+    "colorBackground": "#FFFFFF",
+    "colorInputBackground": "#F6F4EF",
+    "colorInputText": "#1C2533",
+    "borderRadius": "0.75rem",
+    "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+    "fontFamilyButtons": "'Plus Jakarta Sans', sans-serif"
+  },
+  "elements": {
+    "rootBox": "w-full max-w-md mx-auto",
+    "card": "bg-white border border-[#DDD7CB] rounded-3xl shadow-lg p-6 sm:p-8",
+    "headerTitle": "font-display font-extrabold text-2xl text-[#1B365D]",
+    "headerSubtitle": "text-sm text-[#5B6470]",
+    "socialButtonsBlockButton": "bg-[#F6F4EF] border border-[#DDD7CB] hover:bg-[#EBE7DE] text-[#1C2533] font-semibold rounded-xl",
+    "formFieldInput": "bg-[#F6F4EF] border border-[#DDD7CB] focus:border-[#D97736] focus:ring-2 focus:ring-[#FBEDE3] rounded-xl text-[#1C2533]",
+    "formButtonPrimary": "bg-[#D97736] hover:bg-[#C26528] text-white font-bold rounded-xl shadow-sm normal-case text-sm py-3",
+    "footerActionLink": "text-[#1B365D] hover:text-[#D97736] font-semibold"
+  },
+  "implementationNotes": "Apply this exact appearance object to BOTH <SignIn /> (/sign-in) and <SignUp /> (accounts.sparkfare.com/sign-up or embedded /sign-up) wrapped in a Soft Sand (#F6F4EF) full-height container with the Sparkfare Ticket Stub header above the card."
+}
