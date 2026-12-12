@@ -284,7 +284,8 @@ test('T1.4 copy rules, inline script parsing, and dark-mode SQLite D1 gating', a
   const bannedAi = /\bAI\b/;
   for (const rel of ['src/data/planAnswers.js', 'planner/topics.js', 'planner/questions.js', 'planner/render-next.js']) {
     const content = read(rel);
-    assert.doesNotMatch(content, bannedCopy, `Banned copy found in ${rel}`);
+    // D-202: the boarding answer's link label is "Boarding on Rover", a plain unsponsored link the owner approved; no other brand name is allowed.
+    assert.doesNotMatch(content.split('Boarding on Rover').join(''), bannedCopy, `Banned copy found in ${rel}`);
     assert.doesNotMatch(content, bannedAi, `"AI" copy found in ${rel}`);
   }
   const checklistSrc = read('planner/render-checklist.js');

@@ -14,11 +14,11 @@ test('a live partner resolves to /out with src=planner, the step id and the buck
   assert.match(r.href, /^\/out\/[a-z0-9-]+\?src=planner&rule=mail-hold&bucket=8-14$/);
   assert.match(r.rel, /sponsored/); assert.match(r.rel, /nofollow/);
 });
-test('a partner that is not live shows no partner link; its free fallback is used when given', () => {
+test('a partner that is not live shows no partner link; a free fallback is used only when one is given (none is a Google search, D-202)', () => {
   const slug = PLANNER_PARTNERS[0];
   assert.equal(resolveLink({ type: 'partner', target: slug }, { livePartners: [] }), null);
-  const fb = resolveLink({ type: 'partner', target: slug, fallback: { type: 'free', target: 'search:airport-parking' } }, { livePartners: [] });
-  assert.equal(fb.kind, 'free'); assert.equal(fb.sponsored, false);
+  const fb = resolveLink({ type: 'partner', target: slug, fallback: { type: 'free', target: 'search:pet-sitters' } }, { livePartners: [] });
+  assert.equal(fb.kind, 'site'); assert.equal(fb.sponsored, false);
 });
 test('SafetyWing, Aviasales and any unlisted slug are never linked, even when live', () => {
   for (const t of [...NEVER_LINKED, 'rover', 'trustedhousesitters', 'made-up']) {
@@ -27,13 +27,10 @@ test('SafetyWing, Aviasales and any unlisted slug are never linked, even when li
   }
   assert.ok(NEVER_LINKED.includes('safetywing'));
 });
-test('free links are plain search URLs naming no brand and carrying no tracking', () => {
-  for (const [k, u] of Object.entries(FREE_SEARCH)) {
-    assert.match(u, /^https:\/\/www\.google\.com\//, k);
-    assert.doesNotMatch(u, /rover|trustedhouse|wag|aviasales|safetywing|utm_|ref=|tag=/i, k);
-  }
-  const r = resolveLink({ type: 'free', target: 'search:smart-plugs' });
-  assert.equal(r.tag, 'Free link'); assert.doesNotMatch(r.rel, /sponsored/);
+test('there are no free search links: no Google search or Maps link exists in the planner (D-202)', () => {
+  assert.deepEqual(FREE_SEARCH, {});
+  assert.equal(resolveLink({ type: 'free', target: 'search:smart-plugs' }), null);
+  assert.equal(resolveLink({ type: 'free', target: 'search:airport-parking' }), null);
 });
 test('official links must be https; an http or javascript target is dropped', () => {
   assert.equal(resolveLink({ type: 'official', target: 'http://example.gov/x' }), null);
@@ -78,7 +75,6 @@ test('the pet-sitter and house-sitter links go straight to Rover and TrustedHous
   }
   assert.equal(resolveLink(KIT_LINKS.sitter).href, 'https://www.rover.com');
   assert.equal(resolveLink(KIT_LINKS.housesitter).href, 'https://www.trustedhousesitters.com');
-  assert.match(resolveLink({ type: 'free', target: 'search:smart-plugs' }).href, /^https:\/\/www\.google\.com\//);
 });
 
 test('choosing the sitter answers opens nothing: the sites are reached only from the "Find a sitter" and "Find a house-sitter" buttons', () => {
