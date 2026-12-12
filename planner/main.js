@@ -18,7 +18,8 @@ import { looksLikeSecret } from './secret-check.js';
 import { planner } from './events.js';
 import { loadLivePartners, loadPoliceHolds } from './partners.js';
 import { loadSession, signedInEmail } from './auth.js';
-import { loadSaveStatus, savePlan, deleteSaved } from './save.js';
+import { loadSaveStatus, savePlan, deleteSaved, signinGateOn } from './save.js';
+import { openKeepSheet } from './keep-sheet.js';
 import { renderChecklist } from './render-checklist.js';
 import { decLater, addTopic } from './render-next.js';
 import { renderPass, renderPrint } from './render-pass.js';
@@ -687,7 +688,7 @@ function handleAction(el, e) {
       try { window.print(); } catch (err) {}
       toast("If no print window opened, use your browser's Print or Share menu.");
       break;
-    case 'need-acct': signSheet(); break;
+    case 'need-acct': if (signinGateOn()) openKeepSheet({}, () => { if (S.made) renderPlan(); }); else signSheet(); break;
     case 'open-guide': window.open(el.dataset.url, '_blank', 'noopener'); break;
     case 'undo-restore': {
       const u = $('undo');

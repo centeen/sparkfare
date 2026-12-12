@@ -9,6 +9,7 @@ export function setSignedInEmail(v) { email = typeof v === 'string' ? v : ''; }
 
 // A fresh token for the one request that needs it; null means the save takes the confirmation path.
 let session = null;
+export function setSession(s) { session = s || null; }
 export async function sessionToken() {
   try { return (session && (await session.getToken())) || null; } catch { return null; }
 }

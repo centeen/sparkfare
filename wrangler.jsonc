@@ -200,7 +200,9 @@
     // already at /deals. Off: "/" is the deal board. Rollback: set to "false" and merge.
     "ENABLE_PLANNER_HOME": "true",
     // Addendum T, T2.5: the no-account per-trip fare watch. Needs ENABLE_PLANNER_V11 too. Off: its routes 404 and nothing is checked or sent.
-    "ENABLE_TRIP_FARE_WATCH": "false"
+    "ENABLE_TRIP_FARE_WATCH": "false",
+    // D-201: sign in to keep the plan. Off: the planner behaves as before. On: "Sign in" opens the in-page "Keep your plan" sheet (needs saving on). Only "true" turns it on.
+    "ENABLE_PLAN_SIGNIN_GATE": "false"
   },
   "d1_databases": [
     {

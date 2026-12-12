@@ -5108,6 +5108,7 @@ export async function handleRequest(request, env, ctx = { waitUntil: () => {} })
       homeCard: full && homeCardEnabled(env),
       fareWatch: full && tripFareWatchEnabled(env),
       saving: full,
+      signinGate: full && env.ENABLE_PLAN_SIGNIN_GATE === 'true', // D-201: the "Keep your plan" sheet replaces the hosted sign-in redirect on /start
     }), {
       status: 200,
       headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' },
