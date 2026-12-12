@@ -8,11 +8,11 @@ import { planEventMeta, PLANNER_CLIENT_EVENTS } from '../src/planEvents.js';
 const page = fs.readFileSync(new URL('../privacy.html', import.meta.url), 'utf8').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
 
 test('P1: both planner sentences carry the complete list, and neither stops at the old short one', () => {
-  const list = 'the Sparkfare page you came from, the worry and answer you chose, a country code, whether the trip is abroad, a trip-length range, whether you wrote an ask (and in which tone) or printed the plan, whether the visit looks automated, and counts';
+  const list = 'the Sparkfare page you came from, the worry and answer you chose, a country code, whether the trip is abroad, a trip-length range, whether you wrote an ask (and in which tone) or printed the plan, whether you were shown the sign-in sheet that keeps a plan, closed it without signing in, signed in (and whether with Google or an email code) or finished the save or print you pressed, whether the visit looks automated, and counts';
   assert.equal(page.split(list).length - 1, 2);
   assert.doesNotMatch(page, /only an entry page|which pre-trip worries you chose/);
   // a new planner event type means this page needs reading again
-  assert.deepEqual(PLANNER_CLIENT_EVENTS, ['planner_start', 'planner_question', 'planner_plan', 'planner_ask', 'planner_print']);
+  assert.deepEqual(PLANNER_CLIENT_EVENTS, ['planner_start', 'planner_question', 'planner_plan', 'planner_ask', 'planner_print']); // the four D-201 sheet events are GATE_EVENTS, and the list above names them
   assert.deepEqual(Object.keys(planEventMeta('planner_plan', { abroad: true })).sort(), ['abroad', 'country', 'trip_length_bucket', 'worries_count']);
 });
 

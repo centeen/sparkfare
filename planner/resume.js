@@ -28,12 +28,13 @@ export function takePendingAction() {
 // After sign-in: save the plan on the verified path (the server reads the Clerk session; any email in the body is ignored), then run the
 // action that was pressed. A failed save never blocks an action that needs no server (print); the save box shows the real result.
 // `direct` is the signed-in case: the named action runs now and only a 'save' action saves.
-export async function afterSignInRun({ email, save, handlers = {}, hasPlan = () => true, direct = null }) {
+export async function afterSignInRun({ email, save, handlers = {}, hasPlan = () => true, direct = null, onDone = () => {} }) {
   const pending = takePendingAction();
   const action = direct || pending;
   if (!hasPlan()) return { action, saved: false };
   const saves = direct ? direct === 'save' : true;
   if (saves) await save(email);
   if (action && action !== 'save' && typeof handlers[action] === 'function') handlers[action]();
+  onDone(action);
   return { action, saved: saves };
 }

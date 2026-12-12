@@ -49,4 +49,6 @@ export const planner = {
   plan() { send('planner_plan', planEventShape()); },
   ask(worry, tone) { send('planner_ask', { worry, tone }); },
   print() { send('planner_print', {}); },
+  // D-201: the sign-in sheet. A fixed word for the action (save or print) and, once signed in, how: google, email or other. Nothing else.
+  gate(type, action, method) { send(type, method ? { action, method } : { action }); },
 };
