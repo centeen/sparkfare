@@ -151,7 +151,7 @@ export function Q(id, stateArg) {
   if (id === 'car') {
     const drive = ['drive', 'It stays in the driveway', 'Ask someone to move it now and then', "A car that moves looks like someone's home."];
     const garage = ['garage', "It's in the garage", 'Lock the garage', N >= 21 ? "Over 3 weeks, a battery maintainer helps it start when you're back." : 'Lock the garage and take the opener inside.'];
-    const airport = ['airport', "It's coming to the airport", 'Compare airport parking', 'Compare lots ahead of time.', ['Airport parking', 'p', 'parking-access']];
+    const airport = ['airport', "It's coming to the airport", 'Compare airport parking', 'Check what each lot charges for your dates.', ['Airport parking', 'p', 'parking-access']];
     const rent = ['rent', 'Renting one when we land', 'Compare rental cars at your destination', "Bring your driver's license and the card you'll pay with.", ['Rental cars', 'p', 'getrentacar', 'qeeq']];
     return {
       q: 'Any cars to sort for this trip?',
@@ -223,7 +223,7 @@ export function Q(id, stateArg) {
         ? {
           q: 'How will you pay abroad?',
           o: [
-            ['wise', 'A card made for spending abroad', 'Check the fees and rate before you pick', 'Check the fees and exchange rate before you pick. Order ahead so it arrives.', ['Wise', 'p', 'wise']],
+            ['wise', 'A card made for spending abroad', 'Check the fees and rate before you pick', 'Order it ahead so it arrives before you fly.', ['Wise', 'p', 'wise']],
             ['usual', 'My usual card', 'Check its fees for spending abroad', 'Telling your bank goes on your list.'],
           ],
         }

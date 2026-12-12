@@ -1,6 +1,7 @@
 # D-202 PR 2: rendered answer strings for the Hub Guard read
 
 Generated from `Q()` for a flying trip abroad (20 nights, JFK, a dog). "Link" is what the answer carries; it shows only when that partner is live in `/api/partners`, and then the card adds the tag "Comes with a link". Nothing is pre-selected; every answer is an enabled button.
+Revised after a plain-language edit: two repeated phrases removed (airport parking "Compare" twice; the Wise "check the fees" line said twice).
 
 ## Pool or hot tub
 
@@ -31,7 +32,7 @@ Generated from `Q()` for a flying trip abroad (20 nights, JFK, a dog). "Link" is
 | answer | label | button sub-line | after choosing | link |
 |---|---|---|---|---|
 | rent | Renting one when we land | Compare rental cars at your destination | Bring your driver's license and the card you'll pay with. | Rental cars (p, getrentacar, fallback qeeq) |
-| airport | It's coming to the airport | Compare airport parking | Compare lots ahead of time. | Airport parking (p, parking-access) |
+| airport | It's coming to the airport | Compare airport parking | Check what each lot charges for your dates. | Airport parking (p, parking-access) |
 | drive | It stays in the driveway | Ask someone to move it now and then | A car that moves looks like someone's home. |  |
 | garage | It's in the garage | Lock the garage | Lock the garage and take the opener inside. |  |
 
@@ -43,7 +44,7 @@ Generated from `Q()` for a flying trip abroad (20 nights, JFK, a dog). "Link" is
 |---|---|---|---|---|
 | drive | It stays in the driveway | Ask someone to move it now and then | A car that moves looks like someone's home. |  |
 | garage | It's in the garage | Lock the garage | Lock the garage and take the opener inside. |  |
-| airport | It's coming to the airport | Compare airport parking | Compare lots ahead of time. | Airport parking (p, parking-access) |
+| airport | It's coming to the airport | Compare airport parking | Check what each lot charges for your dates. | Airport parking (p, parking-access) |
 
 ## Getting there, flying
 
@@ -72,7 +73,7 @@ Generated from `Q()` for a flying trip abroad (20 nights, JFK, a dog). "Link" is
 
 | answer | label | button sub-line | after choosing | link |
 |---|---|---|---|---|
-| wise | A card made for spending abroad | Check the fees and rate before you pick | Check the fees and exchange rate before you pick. Order ahead so it arrives. | Wise (p, wise) |
+| wise | A card made for spending abroad | Check the fees and rate before you pick | Order it ahead so it arrives before you fly. | Wise (p, wise) |
 | usual | My usual card | Check its fees for spending abroad | Telling your bank goes on your list. |  |
 
 ## Mail, 20 nights
