@@ -94,3 +94,10 @@ Shared shell: `brand/tokens.css`, `brand/fonts.css`, `brand/header.{html,css,js}
 - Screenshots: `docs/handoff/coastal_calm/screenshots/` has 1280 px captures of `/start`, the deals board and the Home card (static server, no Worker). Headless Chrome cannot render below about 500 px, so 360, 390 and 430 px were checked in the in-app browser (no sideways scroll at 360 and 390, 44 px targets, menu button 44 px) and by the T1.5 headless audit (280 to 1440 px), not as image files.
 - Not verified anywhere: production after deploy (MERGE_TO_MAIN is `no`), the Ybug Feedback pill against the live widget, Worker-rendered pages (`/time-off`, `/leave`, `/plan`, `/check` results, `/pricing`, `/hub`, `/digest`) visually, signed-in header states.
 - Follow-ups recorded: `Plan this trip` links and prefilled planner (new behavior), `Save plan` header action tied to planner state beyond the CTA label, leave-planning duplicated question (item 2), verdict-badge audit (item 6), stale-card link audit (item 7), Plex Mono for the `/how-it-works` formula, `/sign-up` theming in the Clerk dashboard.
+
+## Guard read of PR #630 (Dec 12): CONDITIONAL, conditions applied
+- Condition 1: hero subcopy is now the Guard's suggested wording, "Tell us where you're going and what needs sorting at home. Get a dated pre-trip plan."
+- Condition 2: the "Free. No sign-up to start." note under the prompt is removed (`start.html`, `planner/main.js`); the plan screen line now reads "Free · No account to start · Dates stay private" (`planner/render-checklist.js`).
+- Condition 3: `How it works` is phone-menu only (a CSS specificity bug showed it on desktop); `Sign up` stays visible at every width.
+- Not copy, fixed: `brand/header.js` was loaded twice on `/how-it-works`, `/check/sale-fares`, `/reports/holiday-2026` and the country guides, so one tap toggled the phone menu twice. Second tag removed on each.
+- Guard's "not in the list" items noted: the `Leave-by plan` header link was removed, planner header anchors now open pages, new Feedback pill untested against the live widget.

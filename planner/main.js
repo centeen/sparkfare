@@ -236,7 +236,7 @@ function resetPlan(quiet) {
   if (tb) { tb.value = ''; tb.style.height = ''; }
   stopMic();
   const mn = $('micNote');
-  if (mn) mn.textContent = 'Free. No sign-up to start.';
+  if (mn) mn.textContent = '';
   renderQuick();
   save();
   if (!quiet) {

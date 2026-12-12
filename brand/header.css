@@ -49,6 +49,7 @@ nav.site-nav.sf-nav .sf-menu { display: flex; align-items: center; justify-conte
 nav.site-nav.sf-nav .sf-menu > a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
 nav.site-nav.sf-nav .sf-menu > a[hidden] { display: none; }
 nav.site-nav.sf-nav .sf-menu-phone { display: none; }
+nav.site-nav.sf-nav .sf-menu > a.sf-menu-phone { display: none; }
 nav.site-nav.sf-nav .sf-account { display: flex; align-items: center; gap: var(--space-4); }
 nav.site-nav.sf-nav .sf-account a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; white-space: nowrap; }
 nav.site-nav.sf-nav .sf-account-menu { position: relative; }
@@ -80,7 +81,8 @@ nav.site-nav.sf-nav .sf-menu-btn {
   nav.site-nav.sf-nav .sf-menu-btn { display: inline-flex; align-items: center; justify-content: center; }
   nav.site-nav.sf-nav a.sf-cta { padding: 0 var(--space-4); }
   nav.site-nav.sf-nav .sf-menu { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; }
-  nav.site-nav.sf-nav .sf-menu-phone { display: inline-flex; }
+  nav.site-nav.sf-nav .sf-menu-phone,
+  nav.site-nav.sf-nav .sf-menu > a.sf-menu-phone { display: inline-flex; }
   /* With scripts on, the links collapse behind the menu button and open as a panel under the header row.
      Without scripts they stay visible (the .sf-js class is added by header.js). */
   nav.site-nav.sf-nav.sf-js .sf-menu {

@@ -138,7 +138,7 @@ export function renderChecklist() {
       return esc(lat.length > 3 ? a + ' and ' + (lat.length - 3) + ' more' : n.length > 1 ? n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1] : n[0]);
     })() + ' come later, on your plan. Add only what fits your trip.</span></p>';
   }
-  h += '<button class="bmp" data-action="to-pass">Build my plan →</button><p class="bmf">' + (left ? left + ' still open. That\'s fine, they go on your plan. ' : '') + 'Free · No sign-up · Dates stay private</p>';
+  h += '<button class="bmp" data-action="to-pass">Build my plan →</button><p class="bmf">' + (left ? left + ' still open. That\'s fine, they go on your plan. ' : '') + 'Free · No account to start · Dates stay private</p>';
   h += '<div class="bbar"><span>' + (APP ? '<b>' + done + '</b> of ' + APP + ' sorted' : 'Ready when you are') + '</span><button class="b1" data-action="to-pass">Build my plan →</button></div>';
   h += '<p class="disc">Some links here earn Sparkfare a small commission, at no cost to you. We never book or take payment.</p></div>';
   return h;
