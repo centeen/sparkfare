@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T19:31:53.142878+00:00",
+  "generated_at": "2026-12-27T23:30:52.122879+00:00",
   "deals": [
     {
       "display_name": "Guatemala City, Guatemala",
@@ -206,7 +206,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 369.15,
       "median_baseline": 435,
@@ -364,7 +364,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1046.63,
       "median_baseline": 1051,
@@ -571,7 +571,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 412.58,
       "median_baseline": 432.0,
@@ -806,7 +806,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 707.37,
       "median_baseline": 865.0,
@@ -985,7 +985,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1007.64,
       "median_baseline": 1044.0,
@@ -1143,7 +1143,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1022.95,
       "median_baseline": 1021,
@@ -1371,7 +1371,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 452.48,
       "median_baseline": 487,
@@ -1536,13 +1536,185 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 985.5,
       "median_baseline": 1035.0,
       "pct_below_avg": 0.3161,
       "status": "deal",
       "basis_text": "35% below 30-day median, 20 observations",
+      "is_stale_fallback": false,
+      "last_fresh_date": "2026-12-27"
+    },
+    {
+      "display_name": "Bali, Indonesia",
+      "route_key": "IAD:Bali, Indonesia",
+      "origin": "IAD",
+      "group": "long_haul",
+      "price": 1238,
+      "booking_link": "https://www.aviasales.com/search/IAD2901DPS08021?marker=314524",
+      "airline": "EY",
+      "departure_at": "2027-01-29T14:25:00-05:00",
+      "return_at": "2027-02-08T18:45:00+08:00",
+      "history_points": 21,
+      "price_history": [
+        1007,
+        1007,
+        1007,
+        1007,
+        1007,
+        1007,
+        1888,
+        1888,
+        1888,
+        1888,
+        1888,
+        1867,
+        1867,
+        1867,
+        1867,
+        1867,
+        1867,
+        1867,
+        2404,
+        2463,
+        1495
+      ],
+      "observations": [
+        {
+          "date": "2026-11-27",
+          "price": 1007,
+          "found_at": "2026-11-27T02:56:13.976598+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-28",
+          "price": 1007,
+          "found_at": "2026-11-28T03:59:00.880618+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-29",
+          "price": 1007,
+          "found_at": "2026-11-29T02:16:02.614644+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-30",
+          "price": 1007,
+          "found_at": "2026-11-30T02:00:18.726352+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-01",
+          "price": 1007,
+          "found_at": "2026-12-01T02:34:35.707596+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1007,
+          "found_at": "2026-12-02T17:35:01.380247+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1888,
+          "found_at": "2026-12-03T19:40:01.391646+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-04",
+          "price": 1888,
+          "found_at": "2026-12-04T10:20:27.021404+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1888,
+          "found_at": "2026-12-05T01:54:16.433101+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-06",
+          "price": 1888,
+          "found_at": "2026-12-06T01:03:45.475327+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-07",
+          "price": 1888,
+          "found_at": "2026-12-07T00:23:24.710858+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-15",
+          "price": 1867,
+          "found_at": "2026-12-15T05:20:29.608053+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-16",
+          "price": 1867,
+          "found_at": "2026-12-16T01:23:21.411828+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-17",
+          "price": 1867,
+          "found_at": "2026-12-17T02:32:55.972077+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-18",
+          "price": 1867,
+          "found_at": "2026-12-18T00:47:59.176901+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-19",
+          "price": 1867,
+          "found_at": "2026-12-19T02:19:46.209924+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-20",
+          "price": 1867,
+          "found_at": "2026-12-20T01:07:25.687913+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-21",
+          "price": 1867,
+          "found_at": "2026-12-21T02:19:59.576813+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-22",
+          "price": 2404,
+          "found_at": "2026-12-22T01:36:22.484034+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-25",
+          "price": 2463,
+          "found_at": "2026-12-24T23:35:57.991468+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-26",
+          "price": 1495,
+          "found_at": "2026-12-26T07:24:33.551762+00:00",
+          "expires_at": null
+        }
+      ],
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
+      "expires_at": null,
+      "trailing_avg": 1662.52,
+      "median_baseline": 1867,
+      "pct_below_avg": 0.2553,
+      "status": "deal",
+      "basis_text": "34% below 30-day median, 21 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -1771,7 +1943,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1109.67,
       "median_baseline": 1199.0,
@@ -1978,185 +2150,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1234,
       "median_baseline": 1401.0,
       "pct_below_avg": 0.2204,
       "status": "deal",
       "basis_text": "31% below 30-day median, 26 observations",
-      "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-27"
-    },
-    {
-      "display_name": "Bali, Indonesia",
-      "route_key": "IAD:Bali, Indonesia",
-      "origin": "IAD",
-      "group": "long_haul",
-      "price": 1289,
-      "booking_link": "https://www.aviasales.com/search/IAD0203DPS19031?marker=314524",
-      "airline": "EY",
-      "departure_at": "2027-03-02T14:25:00-05:00",
-      "return_at": "2027-03-19T18:45:00+08:00",
-      "history_points": 21,
-      "price_history": [
-        1007,
-        1007,
-        1007,
-        1007,
-        1007,
-        1007,
-        1888,
-        1888,
-        1888,
-        1888,
-        1888,
-        1867,
-        1867,
-        1867,
-        1867,
-        1867,
-        1867,
-        1867,
-        2404,
-        2463,
-        1495
-      ],
-      "observations": [
-        {
-          "date": "2026-11-27",
-          "price": 1007,
-          "found_at": "2026-11-27T02:56:13.976598+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-28",
-          "price": 1007,
-          "found_at": "2026-11-28T03:59:00.880618+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-29",
-          "price": 1007,
-          "found_at": "2026-11-29T02:16:02.614644+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-30",
-          "price": 1007,
-          "found_at": "2026-11-30T02:00:18.726352+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-01",
-          "price": 1007,
-          "found_at": "2026-12-01T02:34:35.707596+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-02",
-          "price": 1007,
-          "found_at": "2026-12-02T17:35:01.380247+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-03",
-          "price": 1888,
-          "found_at": "2026-12-03T19:40:01.391646+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-04",
-          "price": 1888,
-          "found_at": "2026-12-04T10:20:27.021404+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-05",
-          "price": 1888,
-          "found_at": "2026-12-05T01:54:16.433101+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-06",
-          "price": 1888,
-          "found_at": "2026-12-06T01:03:45.475327+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-07",
-          "price": 1888,
-          "found_at": "2026-12-07T00:23:24.710858+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-15",
-          "price": 1867,
-          "found_at": "2026-12-15T05:20:29.608053+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-16",
-          "price": 1867,
-          "found_at": "2026-12-16T01:23:21.411828+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-17",
-          "price": 1867,
-          "found_at": "2026-12-17T02:32:55.972077+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-18",
-          "price": 1867,
-          "found_at": "2026-12-18T00:47:59.176901+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-19",
-          "price": 1867,
-          "found_at": "2026-12-19T02:19:46.209924+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-20",
-          "price": 1867,
-          "found_at": "2026-12-20T01:07:25.687913+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-21",
-          "price": 1867,
-          "found_at": "2026-12-21T02:19:59.576813+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-22",
-          "price": 2404,
-          "found_at": "2026-12-22T01:36:22.484034+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-25",
-          "price": 2463,
-          "found_at": "2026-12-24T23:35:57.991468+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-26",
-          "price": 1495,
-          "found_at": "2026-12-26T07:24:33.551762+00:00",
-          "expires_at": null
-        }
-      ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
-      "expires_at": null,
-      "trailing_avg": 1662.52,
-      "median_baseline": 1867,
-      "pct_below_avg": 0.2247,
-      "status": "deal",
-      "basis_text": "31% below 30-day median, 21 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -2378,7 +2378,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 734.14,
       "median_baseline": 886,
@@ -2613,7 +2613,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 884.53,
       "median_baseline": 901.0,
@@ -2841,13 +2841,248 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 340.24,
       "median_baseline": 342,
       "pct_below_avg": 0.277,
       "status": "deal",
       "basis_text": "28% below 30-day median, 29 observations",
+      "is_stale_fallback": false,
+      "last_fresh_date": "2026-12-27"
+    },
+    {
+      "display_name": "Madrid, Spain",
+      "route_key": "EWR:Madrid, Spain",
+      "origin": "EWR",
+      "group": "shoulder_season",
+      "price": 320,
+      "booking_link": "https://www.aviasales.com/search/EWR1703MAD31031?marker=314524",
+      "airline": "TP",
+      "departure_at": "2027-03-17T01:10:00-04:00",
+      "return_at": "2027-03-31T16:20:00+02:00",
+      "history_points": 30,
+      "price_history": [
+        446,
+        445,
+        439,
+        437,
+        440,
+        445,
+        436,
+        436,
+        436,
+        436,
+        436,
+        418,
+        418,
+        418,
+        418,
+        418,
+        423,
+        420,
+        423,
+        423,
+        427,
+        444,
+        444,
+        446,
+        482,
+        420,
+        432,
+        432,
+        428,
+        428
+      ],
+      "observations": [
+        {
+          "date": "2026-11-27",
+          "price": 446,
+          "found_at": "2026-11-27T02:56:13.976598+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-28",
+          "price": 445,
+          "found_at": "2026-11-28T21:02:00.554721+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-29",
+          "price": 439,
+          "found_at": "2026-11-29T02:16:02.614644+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-30",
+          "price": 437,
+          "found_at": "2026-11-30T11:52:01.388128+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-01",
+          "price": 440,
+          "found_at": "2026-12-01T02:34:35.707596+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-02",
+          "price": 445,
+          "found_at": "2026-12-02T17:35:01.380247+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-03",
+          "price": 436,
+          "found_at": "2026-12-03T19:40:01.391646+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-04",
+          "price": 436,
+          "found_at": "2026-12-04T10:20:27.021404+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-05",
+          "price": 436,
+          "found_at": "2026-12-05T01:54:16.433101+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-06",
+          "price": 436,
+          "found_at": "2026-12-06T08:57:51.141420+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-07",
+          "price": 436,
+          "found_at": "2026-12-07T00:23:24.710858+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-08",
+          "price": 418,
+          "found_at": "2026-12-08T08:18:39.698027+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-09",
+          "price": 418,
+          "found_at": "2026-12-09T05:55:19.858417+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-10",
+          "price": 418,
+          "found_at": "2026-12-10T09:48:58.532388+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-11",
+          "price": 418,
+          "found_at": "2026-12-11T03:37:39.599636+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-12",
+          "price": 418,
+          "found_at": "2026-12-12T11:14:08.295744+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-13",
+          "price": 423,
+          "found_at": "2026-12-13T03:01:48.246788+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-14",
+          "price": 420,
+          "found_at": "2026-12-14T08:01:54.900624+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-15",
+          "price": 423,
+          "found_at": "2026-12-15T05:20:29.608053+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-16",
+          "price": 423,
+          "found_at": "2026-12-16T01:23:21.411828+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-17",
+          "price": 427,
+          "found_at": "2026-12-17T02:32:55.972077+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-18",
+          "price": 444,
+          "found_at": "2026-12-18T00:47:59.176901+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-19",
+          "price": 444,
+          "found_at": "2026-12-19T02:19:46.209924+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-20",
+          "price": 446,
+          "found_at": "2026-12-20T01:07:25.687913+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-21",
+          "price": 482,
+          "found_at": "2026-12-21T02:19:59.576813+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-22",
+          "price": 420,
+          "found_at": "2026-12-22T09:09:24.681199+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-23",
+          "price": 432,
+          "found_at": "2026-12-23T02:34:46.867489+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-24",
+          "price": 432,
+          "found_at": "2026-12-24T03:27:18.533781+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-25",
+          "price": 428,
+          "found_at": "2026-12-25T06:26:21.331596+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-26",
+          "price": 428,
+          "found_at": "2026-12-26T01:20:16.625521+00:00",
+          "expires_at": null
+        }
+      ],
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
+      "expires_at": null,
+      "trailing_avg": 433.13,
+      "median_baseline": 434.0,
+      "pct_below_avg": 0.2612,
+      "status": "deal",
+      "basis_text": "26% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -3076,7 +3311,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 657.23,
       "median_baseline": 675.0,
@@ -3241,7 +3476,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 860.75,
       "median_baseline": 856.0,
@@ -3336,7 +3571,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1015.6,
       "median_baseline": 1068.0,
@@ -3571,7 +3806,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 920.83,
       "median_baseline": 1065.0,
@@ -3806,13 +4041,199 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1398,
       "median_baseline": 1407.5,
       "pct_below_avg": 0.2268,
       "status": "deal",
       "basis_text": "23% below 30-day median, 30 observations",
+      "is_stale_fallback": false,
+      "last_fresh_date": "2026-12-27"
+    },
+    {
+      "display_name": "Bali, Indonesia",
+      "route_key": "BWI:Bali, Indonesia",
+      "origin": "BWI",
+      "group": "long_haul",
+      "price": 1202,
+      "booking_link": "https://www.aviasales.com/search/BWI2301DPS02021?marker=314524",
+      "airline": "AA",
+      "departure_at": "2027-01-23T16:59:00-05:00",
+      "return_at": "2027-02-02T18:50:00+08:00",
+      "history_points": 23,
+      "price_history": [
+        1259,
+        1259,
+        1259,
+        1259,
+        1259,
+        1259,
+        2114,
+        2114,
+        2114,
+        2114,
+        2114,
+        1563,
+        1563,
+        1563,
+        1563,
+        1563,
+        1563,
+        1563,
+        1429,
+        1429,
+        1429,
+        1429,
+        1383
+      ],
+      "observations": [
+        {
+          "date": "2026-11-27",
+          "price": 1259,
+          "found_at": "2026-11-27T02:56:13.976598+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-28",
+          "price": 1259,
+          "found_at": "2026-11-28T03:59:00.880618+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-29",
+          "price": 1259,
+          "found_at": "2026-11-29T02:16:02.614644+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-30",
+          "price": 1259,
+          "found_at": "2026-11-30T02:00:18.726352+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-01",
+          "price": 1259,
+          "found_at": "2026-12-01T02:34:35.707596+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1259,
+          "found_at": "2026-12-02T17:35:01.380247+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-03",
+          "price": 2114,
+          "found_at": "2026-12-03T19:40:01.391646+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-04",
+          "price": 2114,
+          "found_at": "2026-12-04T10:20:27.021404+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-05",
+          "price": 2114,
+          "found_at": "2026-12-05T01:54:16.433101+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-06",
+          "price": 2114,
+          "found_at": "2026-12-06T01:03:45.475327+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-07",
+          "price": 2114,
+          "found_at": "2026-12-07T00:23:24.710858+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-15",
+          "price": 1563,
+          "found_at": "2026-12-15T05:20:29.608053+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-16",
+          "price": 1563,
+          "found_at": "2026-12-16T01:23:21.411828+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-17",
+          "price": 1563,
+          "found_at": "2026-12-17T02:32:55.972077+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-18",
+          "price": 1563,
+          "found_at": "2026-12-18T00:47:59.176901+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-19",
+          "price": 1563,
+          "found_at": "2026-12-19T02:19:46.209924+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-20",
+          "price": 1563,
+          "found_at": "2026-12-20T01:07:25.687913+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-21",
+          "price": 1563,
+          "found_at": "2026-12-21T02:19:59.576813+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-22",
+          "price": 1429,
+          "found_at": "2026-12-22T09:09:24.681199+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-23",
+          "price": 1429,
+          "found_at": "2026-12-23T02:34:46.867489+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1429,
+          "found_at": "2026-12-24T03:27:18.533781+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-25",
+          "price": 1429,
+          "found_at": "2026-12-24T23:35:57.991468+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-26",
+          "price": 1383,
+          "found_at": "2026-12-26T07:24:33.551762+00:00",
+          "expires_at": null
+        }
+      ],
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
+      "expires_at": null,
+      "trailing_avg": 1572.35,
+      "median_baseline": 1563,
+      "pct_below_avg": 0.2355,
+      "status": "deal",
+      "basis_text": "23% below 30-day median, 23 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -4013,234 +4434,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 673.96,
       "median_baseline": 700.0,
       "pct_below_avg": 0.1958,
       "status": "deal",
       "basis_text": "23% below 30-day median, 26 observations",
-      "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-27"
-    },
-    {
-      "display_name": "Tulum, Mexico",
-      "route_key": "PHL:Tulum, Mexico",
-      "origin": "PHL",
-      "group": "shoulder_season",
-      "price": 274,
-      "booking_link": "https://www.aviasales.com/search/PHL1202CUN15021?marker=314524",
-      "airline": "F9",
-      "departure_at": "2027-02-12T05:05:00-05:00",
-      "return_at": "2027-02-15T13:15:00-05:00",
-      "history_points": 28,
-      "price_history": [
-        350,
-        350,
-        350,
-        350,
-        388,
-        388,
-        392,
-        392,
-        392,
-        392,
-        392,
-        296,
-        296,
-        296,
-        332,
-        332,
-        332,
-        332,
-        332,
-        332,
-        332,
-        332,
-        393,
-        375,
-        375,
-        377,
-        377,
-        377
-      ],
-      "observations": [
-        {
-          "date": "2026-11-27",
-          "price": 350,
-          "found_at": "2026-11-27T02:56:13.976598+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-28",
-          "price": 350,
-          "found_at": "2026-11-28T03:59:00.880618+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-29",
-          "price": 350,
-          "found_at": "2026-11-29T02:16:02.614644+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-30",
-          "price": 350,
-          "found_at": "2026-11-30T02:00:18.726352+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-01",
-          "price": 388,
-          "found_at": "2026-12-01T02:34:35.707596+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-02",
-          "price": 388,
-          "found_at": "2026-12-02T17:35:01.380247+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-05",
-          "price": 392,
-          "found_at": "2026-12-05T19:23:06.352079+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-06",
-          "price": 392,
-          "found_at": "2026-12-06T01:03:45.475327+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-07",
-          "price": 392,
-          "found_at": "2026-12-07T00:23:24.710858+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-08",
-          "price": 392,
-          "found_at": "2026-12-08T08:18:39.698027+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-09",
-          "price": 392,
-          "found_at": "2026-12-09T05:55:19.858417+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-10",
-          "price": 296,
-          "found_at": "2026-12-10T09:48:58.532388+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-11",
-          "price": 296,
-          "found_at": "2026-12-11T03:37:39.599636+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-12",
-          "price": 296,
-          "found_at": "2026-12-12T11:14:08.295744+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-13",
-          "price": 332,
-          "found_at": "2026-12-13T17:59:58.704184+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-14",
-          "price": 332,
-          "found_at": "2026-12-14T08:01:54.900624+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-15",
-          "price": 332,
-          "found_at": "2026-12-15T05:20:29.608053+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-16",
-          "price": 332,
-          "found_at": "2026-12-16T01:23:21.411828+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-17",
-          "price": 332,
-          "found_at": "2026-12-17T02:32:55.972077+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-18",
-          "price": 332,
-          "found_at": "2026-12-18T00:47:59.176901+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-19",
-          "price": 332,
-          "found_at": "2026-12-19T02:19:46.209924+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-20",
-          "price": 332,
-          "found_at": "2026-12-20T01:07:25.687913+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-21",
-          "price": 393,
-          "found_at": "2026-12-21T09:11:42.608782+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-22",
-          "price": 375,
-          "found_at": "2026-12-22T09:09:24.681199+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-23",
-          "price": 375,
-          "found_at": "2026-12-23T02:34:46.867489+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-24",
-          "price": 377,
-          "found_at": "2026-12-24T18:56:34.606722+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-25",
-          "price": 377,
-          "found_at": "2026-12-24T23:35:57.991468+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-26",
-          "price": 377,
-          "found_at": "2026-12-26T01:20:16.625521+00:00",
-          "expires_at": null
-        }
-      ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
-      "expires_at": null,
-      "trailing_avg": 355.5,
-      "median_baseline": 350.0,
-      "pct_below_avg": 0.2293,
-      "status": "deal",
-      "basis_text": "22% below 30-day median, 28 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -4469,7 +4669,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 725.43,
       "median_baseline": 736.0,
@@ -4704,7 +4904,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 834.83,
       "median_baseline": 872.0,
@@ -4813,7 +5013,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 934.67,
       "median_baseline": 1018.0,
@@ -5020,7 +5220,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1232.73,
       "median_baseline": 1242.0,
@@ -5234,7 +5434,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 734.63,
       "median_baseline": 823,
@@ -5469,7 +5669,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 327,
       "median_baseline": 339.0,
@@ -5706,7 +5906,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -6230,7 +6430,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -6463,7 +6663,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -6689,7 +6889,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -6901,7 +7101,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -7043,7 +7243,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -7276,7 +7476,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -7411,7 +7611,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -7630,7 +7830,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -7863,7 +8063,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -7956,7 +8156,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -8084,7 +8284,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -8275,7 +8475,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -8296,7 +8496,7 @@
       "history_points": 0,
       "price_history": [],
       "observations": [],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -8501,7 +8701,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -8706,7 +8906,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -8904,7 +9104,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -9123,7 +9323,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -9167,7 +9367,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -9605,7 +9805,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -9952,7 +10152,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -10073,7 +10273,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -10306,7 +10506,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -10504,7 +10704,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -10802,7 +11002,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -11261,7 +11461,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -11487,7 +11687,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -11692,7 +11892,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -11990,7 +12190,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -12216,7 +12416,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -12442,7 +12642,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -12535,7 +12735,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -12768,7 +12968,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -12994,7 +13194,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -13227,7 +13427,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -13240,12 +13440,12 @@
       "route_key": "EWR:Cusco, Peru",
       "origin": "EWR",
       "group": "featured",
-      "price": 1061,
-      "booking_link": "https://www.aviasales.com/search/EWR0208CUZ07081?marker=314524",
-      "airline": "AA",
-      "departure_at": "2027-08-02T12:20:00-04:00",
-      "return_at": "2027-08-07T20:45:00-05:00",
-      "history_points": 26,
+      "price": 730,
+      "booking_link": "https://www.aviasales.com/search/EWR1702CUZ23021?marker=314524",
+      "airline": "DM",
+      "departure_at": "2027-02-17T23:59:00-05:00",
+      "return_at": "2027-02-23T21:05:00-05:00",
+      "history_points": 27,
       "price_history": [
         1082,
         1082,
@@ -13272,6 +13472,7 @@
         765,
         765,
         765,
+        1061,
         1061
       ],
       "observations": [
@@ -13430,15 +13631,21 @@
           "price": 1061,
           "found_at": "2026-12-23T02:34:46.867489+00:00",
           "expires_at": null
+        },
+        {
+          "date": "2026-12-24",
+          "price": 1061,
+          "found_at": "2026-12-24T03:27:18.533781+00:00",
+          "expires_at": null
         }
       ],
-      "found_at": "2026-12-24T11:41:48.496055+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
       "basis_text": "",
-      "is_stale_fallback": true,
-      "last_fresh_date": "2026-12-24"
+      "is_stale_fallback": false,
+      "last_fresh_date": "2026-12-27"
     },
     {
       "display_name": "Luxor, Egypt",
@@ -13665,7 +13872,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -13898,7 +14105,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -14124,7 +14331,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -14357,7 +14564,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -14590,7 +14797,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -14823,7 +15030,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -15226,7 +15433,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -15354,7 +15561,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -15372,10 +15579,8 @@
       "airline": "TK",
       "departure_at": "2027-01-01T21:00:00-06:00",
       "return_at": "2027-01-10T06:15:00+04:00",
-      "history_points": 26,
+      "history_points": 24,
       "price_history": [
-        1406,
-        873,
         873,
         873,
         873,
@@ -15402,18 +15607,6 @@
         1134
       ],
       "observations": [
-        {
-          "date": "2026-11-25",
-          "price": 1406,
-          "found_at": "2026-11-25T05:29:14.568487+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-26",
-          "price": 873,
-          "found_at": "2026-11-26T01:50:09.191954+00:00",
-          "expires_at": null
-        },
         {
           "date": "2026-11-27",
           "price": 873,
@@ -15559,7 +15752,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -15771,7 +15964,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -15906,7 +16099,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -16139,7 +16332,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -16486,7 +16679,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -16719,7 +16912,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -16889,7 +17082,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -17122,7 +17315,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -17348,7 +17541,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -17592,7 +17785,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -17825,7 +18018,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -18314,7 +18507,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -18449,7 +18642,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -18838,7 +19031,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -19115,7 +19308,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -19457,7 +19650,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -19571,7 +19764,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -19755,7 +19948,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -19862,7 +20055,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -20081,7 +20274,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -20202,7 +20395,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -20556,7 +20749,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -20593,7 +20786,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -20826,7 +21019,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -21059,7 +21252,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -21271,7 +21464,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -21569,7 +21762,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -21802,7 +21995,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -22035,7 +22228,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -22128,7 +22321,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -22377,7 +22570,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "featured",
       "pct_below_avg": null,
@@ -22684,7 +22877,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 742.17,
       "median_baseline": 743.0,
@@ -22919,7 +23112,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1405.43,
       "median_baseline": 1419.0,
@@ -23154,7 +23347,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 743.47,
       "median_baseline": 736.0,
@@ -23382,7 +23575,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1094.34,
       "median_baseline": 1027,
@@ -23617,7 +23810,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 806.4,
       "median_baseline": 809.0,
@@ -23632,11 +23825,11 @@
       "route_key": "LAX:Ho Chi Minh City, Vietnam",
       "origin": "LAX",
       "group": "long_haul",
-      "price": 433,
-      "booking_link": "https://www.aviasales.com/search/LAX0604SGN13041?marker=314524",
-      "airline": "PR",
-      "departure_at": "2027-04-06T23:30:00-07:00",
-      "return_at": "2027-04-13T09:50:00+07:00",
+      "price": 730,
+      "booking_link": "https://www.aviasales.com/search/LAX2203SGN22041?marker=314524",
+      "airline": "MU",
+      "departure_at": "2027-03-22T12:30:00-07:00",
+      "return_at": "2027-04-22T02:35:00+07:00",
       "history_points": 30,
       "price_history": [
         399,
@@ -23852,13 +24045,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 486.23,
       "median_baseline": 481.0,
-      "pct_below_avg": 0.1095,
+      "pct_below_avg": -0.5013,
       "status": "priced_no_deal",
-      "basis_text": "10% below 30-day median, 30 observations",
+      "basis_text": "-52% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -24087,7 +24280,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 785.43,
       "median_baseline": 777.0,
@@ -24287,7 +24480,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 570.92,
       "median_baseline": 521,
@@ -24522,7 +24715,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 726.07,
       "median_baseline": 733.0,
@@ -24708,7 +24901,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 968.35,
       "median_baseline": 912,
@@ -24936,7 +25129,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 717.72,
       "median_baseline": 615,
@@ -25171,7 +25364,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 531.8,
       "median_baseline": 547.0,
@@ -25406,7 +25599,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 319.4,
       "median_baseline": 335.0,
@@ -25641,7 +25834,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 475.33,
       "median_baseline": 553.0,
@@ -25848,7 +26041,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 731.54,
       "median_baseline": 688.0,
@@ -26076,7 +26269,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 631.97,
       "median_baseline": 641,
@@ -26304,7 +26497,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 985.72,
       "median_baseline": 891,
@@ -26648,7 +26841,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1096.94,
       "median_baseline": 1159,
@@ -26883,7 +27076,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1307.27,
       "median_baseline": 1309.0,
@@ -27469,7 +27662,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 600.73,
       "median_baseline": 527.0,
@@ -27704,7 +27897,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 602.13,
       "median_baseline": 573.0,
@@ -27939,7 +28132,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 620.93,
       "median_baseline": 581.5,
@@ -28104,7 +28297,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 550,
       "median_baseline": 527.0,
@@ -28511,7 +28704,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 697.93,
       "median_baseline": 712.0,
@@ -28746,7 +28939,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 697.57,
       "median_baseline": 759.0,
@@ -28918,7 +29111,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 633.81,
       "median_baseline": 599,
@@ -29132,7 +29325,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 798.41,
       "median_baseline": 818,
@@ -29353,7 +29546,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 661,
       "median_baseline": 669.0,
@@ -29588,7 +29781,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 349.53,
       "median_baseline": 340.0,
@@ -29809,7 +30002,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1021.04,
       "median_baseline": 1003.0,
@@ -29967,7 +30160,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1452.37,
       "median_baseline": 1423,
@@ -30167,7 +30360,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1470.28,
       "median_baseline": 1360,
@@ -30402,7 +30595,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1158.67,
       "median_baseline": 1125.5,
@@ -30844,7 +31037,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 276,
       "median_baseline": 270,
@@ -31044,7 +31237,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 550.92,
       "median_baseline": 518,
@@ -31381,7 +31574,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 346.81,
       "median_baseline": 357.5,
@@ -31844,7 +32037,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1496.47,
       "median_baseline": 1496.0,
@@ -32016,7 +32209,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 985.1,
       "median_baseline": 1075,
@@ -32251,7 +32444,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1194.8,
       "median_baseline": 1077.0,
@@ -32479,7 +32672,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 667.79,
       "median_baseline": 618,
@@ -32700,7 +32893,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1061.29,
       "median_baseline": 1015.0,
@@ -32935,7 +33128,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 794.53,
       "median_baseline": 743.0,
@@ -33163,7 +33356,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 706.03,
       "median_baseline": 712,
@@ -33391,7 +33584,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 690.97,
       "median_baseline": 659,
@@ -33626,7 +33819,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 292.7,
       "median_baseline": 301.0,
@@ -33998,7 +34191,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1166.67,
       "median_baseline": 992.0,
@@ -34191,7 +34384,7 @@
       "pct_below_avg": 0.1944,
       "status": "priced_no_deal",
       "basis_text": "0% below 30-day median, 23 observations",
-      "is_stale_fallback": false,
+      "is_stale_fallback": true,
       "last_fresh_date": "2026-12-27"
     },
     {
@@ -34377,7 +34570,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 638.75,
       "median_baseline": 726.0,
@@ -34598,7 +34791,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 467.71,
       "median_baseline": 525.0,
@@ -34819,7 +35012,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 740.46,
       "median_baseline": 738.0,
@@ -34839,15 +35032,8 @@
       "airline": "B6",
       "departure_at": "2027-01-18T23:35:00-08:00",
       "return_at": "2027-01-25T14:30:00+02:00",
-      "history_points": 31,
+      "history_points": 24,
       "price_history": [
-        1635,
-        1635,
-        1733,
-        1733,
-        1733,
-        1733,
-        1733,
         1733,
         1733,
         1793,
@@ -34874,48 +35060,6 @@
         1643
       ],
       "observations": [
-        {
-          "date": "2026-11-20",
-          "price": 1635,
-          "found_at": "2026-11-20T03:29:24.068728+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-21",
-          "price": 1635,
-          "found_at": "2026-11-21T02:28:58.139638+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-22",
-          "price": 1733,
-          "found_at": "2026-11-22T00:26:56.173684+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-23",
-          "price": 1733,
-          "found_at": "2026-11-23T03:47:06.726727+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-24",
-          "price": 1733,
-          "found_at": "2026-11-24T02:19:54.427208+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-25",
-          "price": 1733,
-          "found_at": "2026-11-25T05:29:14.568487+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-26",
-          "price": 1733,
-          "found_at": "2026-11-26T01:50:09.191954+00:00",
-          "expires_at": null
-        },
         {
           "date": "2026-11-27",
           "price": 1733,
@@ -35061,13 +35205,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
-      "trailing_avg": 1720.74,
-      "median_baseline": 1681,
-      "pct_below_avg": 0.1504,
+      "trailing_avg": 1725.33,
+      "median_baseline": 1681.0,
+      "pct_below_avg": 0.1526,
       "status": "priced_no_deal",
-      "basis_text": "13% below 30-day median, 31 observations",
+      "basis_text": "13% below 30-day median, 24 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -35296,7 +35440,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 921.37,
       "median_baseline": 936.0,
@@ -35531,7 +35675,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1123.83,
       "median_baseline": 1179.0,
@@ -35766,7 +35910,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 837.77,
       "median_baseline": 885.0,
@@ -36001,7 +36145,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 654,
       "median_baseline": 639.0,
@@ -36236,7 +36380,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 945.77,
       "median_baseline": 771.5,
@@ -36415,7 +36559,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1448.77,
       "median_baseline": 1017.0,
@@ -36650,7 +36794,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 592.77,
       "median_baseline": 569.0,
@@ -36871,7 +37015,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 664.79,
       "median_baseline": 738.0,
@@ -37106,7 +37250,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 444.17,
       "median_baseline": 421.5,
@@ -37313,7 +37457,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 590.27,
       "median_baseline": 642.0,
@@ -37541,7 +37685,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 710.31,
       "median_baseline": 790,
@@ -38285,7 +38429,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 592.32,
       "median_baseline": 555,
@@ -38520,7 +38664,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1113.5,
       "median_baseline": 1115.5,
@@ -38755,7 +38899,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1502.8,
       "median_baseline": 1357.0,
@@ -38976,7 +39120,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1250.64,
       "median_baseline": 1309.0,
@@ -39211,7 +39355,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1422.03,
       "median_baseline": 1420.0,
@@ -39226,11 +39370,11 @@
       "route_key": "MIA:Phuket, Thailand",
       "origin": "MIA",
       "group": "long_haul",
-      "price": 1110,
-      "booking_link": "https://www.aviasales.com/search/MIA1702HKT10031?marker=314524",
-      "airline": "F9",
-      "departure_at": "2027-02-17T12:05:00-05:00",
-      "return_at": "2027-03-10T08:15:00+07:00",
+      "price": 1122,
+      "booking_link": "https://www.aviasales.com/search/MIA2909HKT12101?marker=314524",
+      "airline": "AA",
+      "departure_at": "2027-09-29T10:25:00-04:00",
+      "return_at": "2027-10-12T03:20:00+07:00",
       "history_points": 30,
       "price_history": [
         1152,
@@ -39446,13 +39590,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1139.67,
       "median_baseline": 1133.5,
-      "pct_below_avg": 0.026,
+      "pct_below_avg": 0.0155,
       "status": "priced_no_deal",
-      "basis_text": "2% below 30-day median, 30 observations",
+      "basis_text": "1% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -39604,7 +39748,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 651,
       "median_baseline": 683,
@@ -39839,7 +39983,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 762.6,
       "median_baseline": 813.0,
@@ -40246,7 +40390,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1119.3,
       "median_baseline": 1059.0,
@@ -40481,7 +40625,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 568.9,
       "median_baseline": 604.0,
@@ -40716,7 +40860,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 514.73,
       "median_baseline": 517.0,
@@ -40930,7 +41074,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 286.56,
       "median_baseline": 291,
@@ -41165,7 +41309,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 388.4,
       "median_baseline": 395.0,
@@ -41302,7 +41446,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1175.44,
       "median_baseline": 1171.0,
@@ -41716,7 +41860,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 311.41,
       "median_baseline": 329,
@@ -41944,7 +42088,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 348.41,
       "median_baseline": 386,
@@ -42586,7 +42730,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1380.04,
       "median_baseline": 1355.0,
@@ -42821,7 +42965,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 973.63,
       "median_baseline": 1013.5,
@@ -42986,7 +43130,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1195.05,
       "median_baseline": 970.0,
@@ -43116,7 +43260,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 911.93,
       "median_baseline": 1114,
@@ -43309,7 +43453,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 704.25,
       "median_baseline": 730.0,
@@ -43681,7 +43825,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 480.93,
       "median_baseline": 473.0,
@@ -43916,7 +44060,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 441.83,
       "median_baseline": 433.0,
@@ -44151,13 +44295,255 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 372.03,
       "median_baseline": 371.0,
       "pct_below_avg": -0.0187,
       "status": "priced_no_deal",
       "basis_text": "-2% below 30-day median, 30 observations",
+      "is_stale_fallback": false,
+      "last_fresh_date": "2026-12-27"
+    },
+    {
+      "display_name": "Cebu, Philippines",
+      "route_key": "IAD:Cebu, Philippines",
+      "origin": "IAD",
+      "group": "low_cost_carrier",
+      "price": 1058,
+      "booking_link": "https://www.aviasales.com/search/IAD2001CEB03021?marker=314524",
+      "airline": "AA",
+      "departure_at": "2027-01-20T06:00:00-05:00",
+      "return_at": "2027-02-03T09:15:00+08:00",
+      "history_points": 31,
+      "price_history": [
+        725,
+        725,
+        725,
+        725,
+        725,
+        725,
+        725,
+        725,
+        696,
+        696,
+        696,
+        696,
+        696,
+        905,
+        905,
+        905,
+        905,
+        905,
+        664,
+        664,
+        664,
+        664,
+        664,
+        664,
+        664,
+        676,
+        676,
+        676,
+        676,
+        676,
+        676
+      ],
+      "observations": [
+        {
+          "date": "2026-11-19",
+          "price": 725,
+          "found_at": "2026-11-19T22:16:38.242490+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-20",
+          "price": 725,
+          "found_at": "2026-11-20T03:29:24.068728+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-21",
+          "price": 725,
+          "found_at": "2026-11-21T02:28:58.139638+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-22",
+          "price": 725,
+          "found_at": "2026-11-22T00:26:56.173684+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-23",
+          "price": 725,
+          "found_at": "2026-11-23T03:47:06.726727+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-24",
+          "price": 725,
+          "found_at": "2026-11-24T02:19:54.427208+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-25",
+          "price": 725,
+          "found_at": "2026-11-25T05:29:14.568487+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-26",
+          "price": 725,
+          "found_at": "2026-11-26T01:50:09.191954+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-27",
+          "price": 696,
+          "found_at": "2026-11-27T22:06:07.540918+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-28",
+          "price": 696,
+          "found_at": "2026-11-28T03:59:00.880618+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-29",
+          "price": 696,
+          "found_at": "2026-11-29T02:16:02.614644+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-30",
+          "price": 696,
+          "found_at": "2026-11-30T02:00:18.726352+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-01",
+          "price": 696,
+          "found_at": "2026-12-01T02:34:35.707596+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-02",
+          "price": 905,
+          "found_at": "2026-12-02T17:35:01.380247+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-03",
+          "price": 905,
+          "found_at": "2026-12-03T19:40:01.391646+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-04",
+          "price": 905,
+          "found_at": "2026-12-04T10:20:27.021404+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-05",
+          "price": 905,
+          "found_at": "2026-12-05T01:54:16.433101+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-06",
+          "price": 905,
+          "found_at": "2026-12-06T01:03:45.475327+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-07",
+          "price": 664,
+          "found_at": "2026-12-07T00:23:24.710858+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-08",
+          "price": 664,
+          "found_at": "2026-12-08T08:18:39.698027+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-09",
+          "price": 664,
+          "found_at": "2026-12-09T05:55:19.858417+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-10",
+          "price": 664,
+          "found_at": "2026-12-10T09:48:58.532388+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-11",
+          "price": 664,
+          "found_at": "2026-12-11T03:37:39.599636+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-12",
+          "price": 664,
+          "found_at": "2026-12-12T11:14:08.295744+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-13",
+          "price": 664,
+          "found_at": "2026-12-13T03:01:48.246788+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-14",
+          "price": 676,
+          "found_at": "2026-12-14T08:01:54.900624+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-15",
+          "price": 676,
+          "found_at": "2026-12-15T05:20:29.608053+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-16",
+          "price": 676,
+          "found_at": "2026-12-16T01:23:21.411828+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-17",
+          "price": 676,
+          "found_at": "2026-12-17T02:32:55.972077+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-18",
+          "price": 676,
+          "found_at": "2026-12-18T00:47:59.176901+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-19",
+          "price": 676,
+          "found_at": "2026-12-19T02:19:46.209924+00:00",
+          "expires_at": null
+        }
+      ],
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
+      "expires_at": null,
+      "trailing_avg": 726.1,
+      "median_baseline": 696,
+      "pct_below_avg": -0.4571,
+      "status": "priced_no_deal",
+      "basis_text": "-52% below 30-day median, 31 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -44379,7 +44765,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 710.41,
       "median_baseline": 683,
@@ -44537,7 +44923,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 613.89,
       "median_baseline": 574,
@@ -44744,7 +45130,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 938.81,
       "median_baseline": 858.0,
@@ -44958,7 +45344,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 571.52,
       "median_baseline": 553,
@@ -45193,7 +45579,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 893.33,
       "median_baseline": 919.0,
@@ -45428,7 +45814,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1200.03,
       "median_baseline": 1180.0,
@@ -45663,7 +46049,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1169.77,
       "median_baseline": 1222.0,
@@ -45898,7 +46284,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 764.93,
       "median_baseline": 724.0,
@@ -45913,11 +46299,11 @@
       "route_key": "EWR:Taipei, Taiwan",
       "origin": "EWR",
       "group": "long_haul",
-      "price": 1042,
-      "booking_link": "https://www.aviasales.com/search/EWR0103TPE10031?marker=314524",
+      "price": 986,
+      "booking_link": "https://www.aviasales.com/search/EWR2104TPE04051?marker=314524",
       "airline": "UA",
-      "departure_at": "2027-03-01T15:00:00-05:00",
-      "return_at": "2027-03-10T11:10:00+08:00",
+      "departure_at": "2027-04-21T09:00:00-04:00",
+      "return_at": "2027-05-04T09:40:00+08:00",
       "history_points": 30,
       "price_history": [
         1868,
@@ -46133,13 +46519,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 777.4,
       "median_baseline": 628.0,
-      "pct_below_avg": -0.3404,
+      "pct_below_avg": -0.2683,
       "status": "priced_no_deal",
-      "basis_text": "-66% below 30-day median, 30 observations",
+      "basis_text": "-57% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -46368,7 +46754,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 596.73,
       "median_baseline": 664.0,
@@ -46383,11 +46769,11 @@
       "route_key": "EWR:Athens, Greece",
       "origin": "EWR",
       "group": "shoulder_season",
-      "price": 635,
-      "booking_link": "https://www.aviasales.com/search/EWR0702ATH11021?marker=314524",
+      "price": 631,
+      "booking_link": "https://www.aviasales.com/search/EWR1502ATH28021?marker=314524",
       "airline": "TP",
-      "departure_at": "2027-02-07T00:10:00-05:00",
-      "return_at": "2027-02-11T04:10:00+02:00",
+      "departure_at": "2027-02-15T17:40:00-05:00",
+      "return_at": "2027-02-28T21:45:00+02:00",
       "history_points": 30,
       "price_history": [
         634,
@@ -46603,11 +46989,11 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 546.57,
       "median_baseline": 585.5,
-      "pct_below_avg": -0.1618,
+      "pct_below_avg": -0.1545,
       "status": "priced_no_deal",
       "basis_text": "-8% below 30-day median, 30 observations",
       "is_stale_fallback": false,
@@ -46838,7 +47224,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 847.23,
       "median_baseline": 837.5,
@@ -47073,7 +47459,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 765.87,
       "median_baseline": 763.5,
@@ -47308,248 +47694,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 558.27,
       "median_baseline": 574.0,
       "pct_below_avg": 0.0381,
       "status": "priced_no_deal",
       "basis_text": "6% below 30-day median, 30 observations",
-      "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-27"
-    },
-    {
-      "display_name": "Madrid, Spain",
-      "route_key": "EWR:Madrid, Spain",
-      "origin": "EWR",
-      "group": "shoulder_season",
-      "price": 433,
-      "booking_link": "https://www.aviasales.com/search/EWR2501MAD31011?marker=314524",
-      "airline": "TP",
-      "departure_at": "2027-01-25T17:40:00-05:00",
-      "return_at": "2027-01-31T14:55:00+01:00",
-      "history_points": 30,
-      "price_history": [
-        446,
-        445,
-        439,
-        437,
-        440,
-        445,
-        436,
-        436,
-        436,
-        436,
-        436,
-        418,
-        418,
-        418,
-        418,
-        418,
-        423,
-        420,
-        423,
-        423,
-        427,
-        444,
-        444,
-        446,
-        482,
-        420,
-        432,
-        432,
-        428,
-        428
-      ],
-      "observations": [
-        {
-          "date": "2026-11-27",
-          "price": 446,
-          "found_at": "2026-11-27T02:56:13.976598+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-28",
-          "price": 445,
-          "found_at": "2026-11-28T21:02:00.554721+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-29",
-          "price": 439,
-          "found_at": "2026-11-29T02:16:02.614644+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-30",
-          "price": 437,
-          "found_at": "2026-11-30T11:52:01.388128+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-01",
-          "price": 440,
-          "found_at": "2026-12-01T02:34:35.707596+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-02",
-          "price": 445,
-          "found_at": "2026-12-02T17:35:01.380247+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-03",
-          "price": 436,
-          "found_at": "2026-12-03T19:40:01.391646+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-04",
-          "price": 436,
-          "found_at": "2026-12-04T10:20:27.021404+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-05",
-          "price": 436,
-          "found_at": "2026-12-05T01:54:16.433101+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-06",
-          "price": 436,
-          "found_at": "2026-12-06T08:57:51.141420+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-07",
-          "price": 436,
-          "found_at": "2026-12-07T00:23:24.710858+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-08",
-          "price": 418,
-          "found_at": "2026-12-08T08:18:39.698027+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-09",
-          "price": 418,
-          "found_at": "2026-12-09T05:55:19.858417+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-10",
-          "price": 418,
-          "found_at": "2026-12-10T09:48:58.532388+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-11",
-          "price": 418,
-          "found_at": "2026-12-11T03:37:39.599636+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-12",
-          "price": 418,
-          "found_at": "2026-12-12T11:14:08.295744+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-13",
-          "price": 423,
-          "found_at": "2026-12-13T03:01:48.246788+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-14",
-          "price": 420,
-          "found_at": "2026-12-14T08:01:54.900624+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-15",
-          "price": 423,
-          "found_at": "2026-12-15T05:20:29.608053+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-16",
-          "price": 423,
-          "found_at": "2026-12-16T01:23:21.411828+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-17",
-          "price": 427,
-          "found_at": "2026-12-17T02:32:55.972077+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-18",
-          "price": 444,
-          "found_at": "2026-12-18T00:47:59.176901+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-19",
-          "price": 444,
-          "found_at": "2026-12-19T02:19:46.209924+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-20",
-          "price": 446,
-          "found_at": "2026-12-20T01:07:25.687913+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-21",
-          "price": 482,
-          "found_at": "2026-12-21T02:19:59.576813+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-22",
-          "price": 420,
-          "found_at": "2026-12-22T09:09:24.681199+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-23",
-          "price": 432,
-          "found_at": "2026-12-23T02:34:46.867489+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-24",
-          "price": 432,
-          "found_at": "2026-12-24T03:27:18.533781+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-25",
-          "price": 428,
-          "found_at": "2026-12-25T06:26:21.331596+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-26",
-          "price": 428,
-          "found_at": "2026-12-26T01:20:16.625521+00:00",
-          "expires_at": null
-        }
-      ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
-      "expires_at": null,
-      "trailing_avg": 433.13,
-      "median_baseline": 434.0,
-      "pct_below_avg": 0.0003,
-      "status": "priced_no_deal",
-      "basis_text": "0% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -47778,7 +47929,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 332.1,
       "median_baseline": 343.0,
@@ -48255,7 +48406,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 405.03,
       "median_baseline": 387.0,
@@ -48490,7 +48641,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1014.07,
       "median_baseline": 1022.0,
@@ -48676,7 +48827,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1085.22,
       "median_baseline": 1096,
@@ -48691,11 +48842,11 @@
       "route_key": "EWR:Prague, Czechia",
       "origin": "EWR",
       "group": "low_cost_carrier",
-      "price": 583,
-      "booking_link": "https://www.aviasales.com/search/EWR1801PRG29011?marker=314524",
+      "price": 609,
+      "booking_link": "https://www.aviasales.com/search/EWR1602PRG23021?marker=314524",
       "airline": "TP",
-      "departure_at": "2027-01-18T00:10:00-05:00",
-      "return_at": "2027-01-29T12:30:00+01:00",
+      "departure_at": "2027-02-16T17:40:00-05:00",
+      "return_at": "2027-02-23T06:10:00+01:00",
       "history_points": 30,
       "price_history": [
         483,
@@ -48911,13 +49062,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 561.53,
       "median_baseline": 597.0,
-      "pct_below_avg": -0.0382,
+      "pct_below_avg": -0.0845,
       "status": "priced_no_deal",
-      "basis_text": "2% below 30-day median, 30 observations",
+      "basis_text": "-2% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -49146,7 +49297,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 556.37,
       "median_baseline": 489.0,
@@ -49381,7 +49532,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 793.87,
       "median_baseline": 815.0,
@@ -49609,7 +49760,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 441.45,
       "median_baseline": 419,
@@ -49837,7 +49988,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 644.17,
       "median_baseline": 629,
@@ -50065,7 +50216,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 339.17,
       "median_baseline": 315,
@@ -50293,7 +50444,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 900.03,
       "median_baseline": 869,
@@ -50574,7 +50725,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1483.09,
       "median_baseline": 1357.0,
@@ -50809,7 +50960,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 863.97,
       "median_baseline": 812.0,
@@ -51044,7 +51195,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 665.97,
       "median_baseline": 552.0,
@@ -51223,7 +51374,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 873.45,
       "median_baseline": 870.5,
@@ -51548,7 +51699,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 876.13,
       "median_baseline": 848,
@@ -51563,11 +51714,11 @@
       "route_key": "SEA:Tulum, Mexico",
       "origin": "SEA",
       "group": "shoulder_season",
-      "price": 512,
-      "booking_link": "https://www.aviasales.com/search/SEA1602CUN26021?marker=314524",
+      "price": 508,
+      "booking_link": "https://www.aviasales.com/search/SEA2402CUN02031?marker=314524",
       "airline": "Y4",
-      "departure_at": "2027-02-16T21:07:00-08:00",
-      "return_at": "2027-02-26T11:39:00-05:00",
+      "departure_at": "2027-02-24T21:07:00-08:00",
+      "return_at": "2027-03-02T10:20:00-05:00",
       "history_points": 30,
       "price_history": [
         538,
@@ -51783,13 +51934,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 529.87,
       "median_baseline": 523.0,
-      "pct_below_avg": 0.0337,
+      "pct_below_avg": 0.0413,
       "status": "priced_no_deal",
-      "basis_text": "2% below 30-day median, 30 observations",
+      "basis_text": "3% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -51941,7 +52092,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 650.68,
       "median_baseline": 621,
@@ -52327,7 +52478,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 725.29,
       "median_baseline": 643.0,
@@ -52499,7 +52650,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 659.38,
       "median_baseline": 656,
@@ -52657,7 +52808,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 854.58,
       "median_baseline": 832,
@@ -53029,7 +53180,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1085.76,
       "median_baseline": 1070,
@@ -53643,7 +53794,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 708.93,
       "median_baseline": 753.0,
@@ -53836,7 +53987,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 742.29,
       "median_baseline": 835.0,
@@ -54057,7 +54208,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 817,
       "median_baseline": 784.5,
@@ -54072,7 +54223,7 @@
       "route_key": "IAH:Tulum, Mexico",
       "origin": "IAH",
       "group": "shoulder_season",
-      "price": 207,
+      "price": 224,
       "booking_link": "https://www.aviasales.com/search/IAH0903CUN17031?marker=314524",
       "airline": "F9",
       "departure_at": "2027-03-09T14:14:00-06:00",
@@ -54278,13 +54429,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 254.5,
       "median_baseline": 252.0,
-      "pct_below_avg": 0.1866,
+      "pct_below_avg": 0.1198,
       "status": "priced_no_deal",
-      "basis_text": "18% below 30-day median, 28 observations",
+      "basis_text": "11% below 30-day median, 28 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -54692,7 +54843,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1056.68,
       "median_baseline": 1091,
@@ -54857,7 +55008,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1351.6,
       "median_baseline": 1348.5,
@@ -55015,7 +55166,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1290,
       "median_baseline": 1237,
@@ -55250,7 +55401,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1147.27,
       "median_baseline": 1025.5,
@@ -55478,7 +55629,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1402.9,
       "median_baseline": 1168,
@@ -55850,7 +56001,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 748.62,
       "median_baseline": 704.0,
@@ -56085,7 +56236,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 466.93,
       "median_baseline": 430.5,
@@ -56100,11 +56251,11 @@
       "route_key": "BOS:Madrid, Spain",
       "origin": "BOS",
       "group": "shoulder_season",
-      "price": 675,
-      "booking_link": "https://www.aviasales.com/search/BOS0102MAD04021?marker=314524",
+      "price": 623,
+      "booking_link": "https://www.aviasales.com/search/BOS0304MAD17041?marker=314524",
       "airline": "TP",
-      "departure_at": "2027-02-01T18:00:00-05:00",
-      "return_at": "2027-02-04T07:40:00+01:00",
+      "departure_at": "2027-04-03T17:45:00-04:00",
+      "return_at": "2027-04-17T22:25:00+02:00",
       "history_points": 27,
       "price_history": [
         1228,
@@ -56299,13 +56450,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 723.41,
       "median_baseline": 630,
-      "pct_below_avg": 0.0669,
+      "pct_below_avg": 0.1388,
       "status": "priced_no_deal",
-      "basis_text": "-7% below 30-day median, 27 observations",
+      "basis_text": "1% below 30-day median, 27 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -56527,7 +56678,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 321.66,
       "median_baseline": 322,
@@ -56542,11 +56693,11 @@
       "route_key": "BOS:San Jose, Costa Rica",
       "origin": "BOS",
       "group": "low_cost_carrier",
-      "price": 417,
-      "booking_link": "https://www.aviasales.com/search/BOS0204SJO09041?marker=314524",
-      "airline": "AA",
-      "departure_at": "2027-04-02T08:49:00-04:00",
-      "return_at": "2027-04-09T14:28:00-06:00",
+      "price": 602,
+      "booking_link": "https://www.aviasales.com/search/BOS0201SJO14011?marker=314524",
+      "airline": "AC",
+      "departure_at": "2027-01-02T18:35:00-05:00",
+      "return_at": "2027-01-14T08:45:00-06:00",
       "history_points": 30,
       "price_history": [
         1078,
@@ -56762,14 +56913,14 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T13:37:49.169574+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 625.77,
       "median_baseline": 611.5,
-      "pct_below_avg": 0.3336,
+      "pct_below_avg": 0.038,
       "status": "priced_no_deal",
-      "basis_text": "32% below 30-day median, 30 observations",
-      "is_stale_fallback": true,
+      "basis_text": "2% below 30-day median, 30 observations",
+      "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
     {
@@ -57215,7 +57366,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1010.47,
       "median_baseline": 820,
@@ -57443,7 +57594,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 398.66,
       "median_baseline": 381,
@@ -57678,7 +57829,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 345.93,
       "median_baseline": 362.5,
@@ -57906,7 +58057,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 814.14,
       "median_baseline": 785,
@@ -58141,7 +58292,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1222.07,
       "median_baseline": 1222.0,
@@ -58376,7 +58527,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 626.2,
       "median_baseline": 592.0,
@@ -58611,7 +58762,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 754.43,
       "median_baseline": 747.0,
@@ -58846,7 +58997,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 830.43,
       "median_baseline": 800.0,
@@ -59046,7 +59197,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1018.4,
       "median_baseline": 1054,
@@ -59281,7 +59432,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 71.87,
       "median_baseline": 71.5,
@@ -59516,7 +59667,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 100.2,
       "median_baseline": 100.0,
@@ -59751,7 +59902,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 179.13,
       "median_baseline": 182.5,
@@ -59766,11 +59917,11 @@
       "route_key": "TLV:Larnaca, Cyprus",
       "origin": "TLV",
       "group": "shoulder_season",
-      "price": 59,
-      "booking_link": "https://www.aviasales.com/search/TLV1403LCA19031?marker=314524",
+      "price": 62,
+      "booking_link": "https://www.aviasales.com/search/TLV1003LCA17031?marker=314524",
       "airline": "W6",
-      "departure_at": "2027-03-14T08:00:00+02:00",
-      "return_at": "2027-03-19T06:00:00+02:00",
+      "departure_at": "2027-03-10T08:00:00+02:00",
+      "return_at": "2027-03-17T06:00:00+02:00",
       "history_points": 30,
       "price_history": [
         60,
@@ -59986,13 +60137,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 59.43,
       "median_baseline": 61.0,
-      "pct_below_avg": 0.0073,
+      "pct_below_avg": -0.0432,
       "status": "priced_no_deal",
-      "basis_text": "3% below 30-day median, 30 observations",
+      "basis_text": "-2% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -60001,11 +60152,11 @@
       "route_key": "TLV:Lisbon, Portugal",
       "origin": "TLV",
       "group": "shoulder_season",
-      "price": 196,
-      "booking_link": "https://www.aviasales.com/search/TLV2202LIS26021?marker=314524",
+      "price": 194,
+      "booking_link": "https://www.aviasales.com/search/TLV0102LIS08021?marker=314524",
       "airline": "W4",
-      "departure_at": "2027-02-22T18:55:00+02:00",
-      "return_at": "2027-02-26T20:40:00Z",
+      "departure_at": "2027-02-01T18:55:00+02:00",
+      "return_at": "2027-02-08T14:15:00Z",
       "history_points": 30,
       "price_history": [
         200,
@@ -60221,13 +60372,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 184.83,
       "median_baseline": 185.0,
-      "pct_below_avg": -0.0604,
+      "pct_below_avg": -0.0496,
       "status": "priced_no_deal",
-      "basis_text": "-6% below 30-day median, 30 observations",
+      "basis_text": "-5% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -60236,11 +60387,11 @@
       "route_key": "TLV:Madrid, Spain",
       "origin": "TLV",
       "group": "shoulder_season",
-      "price": 164,
-      "booking_link": "https://www.aviasales.com/search/TLV1101MAD17011?marker=314524",
-      "airline": "W4",
-      "departure_at": "2027-01-11T18:55:00+02:00",
-      "return_at": "2027-01-17T20:10:00+01:00",
+      "price": 152,
+      "booking_link": "https://www.aviasales.com/search/TLV2601MAD02021?marker=314524",
+      "airline": "RO",
+      "departure_at": "2027-01-26T00:20:00+02:00",
+      "return_at": "2027-02-02T12:25:00+01:00",
       "history_points": 30,
       "price_history": [
         160,
@@ -60456,13 +60607,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 153.73,
       "median_baseline": 151.5,
-      "pct_below_avg": -0.0668,
+      "pct_below_avg": 0.0113,
       "status": "priced_no_deal",
-      "basis_text": "-8% below 30-day median, 30 observations",
+      "basis_text": "0% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -60649,7 +60800,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 378.96,
       "median_baseline": 359.0,
@@ -60664,11 +60815,11 @@
       "route_key": "TLV:Tulum, Mexico",
       "origin": "TLV",
       "group": "shoulder_season",
-      "price": 966,
-      "booking_link": "https://www.aviasales.com/search/TLV1801CUN25011?marker=314524",
-      "airline": "W9",
-      "departure_at": "2027-01-18T15:20:00+02:00",
-      "return_at": "2027-01-25T10:30:00-05:00",
+      "price": 1269,
+      "booking_link": "https://www.aviasales.com/search/TLV0107CUN10071?marker=314524",
+      "airline": "UX",
+      "departure_at": "2027-07-01T08:05:00+03:00",
+      "return_at": "2027-07-10T20:40:00-05:00",
       "history_points": 30,
       "price_history": [
         1077,
@@ -60884,13 +61035,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1028.63,
       "median_baseline": 1040.0,
-      "pct_below_avg": 0.0609,
+      "pct_below_avg": -0.2337,
       "status": "priced_no_deal",
-      "basis_text": "7% below 30-day median, 30 observations",
+      "basis_text": "-22% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -61119,7 +61270,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 282.23,
       "median_baseline": 261.0,
@@ -61319,7 +61470,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1061.04,
       "median_baseline": 1047,
@@ -61554,7 +61705,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 967.07,
       "median_baseline": 950.0,
@@ -61761,7 +61912,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1145.65,
       "median_baseline": 1174.0,
@@ -61996,7 +62147,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 156.7,
       "median_baseline": 156.0,
@@ -62231,7 +62382,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 103.8,
       "median_baseline": 107.5,
@@ -62466,7 +62617,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 128.57,
       "median_baseline": 130.0,
@@ -62673,7 +62824,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1027.12,
       "median_baseline": 991.0,
@@ -62688,11 +62839,11 @@
       "route_key": "TLV:Krakow, Poland",
       "origin": "TLV",
       "group": "low_cost_carrier",
-      "price": 108,
-      "booking_link": "https://www.aviasales.com/search/TLV1402KRK19021?marker=314524",
+      "price": 110,
+      "booking_link": "https://www.aviasales.com/search/TLV1601KRK20011?marker=314524",
       "airline": "W6",
-      "departure_at": "2027-02-14T11:10:00+02:00",
-      "return_at": "2027-02-19T05:35:00+01:00",
+      "departure_at": "2027-01-16T11:10:00+02:00",
+      "return_at": "2027-01-20T05:35:00+01:00",
       "history_points": 30,
       "price_history": [
         94,
@@ -62908,13 +63059,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 99.53,
       "median_baseline": 99.0,
-      "pct_below_avg": -0.0851,
+      "pct_below_avg": -0.1052,
       "status": "priced_no_deal",
-      "basis_text": "-9% below 30-day median, 30 observations",
+      "basis_text": "-11% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -63094,7 +63245,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1692.57,
       "median_baseline": 1230,
@@ -63403,7 +63554,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1752.67,
       "median_baseline": 1459,
@@ -63554,7 +63705,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1266.11,
       "median_baseline": 1256.0,
@@ -63670,7 +63821,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 831.85,
       "median_baseline": 798,
@@ -64028,7 +64179,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 389,
       "median_baseline": 359.0,
@@ -64302,7 +64453,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 970,
       "median_baseline": 986.0,
@@ -64467,7 +64618,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1018.5,
       "median_baseline": 798.0,
@@ -64681,7 +64832,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 685.74,
       "median_baseline": 728,
@@ -64888,7 +65039,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 479.5,
       "median_baseline": 453.0,
@@ -65123,7 +65274,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 745.23,
       "median_baseline": 652.0,
@@ -65260,7 +65411,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 560.5,
       "median_baseline": 560.5,
@@ -65355,7 +65506,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1398,
       "median_baseline": 1252.0,
@@ -65499,7 +65650,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1068.35,
       "median_baseline": 1064,
@@ -65629,7 +65780,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1028.4,
       "median_baseline": 902,
@@ -65808,7 +65959,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 772.64,
       "median_baseline": 755.0,
@@ -66124,7 +66275,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 956.2,
       "median_baseline": 985.0,
@@ -66359,13 +66510,234 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 656.7,
       "median_baseline": 730.0,
       "pct_below_avg": -0.2395,
       "status": "priced_no_deal",
       "basis_text": "-12% below 30-day median, 30 observations",
+      "is_stale_fallback": false,
+      "last_fresh_date": "2026-12-27"
+    },
+    {
+      "display_name": "Tulum, Mexico",
+      "route_key": "PHL:Tulum, Mexico",
+      "origin": "PHL",
+      "group": "shoulder_season",
+      "price": 377,
+      "booking_link": "https://www.aviasales.com/search/PHL2501CUN29011?marker=314524",
+      "airline": "AC",
+      "departure_at": "2027-01-25T15:35:00-05:00",
+      "return_at": "2027-01-29T08:00:00-05:00",
+      "history_points": 28,
+      "price_history": [
+        350,
+        350,
+        350,
+        350,
+        388,
+        388,
+        392,
+        392,
+        392,
+        392,
+        392,
+        296,
+        296,
+        296,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        332,
+        393,
+        375,
+        375,
+        377,
+        377,
+        377
+      ],
+      "observations": [
+        {
+          "date": "2026-11-27",
+          "price": 350,
+          "found_at": "2026-11-27T02:56:13.976598+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-28",
+          "price": 350,
+          "found_at": "2026-11-28T03:59:00.880618+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-29",
+          "price": 350,
+          "found_at": "2026-11-29T02:16:02.614644+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-30",
+          "price": 350,
+          "found_at": "2026-11-30T02:00:18.726352+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-01",
+          "price": 388,
+          "found_at": "2026-12-01T02:34:35.707596+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-02",
+          "price": 388,
+          "found_at": "2026-12-02T17:35:01.380247+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-05",
+          "price": 392,
+          "found_at": "2026-12-05T19:23:06.352079+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-06",
+          "price": 392,
+          "found_at": "2026-12-06T01:03:45.475327+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-07",
+          "price": 392,
+          "found_at": "2026-12-07T00:23:24.710858+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-08",
+          "price": 392,
+          "found_at": "2026-12-08T08:18:39.698027+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-09",
+          "price": 392,
+          "found_at": "2026-12-09T05:55:19.858417+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-10",
+          "price": 296,
+          "found_at": "2026-12-10T09:48:58.532388+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-11",
+          "price": 296,
+          "found_at": "2026-12-11T03:37:39.599636+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-12",
+          "price": 296,
+          "found_at": "2026-12-12T11:14:08.295744+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-13",
+          "price": 332,
+          "found_at": "2026-12-13T17:59:58.704184+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-14",
+          "price": 332,
+          "found_at": "2026-12-14T08:01:54.900624+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-15",
+          "price": 332,
+          "found_at": "2026-12-15T05:20:29.608053+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-16",
+          "price": 332,
+          "found_at": "2026-12-16T01:23:21.411828+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-17",
+          "price": 332,
+          "found_at": "2026-12-17T02:32:55.972077+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-18",
+          "price": 332,
+          "found_at": "2026-12-18T00:47:59.176901+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-19",
+          "price": 332,
+          "found_at": "2026-12-19T02:19:46.209924+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-20",
+          "price": 332,
+          "found_at": "2026-12-20T01:07:25.687913+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-21",
+          "price": 393,
+          "found_at": "2026-12-21T09:11:42.608782+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-22",
+          "price": 375,
+          "found_at": "2026-12-22T09:09:24.681199+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-23",
+          "price": 375,
+          "found_at": "2026-12-23T02:34:46.867489+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-24",
+          "price": 377,
+          "found_at": "2026-12-24T18:56:34.606722+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-25",
+          "price": 377,
+          "found_at": "2026-12-24T23:35:57.991468+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-26",
+          "price": 377,
+          "found_at": "2026-12-26T01:20:16.625521+00:00",
+          "expires_at": null
+        }
+      ],
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
+      "expires_at": null,
+      "trailing_avg": 355.5,
+      "median_baseline": 350.0,
+      "pct_below_avg": -0.0605,
+      "status": "priced_no_deal",
+      "basis_text": "-8% below 30-day median, 28 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -66566,7 +66938,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 492.96,
       "median_baseline": 481.0,
@@ -66801,7 +67173,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 732.6,
       "median_baseline": 750.0,
@@ -67956,7 +68328,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 284.57,
       "median_baseline": 266.0,
@@ -68177,7 +68549,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 735.54,
       "median_baseline": 775.0,
@@ -68391,7 +68763,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 521.74,
       "median_baseline": 435,
@@ -68549,7 +68921,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 770.26,
       "median_baseline": 771,
@@ -68907,7 +69279,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1202.62,
       "median_baseline": 1294,
@@ -69360,7 +69732,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 822.58,
       "median_baseline": 698.0,
@@ -69375,11 +69747,11 @@
       "route_key": "CLT:Madrid, Spain",
       "origin": "CLT",
       "group": "shoulder_season",
-      "price": 834,
-      "booking_link": "https://www.aviasales.com/search/CLT1203MAD15031?marker=314524",
-      "airline": "AA",
-      "departure_at": "2027-03-12T23:00:00-05:00",
-      "return_at": "2027-03-15T21:00:00+01:00",
+      "price": 771,
+      "booking_link": "https://www.aviasales.com/search/CLT2602MAD14031?marker=314524",
+      "airline": "IB",
+      "departure_at": "2027-02-26T23:05:00-05:00",
+      "return_at": "2027-03-14T13:30:00+01:00",
       "history_points": 24,
       "price_history": [
         746,
@@ -69553,13 +69925,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 675.33,
       "median_baseline": 746.0,
-      "pct_below_avg": -0.2349,
+      "pct_below_avg": -0.1417,
       "status": "priced_no_deal",
-      "basis_text": "-12% below 30-day median, 24 observations",
+      "basis_text": "-3% below 30-day median, 24 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -69774,7 +70146,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 412.32,
       "median_baseline": 399.5,
@@ -70325,7 +70697,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 543.64,
       "median_baseline": 546.0,
@@ -70578,7 +70950,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 656,
       "median_baseline": 607.5,
@@ -70813,7 +71185,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 336.2,
       "median_baseline": 359.0,
@@ -70964,7 +71336,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 558.89,
       "median_baseline": 599.0,
@@ -71122,7 +71494,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 962.16,
       "median_baseline": 914,
@@ -71487,7 +71859,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1754.93,
       "median_baseline": 1589.0,
@@ -71708,7 +72080,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1524.07,
       "median_baseline": 1540.0,
@@ -71943,7 +72315,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1693.63,
       "median_baseline": 1679.0,
@@ -71958,11 +72330,11 @@
       "route_key": "FLL:Phuket, Thailand",
       "origin": "FLL",
       "group": "long_haul",
-      "price": 1437,
-      "booking_link": "https://www.aviasales.com/search/FLL2909HKT12101?marker=314524",
-      "airline": "AA",
-      "departure_at": "2027-09-29T08:33:00-04:00",
-      "return_at": "2027-10-12T00:30:00+07:00",
+      "price": 1291,
+      "booking_link": "https://www.aviasales.com/search/FLL2801HKT10021?marker=314524",
+      "airline": "B6",
+      "departure_at": "2027-01-28T06:05:00-05:00",
+      "return_at": "2027-02-10T23:25:00+07:00",
       "history_points": 30,
       "price_history": [
         1323,
@@ -72178,13 +72550,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1347.1,
       "median_baseline": 1342.0,
-      "pct_below_avg": -0.0667,
+      "pct_below_avg": 0.0416,
       "status": "priced_no_deal",
-      "basis_text": "-7% below 30-day median, 30 observations",
+      "basis_text": "4% below 30-day median, 30 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -72385,7 +72757,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1375.92,
       "median_baseline": 1245.0,
@@ -72543,7 +72915,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1140.89,
       "median_baseline": 1179,
@@ -72778,7 +73150,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 999.9,
       "median_baseline": 1000.0,
@@ -73178,7 +73550,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1370.42,
       "median_baseline": 1261,
@@ -73413,7 +73785,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 694.73,
       "median_baseline": 710.0,
@@ -73648,7 +74020,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 640.37,
       "median_baseline": 681.0,
@@ -73883,7 +74255,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 336.3,
       "median_baseline": 353.0,
@@ -74118,7 +74490,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 425.2,
       "median_baseline": 433.0,
@@ -74255,7 +74627,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1465.5,
       "median_baseline": 1414.0,
@@ -74586,7 +74958,7 @@
       "route_key": "FLL:Bogota, Colombia",
       "origin": "FLL",
       "group": "low_cost_carrier",
-      "price": 388,
+      "price": 387,
       "booking_link": "https://www.aviasales.com/search/FLL1102BOG14021?marker=314524",
       "airline": "AV",
       "departure_at": "2027-02-11T16:25:00-05:00",
@@ -74806,11 +75178,11 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 305.97,
       "median_baseline": 320.0,
-      "pct_below_avg": -0.2681,
+      "pct_below_avg": -0.2648,
       "status": "priced_no_deal",
       "basis_text": "-21% below 30-day median, 30 observations",
       "is_stale_fallback": false,
@@ -75041,199 +75413,13 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 421.97,
       "median_baseline": 465.0,
       "pct_below_avg": 0.0852,
       "status": "priced_no_deal",
       "basis_text": "17% below 30-day median, 30 observations",
-      "is_stale_fallback": false,
-      "last_fresh_date": "2026-12-27"
-    },
-    {
-      "display_name": "Bali, Indonesia",
-      "route_key": "BWI:Bali, Indonesia",
-      "origin": "BWI",
-      "group": "long_haul",
-      "price": 1311,
-      "booking_link": "https://www.aviasales.com/search/BWI0203DPS19031?marker=314524",
-      "airline": "AA",
-      "departure_at": "2027-03-02T18:22:00-05:00",
-      "return_at": "2027-03-19T18:50:00+08:00",
-      "history_points": 23,
-      "price_history": [
-        1259,
-        1259,
-        1259,
-        1259,
-        1259,
-        1259,
-        2114,
-        2114,
-        2114,
-        2114,
-        2114,
-        1563,
-        1563,
-        1563,
-        1563,
-        1563,
-        1563,
-        1563,
-        1429,
-        1429,
-        1429,
-        1429,
-        1383
-      ],
-      "observations": [
-        {
-          "date": "2026-11-27",
-          "price": 1259,
-          "found_at": "2026-11-27T02:56:13.976598+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-28",
-          "price": 1259,
-          "found_at": "2026-11-28T03:59:00.880618+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-29",
-          "price": 1259,
-          "found_at": "2026-11-29T02:16:02.614644+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-30",
-          "price": 1259,
-          "found_at": "2026-11-30T02:00:18.726352+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-01",
-          "price": 1259,
-          "found_at": "2026-12-01T02:34:35.707596+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-02",
-          "price": 1259,
-          "found_at": "2026-12-02T17:35:01.380247+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-03",
-          "price": 2114,
-          "found_at": "2026-12-03T19:40:01.391646+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-04",
-          "price": 2114,
-          "found_at": "2026-12-04T10:20:27.021404+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-05",
-          "price": 2114,
-          "found_at": "2026-12-05T01:54:16.433101+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-06",
-          "price": 2114,
-          "found_at": "2026-12-06T01:03:45.475327+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-07",
-          "price": 2114,
-          "found_at": "2026-12-07T00:23:24.710858+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-15",
-          "price": 1563,
-          "found_at": "2026-12-15T05:20:29.608053+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-16",
-          "price": 1563,
-          "found_at": "2026-12-16T01:23:21.411828+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-17",
-          "price": 1563,
-          "found_at": "2026-12-17T02:32:55.972077+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-18",
-          "price": 1563,
-          "found_at": "2026-12-18T00:47:59.176901+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-19",
-          "price": 1563,
-          "found_at": "2026-12-19T02:19:46.209924+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-20",
-          "price": 1563,
-          "found_at": "2026-12-20T01:07:25.687913+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-21",
-          "price": 1563,
-          "found_at": "2026-12-21T02:19:59.576813+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-22",
-          "price": 1429,
-          "found_at": "2026-12-22T09:09:24.681199+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-23",
-          "price": 1429,
-          "found_at": "2026-12-23T02:34:46.867489+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-24",
-          "price": 1429,
-          "found_at": "2026-12-24T03:27:18.533781+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-25",
-          "price": 1429,
-          "found_at": "2026-12-24T23:35:57.991468+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-26",
-          "price": 1383,
-          "found_at": "2026-12-26T07:24:33.551762+00:00",
-          "expires_at": null
-        }
-      ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
-      "expires_at": null,
-      "trailing_avg": 1572.35,
-      "median_baseline": 1563,
-      "pct_below_avg": 0.1662,
-      "status": "priced_no_deal",
-      "basis_text": "16% below 30-day median, 23 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -75869,7 +76055,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1817.23,
       "median_baseline": 1559.5,
@@ -76104,7 +76290,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1191.6,
       "median_baseline": 1177.0,
@@ -76276,7 +76462,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1241.38,
       "median_baseline": 1184,
@@ -76406,7 +76592,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 837.53,
       "median_baseline": 978,
@@ -76620,7 +76806,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 837.07,
       "median_baseline": 744,
@@ -76992,7 +77178,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 564.3,
       "median_baseline": 574.0,
@@ -77227,7 +77413,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 535.4,
       "median_baseline": 538.0,
@@ -77462,7 +77648,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 319,
       "median_baseline": 301.0,
@@ -77690,13 +77876,255 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 495.86,
       "median_baseline": 406,
       "pct_below_avg": 0.2841,
       "status": "priced_no_deal",
       "basis_text": "13% below 30-day median, 29 observations",
+      "is_stale_fallback": false,
+      "last_fresh_date": "2026-12-27"
+    },
+    {
+      "display_name": "Cebu, Philippines",
+      "route_key": "BWI:Cebu, Philippines",
+      "origin": "BWI",
+      "group": "low_cost_carrier",
+      "price": 1056,
+      "booking_link": "https://www.aviasales.com/search/BWI2001CEB03021?marker=314524",
+      "airline": "AA",
+      "departure_at": "2027-01-20T18:21:00-05:00",
+      "return_at": "2027-02-03T23:25:00+08:00",
+      "history_points": 31,
+      "price_history": [
+        989,
+        1062,
+        1062,
+        1062,
+        1062,
+        1062,
+        1062,
+        1062,
+        974,
+        974,
+        974,
+        974,
+        974,
+        1124,
+        1124,
+        1124,
+        1124,
+        1124,
+        833,
+        833,
+        833,
+        833,
+        833,
+        799,
+        799,
+        799,
+        799,
+        799,
+        799,
+        799,
+        799
+      ],
+      "observations": [
+        {
+          "date": "2026-11-19",
+          "price": 989,
+          "found_at": "2026-11-19T22:16:38.242490+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-20",
+          "price": 1062,
+          "found_at": "2026-11-20T03:29:24.068728+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-21",
+          "price": 1062,
+          "found_at": "2026-11-21T02:28:58.139638+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-22",
+          "price": 1062,
+          "found_at": "2026-11-22T00:26:56.173684+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-23",
+          "price": 1062,
+          "found_at": "2026-11-23T03:47:06.726727+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-24",
+          "price": 1062,
+          "found_at": "2026-11-24T02:19:54.427208+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-25",
+          "price": 1062,
+          "found_at": "2026-11-25T05:29:14.568487+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-26",
+          "price": 1062,
+          "found_at": "2026-11-26T01:50:09.191954+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-27",
+          "price": 974,
+          "found_at": "2026-11-27T22:06:07.540918+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-28",
+          "price": 974,
+          "found_at": "2026-11-28T03:59:00.880618+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-29",
+          "price": 974,
+          "found_at": "2026-11-29T02:16:02.614644+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-11-30",
+          "price": 974,
+          "found_at": "2026-11-30T02:00:18.726352+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-01",
+          "price": 974,
+          "found_at": "2026-12-01T02:34:35.707596+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-02",
+          "price": 1124,
+          "found_at": "2026-12-02T17:35:01.380247+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-03",
+          "price": 1124,
+          "found_at": "2026-12-03T19:40:01.391646+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-04",
+          "price": 1124,
+          "found_at": "2026-12-04T10:20:27.021404+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-05",
+          "price": 1124,
+          "found_at": "2026-12-05T01:54:16.433101+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-06",
+          "price": 1124,
+          "found_at": "2026-12-06T01:03:45.475327+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-07",
+          "price": 833,
+          "found_at": "2026-12-07T00:23:24.710858+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-08",
+          "price": 833,
+          "found_at": "2026-12-08T08:18:39.698027+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-09",
+          "price": 833,
+          "found_at": "2026-12-09T05:55:19.858417+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-10",
+          "price": 833,
+          "found_at": "2026-12-10T09:48:58.532388+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-11",
+          "price": 833,
+          "found_at": "2026-12-11T03:37:39.599636+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-12",
+          "price": 799,
+          "found_at": "2026-12-12T11:14:08.295744+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-13",
+          "price": 799,
+          "found_at": "2026-12-13T03:01:48.246788+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-14",
+          "price": 799,
+          "found_at": "2026-12-14T08:01:54.900624+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-15",
+          "price": 799,
+          "found_at": "2026-12-15T05:20:29.608053+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-16",
+          "price": 799,
+          "found_at": "2026-12-16T01:23:21.411828+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-17",
+          "price": 799,
+          "found_at": "2026-12-17T02:32:55.972077+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-18",
+          "price": 799,
+          "found_at": "2026-12-18T00:47:59.176901+00:00",
+          "expires_at": null
+        },
+        {
+          "date": "2026-12-19",
+          "price": 799,
+          "found_at": "2026-12-19T02:19:46.209924+00:00",
+          "expires_at": null
+        }
+      ],
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
+      "expires_at": null,
+      "trailing_avg": 950.65,
+      "median_baseline": 974,
+      "pct_below_avg": -0.1108,
+      "status": "priced_no_deal",
+      "basis_text": "-8% below 30-day median, 31 observations",
       "is_stale_fallback": false,
       "last_fresh_date": "2026-12-27"
     },
@@ -77918,7 +78346,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 816.76,
       "median_baseline": 780,
@@ -78076,7 +78504,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 681.58,
       "median_baseline": 622,
@@ -78283,7 +78711,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1033.38,
       "median_baseline": 1034.0,
@@ -78504,7 +78932,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 465.07,
       "median_baseline": 507.0,
@@ -78739,7 +79167,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 398.7,
       "median_baseline": 390.0,
@@ -78953,7 +79381,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 1407.67,
       "median_baseline": 1436,
@@ -79255,7 +79683,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "trailing_avg": 340.96,
       "median_baseline": 345,
@@ -79475,7 +79903,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -79511,78 +79939,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
-      "expires_at": null,
-      "status": "insufficient_history",
-      "pct_below_avg": null,
-      "basis_text": "",
-      "is_stale_fallback": false
-    },
-    {
-      "display_name": "Dubrovnik, Croatia",
-      "route_key": "ORD:Dubrovnik, Croatia",
-      "origin": "ORD",
-      "group": "shoulder_season",
-      "price": 987,
-      "booking_link": "https://www.aviasales.com/search/ORD2203DBV27031?marker=314524",
-      "airline": "LH",
-      "departure_at": "2027-03-22T22:50:00-05:00",
-      "return_at": "2027-03-27T17:05:00+01:00",
-      "history_points": 7,
-      "price_history": [
-        987,
-        987,
-        987,
-        987,
-        987,
-        987,
-        987
-      ],
-      "observations": [
-        {
-          "date": "2026-12-20",
-          "price": 987,
-          "found_at": "2026-12-20T18:36:02.317766+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-21",
-          "price": 987,
-          "found_at": "2026-12-21T02:19:59.576813+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-22",
-          "price": 987,
-          "found_at": "2026-12-22T01:36:22.484034+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-23",
-          "price": 987,
-          "found_at": "2026-12-23T02:34:46.867489+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-24",
-          "price": 987,
-          "found_at": "2026-12-24T03:27:18.533781+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-25",
-          "price": 987,
-          "found_at": "2026-12-24T23:35:57.991468+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-12-26",
-          "price": 987,
-          "found_at": "2026-12-26T01:20:16.625521+00:00",
-          "expires_at": null
-        }
-      ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -79688,7 +80045,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -79794,7 +80151,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -79893,7 +80250,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -79950,7 +80307,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -79979,7 +80336,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -80022,7 +80379,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -80051,7 +80408,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -80143,7 +80500,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -80163,7 +80520,7 @@
       "history_points": 0,
       "price_history": [],
       "observations": [],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -80206,7 +80563,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -80277,7 +80634,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -80383,7 +80740,7 @@
           "expires_at": null
         }
       ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -80400,96 +80757,10 @@
       "airline": "AC",
       "departure_at": "2027-04-15T12:10:00-05:00",
       "return_at": "2027-04-29T09:20:00+10:00",
-      "history_points": 12,
-      "price_history": [
-        1923,
-        1923,
-        1923,
-        1923,
-        1564,
-        1564,
-        1564,
-        1564,
-        1564,
-        1564,
-        1564,
-        1564
-      ],
-      "observations": [
-        {
-          "date": "2026-11-03",
-          "price": 1923,
-          "found_at": "2026-11-03T03:29:55.361671+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-04",
-          "price": 1923,
-          "found_at": "2026-11-04T00:40:47.202733+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-05",
-          "price": 1923,
-          "found_at": "2026-11-05T03:33:03.384859+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-06",
-          "price": 1923,
-          "found_at": "2026-11-06T02:21:44.049952+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-07",
-          "price": 1564,
-          "found_at": "2026-11-07T16:53:54.665668+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-08",
-          "price": 1564,
-          "found_at": "2026-11-08T00:45:48.729315+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-09",
-          "price": 1564,
-          "found_at": "2026-11-08T23:47:35.095987+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-10",
-          "price": 1564,
-          "found_at": "2026-11-10T01:38:09.482344+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-11",
-          "price": 1564,
-          "found_at": "2026-11-10T23:31:11.291092+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-12",
-          "price": 1564,
-          "found_at": "2026-11-12T03:54:24.474014+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-13",
-          "price": 1564,
-          "found_at": "2026-11-13T01:56:11.529542+00:00",
-          "expires_at": null
-        },
-        {
-          "date": "2026-11-14",
-          "price": 1564,
-          "found_at": "2026-11-13T23:40:50.809502+00:00",
-          "expires_at": null
-        }
-      ],
-      "found_at": "2026-12-27T18:57:06.511188+00:00",
+      "history_points": 0,
+      "price_history": [],
+      "observations": [],
+      "found_at": "2026-12-27T22:57:40.362534+00:00",
       "expires_at": null,
       "status": "insufficient_history",
       "pct_below_avg": null,
@@ -80667,6 +80938,15 @@
       "group": "shoulder_season",
       "status": "no_data",
       "history_points": 29,
+      "is_stale_fallback": false
+    },
+    {
+      "display_name": "Dubrovnik, Croatia",
+      "route_key": "ORD:Dubrovnik, Croatia",
+      "origin": "ORD",
+      "group": "shoulder_season",
+      "status": "no_data",
+      "history_points": 7,
       "is_stale_fallback": false
     },
     {
@@ -81482,15 +81762,6 @@
     {
       "display_name": "San Jose, Costa Rica",
       "route_key": "IAD:San Jose, Costa Rica",
-      "origin": "IAD",
-      "group": "low_cost_carrier",
-      "status": "no_data",
-      "history_points": 31,
-      "is_stale_fallback": false
-    },
-    {
-      "display_name": "Cebu, Philippines",
-      "route_key": "IAD:Cebu, Philippines",
       "origin": "IAD",
       "group": "low_cost_carrier",
       "status": "no_data",
@@ -84303,15 +84574,6 @@
       "group": "shoulder_season",
       "status": "no_data",
       "history_points": 20,
-      "is_stale_fallback": false
-    },
-    {
-      "display_name": "Cebu, Philippines",
-      "route_key": "BWI:Cebu, Philippines",
-      "origin": "BWI",
-      "group": "low_cost_carrier",
-      "status": "no_data",
-      "history_points": 31,
       "is_stale_fallback": false
     },
     {
